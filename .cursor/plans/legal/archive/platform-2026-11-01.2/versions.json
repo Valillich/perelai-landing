@@ -1,0 +1,44 @@
+{
+  "terms": {
+    "version": "2026-11-01.2",
+    "effectiveDate": "2026-11-01",
+    "sha256": "b38cb2cbc8cc3e01faff0bd8fcbe228b36e8d5fb0b50f088651c1db57ac23392",
+    "approvalRef": "owner-platform-legal-evidence-20261017"
+  },
+  "privacy": {
+    "version": "2026-11-01.2",
+    "effectiveDate": "2026-11-01",
+    "sha256": "3bb1e649c45672d82764da155ce52c0be4b1e4a4b4dde6158b3d4e2ce37beb86",
+    "approvalRef": "owner-platform-legal-evidence-20261017"
+  },
+  "dpa": {
+    "version": "2026-11-01.2",
+    "effectiveDate": "2026-11-01",
+    "sha256": "898fb2a53a0965a9b2850b83cef6939babe9c0236c2fa97e1c2453f76466b9fb",
+    "approvalRef": "owner-platform-legal-evidence-20261017"
+  },
+  "bookingTerms": {
+    "version": "2026-11-01.2",
+    "effectiveDate": "2026-11-01",
+    "sha256": "48a94ca582401060c3d113ea505aa51730f086c67a5fbaa703b3a04a5e18df10",
+    "approvalRef": "owner-platform-legal-evidence-20261017"
+  },
+  "cookies": {
+    "version": "2026-11-01.2",
+    "effectiveDate": "2026-11-01",
+    "sha256": "026a87028500c527ebe2640cd047cc29011380ccb75385fa36c9b55d1b4ed38c",
+    "approvalRef": "owner-platform-legal-evidence-20261017"
+  },
+  "subprocessors": {
+    "version": "2026-11-01.2",
+    "effectiveDate": "2026-11-01",
+    "sha256": "6b9e1a5455af872dcae2f69320f0bcc4c0877b71fe736940e3f9afe83382b54e",
+    "approvalRef": "owner-platform-legal-evidence-20261017"
+  },
+  "billing": {
+    "version": "2026-11-17.1",
+    "effectiveDate": "2026-11-17",
+    "sha256": "2e3bf53844c399fac2c26c93cbbc1bdce7b8772330f43e51076568fbe52ed3b3",
+    "approvalRef": "owner-paddle-purchase-20261117"
+  }
+}

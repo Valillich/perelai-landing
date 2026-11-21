@@ -1,11 +1,11 @@
 ---
 document: dpa
-version: "2026-11-01.2"
-effectiveDate: "2026-11-01"
-lastReviewedDate: "2026-10-19"
-status: approved
+version: "2026-11-21.1"
+effectiveDate: "2026-11-21"
+lastReviewedDate: "2026-11-21"
+status: draft
 sourceLocale: en
-approvedBy: "owner-platform-legal-evidence-20261017"
+approvedBy: "[TBD: owner approval reference for release B]"
 ---
 
 # Perelai Data Processing Addendum
@@ -233,29 +233,41 @@ follows:
   request.
 
 Perelai may retain, with restricted access and only for the stated purpose: evidence of acceptance of
-the Terms, this DPA and other Perelai documents for 1095 calendar days after active deletion of the
-relevant account or workspace; a minimal record of the deletion request and its completion, without
-workspace content, for 1095 calendar days after completion; and any Customer
-Personal Data that applicable law requires Perelai to keep, for the period required. Such data is not
-used for any other purpose.
+the Terms, this DPA and other Perelai documents, as well as minimal immutable records of
+platform-presented disclosures for booking and prepayment requests (`PERELAI_TERMS_ACCEPTANCE`,
+`PERELAI_TERMS_REFERENCE`, `BOOKING_AGREEMENT`, `VISIT_DEPOSIT_AGREEMENT`) identifying Perelai's
+software-only role, the recipient business identity and the accepted terms, for 1095 calendar days
+after active deletion of the relevant account or workspace (excluding external payment URLs, full
+client profiles and marketing permission records, which are not retained on this basis); a minimal
+record of the deletion request and its completion, without workspace content, for 1095 calendar days
+after completion; and any Customer Personal Data that applicable law requires Perelai to keep, for
+the period required. Such data is not used for any other purpose.
 
-During the Agreement, the standard booking profile uses operator-led cleanup cycles rather than
+During the Agreement, the standard no-fee booking profile uses operator-led cleanup cycles rather than
 instant expiry. Subject to the specific continuing purposes below:
 
-- Uncompleted booking requests that have not been converted into a service record become eligible
-  for cleanup after 90 calendar days from creation, or from the latest status update for a declined
-  request. They are deleted within the next 30 calendar days, no later than 120 calendar days from
-  that starting point. Contacts with no completed visit follow the same 90-day eligibility period
-  from creation and the next 30-day cleanup window.
+- Uncompleted booking requests without prepayment or refund activity that have not been converted into
+  a service record become eligible for cleanup after 90 calendar days from creation, or from the
+  latest status update for a declined request. They are deleted within the next 30 calendar days, no
+  later than 120 calendar days from that starting point. Contacts with no completed visit and no
+  prepayment or refund history follow the same 90-day eligibility period from creation and the next
+  30-day cleanup window.
+- Booking requests and visits for which a prepayment was requested, reported, received or refunded are
+  excluded from the 90-day empty-request cleanup cycle and are retained as part of service and
+  operational settlement history, becoming eligible for cleanup 24 calendar months after the last
+  completed visit or completion of settlement or refund (whichever is later), and deleted or
+  irreversibly anonymised within the following 30 calendar days, unless still required for an open
+  dispute or legal duty.
 - Ordinary client contact data and visit history become eligible after 24 calendar months from the
   last completed visit. They are deleted or irreversibly anonymised within the following 30 calendar
   days. This is not a promise that accounting or other separately necessary records expire at the
   same time.
-- If a record is still needed for an outstanding booking, order, prepaid entitlement or another
-  documented lawful purpose, only the necessary data is retained for that purpose and reviewed
-  during cleanup. Once that purpose ends, data already past its ordinary retention period is
-  removed within 30 calendar days, unless a specific legal retention duty or a justified hold applies.
-  A technical dependency or failed cleanup alone is not a reason to extend retention.
+- If a record is still needed for an outstanding booking, order, prepayment request or refund
+  reconciliation, prepaid entitlement or another documented lawful purpose, only the necessary data
+  is retained for that purpose and reviewed during cleanup. Once that purpose ends, data already
+  past its ordinary retention period is removed within 30 calendar days, unless a specific legal
+  retention duty or a justified hold applies. A technical dependency or failed cleanup alone is not a
+  reason to extend retention.
 
 These cycles do not postpone a valid erasure instruction or any earlier legal deadline. A shorter
 retention period already agreed with the Customer or stated in an applicable booking privacy notice
@@ -376,9 +388,14 @@ For the term of the Agreement plus the return, deletion and backup periods in se
 - imported calendar and contact data;
 - operational amounts, payment statuses and methods, allocations, balances, prepaid Packages and
   instalments;
+- prepayment requests (requested amounts, currencies, deadlines and operational external invoice
+  links), End Client payment-report marks ("I have paid"), and business prepayment reconciliation and
+  refund status entries (including applied and unapplied prepayment records, excluding full
+  payment-card credentials);
 - Cash Drawer session, count, movement and difference data, notes and staff references where enabled;
-- versions of terms and notices presented to End Clients and acceptance records collected for the
-  Customer;
+- versions of booking, privacy and prepayment terms and notices presented to End Clients and
+  acceptance records collected for the Customer (including booking and prepayment-terms acceptance
+  evidence);
 - files and attachments the Customer uploads; and
 - technical and security metadata necessary to provide the Service.
 

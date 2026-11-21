@@ -1,11 +1,11 @@
 ---
 document: privacy
-version: "2026-11-01.2"
-effectiveDate: "2026-11-01"
-lastReviewedDate: "2026-10-19"
-status: approved
+version: "2026-11-21.1"
+effectiveDate: "2026-11-21"
+lastReviewedDate: "2026-11-21"
+status: draft
 sourceLocale: en
-approvedBy: "owner-platform-legal-evidence-20261017"
+approvedBy: "[TBD: owner approval reference for release B]"
 ---
 
 # Perelai Privacy Notice
@@ -35,8 +35,8 @@ This Privacy Notice explains how Perelai handles personal data relating to:
 - people who contact us or ask about our plans;
 - business owners, account holders, administrative members, invited users and service performers,
   including performers whose business maintains a profile without giving them a login;
-- people using public booking, request, order, reservation, status, receipt, preference or client-hub
-  pages made available through Perelai;
+- people using public booking, prepayment request, request, order, reservation, status, receipt,
+  preference or client-hub pages made available through Perelai;
 - clients of businesses (**End Clients**) whose information a business enters or imports into
   Perelai; and
 - people who receive account, service or booking communications through Perelai.
@@ -95,8 +95,16 @@ handle the request according to our role and applicable law.
 
 Some organisations process data for their own purposes under their own notices: Google when you
 choose Google sign-in or connect Google Calendar; Paddle, the Merchant of Record for subscription
-purchases; your browser vendor's push service if you enable notifications; and professional
-advisers or authorities where section 10 applies.
+purchases; an external payment provider chosen by a business when an End Client follows a link from
+a prepayment request page to pay that business; your browser vendor's push service if you enable
+notifications; and professional advisers or authorities where section 10 applies.
+
+An external payment provider chosen by a business to receive booking prepayments processes payment
+and card data independently under its own terms and privacy notice and is not a subprocessor of
+Perelai. When an End Client uses a prepayment request page, Perelai processes only operational
+request details, the client's payment-report mark ("I have paid"), the business's reconciliation and
+refund status records, and acceptance evidence, without collecting or storing full payment-card
+details.
 
 ## 4. Personal data we handle
 
@@ -149,6 +157,11 @@ passwords or payment card details by email. An enquiry does not sign you up for 
 - services, appointments, visits and service history;
 - requests, orders, reservations and public booking submissions, including the versions of business
   and Perelai terms presented and any acceptance recorded;
+- prepayment request records (requested amount, currency, agreed total and remaining balance, payment
+  deadline and status), End Client payment-report marks (such as selecting "I have paid"), business
+  reconciliation and refund status entries (including applied and unapplied prepayment records), and
+  records of accepting prepayment terms, without storing full payment-card numbers or payment-provider
+  account credentials;
 - notes and files the business adds, performer profiles, schedules and staff assignments;
 - prices, amounts, payment methods and statuses, allocations, prepaid Packages and instalments;
 - where Cash Drawer is enabled, cash sessions, counts, movements, differences, notes and the staff
@@ -342,10 +355,10 @@ or workspace, cancelling a subscription or removing a login is not a full erasur
 | sign-in and security tokens | app sign-in tokens are valid for 1 day; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
 | server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
 | support emails and enquiries | up to 24 months after the last message, longer only while an issue or claim is open |
-| evidence of acceptance of our Terms and other documents | 1095 calendar days after active deletion of the relevant account or workspace, restricted to acceptance and claims evidence |
+| evidence of acceptance of our Terms and other documents | 1095 calendar days after active deletion of the relevant account or workspace, covering minimal evidence of acceptance of Perelai documents and of platform-presented disclosures regarding Perelai's role, the recipient business identity and accepted booking/prepayment terms (`PERELAI_TERMS_ACCEPTANCE`, `PERELAI_TERMS_REFERENCE`, `BOOKING_AGREEMENT`, `VISIT_DEPOSIT_AGREEMENT`), restricted to acceptance and claims evidence and excluding external payment links and full client records (`MARKETING_OPT_IN` is not retained on this basis) |
 | trial, subscription and access records | while the subscription relationship exists; necessary subscription and claims evidence for 1095 calendar days after that relationship ends, subject to the separate accounting duties below |
 | Paddle transaction, invoice and payout records | for the statutory period applicable to each tax or accounting document, counted from the legally required reporting or other starting point and extended where an audit, dispute or law requires; workspace deletion does not restart or shorten that period |
-| uncompleted booking requests and contacts with no completed visit | in the standard booking profile, eligible for cleanup after 90 calendar days from creation (for declined requests, from the latest status update); removed within the next 30 calendar days, no later than 120 calendar days from that starting point, unless still needed for a specific continuing purpose described below |
+| uncompleted booking requests and contacts with no completed visit | in the standard no-fee booking profile (requests without prepayment activity), eligible for cleanup after 90 calendar days from creation (for declined requests, from the latest status update); removed within the next 30 calendar days, no later than 120 calendar days from that starting point, unless still needed for a specific continuing purpose described below. Requests for which a prepayment was requested, reported, received or refunded are retained as part of visit and operational settlement history for up to 24 calendar months after the last completed visit or completion of settlement or refund (whichever is later), unless longer retention is required for an open dispute or by law |
 | ordinary client contact data and visit history | eligible for cleanup 24 calendar months after the last completed visit; deleted or irreversibly anonymised within the following 30 calendar days, subject to the specific continuing purposes below |
 | workspace after a confirmed deletion instruction | operator-led deletion from active systems without undue delay and no later than 30 calendar days; residual backup copies removed within the following 30 calendar days; an earlier applicable legal deadline takes priority |
 | inactive workspace without a paid subscription or other valid access | may be closed after 6 consecutive months in restricted mode and at least 30 days' email notice to the owner; this is discretionary, not automatic deletion at 6 months. Ordinary retention still applies until closure, which starts the deletion schedule above |
@@ -354,12 +367,13 @@ or workspace, cancelling a subscription or removing a login is not a full erasur
 | Workspace Data Export | each archive is available for 24 hours; action approvals expire after 10 minutes; export security records are kept for 12 months |
 | Google Calendar tokens and synchronisation state | until Calendar is disconnected or the workspace is deleted |
 | notification delivery logs | 180 days; read in-app notifications 90 days; archived in-app notifications 30 days; revoked push subscriptions 30 days |
-| public booking, status and confirmation links | expire automatically and are removed by scheduled cleanup after expiry |
+| public booking, prepayment request, status and confirmation links | expire automatically and are removed by scheduled cleanup after expiry |
 | database backups | made daily; kept for up to 7 days in off-site storage and up to 10 days on the hosting server |
 
 The routine booking and client cleanup periods do not apply indiscriminately to every linked record.
 A converted request forms part of the resulting service history. Data still needed for an outstanding
-booking, order, prepaid entitlement or another documented lawful purpose is limited to what that
+booking, order, prepayment request or refund reconciliation, prepaid entitlement or another documented
+lawful purpose is limited to what that
 purpose needs and reviewed during cleanup. Once the purpose ends, data already past its ordinary
 retention period is removed within 30 calendar days. Technical dependencies and failed cleanup are
 not, by themselves, reasons for longer retention.

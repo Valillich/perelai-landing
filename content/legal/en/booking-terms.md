@@ -1,11 +1,11 @@
 ---
 document: booking-terms
-version: "2026-11-01.2"
-effectiveDate: "2026-11-01"
-lastReviewedDate: "2026-10-17"
-status: approved
+version: "2026-11-21.1"
+effectiveDate: "2026-11-21"
+lastReviewedDate: "2026-11-21"
+status: draft
 sourceLocale: en
-approvedBy: "owner-platform-legal-evidence-20261017"
+approvedBy: "[TBD: owner approval reference for release B]"
 ---
 
 # Perelai Public Booking Terms
@@ -15,6 +15,10 @@ approvedBy: "owner-platform-legal-evidence-20261017"
 - Perelai provides the booking/request technology.
 - The business named on the public page provides the underlying service, product or rental.
 - A submitted request may need the business's confirmation.
+- If a business requires a prepayment under its published policy, payment takes place directly
+  between you and the business through the business's external payment provider; showing a payment
+  link, deadline or business-recorded status on Perelai does not make Perelai the payment recipient,
+  escrow agent or payment intermediary.
 - The business, not Perelai, is responsible for price, availability, quality, fulfilment,
   cancellations, refunds, licences and taxes.
 - Check the business's own terms and privacy notice before submitting.
@@ -60,6 +64,12 @@ states otherwise, Perelai does not:
 - collect payment for the underlying offering; or
 - resolve professional/service quality, cancellation or refund disputes on the Business's behalf.
 
+Where a Business uses a prepayment policy, payment and settlement occur directly between you and
+the Business through an external payment provider chosen by the Business. Displaying a prepayment
+request, presenting a link to the Business's external payment page, or showing a payment or refund
+status recorded by the Business does not make Perelai a payment recipient, escrow agent, money
+transmitter or payment intermediary.
+
 The Business is responsible for:
 
 - its legal identity and contact information;
@@ -95,6 +105,14 @@ In general:
 status and confirmation email. The Business may require email confirmation before acting on a
 submission.
 
+Where a Business enables prepayments for an **Appointment**, submitting a request does not collect
+card details. If the Business issues a prepayment request, the requested time slot is
+provisionally held until the payment deadline (`payBy`, shown in the Business's timezone). Once
+that deadline passes, the link to continue to external payment from Perelai closes and the Business
+may release the time slot after manual reconciliation. Selecting "I have paid" or returning to
+Perelai from the external payment site only notifies the Business to check receipt; it does not
+confirm the appointment until the Business verifies receipt of funds and sends confirmation.
+
 If a price is displayed as `on request`, blank or unavailable, the offering is not free. Ask the
 Business for the price before agreeing to receive it. A displayed estimate may change where the
 Business's disclosed terms and applicable law allow.
@@ -104,8 +122,11 @@ Business's disclosed terms and applicable law allow.
 Provide current contact information so the Business can confirm or update your request. Review the
 details before submitting and promptly contact the Business about errors.
 
-In the current release, messages sent to you through the Booking Service are limited to handling
-your booking, such as confirmations, proposed times, changes, reminders and cancellations. These
+In the current release, messages and links shared with you in connection with the Booking Service
+are limited to handling your booking, such as confirmations, proposed times, prepayment requests
+and payment or refund status updates, changes, reminders and cancellations, including direct
+delivery by the Business of a protected link to a prepayment request page through a communication
+channel agreed with you. These
 messages must not be used to deliver promotional offers or advertising. Applicable communication
 rules still govern them; a booking-related label alone does not establish a legal exemption.
 
@@ -135,8 +156,16 @@ Before submitting, review the Business's displayed:
 - other material service or consumer terms.
 
 Where the interface asks you to agree to Business terms, that agreement is between you and the
-Business. Perelai records the version/timestamp for the Booking Service but does not author, approve or
-guarantee the Business's policy.
+Business. Perelai may make a prepared standard policy template available for a supported booking
+scenario and records the version and timestamp for the Booking Service, but the Business
+independently selects, reviews, publishes and remains solely responsible for its policy; Perelai
+does not approve or guarantee the Business's policy or compliance.
+
+Where a Business's booking setup supports prepayments, accepting terms works in two steps: (1)
+reviewing the Business's general disclosure and policy when submitting your booking request, and (2)
+separately reviewing and accepting the specific prepayment amount, agreed total and remaining
+balance, payment deadline and applicable refund terms on the prepayment request page before
+continuing to external payment.
 
 Contact the Business first to cancel, reschedule, obtain a refund or resolve an underlying-service
 dispute. Perelai support may help with a technical issue but cannot order the Business to provide a
@@ -144,18 +173,35 @@ service or refund unless a separate payment/product architecture expressly gives
 
 Whether you have a statutory right to cancel or withdraw depends on the law that applies to your
 contract with the Business and on the type of service; the Business is responsible for telling you
-about it. When a Business uses Perelai's standard booking setup, no prepayment is collected through the
-booking page and the page states that the Business does not charge cancellation or no-show fees.
+about it. When a Business uses Perelai's standard no-fee booking setup, no prepayment is collected
+through the booking page and the page states that the Business does not charge cancellation or
+no-show fees. When a Business enables a prepayment setup, the Business's published prepayment,
+rescheduling and refund policy applies.
 
 ## 7. Payments and public receipts
 
-Perelai does not collect or hold your payment for the underlying Business offering and does not ask
-you to enter card details on a booking page. Pay only through the method the Business lawfully
+Perelai does not collect, hold or transmit your payment for the underlying Business offering and
+does not ask you to enter payment-card details on a Perelai page. Where a Business requests a
+prepayment, continuing to pay takes you off Perelai to the external payment page of the payment
+provider selected by the Business, which processes your payment under its own terms and privacy
+notice. (Paddle, which processes Perelai's own SaaS subscription billing, is separate and never
+processes client payments to a Business.) Pay only through the method the Business lawfully
 provides.
 
-A Perelai page may show an amount or payment status recorded by the Business. A Perelai **Public
-Receipt** or payment confirmation is an operational record, not a bank statement, fiscal receipt or tax
-invoice. Ask the Business for legally required payment/tax documentation.
+When a Business verifies and applies a prepayment to your appointment, the verified prepayment is
+credited in full toward the agreed service price and reduces the remaining balance due at
+settlement. Payments completed after the payment deadline, made against a superseded or closed
+prepayment request, received in an incorrect amount, or made where the Business cannot confirm the
+slot do not confirm or reinstate an appointment; instead, they are recorded as unapplied payments
+for a full refund by the Business after reconciliation.
+
+A Perelai page may display operational amounts and business-recorded statuses — such as "Business
+is checking your payment", "Business confirmed receipt", "Refund due" or "Business recorded a
+refund". These labels reflect operational entries recorded by the Business in Perelai, not bank
+settlement confirmations, fiscal receipts, tax invoices or a guarantee that a refund has already
+posted to your bank or card account. A Perelai **Public Receipt** or payment confirmation is
+likewise an operational record only; ask the Business for legally required payment or tax
+documentation.
 
 Prepaid Packages and instalment schedules displayed through Perelai are arrangements with the
 Business. Cancelling a Package stops future redemption; it does not by itself issue a refund or

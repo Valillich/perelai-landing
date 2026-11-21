@@ -1,5 +1,17 @@
 # Perelai legal facts inventory and env contract
 
+**Release B deposit-flow preparation — 2026-11-21 (DRAFT pending owner approval):**
+Prepared `2026-11-21.1` draft revisions (effective target `2026-11-21`) for `booking-terms.md`,
+`privacy.md`, and `dpa.md` covering the US/USD `APPOINTMENT` `CUSTOM / DEPOSIT` refundable
+prepayment pilot (single-use external invoice URL, manual reconciliation, 100% full refund without
+penalties). `terms.md`, `cookies.md`, and `subprocessors.md` remain unchanged at `2026-11-01.2`, and
+`billing.md` remains unchanged at `2026-11-17.1`. The prior `2026-11-01.2` snapshot and manifest are
+preserved in [archive/platform-2026-11-01.2](archive/platform-2026-11-01.2/README.md). The
+business policy draft `visit-deposit-US-en-v1` is prepared in
+`/Users/valery/Sites/perelai-workspace/app/docs/legal/business-notice-drafts/US.en.visit-deposit.v1.draft.md`.
+`booking-terms.md`, `privacy.md`, and `dpa.md` stay at `status: draft` until owner review and
+approval reference assignment followed by `pnpm legal:manifest --write`.
+
 **Evidence update and release `2026-11-01.2` — 2026-10-17 (`owner-platform-legal-evidence-20261017`):**
 supersedes the "preserve `2026-11-01.1`" instruction below. All seven documents are now `2026-11-01.2`,
 still effective 2026-11-01; `.1` is archived in [archive/platform-2026-11-01.1](archive/platform-2026-11-01.1/README.md).
@@ -702,6 +714,10 @@ found. No automatic scheduler or new migration UI is required solely to record t
 | STUDIO+ enquiries and replies | controller; business enquiry/support | [TBD defined enquiry lifecycle] | [TBD mailbox/tool deletion/backups] | support/privacy; separate marketing records |
 | legal acceptance and purchase/recurring authorisation evidence | Perelai controller for necessary contract/claims evidence | OWNER SELECTED: 1095 days after Company deletion as requested claims baseline; validate purpose-specific start/period/holds once, not per routine row. Existing LegalAcceptance + scope scalar fields are a reasonable whole-row MVP candidate; §6.2 | direct operator-only access accepted in principle; technical isolation, minimal attribution/parent dependencies and expiry route [TBD] | Art. 17(3)(e) can qualify erasure duties but does not replace an Art. 6 basis; no salon CRM retention merely to preserve acceptance |
 | PublicBookingLegalEvidence | Business evidence on instructions; independently justified Perelai claims purpose only where actually established | Current disclosure snapshot records legal text/context rather than raw booking form fields. Whole current rows can be proportionate for a justified purpose; blanket all-kind 1095-day retention NOT established. Select kind-level rules once; §6.2 | [TBD role/basis/clock for each retained kind, restriction/hold and expiry path despite append-only/FK protection]; no ordinary UI/API access | privacy + engineering; marketing permission and Business-only evidence are not automatically Perelai/FOP accounting data |
+| Запрос предоплаты (`VisitDepositRequest`) | processor for Business operations; displays request amount, balance, `payBy` and external single-use invoice URL without storing card details | Excluded from 90-day empty-request cleanup; retained as part of visit/settlement history for up to 24 calendar months after last completed visit or completion of settlement/refund (or longer for open dispute/law) | Erased on workspace deletion (`CLEANUP_OPERATIONAL_ADDITIONS`, `ERASED_OPERATIONAL_TABLES`, deleted in `applyRetainedCompanyPurge` before `PaymentAllocation` and `Transaction`); excluded from 1095-day retained evidence and redacted of raw external payment URLs in `WORKSPACE_EXPORT_DATASET_MATRIX` | `deposit-flow/03`, `04`, `09`; `delete-company.ts` |
+| Отметка клиента «Я оплатил» (`VisitDepositRequest.reportedAt` / `REPORTED`) | processor for Business operations; operational notification for manual reconciliation (not bank proof) | Follows parent `VisitDepositRequest` and visit/settlement history schedule (up to 24 calendar months after last completed visit or settlement/refund completion) | Erased with `VisitDepositRequest` in `applyRetainedCompanyPurge` on workspace deletion; residual DB backups cleared within D0 + 60 | `deposit-flow/04`, `05`, `09` |
+| Запись поступления и возврата аванса (`PaymentAllocation`: `VISIT_DEPOSIT` / `VISIT_DEPOSIT_UNAPPLIED` и возвраты) | processor for Business operational ledger and refund tracking (no card vaulting; external settlement) | Excluded from 90-day empty-request cleanup; retained up to 24 calendar months after last completed visit or completion of settlement/refund (longer only while open refund/dispute/law requires) | Erased in `applyRetainedCompanyPurge` (`DELETE FROM "PaymentAllocation" WHERE "companyId" = $1`) after `VisitDepositRequest`; residual DB backups cleared within D0 + 60; Business keeps fiscal/provider records outside Perelai | `deposit-flow/01`, `04`, `05`, `09` |
+| Доказательство принятия условий аванса (`PublicBookingLegalEvidence`: `VISIT_DEPOSIT_AGREEMENT`) | mixed: Business contract record + Perelai controller claims evidence of platform-presented role/recipient/deposit disclosures | Append-only (`entityKind: TRANSACTION`); captures displayed `requestPageSummary`, `assentBridgeText`, `fullPolicyText`, amounts/balance, `payByWithTimezone`, `{businessLegalName}`, `{refundContact}`, `{providerName}`; **never** stores raw external payment URLs | Retained for 1095 calendar days after active workspace deletion (`CompanyDeletionRetainedRecord`) alongside `BOOKING_AGREEMENT`, `PERELAI_TERMS_ACCEPTANCE`, and `PERELAI_TERMS_REFERENCE` via `assertApprovedEvidenceKinds` in `delete-company.ts` (`MARKETING_OPT_IN` stays blocked) | `deposit-flow/03`, `09`; `ADR-0016` |
 | Company deletion case/journal | minimal operations/accountability evidence; confirm basis by purpose | [TBD period/criteria covering outstanding case, backup/replay needs and justified claims; avoid indefinite retention] | owner now selects local JSONL; independent continuity copy, access, integrity, recovery and expiry [TBD]; no CRM payload | Perelai operator + engineering; §5.1 |
 | refund/cancellation/withdrawal requests and confirmations | controller/contract/claims | [TBD] | [TBD] | support + Paddle reconciliation |
 | coworker link/invite and occupied-time disclosure | mixed by purpose; business instruction | [TBD] | [TBD membership exit/history] | ADR-0010 + privacy |
@@ -792,8 +808,8 @@ supports it. Approve these rules once per record category/kind; no legal assessm
 |---|---|
 | `LegalAcceptanceCompanyScope` | Retain all four current scalar fields: `id`, `legalAcceptanceId`, `companyId`, `createdAt`, for necessary acceptance attribution. The relation row alone does not prove which terms were accepted. |
 | Related `LegalAcceptance` | Whole current scalar row is a reasonable candidate: `id`, `userId`, `representedCustomerRef`, `authorityBasis`, `documentType`, `documentVersion`, `acceptedAt`, `sourceSurface`, `locale`, `signupMethod`, `acceptanceTextVersion`. It contains acceptance metadata, not passwords or CRM contents. Preserve the referenced immutable document/copy versions and enough attribution to make the evidence usable. Confirm necessity once; IDs remain personal data where linkable. |
-| `PublicBookingLegalEvidence` | Whole current row can be proportionate for necessary proof: IDs/kind, versions/hashes, locale/time and the disclosure snapshot. The reviewed builder stores Business identity/contact details and displayed legal text/context, not raw client booking fields. Retaining exact displayed text can be more useful than hashes alone; external URL content is explicitly NOT captured. Review the actual JSON/custom-text boundary once and do not append unrelated client/health/payment payloads. |
-| Public evidence purpose split | For `PERELAI_TERMS_ACCEPTANCE` and the Perelai-assent portion of `BOOKING_AGREEMENT`, document the actual own claims need/basis. Business-only agreement or `MARKETING_OPT_IN` evidence follows the Business instruction/return-deletion route unless a distinct lawful Perelai purpose is established. The kind alone is not automatic permission to retain every row for 1095 days. A processor cannot relabel all former Customer Data as its own claims archive merely in the DPA. No retained evidence may be reused for marketing. |
+| `PublicBookingLegalEvidence` | Whole current row can be proportionate for necessary proof: IDs/kind, versions/hashes, locale/time and the disclosure snapshot. The reviewed builder stores Business identity/contact details and displayed legal text/context, not raw client booking fields or raw external deposit invoice URLs. Retaining exact displayed text can be more useful than hashes alone; external URL content is explicitly NOT captured. Review the actual JSON/custom-text boundary once and do not append unrelated client/health/payment payloads. |
+| Public evidence purpose split | For `PERELAI_TERMS_ACCEPTANCE`, `PERELAI_TERMS_REFERENCE`, and the platform-presented role/recipient/policy disclosures in `BOOKING_AGREEMENT` and `VISIT_DEPOSIT_AGREEMENT` (created together in `CUSTOM / DEPOSIT`), document the actual own claims need/basis and retain in `CompanyDeletionRetainedRecord` for 1095 calendar days after active deletion via `assertApprovedEvidenceKinds` (`apps/api/src/scripts/delete-company.ts`). `MARKETING_OPT_IN` stays blocked and follows the Business instruction/return-deletion route. A processor cannot relabel all former Customer Data as its own claims archive merely in the DPA. No retained evidence may be reused for marketing. |
 | Billing | Retain necessary original invoices/receipts, payout/reconciliation records and required transaction identity, parties, dates, amounts/currency/tax/refund status intact where needed. The schema has no single `BillingTransaction` model: `BillingCheckoutAttempt` and `BillingWebhookEvent` also contain checkout URLs, leases/retries, error fields and `normalizedPayloadJson`. Do not retain these entire operational tables under a generic tax rationale. Define a small explicit projection or use the actual accounting documents; add any specific authorisation/dispute proof with its own purpose. |
 | Deletion case and parent references | Keep a minimal case/tombstone and the necessary identity links; neither a full User/Company profile nor the salon's transaction history is needed merely to satisfy an FK. Record how the retained reference can identify the relevant acceptance if challenged; do not remove attribution blindly. Shared users/acceptances still serving another Company follow their remaining purposes. |
 
@@ -822,11 +838,19 @@ actually performed and demonstrable; a reminder alone does not implement erasure
 references `User`; public evidence references `Company`. FK restrictions and append-only triggers
 prevent naive deletion/expiry. The isolated retained-case implementation now keeps a minimised
 `DELETION_RETAINED` Company parent, an append-only `CompanyDeletionCase` and expiration/hold
-records rather than weakening the FK protections. It permits only the classified
-`PERELAI_TERMS_ACCEPTANCE` evidence route; business-only, marketing and unclassified booking
-evidence still fail closed. The completed isolated drill proved this narrow shape, including shared
-BillingCustomer preservation, but it does not establish the purpose/basis/expiry decision for every
-real evidence category or ordinary Company. Keep
+records rather than weakening the FK protections. For Release B (`CUSTOM / DEPOSIT`),
+`assertApprovedEvidenceKinds` in `apps/api/src/scripts/delete-company.ts` must explicitly permit
+`BOOKING_AGREEMENT` and `VISIT_DEPOSIT_AGREEMENT` alongside `PERELAI_TERMS_ACCEPTANCE` and
+`PERELAI_TERMS_REFERENCE` (since both capture platform-mediated disclosures of Perelai's
+software-only role and direct settlement with the Business) and map them to
+`CompanyDeletionRetainedRecord` for 1095 calendar days; `MARKETING_OPT_IN` and unclassified
+booking evidence still fail closed. Meanwhile, `VisitDepositRequest` (which stores the protected
+external payment URL) must be added to `CLEANUP_OPERATIONAL_ADDITIONS`
+(`apps/api/src/companies/company-cleanup-operational-policy.ts`), `ERASED_OPERATIONAL_TABLES`, and
+`applyRetainedCompanyPurge` (`DELETE FROM "VisitDepositRequest" WHERE "companyId" = $1` before
+deleting `PaymentAllocation` and `Transaction`), and classified in `WORKSPACE_EXPORT_DATASET_MATRIX`
+(`libs/core/src/data-export/workspace-export-dataset.matrix.ts`) with raw external payment URLs
+excluded or redacted. Keep
 [ADR-0016](/Users/valery/Sites/beauty-finance/docs/adr/0016-append-only-legal-acceptance-evidence.md)
 aligned. Do not disable evidence protections globally or leave undeletable evidence indefinitely.
 This bounded change belongs with the operator deletion protocol; it does not require an archive UI.
