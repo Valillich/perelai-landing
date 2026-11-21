@@ -246,18 +246,8 @@ the period required. Such data is not used for any other purpose.
 During the Agreement, the standard no-fee booking profile uses operator-led cleanup cycles rather than
 instant expiry. Subject to the specific continuing purposes below:
 
-- Uncompleted booking requests without prepayment or refund activity that have not been converted into
-  a service record become eligible for cleanup after 90 calendar days from creation, or from the
-  latest status update for a declined request. They are deleted within the next 30 calendar days, no
-  later than 120 calendar days from that starting point. Contacts with no completed visit and no
-  prepayment or refund history follow the same 90-day eligibility period from creation and the next
-  30-day cleanup window.
-- Booking requests and visits for which a prepayment was requested, reported, received or refunded are
-  excluded from the 90-day empty-request cleanup cycle and are retained as part of service and
-  operational settlement history, becoming eligible for cleanup 24 calendar months after the last
-  completed visit or completion of settlement or refund (whichever is later), and deleted or
-  irreversibly anonymised within the following 30 calendar days, unless still required for an open
-  dispute or legal duty.
+- Uncompleted booking requests without actual receipt of funds or a completed visit — including an issued prepayment request or an "I have paid" report without receipt — become eligible for cleanup 90 calendar days after closure, or creation if unanswered and not closed, and are removed within the next 30 calendar days, no later than 120 calendar days, subject to the shorter booking-notice limits below. Related contacts follow the same limit unless needed for another current booking or a separately justified purpose.
+- Where a prepayment was actually received or refunded, only necessary operational settlement records (receipt/refund identifiers, amounts, reconciliation statuses and necessary request references) become eligible for cleanup 24 calendar months after the last completed visit or completion of settlement or refund (whichever is later), and are deleted or irreversibly anonymised within the following 30 calendar days, unless still required for an identified dispute or legal duty. This separate schedule does not extend retention of the full booking request or client profile.
 - Ordinary client contact data and visit history become eligible after 24 calendar months from the
   last completed visit. They are deleted or irreversibly anonymised within the following 30 calendar
   days. This is not a promise that accounting or other separately necessary records expire at the
@@ -268,6 +258,15 @@ instant expiry. Subject to the specific continuing purposes below:
   past its ordinary retention period is removed within 30 calendar days, unless a specific legal
   retention duty or a justified hold applies. A technical dependency or failed cleanup alone is not a
   reason to extend retention.
+
+For a Customer using a Booking Privacy Notice v2, including with a refundable-prepayment
+policy, ordinary contents of closed requests without a completed visit and related contacts must be deleted no later than 90 calendar
+days after closure, and ordinary client records and service history must be deleted or
+irreversibly anonymised no later than 24 calendar months after the last completed visit, subject
+to the specific continuing purposes in that notice. For unanswered requests that have not been
+closed, the 90-day limit is counted from creation. Cleanup cycles must finish within these limits.
+A prepayment request or an "I have paid" report alone does not extend retention. Only necessary
+settlement records and acceptance evidence follow the separate schedules above.
 
 These cycles do not postpone a valid erasure instruction or any earlier legal deadline. A shorter
 retention period already agreed with the Customer or stated in an applicable booking privacy notice
