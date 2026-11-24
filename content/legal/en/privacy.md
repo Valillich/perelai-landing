@@ -1,11 +1,11 @@
 ---
 document: privacy
-version: "2026-11-21.1"
-effectiveDate: "2026-11-21"
-lastReviewedDate: "2026-11-21"
-status: draft
+version: "2026-11-24.1"
+effectiveDate: "2026-11-24"
+lastReviewedDate: "2026-11-24"
+status: approved
 sourceLocale: en
-approvedBy: "[TBD: owner approval reference for release B]"
+approvedBy: "owner-visit-deposit-release-b-20261124"
 ---
 
 # Perelai Privacy Notice

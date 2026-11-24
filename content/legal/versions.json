@@ -6,22 +6,22 @@
     "approvalRef": "owner-platform-legal-evidence-20261017"
   },
   "privacy": {
-    "version": "2026-11-01.2",
-    "effectiveDate": "2026-11-01",
-    "sha256": "3bb1e649c45672d82764da155ce52c0be4b1e4a4b4dde6158b3d4e2ce37beb86",
-    "approvalRef": "owner-platform-legal-evidence-20261017"
+    "version": "2026-11-24.1",
+    "effectiveDate": "2026-11-24",
+    "sha256": "93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec",
+    "approvalRef": "owner-visit-deposit-release-b-20261124"
   },
   "dpa": {
-    "version": "2026-11-01.2",
-    "effectiveDate": "2026-11-01",
-    "sha256": "898fb2a53a0965a9b2850b83cef6939babe9c0236c2fa97e1c2453f76466b9fb",
-    "approvalRef": "owner-platform-legal-evidence-20261017"
+    "version": "2026-11-24.1",
+    "effectiveDate": "2026-11-24",
+    "sha256": "9bb58f2cb884b7c9164edf69a05c6819b4d019f2609467fa9ed85d226f42d91b",
+    "approvalRef": "owner-visit-deposit-release-b-20261124"
   },
   "bookingTerms": {
-    "version": "2026-11-01.2",
-    "effectiveDate": "2026-11-01",
-    "sha256": "48a94ca582401060c3d113ea505aa51730f086c67a5fbaa703b3a04a5e18df10",
-    "approvalRef": "owner-platform-legal-evidence-20261017"
+    "version": "2026-11-24.1",
+    "effectiveDate": "2026-11-24",
+    "sha256": "5386e60323c8c92f383367396e7b60aae09c351c290e6580b6ad13389abe404b",
+    "approvalRef": "owner-visit-deposit-release-b-20261124"
   },
   "cookies": {
     "version": "2026-11-01.2",
