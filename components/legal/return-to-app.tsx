@@ -28,6 +28,7 @@ const DEFAULT_LABELS: LegalReturnLabels = {
   settings: "Return to settings →",
   billing: "Return to billing →",
   "data-transfer": "Return to data transfer →",
+  booking: "← Back to booking",
 }
 
 /** Renders a safe return link from already-parsed legal query fields. */
@@ -97,7 +98,10 @@ export function LegalReturnToApp({
   page,
   locale,
   version,
-}: Pick<LegalReturnInput, "page" | "locale" | "version">) {
+  labels,
+}: Pick<LegalReturnInput, "page" | "locale" | "version"> & {
+  labels?: Partial<LegalReturnLabels>
+}) {
   const searchParams = useSearchParams()
   const from = validReturnFrom(searchParams.get("from"))
 
@@ -113,6 +117,8 @@ export function LegalReturnToApp({
       from={from}
       niche={searchParams.get("niche")}
       offer={searchParams.get("offer")}
+      company={searchParams.get("company")}
+      labels={labels}
     />
   )
 }

@@ -10,7 +10,8 @@
   "returnTo": {
     "login": "Wróć do logowania",
     "register": "Wróć do rejestracji",
-    "forgot": "Wróć do resetowania hasła"
+    "forgot": "Wróć do resetowania hasła",
+    "booking": "Wróć do rezerwacji"
   },
   "englishNoticeTitle": "Uwaga:",
   "englishNoticeText": "Ten dokument jest dostępny w języku angielskim. Poniższy tekst w języku angielskim jest wersją wiążącą prawnie."

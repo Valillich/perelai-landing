@@ -18,7 +18,8 @@ Production deployment and a clean-browser audit must confirm that the new build 
   left it in the tab's sessionStorage. It does not read/store referrer hostnames or UTM parameters.
 - Landing signup links carry only a validated product `niche` and the requested language hint `lng`.
   Legal return may also carry a release-gated standard `OfferCode`. UTM source/campaign, landing path,
-  click IDs and full referrer are not forwarded. The app remains responsible for its own data duties.
+  click IDs and full referrer are not forwarded. A return to a booking page (`from=booking`) carries only
+  the business's validated public slug and `lang`. The app remains responsible for its own data duties.
 - `NEXT_LOCALE`, requested theme/market preferences and essential network/security technologies
   remain subject to the verified Cookie Policy inventory. No cookie banner is built for this
   no-optional-tracker configuration; the owner/counsel classification and production check are
@@ -34,7 +35,7 @@ production environment, including a populated PostHog key. Assert:
 2. No `perelai_attr` is written on fresh visits, UTM/referrer visits or legal return journeys; a
    pre-existing record is removed without touching unrelated session data.
 3. Signup and legal-return URLs contain only the approved `niche`, `lng` and release-gated `offer`
-   fields. Malformed/retired/provider-shaped offers remain rejected.
+   fields, or for a booking its public slug and `lang`. Malformed/retired/provider-shaped offers remain rejected.
 4. Cookie/localStorage/sessionStorage, IndexedDB, Cache Storage, service workers and response
    `Set-Cookie` match the draft inventory for the actual deployment. Cloudflare edge injection and
    account retention require an operator check.

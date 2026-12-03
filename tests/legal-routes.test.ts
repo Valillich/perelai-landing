@@ -39,7 +39,7 @@ describe("Canonical Legal Routes and Pages (Source Level Contract)", () => {
 
     expect(pageComp).toContain("<LegalMarkdownRenderer content={interpolatedMarkdown} />")
     expect(pageComp).toContain("<LegalNav currentSlug={slug} />")
-    expect(pageComp).toContain("<LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} />")
+    expect(pageComp).toContain("<LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} labels={returnLabels} />")
     expect(pageComp).toContain("DRAFT — NOT FOR PRODUCTION OR RELIANCE")
     expect(pageComp).toContain('"@type": "WebPage"')
     // Ensures no FAQ or Article schema is added

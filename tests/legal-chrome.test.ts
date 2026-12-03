@@ -31,7 +31,7 @@ const ROOT = process.cwd()
 const source = (relativePath: string) => readFileSync(join(ROOT, relativePath), "utf8")
 
 describe("Legal Chrome Context and Parameter Allowlist", () => {
-  it("accepts only the 7 documented app return destinations", () => {
+  it("accepts only the 8 documented return destinations", () => {
     const ALLOWED = [
       "login",
       "register",
@@ -40,6 +40,7 @@ describe("Legal Chrome Context and Parameter Allowlist", () => {
       "settings",
       "billing",
       "data-transfer",
+      "booking",
     ] as const
 
     for (const val of ALLOWED) {
@@ -76,6 +77,7 @@ describe("Legal Chrome Context and Parameter Allowlist", () => {
     expect(layout).toContain('from === "settings"')
     expect(layout).toContain('from === "billing"')
     expect(layout).toContain('from === "data-transfer"')
+    expect(layout).toContain('from === "booking"')
     const headScript = layout.indexOf("__html: legalChromeInlineScript")
     expect(layout.indexOf("<head>")).toBeLessThan(headScript)
     expect(headScript).toBeLessThan(layout.indexOf("<body>"))
@@ -172,6 +174,15 @@ describe("Legal document navigation", () => {
     expect(html).toContain('href="/legal/billing?from=billing"')
     expect(html).not.toContain("return_to")
     expect(html).not.toContain("sensitive-token")
+
+    mockSearchParams = new URLSearchParams({
+      from: "booking",
+      company: "glow-studio",
+      token: "sensitive-token",
+    })
+    const bookingHtml = renderToStaticMarkup(createElement(LegalNav, { currentSlug: "terms" }))
+    expect(bookingHtml).toContain('href="/legal/privacy?from=booking&amp;company=glow-studio"')
+    expect(bookingHtml).not.toContain("sensitive-token")
 
     mockSearchParams = new URLSearchParams({ from: "https://evil.example" })
     const invalidHtml = renderToStaticMarkup(createElement(LegalNav, { currentSlug: "terms" }))

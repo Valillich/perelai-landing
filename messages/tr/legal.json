@@ -10,7 +10,8 @@
   "returnTo": {
     "login": "Giriş sayfasına dön",
     "register": "Kayıt sayfasına dön",
-    "forgot": "Şifre sıfırlamaya dön"
+    "forgot": "Şifre sıfırlamaya dön",
+    "booking": "Rezervasyona dön"
   },
   "englishNoticeTitle": "Bildirim:",
   "englishNoticeText": "Bu belge İngilizce olarak mevcuttur. Aşağıdaki İngilizce metin bağlayıcı olan asıl sürümdür."

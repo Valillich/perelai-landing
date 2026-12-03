@@ -113,7 +113,7 @@ export interface LegalViewedEvent {
     document: "terms" | "privacy" | "dpa" | "booking-terms" | "cookies" | "subprocessors" | "billing"
     version: string
     locale: string
-    from: "login" | "register" | "forgot" | "onboarding" | "settings" | "billing" | "data-transfer" | null
+    from: "login" | "register" | "forgot" | "onboarding" | "settings" | "billing" | "data-transfer" | "booking" | null
   }
 }
 
@@ -122,8 +122,8 @@ export interface LegalReturnClickedEvent {
   name: "legal_return_clicked"
   properties: {
     document: "terms" | "privacy" | "dpa" | "booking-terms" | "cookies" | "subprocessors" | "billing"
-    from: "login" | "register" | "forgot" | "onboarding" | "settings" | "billing" | "data-transfer"
-    destination: "login" | "register" | "forgot" | "onboarding" | "settings" | "billing" | "data-transfer"
+    from: "login" | "register" | "forgot" | "onboarding" | "settings" | "billing" | "data-transfer" | "booking"
+    destination: "login" | "register" | "forgot" | "onboarding" | "settings" | "billing" | "data-transfer" | "booking"
   }
 }
 

@@ -10,7 +10,8 @@
   "returnTo": {
     "login": "Voltar ao login",
     "register": "Voltar ao cadastro",
-    "forgot": "Voltar à redefinição de senha"
+    "forgot": "Voltar à redefinição de senha",
+    "booking": "Voltar à reserva"
   },
   "englishNoticeTitle": "Aviso:",
   "englishNoticeText": "Este documento está disponível em inglês. O texto em inglês abaixo é a versão vinculativa."

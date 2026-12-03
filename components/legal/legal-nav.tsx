@@ -3,17 +3,17 @@
 import { Link } from "@/i18n/navigation"
 import { useSearchParams } from "next/navigation"
 import { LEGAL_NAV_ITEMS } from "@/lib/legal/nav"
-import { validReturnFrom } from "@/lib/legal/return"
+import { legalReturnQuery } from "@/lib/legal/return"
 import type { LegalDocumentSlug } from "@/lib/legal/types"
 
 export { LEGAL_NAV_ITEMS }
 
 function LegalNavContent({
   currentSlug,
-  from,
+  returnQuery = "",
 }: {
   currentSlug: LegalDocumentSlug
-  from?: ReturnType<typeof validReturnFrom>
+  returnQuery?: string
 }) {
   return (
     <nav
@@ -28,7 +28,7 @@ function LegalNavContent({
           return (
             <Link
               key={item.slug}
-              href={`/legal/${item.slug}${from ? `?from=${from}` : ""}`}
+              href={`/legal/${item.slug}${returnQuery}`}
               className={`inline-flex shrink-0 items-center rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
                 isActive
                   ? "bg-brand-600 text-white shadow-sm"
@@ -54,7 +54,6 @@ export function LegalNavFallback({ currentSlug }: { currentSlug: LegalDocumentSl
 /** Adds only the validated app return context after the legal page hydrates. */
 export function LegalNav({ currentSlug }: { currentSlug: LegalDocumentSlug }) {
   const searchParams = useSearchParams()
-  const from = validReturnFrom(searchParams.get("from"))
 
-  return <LegalNavContent currentSlug={currentSlug} from={from} />
+  return <LegalNavContent currentSlug={currentSlug} returnQuery={legalReturnQuery(searchParams)} />
 }

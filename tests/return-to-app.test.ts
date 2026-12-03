@@ -105,3 +105,29 @@ test("a gated, retired, annual, or provider-shaped offer never reaches app regis
     expect(new URL(destination!.href).searchParams.get("offer"), offer).toBeNull()
   }
 })
+
+test("a booking return reaches only that business's public page", async () => {
+  const { ReturnToApp, buildLegalReturnDestination } = await loadReturnToApp()
+  const input = { from: "booking", page: "booking-terms" as const, locale: "ru" as const }
+
+  expect(buildLegalReturnDestination({ ...input, company: "glow-studio" })?.href).toBe(
+    "https://book.example.test/glow-studio?from=legal&lang=ru",
+  )
+  for (const company of [
+    null,
+    "",
+    "//evil.example",
+    "glow/p/secret-token",
+    "glow?t=secret",
+    "../login",
+    "a".repeat(129),
+  ]) {
+    expect(buildLegalReturnDestination({ ...input, company }), String(company)).toBeUndefined()
+  }
+
+  const html = renderToStaticMarkup(
+    createElement(ReturnToApp, { ...input, company: "https://evil.example" }),
+  )
+  expect(html).toContain('href="/ru"')
+  expect(html).not.toContain("evil.example")
+})

@@ -78,6 +78,30 @@ export function buildAppSignupUrl(params: SignupUrlParams): string {
   }
 }
 
+/** Public booking slugs, matching the app's own check in `legalUrls.ts`. */
+const BOOKING_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const BOOKING_SLUG_MAX_LENGTH = 128
+
+/** The slug only when it can name a business; a token or a path never passes. */
+export function validBookingSlug(value: unknown): string | undefined {
+  const slug = normalizedString(value)
+  if (!slug || slug.length > BOOKING_SLUG_MAX_LENGTH) return undefined
+  return BOOKING_SLUG_PATTERN.test(slug) ? slug : undefined
+}
+
+/**
+ * A business's public booking page, opened in the language of the document.
+ * `from=legal` lets the booking app reopen the exact page the visitor left,
+ * such as a personal link, whose token never reaches this site.
+ */
+export function buildBookingUrl(slug: string, locale?: string): string {
+  const url = new URL(`/${slug}`, env.NEXT_PUBLIC_BOOKING_URL)
+  url.searchParams.set("from", "legal")
+  const lang = validLocale(locale)
+  if (lang) url.searchParams.set("lang", lang)
+  return url.toString()
+}
+
 export function buildAppLoginUrl(): string {
   return loginUrl
 }

@@ -26,6 +26,12 @@ export function LegalDocumentPage({
   const { slug, frontMatter, interpolatedMarkdown } = document
   const isDraft = frontMatter.status === "draft"
   const canonicalPath = `/legal/${slug}`
+  const returnLabels = {
+    login: `← ${t("returnTo.login")}`,
+    register: `← ${t("returnTo.register")}`,
+    forgot: `← ${t("returnTo.forgot")}`,
+    booking: `← ${t("returnTo.booking")}`,
+  }
 
   return (
     <LegalChromeProvider>
@@ -36,7 +42,7 @@ export function LegalDocumentPage({
           <div className="mx-auto max-w-4xl print:max-w-none">
             <div className="print:hidden">
               <Suspense fallback={null}>
-                <LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} />
+                <LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} labels={returnLabels} />
               </Suspense>
               <Suspense fallback={<LegalNavFallback currentSlug={slug} />}>
                 <LegalNav currentSlug={slug} />

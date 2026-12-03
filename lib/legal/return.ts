@@ -1,5 +1,10 @@
 import { env } from "@/lib/env"
-import { buildAppLoginUrl, buildAppSignupUrl } from "@/lib/urls"
+import {
+  buildAppLoginUrl,
+  buildAppSignupUrl,
+  buildBookingUrl,
+  validBookingSlug,
+} from "@/lib/urls"
 import type { PublishedLocale } from "@/i18n/locales"
 import type { LegalDocumentSlug } from "./types"
 
@@ -11,6 +16,7 @@ export type LegalReturnFrom =
   | "settings"
   | "billing"
   | "data-transfer"
+  | "booking"
 
 export interface LegalReturnInput {
   page: LegalDocumentSlug
@@ -22,6 +28,8 @@ export interface LegalReturnInput {
   source?: string | null
   campaign?: string | null
   landingPath?: string | null
+  /** The business's public booking slug, for `from=booking` only. */
+  company?: string | null
   /**
    * Code-owned BILL7 release output. This must never be filled from a URL,
    * browser storage, provider response, or other visitor-controlled value.
@@ -54,11 +62,23 @@ export function validReturnFrom(value: unknown): LegalReturnFrom | undefined {
     value === "onboarding" ||
     value === "settings" ||
     value === "billing" ||
-    value === "data-transfer"
+    value === "data-transfer" ||
+    value === "booking"
   ) {
     return value
   }
   return undefined
+}
+
+/**
+ * The return context to keep while moving between legal documents: the
+ * allowlisted source, plus the business for a booking. Nothing else survives.
+ */
+export function legalReturnQuery(params: { get(name: string): string | null }): string {
+  const from = validReturnFrom(params.get("from"))
+  if (!from) return ""
+  const company = from === "booking" ? validBookingSlug(params.get("company")) : undefined
+  return `?from=${from}${company ? `&company=${company}` : ""}`
 }
 
 const STANDARD_OFFER_CODES = new Set(["SOLO_MONTHLY", "STUDIO_MONTHLY"])
@@ -86,7 +106,8 @@ export function validReleasedOfferCode(
  * Reconstructs the app destination from the allowlisted from parameter per
  * 00_README_execution_plan.md §6.1.
  * Query input can only supply the validated niche and released OfferCode to
- * registration; it can never supply an arbitrary href or marketing attribution.
+ * registration, or the public slug to a booking; it can never supply an
+ * arbitrary href or marketing attribution.
  */
 export function buildLegalReturnDestination(
   input: LegalReturnInput
@@ -134,6 +155,13 @@ export function buildLegalReturnDestination(
       href = new URL("/settings/data-transfer", env.NEXT_PUBLIC_APP_URL).toString()
       showCloseInstruction = true
       break
+    case "booking": {
+      const company = validBookingSlug(input.company)
+      // Without a business there is no booking page to return to.
+      if (!company) return undefined
+      href = buildBookingUrl(company, input.locale)
+      break
+    }
   }
 
   return { from, destination: from, href, showCloseInstruction }
