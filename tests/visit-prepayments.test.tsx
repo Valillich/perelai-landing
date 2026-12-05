@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl"
 import { describe, expect, it } from "vitest"
 import uiStrings from "@/data/app-ui-strings.generated.json"
 import { VisitPrepayments } from "@/components/homepage/visit-prepayments"
+import { FinanceOverview } from "@/components/homepage/finance-overview"
 import { HOME_FAQ_ITEMS } from "@/config/home-faq"
 import { PRICING_CAPABILITY_KEYS } from "@/content/pricing"
 import { messagesByLocale } from "@/i18n/messages"
@@ -15,10 +16,13 @@ import { VISIT_PREPAYMENT_UI_KEYS, visitPrepaymentLabel } from "@/lib/visit-prep
 const decode = (html: string) =>
   html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
 
-function render(locale: (typeof PUBLISHED_LOCALES)[number]) {
+function render(
+  locale: (typeof PUBLISHED_LOCALES)[number],
+  component: typeof VisitPrepayments | typeof FinanceOverview = VisitPrepayments,
+) {
   return decode(renderToStaticMarkup(createElement(NextIntlClientProvider, {
     locale, messages: messagesByLocale[locale], timeZone: "UTC",
-    children: createElement(VisitPrepayments, { locale }),
+    children: createElement(component, { locale }),
   })))
 }
 
@@ -61,6 +65,32 @@ describe("#prepayments chapter (DC3, FC11)", () => {
     expect(html.match(/role="tab"/g)).toHaveLength(2)
     expect(html).toContain('aria-selected="true"')
     expect(html.match(/role="tabpanel"/g)).toHaveLength(2)
+    // The visible panel is a tab stop so keyboard users reach the example.
+    expect(html.match(/role="tabpanel"[^>]*tabindex="0"/g)).toHaveLength(1)
+    // Online-booking rules are qualified by market inside the example.
+    expect(html).toContain(copy.mock.marketNote)
+    // The waiver sits outside the card that says the prepayment was received.
+    const status = html.indexOf(copy.mock.status.replace("{amount}", "$50"))
+    const waiver = html.indexOf(visitPrepaymentLabel(locale, "deposit_rules.waive_confirm_btn"))
+    expect(status).toBeGreaterThan(-1)
+    expect(html.slice(status, waiver)).toMatch(/<\/div><div[^>]*border-dashed/)
+  })
+
+  it.each(PUBLISHED_LOCALES)("%s: shows one example currency (USD) across the Financial summary", locale => {
+    const html = render(locale, FinanceOverview)
+    expect(html).toContain("$")
+    expect(html).not.toMatch(/[£€₴₺]|zł|PLN|UAH|EUR|GBP|TRY|R\$/)
+  })
+
+  it("keeps /pricing to the universal part: recording the prepayment and the balance", () => {
+    for (const locale of PUBLISHED_LOCALES) {
+      expect(messagesByLocale[locale].pricing.capabilities.prepayments).not.toMatch(/online|онлайн|en línea|en ligne|on-line|çevrimiçi/i)
+    }
+  })
+
+  it("uses the app's Turkish term (ön ödeme) across the Turkish homepage and pricing", () => {
+    expect(JSON.stringify(messagesByLocale.tr.home)).not.toMatch(/kapora/i)
+    expect(JSON.stringify(messagesByLocale.tr.pricing)).not.toMatch(/kapora/i)
   })
 
   it.each(PUBLISHED_LOCALES)("%s: stays inside FC11 and FC10", locale => {

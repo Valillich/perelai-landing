@@ -43,7 +43,7 @@
     "booking": "Seu link de agendamento — os clientes escolhem o serviço e o horário",
     "clients": "Histórico dos clientes, notas fixadas e notas dos atendimentos",
     "payments": "Registro de pagamentos vinculados aos atendimentos e pedidos",
-    "prepayments": "Adiantamentos de atendimentos — regras de agendamento on-line e saldo a receber",
+    "prepayments": "Adiantamentos de atendimentos — registro do adiantamento e cálculo do saldo a pagar",
     "packages": "Pacotes de serviços pré-pagos — vendas, uso e sessões restantes",
     "cashDrawer": "Sessões de caixa — registro do dinheiro e conferência no fechamento",
     "orders": "Pedidos — cronogramas de pagamento, vencimentos e valores em aberto",
@@ -78,7 +78,7 @@
     "q8": "Existe um app na App Store ou no Google Play?",
     "a8": "Não existe um app separado nas lojas. O Perelai funciona em um navegador compatível. No iPhone, você pode adicioná-lo à tela de início e, com “Abrir como app web” ativado, ele abre pelo próprio ícone. Se não der certo, ajudamos pessoalmente.",
     "q9": "O Perelai cobra adiantamentos no cartão dos meus clientes?",
-    "a9": "Não. O dinheiro vai direto para suas contas ou pelo seu próprio link de pagamento. O Perelai mostra ao cliente suas condições de adiantamento, ajuda você a registrar o recebimento e desconta o adiantamento ao fechar o atendimento."
+    "a9": "Não. O dinheiro vai direto para suas contas ou pelo seu próprio link de pagamento. O Perelai ajuda você a registrar o adiantamento no atendimento e o desconta ao fechá-lo. Nos mercados compatíveis, o agendamento on-line também mostra ao cliente suas condições de adiantamento."
   },
   "cta": {
     "button": "Experimentar grátis",

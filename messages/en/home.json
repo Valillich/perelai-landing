@@ -82,8 +82,8 @@
   },
   "prepayments": {
     "title": "Prepayment before the visit, the rest at the visit",
-    "body": "Set a prepayment rule for online booking: a fixed amount or a percentage, for all clients or only new ones. The client pays into your account or through your own payment link, and you confirm it arrived. At the visit, the prepayment is already taken off the total.",
-    "point1": "Let regular clients skip the prepayment, or confirm a booking without one.",
+    "body": "Record a prepayment for a visit and see the balance due right away. In supported markets, you can also set a fixed or percentage prepayment for online booking once you publish your prepayment terms.",
+    "point1": "Where online-booking rules are available, let regular clients skip the prepayment or confirm a booking without one.",
     "point2": "Got a prepayment in a chat? Record it on the visit yourself.",
     "point3": "The money goes straight to you. Perelai doesn't process your clients' card payments.",
     "summary": "Example visit prepayment: an online booking for a $250 color appointment under a 20% booking rule, with the $50 prepayment received and the booking confirmed. At the visit, the $50 prepayment is taken off $250, leaving $200 balance due.",
@@ -93,7 +93,8 @@
       "tabAt": "At the visit",
       "onlineBooking": "Online booking",
       "status": "Prepayment {amount} received · booking confirmed",
-      "waiveHint": "For regular clients"
+      "waiveHint": "Regular client?",
+      "marketNote": "Online-booking prepayment rules are available in supported markets."
     }
   },
   "problem": {
@@ -246,7 +247,7 @@
     "q8": "Can I use Perelai on my laptop or iPad?",
     "a8": "Open perelai.app in any supported browser on your laptop or iPad and log in with the same account. One login, one workspace. An internet connection is required.",
     "q9": "Does Perelai take card prepayments from my clients?",
-    "a9": "No. The money goes straight to your accounts or through your own payment link. Perelai shows the client your prepayment terms, helps you record that it arrived and takes it off the total when you settle the visit."
+    "a9": "No. The money goes straight to your accounts or through your own payment link. Perelai helps you record the prepayment on the visit and takes it off the total when you settle it. In supported markets, online booking can also show the client your prepayment terms."
   },
   "closing": {
     "title": "Try Perelai in your next working week.",

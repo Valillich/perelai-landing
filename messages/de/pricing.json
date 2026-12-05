@@ -43,7 +43,7 @@
     "booking": "Ihr Buchungslink — Kunden wählen Leistung und Termin",
     "clients": "Kundenhistorie, angeheftete Notizen und Terminnotizen",
     "payments": "Erfasste Zahlungen mit Bezug zu Terminen und Aufträgen",
-    "prepayments": "Anzahlungen für Termine — Regeln für Online-Buchungen und offener Restbetrag",
+    "prepayments": "Anzahlungen für Termine — Anzahlung erfassen und offenen Betrag berechnen",
     "packages": "Im Voraus bezahlte Leistungspakete — Verkäufe, Nutzung und verbleibende Termine",
     "cashDrawer": "Kassensitzungen — Bargeld erfassen und beim Abschluss abgleichen",
     "orders": "Aufträge — Zahlungspläne, Fälligkeiten und offene Beträge",
@@ -78,7 +78,7 @@
     "q8": "Gibt es eine App im App Store oder bei Google Play?",
     "a8": "Eine eigene App in den Stores gibt es nicht. Perelai läuft in einem unterstützten Browser. Auf dem iPhone können Sie es zum Home-Bildschirm hinzufügen; mit eingeschaltetem „Als Web-App öffnen“ startet es über sein eigenes Symbol. Wenn es nicht klappt, helfen wir Ihnen persönlich.",
     "q9": "Nimmt Perelai Anzahlungen per Karte von meinen Kunden entgegen?",
-    "a9": "Nein. Das Geld geht direkt auf Ihre Konten oder über Ihren eigenen Zahlungslink. Perelai zeigt dem Kunden Ihre Anzahlungsbedingungen, hilft Ihnen, den Eingang zu erfassen, und zieht die Anzahlung bei der Abrechnung des Termins ab."
+    "a9": "Nein. Das Geld geht direkt auf Ihre Konten oder über Ihren eigenen Zahlungslink. Perelai hilft Ihnen, die Anzahlung beim Termin zu erfassen, und zieht sie bei der Abrechnung ab. In unterstützten Märkten zeigt die Online-Buchung dem Kunden außerdem Ihre Anzahlungsbedingungen."
   },
   "cta": {
     "button": "Kostenlos testen",

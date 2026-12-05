@@ -11,8 +11,11 @@ import { ChapterEyebrow } from "./chapter-eyebrow"
 const POINTS = ["point1", "point2", "point3"] as const
 
 /**
- * Chapter 2 · Visit prepayments (DC3, FC11). The same $250 / $50 / $200 visit
- * as the hero demo and `#how`, before and at the appointment. Money reaches
+ * Chapter 2 · Visit prepayments (DC3, FC11/FC11a). The same $250 / $50 / $200
+ * visit as the hero demo and `#how`, before and at the appointment. Recording
+ * a prepayment and the balance due work everywhere; online-booking rules (and
+ * the waiver) only in supported markets after the business publishes its
+ * prepayment terms, so that part is always qualified. Money reaches
  * the business's own account or payment link; Perelai does not process the
  * card payment. Refunds, retention and cancellation windows are deliberately
  * absent (FC10; windows only exist in some markets).
@@ -71,6 +74,7 @@ export function VisitPrepayments({ locale }: { locale: PublishedLocale }) {
                   amount: formatVisitPrepaymentAmount(VISIT_PREPAYMENT_DEMO.prepayment, locale),
                 }),
                 waiveHint: t("prepayments.mock.waiveHint"),
+                marketNote: t("prepayments.mock.marketNote"),
               }}
             />
           </Reveal>

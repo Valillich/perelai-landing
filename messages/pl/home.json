@@ -50,8 +50,8 @@
   },
   "prepayments": {
     "title": "Zaliczka przed wizytą, reszta na wizycie",
-    "body": "Ustaw regułę zaliczki dla rezerwacji online: stałą kwotę lub procent, dla wszystkich klientów albo tylko nowych. Klient płaci na Twoje konto lub przez Twój link do płatności, a Ty potwierdzasz wpłatę. Na wizycie zaliczka jest już odjęta od ceny.",
-    "point1": "Stałych klientów zwolnisz z zaliczki albo potwierdzisz ich rezerwację bez niej.",
+    "body": "Zapisz zaliczkę za wizytę, a od razu zobaczysz, ile zostało do dopłaty. Na obsługiwanych rynkach możesz też ustawić stałą lub procentową zaliczkę dla rezerwacji online po opublikowaniu warunków przedpłaty.",
+    "point1": "Tam, gdzie dostępne są reguły rezerwacji online, stałych klientów zwolnisz z zaliczki albo potwierdzisz ich rezerwację bez niej.",
     "point2": "Zaliczka przyszła w wiadomościach? Dodaj ją do wizyty ręcznie.",
     "point3": "Pieniądze trafiają prosto do Ciebie. Perelai nie obsługuje płatności kartą Twoich klientów.",
     "summary": "Przykładowa zaliczka za wizytę: rezerwacja online na koloryzację za $250 według reguły 20%, zaliczka $50 otrzymana, rezerwacja potwierdzona. Na wizycie od $250 odjęto zaliczkę $50, do dopłaty zostaje $200.",
@@ -61,7 +61,8 @@
       "tabAt": "Na wizycie",
       "onlineBooking": "Rezerwacja online",
       "status": "Zaliczka {amount} otrzymana · rezerwacja potwierdzona",
-      "waiveHint": "Dla stałych klientów"
+      "waiveHint": "Stały klient?",
+      "marketNote": "Reguły zaliczek dla rezerwacji online — na obsługiwanych rynkach."
     }
   },
   "records": {
@@ -225,7 +226,7 @@
       "answer": "Nie zawsze. PAID oznacza, że wizyta jest rozliczona, a nie że pieniądze wpłynęły. Sprzedaż pakietu jest ujmowana raz; wykorzystanie kredytu nie dodaje nowej płatności ani przychodu. Zarejestrowane płatności i salda kont płatności pokazują ruch środków osobno."
     },
     "q9": "Czy Perelai przyjmuje przedpłaty z kart moich klientów?",
-    "a9": "Nie. Pieniądze trafiają bezpośrednio na Twoje konta lub przez Twój link do płatności. Perelai pokazuje klientowi warunki zaliczki, pomaga odnotować wpłatę i odejmuje zaliczkę przy rozliczeniu wizyty."
+    "a9": "Nie. Pieniądze trafiają bezpośrednio na Twoje konta lub przez Twój link do płatności. Perelai pomaga zapisać zaliczkę przy wizycie i odejmuje ją przy rozliczeniu. Na obsługiwanych rynkach rezerwacja online pokazuje też klientowi Twoje warunki zaliczki."
   },
   "closing": {
     "title": "Wypróbuj Perelai w swoim kolejnym tygodniu pracy.",

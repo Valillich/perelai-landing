@@ -24,7 +24,10 @@ export interface MockVisitPrepaymentFlowProps {
     onlineBooking: string
     /** Already interpolated with the prepayment amount. */
     status: string
+    /** Short question before the waiver action, e.g. "Regular client?". */
     waiveHint: string
+    /** Online-booking rules exist only in supported markets. */
+    marketNote: string
   }
   className?: string
 }
@@ -156,42 +159,48 @@ export function MockVisitPrepaymentFlow({
               aria-labelledby={`${baseId}-tab-${id}`}
               aria-hidden={!active}
               inert={!active}
+              // The active panel is a tab stop, so Tab from the tab list lands on the example.
+              tabIndex={active ? 0 : -1}
               className={cn(
-                "col-start-1 row-start-1 min-w-0 transition-opacity duration-200 motion-reduce:transition-none",
+                "col-start-1 row-start-1 min-w-0 rounded-[14px] transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-card motion-reduce:transition-none",
                 active ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
               {id === "before" ? (
-                <div className="mock-card-flat p-3">
-                  {bookingChip}
-                  {visitHeader}
+                <>
+                  <div className="mock-card-flat p-3">
+                    {bookingChip}
+                    {visitHeader}
 
-                  <div className="mt-3 rounded-xl border border-border/70 bg-card px-3 py-2.5">
-                    <p className="text-[12px] font-semibold text-foreground">
-                      {appLabel(locale, "deposit_rules.online_title")}
-                    </p>
-                    <p className="mock-money mt-1 text-[12.5px] text-muted-foreground">
-                      {appLabel(locale, "deposit_rules.example", { total, amount: prepayment })}
-                      <span className="text-subtle-text"> · {VISIT_PREPAYMENT_RULE_PERCENT}%</span>
-                    </p>
-                    <p className="mt-2 inline-flex rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-                      {appLabel(locale, "deposit_rules.new")}
+                    <div className="mt-3 rounded-xl border border-border/70 bg-card px-3 py-2.5">
+                      <p className="text-[12px] font-semibold text-foreground">
+                        {appLabel(locale, "deposit_rules.online_title")}
+                      </p>
+                      <p className="mock-money mt-1 text-[12.5px] text-muted-foreground">
+                        {appLabel(locale, "deposit_rules.example", { total, amount: prepayment })}
+                        <span className="text-muted-foreground"> · {VISIT_PREPAYMENT_RULE_PERCENT}%</span>
+                      </p>
+                      <p className="mt-2 inline-flex rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                        {appLabel(locale, "deposit_rules.new")}
+                      </p>
+                    </div>
+
+                    <p className="mock-money mt-3 flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3 py-2 text-[12.5px] font-semibold text-emerald-800 dark:text-emerald-400">
+                      <CalendarCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
+                      <span>{labels.status}</span>
                     </p>
                   </div>
 
-                  <p className="mock-money mt-3 flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3 py-2 text-[12.5px] font-semibold text-emerald-800 dark:text-emerald-400">
-                    <CalendarCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
-                    <span>{labels.status}</span>
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/70 pt-2.5">
-                    <span className="text-[11.5px] text-subtle-text">{labels.waiveHint}</span>
+                  {/* A different client, not this booking: kept outside the confirmed card. */}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-dashed border-border px-3 py-2">
+                    <span className="text-[12px] text-muted-foreground">{labels.waiveHint}</span>
                     <span className="inline-flex min-h-8 items-center gap-1.5 text-[12.5px] font-semibold text-brand-600">
                       <Check className="size-3.5" aria-hidden="true" />
                       {appLabel(locale, "deposit_rules.waive_confirm_btn")}
                     </span>
                   </div>
-                </div>
+                  <p className="mt-2 px-1 text-[11.5px] leading-snug text-muted-foreground">{labels.marketNote}</p>
+                </>
               ) : (
                 <div className="mock-card-flat p-3">
                   {bookingChip}
@@ -209,7 +218,7 @@ export function MockVisitPrepaymentFlow({
                         >
                           <dt className={cn("min-w-0", !isTotal && "text-muted-foreground")}>
                             {appLabel(locale, row.key)}
-                            {row.note && <span className="text-subtle-text"> · {row.note}</span>}
+                            {row.note && <span className="text-muted-foreground"> · {row.note}</span>}
                           </dt>
                           <dd
                             className={cn(

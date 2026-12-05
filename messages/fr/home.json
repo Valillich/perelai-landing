@@ -50,8 +50,8 @@
   },
   "prepayments": {
     "title": "L’acompte avant le rendez-vous, le reste sur place",
-    "body": "Définissez une règle d’acompte pour la réservation en ligne : un montant fixe ou un pourcentage, pour tous les clients ou seulement les nouveaux. Le client paie sur votre compte ou via votre propre lien de paiement, et vous confirmez la réception. Au rendez-vous, l’acompte est déjà déduit du prix.",
-    "point1": "Dispensez vos clients réguliers d’acompte, ou confirmez une réservation sans acompte.",
+    "body": "Enregistrez l’acompte d’un rendez-vous et voyez tout de suite le reste à payer. Sur les marchés pris en charge, vous pouvez aussi fixer un acompte forfaitaire ou en pourcentage pour la réservation en ligne, une fois vos conditions d’acompte publiées.",
+    "point1": "Là où les règles de réservation en ligne sont disponibles, dispensez vos clients réguliers d’acompte ou confirmez une réservation sans acompte.",
     "point2": "Acompte reçu par message ? Ajoutez-le vous-même au rendez-vous.",
     "point3": "L’argent arrive directement chez vous. Perelai ne traite pas les paiements par carte de vos clients.",
     "summary": "Exemple d’acompte : une réservation en ligne pour une coloration à $250 avec une règle de 20 %, l’acompte de $50 reçu et la réservation confirmée. Au rendez-vous, l’acompte de $50 est déduit des $250 : il reste $200 à payer.",
@@ -61,7 +61,8 @@
       "tabAt": "Au rendez-vous",
       "onlineBooking": "Réservation en ligne",
       "status": "Acompte de {amount} reçu · réservation confirmée",
-      "waiveHint": "Pour les clients réguliers"
+      "waiveHint": "Client régulier ?",
+      "marketNote": "Règles d’acompte pour la réservation en ligne : sur les marchés pris en charge."
     }
   },
   "records": {
@@ -225,7 +226,7 @@
       "answer": "Pas toujours. PAID signifie qu’une visite est réglée, pas que de l’argent a été reçu. La vente d’un forfait est enregistrée une fois ; utiliser son crédit n’ajoute ni paiement ni revenu. Les paiements enregistrés et les soldes des comptes de paiement montrent le mouvement d'argent séparément."
     },
     "q9": "Perelai encaisse-t-il les acomptes par carte de mes clients ?",
-    "a9": "Non. L’argent arrive directement sur vos comptes ou via votre propre lien de paiement. Perelai montre au client vos conditions d’acompte, vous aide à noter sa réception et le déduit lors du règlement du rendez-vous."
+    "a9": "Non. L’argent arrive directement sur vos comptes ou via votre propre lien de paiement. Perelai vous aide à enregistrer l’acompte sur le rendez-vous et le déduit lors du règlement. Sur les marchés pris en charge, la réservation en ligne montre aussi au client vos conditions d’acompte."
   },
   "closing": {
     "title": "Essayez Perelai dès votre prochaine semaine de travail.",
