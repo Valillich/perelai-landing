@@ -73,10 +73,13 @@
     "q6": "Ich arbeite allein, aber ein Administrator hilft mir. Welchen Tarif soll ich wählen?",
     "a6": "Wählen Sie STUDIO, wenn der Administrator einen eigenen Zugang zu Perelai benötigt. Er belegt keinen Fachkräfteplatz, wenn er keine Dienstleistungen erbringt. SOLO passt, wenn Sie das Unternehmen in Perelai selbst verwalten und eine Fachkraft ohne eigenen Zugang die Dienstleistungen erbringt.",
     "q7": "Wie bezahle ich für mehrere Unternehmen?",
-    "a7": "Für jedes separat in Perelai angelegte Unternehmen ist ein eigenes Abonnement erforderlich."
+    "a7": "Für jedes separat in Perelai angelegte Unternehmen ist ein eigenes Abonnement erforderlich.",
+    "q8": "Gibt es eine App im App Store oder bei Google Play?",
+    "a8": "Eine eigene App in den Stores gibt es nicht. Perelai läuft in einem unterstützten Browser. Auf dem iPhone können Sie es zum Home-Bildschirm hinzufügen; mit eingeschaltetem „Als Web-App öffnen“ startet es über sein eigenes Symbol. Wenn es nicht klappt, helfen wir Ihnen persönlich."
   },
   "cta": {
     "button": "Kostenlos testen",
-    "micro": "21 Tage ohne Karte. Keine automatischen Abbuchungen."
+    "micro": "21 Tage ohne Karte. Keine automatischen Abbuchungen.",
+    "phoneLink": "Lieber vom Telefon aus arbeiten? So geht’s"
   }
 }

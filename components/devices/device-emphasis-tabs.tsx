@@ -30,6 +30,7 @@ function useDeviceEmphasisTabs() {
 interface DeviceEmphasisTabsProps {
   items: ReadonlyArray<{ id: string; label: string }>
   defaultId: string
+  id?: string
   /** Accessible name for the tablist. */
   label: string
   onSelect?: (id: string) => void
@@ -45,12 +46,14 @@ interface DeviceEmphasisTabsProps {
 export function DeviceEmphasisTabs({
   items,
   defaultId,
+  id,
   label,
   onSelect,
   children,
   className,
 }: DeviceEmphasisTabsProps) {
-  const baseId = useId()
+  const generatedId = useId()
+  const baseId = id ?? generatedId
   const [activeId, setActiveId] = useState(defaultId)
 
   const handleSelect = (id: string) => {

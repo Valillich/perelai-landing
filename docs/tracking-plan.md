@@ -25,6 +25,22 @@ Production deployment and a clean-browser audit must confirm that the new build 
   no-optional-tracker configuration; the owner/counsel classification and production check are
   recorded separately from this engineering implementation.
 
+## Typed events: `/install` and `/pricing` (DC2, 2026-12-05)
+
+Added to the `lib/analytics.ts` registry. With the Launch v1 no-op adapter they send nothing; the
+contract below is what a future approved adapter would receive. No event carries an email address,
+message text, phone model, user agent, URL query or free text.
+
+| Event | When | Properties |
+|---|---|---|
+| `landing_cta_clicked` (`cta_position: "install_steps_open_app"`) | "Open perelai.app" in iPhone step 1. It is a `CtaButton` to the app login, so the existing CTA event covers it instead of a separate `install_open_app_clicked` | `cta_position`, `cta_text: "log_in"`, `destination: "login"` |
+| `install_help_requested` | Founder help card on `/install` (`#help`): the `mailto:` button or "Copy email address" | `channel: "email" \| "copy_email"`, `source_page: "/install"` |
+| `install_steps_help_opened` | An "I don't see it" `<details>` under iPhone step 1 or 2 is opened | `step: "share" \| "add"`, `source_page: "/install"` |
+| `pricing_phone_link_clicked` | "Want to work from your phone?" beside the `/pricing` CTA (to `/install#iphone`) | `source_page: "/pricing"` |
+
+The plan's `install_help_requested` `location: "pricing"` value is not used: `/pricing` links to the
+steps and the help card rather than opening email itself, so that click is `pricing_phone_link_clicked`.
+
 ## Release verification
 
 Run a fresh browser context on home, pricing, niche, install and legal routes with the intended

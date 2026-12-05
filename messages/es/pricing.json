@@ -73,10 +73,13 @@
     "q6": "Trabajo por mi cuenta, pero me ayuda un administrador. ¿Qué plan elijo?",
     "a6": "Elige STUDIO si el administrador necesita su propio acceso a Perelai. No ocupa una plaza de profesional si no presta servicios. SOLO es suficiente si tú gestionas el negocio en Perelai y un profesional presta servicios sin acceso propio.",
     "q7": "¿Cómo pago por varios negocios?",
-    "a7": "Cada negocio creado por separado en Perelai necesita su propia suscripción."
+    "a7": "Cada negocio creado por separado en Perelai necesita su propia suscripción.",
+    "q8": "¿Hay una app en el App Store o Google Play?",
+    "a8": "No hay una app aparte en las tiendas. Perelai funciona en un navegador compatible. En iPhone puedes añadirlo a la pantalla de inicio y, con «Abrir como app web» activado, se abre desde su propio icono. Si no funciona, te ayudamos personalmente."
   },
   "cta": {
     "button": "Probar gratis",
-    "micro": "21 días sin tarjeta. Sin cargos automáticos."
+    "micro": "21 días sin tarjeta. Sin cargos automáticos.",
+    "phoneLink": "¿Quieres trabajar desde el teléfono? Te enseñamos cómo"
   }
 }

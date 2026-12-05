@@ -142,5 +142,6 @@ export function buildPricingMarkdown(): string {
     `- ${pricingEn.faq.q5} ${pricingEn.faq.a5}`,
     `- ${pricingEn.faq.q6} ${pricingEn.faq.a6}`,
     `- ${pricingEn.faq.q7} ${pricingEn.faq.a7}`,
+    `- ${pricingEn.faq.q8} ${pricingEn.faq.a8}`,
   ].join("\n")
 }

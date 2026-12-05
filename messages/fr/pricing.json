@@ -73,10 +73,13 @@
     "q6": "Je travaille en solo, mais un administrateur m’aide. Quel forfait choisir ?",
     "a6": "Choisissez STUDIO si l’administrateur a besoin de son propre accès à Perelai. Il ne prend pas de place de professionnel s’il n’assure pas de prestations. SOLO convient si vous gérez vous-même l’entreprise dans Perelai et qu’un professionnel assure les prestations sans accès personnel.",
     "q7": "Comment payer pour plusieurs entreprises ?",
-    "a7": "Chaque entreprise créée séparément dans Perelai nécessite son propre abonnement."
+    "a7": "Chaque entreprise créée séparément dans Perelai nécessite son propre abonnement.",
+    "q8": "Existe-t-il une app sur l’App Store ou Google Play ?",
+    "a8": "Il n’y a pas d’app séparée dans les stores. Perelai fonctionne dans un navigateur pris en charge. Sur iPhone, vous pouvez l’ajouter à l’écran d’accueil ; avec « Ouvrir comme app web » activé, il s’ouvre depuis sa propre icône. Si ça ne marche pas, nous vous aidons personnellement."
   },
   "cta": {
     "button": "Essayer gratuitement",
-    "micro": "21 jours sans carte bancaire. Aucun prélèvement automatique."
+    "micro": "21 jours sans carte bancaire. Aucun prélèvement automatique.",
+    "phoneLink": "Vous voulez travailler depuis votre téléphone ? On vous montre"
   }
 }

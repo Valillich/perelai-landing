@@ -123,6 +123,13 @@ describe("device presentation source contracts", () => {
     join(ROOT, "components/devices/device-emphasis-tabs.tsx"),
     "utf8",
   )
+  const installSources = [
+    "components/devices/install-steps.tsx",
+    "components/devices/install-step-art.tsx",
+    "components/devices/install-trouble.tsx",
+    "components/devices/install-help-card.tsx",
+    "components/devices/phone-result.tsx",
+  ].map((path) => ({ path, source: readFileSync(join(ROOT, path), "utf8") }))
 
   it("keeps all platform guides present for server-visible HTML", () => {
     for (const id of ["iphone", "ipad", "android", "desktop", "embedded"]) {
@@ -160,6 +167,32 @@ describe("device presentation source contracts", () => {
     ]) {
       expect(source).not.toMatch(/userAgent|beforeinstallprompt|display-mode|localStorage/)
     }
+  })
+
+  it("draws the iPhone steps and phone result as DOM mocks, not images", () => {
+    for (const { path, source } of installSources) {
+      expect(source, path).not.toContain("next/image")
+      expect(source, path).not.toContain("/product/devices/")
+      expect(source, path).not.toMatch(/<img\b/)
+      expect(source, path).not.toMatch(/userAgent|beforeinstallprompt|display-mode|localStorage|Date\.now\(/)
+      // The app's prompt copies `window.location.href`; on this site that is the landing.
+      // Comments may name it; code may not use it or import the prompt.
+      const code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")
+      expect(code, path).not.toMatch(/window\.location|IosInstallPrompt/)
+    }
+    const steps = installSources.find(({ path }) => path.endsWith("install-steps.tsx"))!.source
+    expect(steps).toContain("CompactShareBarArt")
+    expect(steps).toContain("BrowserShareBarArt")
+    expect(steps).toContain("ShareSheetCollapsedArt")
+    // Actions leave the landing only through the allowlisted CTA module.
+    expect(steps).toContain('destination="login"')
+    expect(steps).not.toMatch(/https?:\/\/[a-z.]*perelai\.app/)
+    const result = installSources.find(({ path }) => path.endsWith("phone-result.tsx"))!.source
+    expect(result).toContain('size="phone"')
+    expect(result).toContain("MockMobileShell")
+    expect(pageSource).toContain("PhoneResult")
+    expect(pageSource).toContain("InstallHelpCard")
+    expect(pageSource).toContain("getPricingContactEmail")
   })
 
   it("keeps inactive tab panels in the DOM and hides them visually", () => {

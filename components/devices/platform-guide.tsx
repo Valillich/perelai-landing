@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import {
   DeviceEmphasisPanel,
@@ -8,11 +9,16 @@ import {
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
 
+const GUIDE_TABLIST_ID = "install-guide"
+const IPHONE_GUIDE_TAB_ID = `${GUIDE_TABLIST_ID}-tab-iphone`
+
 const GUIDE_IDS = ["iphone", "ipad", "android", "desktop", "embedded"] as const
 
 type GuideId = (typeof GUIDE_IDS)[number]
 
 interface PlatformGuideProps {
+  /** Server-rendered iPhone steps, shown under the iPhone guide's text. */
+  iphoneSteps?: ReactNode
   className?: string
 }
 
@@ -21,7 +27,7 @@ interface PlatformGuideProps {
  * guide at a time without unmounting the others. No UA sniffing, no install
  * button, no browser-version matrix.
  */
-export function PlatformGuide({ className }: PlatformGuideProps) {
+export function PlatformGuide({ iphoneSteps, className }: PlatformGuideProps) {
   const t = useTranslations("devices.guides")
 
   const guides = GUIDE_IDS.map((id) => ({
@@ -42,6 +48,7 @@ export function PlatformGuide({ className }: PlatformGuideProps) {
       </div>
 
       <DeviceEmphasisTabs
+        id={GUIDE_TABLIST_ID}
         label={t("tablistLabel")}
         defaultId="iphone"
         items={guides.map((guide) => ({ id: guide.id, label: guide.title }))}
@@ -65,10 +72,31 @@ export function PlatformGuide({ className }: PlatformGuideProps) {
               <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
                 {guide.body}
               </p>
+              {guide.id === "iphone" && iphoneSteps ? (
+                <div className="mt-6">{iphoneSteps}</div>
+              ) : null}
             </DeviceEmphasisPanel>
           ))}
         </div>
       </DeviceEmphasisTabs>
     </section>
+  )
+}
+
+
+export function IphoneGuideLink({ children }: { children: ReactNode }) {
+  return (
+    <a
+      href="#iphone"
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        const tab = document.getElementById(IPHONE_GUIDE_TAB_ID)
+        tab?.click()
+        tab?.focus({ preventScroll: true })
+      }}
+      className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
+    >
+      {children}
+    </a>
   )
 }

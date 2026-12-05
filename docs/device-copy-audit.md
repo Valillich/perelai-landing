@@ -866,3 +866,52 @@ the §9.5 extractable answer now that the fact is shippable. DVC6A owns the answ
 question-shaped headings, entity consistency across page / `llms.txt` / JSON-LD / OG, and the manual
 four-assistant baseline — so adding it here would fragment that work. It is the first thing DVC6A
 should pick up.
+
+## 15. DC2 — iPhone steps, phone result, founder help (2026-12-05)
+
+Plan: `.cursor/plans/dopamine-control-2026-12/04-pwa-home-screen-and-discount-experiment.md` §1–§4
+(§5, the pilot promo code, is DC5 and is not part of this change). Every new string is a **candidate
+for owner approval**, not an approved line.
+
+### 15.1 What shipped and on which contract row
+
+| Surface | Keys | Claim row | Status |
+|---|---|---|---|
+| Phone result (hero on `< md`, beside "What changes" on `md+`) | `devices.result.*` | iPhone Home Screen setup + Standalone window (iPhone) | `PASS` rows; iPhone only |
+| Three iPhone Safari steps, compact bar first, classic bar in `<details>` | `devices.iphoneSteps.*`, `devices.guides.iphone.body` | iPhone Safari Home Screen setup | `PASS`; the outcome is stated conditionally on the switch (`step3.after`) |
+| Android tab | `devices.guides.android.body` (unchanged) | Browser delivery, Use without installing | `PASS`; no browser named, no launch-from-icon promise — the Android rows stay `BLOCKED` |
+| Founder help card `#help` | `devices.help.*` | none — an offer of personal help, no product claim | n/a |
+| "Looking for Perelai on the App Store?" | `devices.limitations.storeTitle/storeBody` | No store distribution (F23) | `PASS` |
+| `/pricing` link beside the CTA, FAQ q8 | `pricing.cta.phoneLink`, `pricing.faq.q8/a8` | F23 + iPhone rows | `PASS` |
+
+Deviation from the plan text: the plan's `faq.q8` answer said Perelai works "on phone, tablet and
+computer" and "opens from its own icon" unconditionally. The cross-device row is `BLOCKED` and the
+standalone row is conditional on the switch, so the shipped answer says "a supported browser" and
+"with Open as Web App left on".
+
+### 15.2 Waiting for the owner on a physical iPhone
+
+1. **Russian label of the switch.** Shipped as «Открыть как веб-приложение» (`devices.iphoneSteps.ios.openAsWebApp`,
+   also in `installBenefits.body`, `iphoneSteps.step3.title` and `pricing.faq.a8`). The contract only
+   records the English "Open as Web App". Check on an iPhone set to Russian and correct all four places.
+2. **The same label in uk, pl, de, fr, es, pt, tr.** Taken from the site's earlier copy (uk and pl moved
+   from the imperfective «Відкривати…» / „Otwieraj…” to the imperative form an iOS switch uses). None is
+   checked against iOS system strings.
+3. **The other iOS element names** (`devices.iphoneSteps.ios.*`: Share, Add Bookmark, Bookmarks, Copy,
+   Reading List, View More, Add to Home Screen, Add) come from the app's `pwa.*` locale keys in
+   `beauty-finance/apps/web/public/locales/*/common.json`, which the app already ships in the same sheet.
+4. **Compact bar path on iOS 26:** menu icon at the leading edge of the address bar → Share. The art is
+   the app's `CompactShareBarArt`; confirm it still matches the current iOS release.
+5. **Still open from §14.3:** a filed screenshot of the launched standalone window in
+   `docs/research/device-captures/physical/`.
+
+### 15.3 Engineering notes
+
+- Art is ported from `beauty-finance/apps/web/src/components/ui/InstallStepArt.tsx` into
+  `components/devices/install-step-art.tsx`. `IosInstallPrompt.tsx` is **not** ported: it copies
+  `window.location.href`, which on this site would add the landing, not the app, to the Home Screen.
+  The address (`perelai.app`, from `siteConfig.links.app`) is passed in explicitly.
+- App origin: production is `https://perelai.app` (`.env.example`, contract §1.1 and §2.1).
+  `https://app.perelai.com` appears only as the vitest fixture in `vitest.config.ts`.
+- Static HTML stays deterministic (DVC7): no user-agent checks, no `window`/`localStorage` in render,
+  no `Date.now()`. The clipboard is used only inside the copy button's click handler.
