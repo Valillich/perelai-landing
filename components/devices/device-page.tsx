@@ -3,18 +3,24 @@ import { useTranslations } from "next-intl"
 import { CtaButton } from "@/components/cta-button"
 import { DeviceFrame } from "@/components/devices/device-frame"
 import { DeviceShowcase } from "@/components/devices/device-showcase"
+import { InstallHelpCard } from "@/components/devices/install-help-card"
+import { InstallSteps } from "@/components/devices/install-steps"
+import { PhoneResult } from "@/components/devices/phone-result"
 import { PlatformGuide } from "@/components/devices/platform-guide"
 import { Reveal } from "@/components/landing/reveal"
 import { MockDesktopShell } from "@/components/mock/MockDesktopShell"
 import type { PublishedLocale } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { localePrimaryMarket } from "@/lib/market"
+import { getPricingContactEmail } from "@/lib/pricing-contact"
 import { siteConfig } from "@/lib/site"
 
 /** Fixed reference instant — SSG output must stay byte-identical across builds. */
 const REFERENCE_INSTANT = "2026-07-15T12:00:00.000Z"
 const TEMPLATE = "independent_colorist"
 const LANDING_PATH = "/install"
+/** The app's public host for step text and art, e.g. `perelai.app`. */
+const APP_HOST = new URL(siteConfig.links.app).host
 
 interface DevicePageProps {
   locale: PublishedLocale
@@ -35,6 +41,7 @@ export function DevicePage({ locale }: DevicePageProps) {
   )
   const paidLabel = tShowcase("paid")
   const pendingLabel = tShowcase("pending")
+  const supportEmail = getPricingContactEmail()
 
   const faqs = [
     { q: t("faq.q1"), a: t("faq.a1") },
@@ -93,7 +100,15 @@ export function DevicePage({ locale }: DevicePageProps) {
             <p className="mt-4 text-[13px] text-subtle-text">{t("hero.micro")}</p>
           </div>
 
-          <Reveal className="mt-12" delay={0.08}>
+          {/* Phones first below `lg`: the Home Screen result, not a desktop to scroll sideways. */}
+          <PhoneResult
+            className="mt-10 lg:hidden"
+            dataset={dataset}
+            paidLabel={paidLabel}
+            pendingLabel={pendingLabel}
+          />
+
+          <Reveal className="mt-12 hidden lg:block" delay={0.08}>
             <figure>
               <p className="sr-only">{t("hero.summary")}</p>
               <div className="overflow-x-auto rounded-[24px] border border-border bg-card/40 p-3 sm:p-4">
@@ -113,7 +128,47 @@ export function DevicePage({ locale }: DevicePageProps) {
         </div>
       </section>
 
-      {/* 2. Responsive product proof */}
+      {/* 2. The result on iPhone (optionality only — other platforms' install benefits stay BLOCKED) */}
+      <section className="border-t border-border px-4 py-20 sm:px-6 sm:py-28">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,424px)]">
+          <div>
+            <h2 className="text-balance text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[36px]">
+              {t("installBenefits.title")}
+            </h2>
+            <p className="mt-4 text-pretty text-[17px] leading-relaxed text-muted-foreground">
+              {t("installBenefits.body")}
+            </p>
+            <div className="mt-8 rounded-[20px] border border-border bg-background p-6">
+              <h3 className="text-[18px] font-semibold tracking-tight text-foreground">
+                {t("installBenefits.fallbackTitle")}
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                {t("installBenefits.fallbackBody")}
+              </p>
+            </div>
+          </div>
+          {/* Below `lg` the hero already shows this composition. */}
+          <PhoneResult
+            className="hidden lg:block"
+            dataset={dataset}
+            paidLabel={paidLabel}
+            pendingLabel={pendingLabel}
+          />
+        </div>
+      </section>
+
+      {/* 3. Installation guidance — iPhone steps open by default, then founder help */}
+      <section
+        id="iphone"
+        className="scroll-mt-20 border-t border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28"
+      >
+        <div className="mx-auto max-w-6xl">
+          <PlatformGuide iphoneSteps={<InstallSteps locale={locale} appHost={APP_HOST} />} />
+          <InstallHelpCard email={supportEmail} className="mx-auto mt-10 max-w-3xl" />
+        </div>
+      </section>
+
+      {/* 4. Responsive product proof */}
       <section className="border-t border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <DeviceShowcase
@@ -122,33 +177,6 @@ export function DevicePage({ locale }: DevicePageProps) {
             paidLabel={paidLabel}
             pendingLabel={pendingLabel}
           />
-        </div>
-      </section>
-
-      {/* 3. What changes when you install (optionality only — strong install benefits stay BLOCKED) */}
-      <section className="border-t border-border px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-balance text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[36px]">
-            {t("installBenefits.title")}
-          </h2>
-          <p className="mt-4 text-pretty text-[17px] leading-relaxed text-muted-foreground">
-            {t("installBenefits.body")}
-          </p>
-          <div className="mt-8 rounded-[20px] border border-border bg-background p-6">
-            <h3 className="text-[18px] font-semibold tracking-tight text-foreground">
-              {t("installBenefits.fallbackTitle")}
-            </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-              {t("installBenefits.fallbackBody")}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Installation guidance */}
-      <section className="border-t border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <PlatformGuide />
         </div>
       </section>
 
@@ -164,6 +192,31 @@ export function DevicePage({ locale }: DevicePageProps) {
             <li>{t("limitations.online")}</li>
             <li>{t("limitations.browserDecides")}</li>
           </ul>
+          <div className="mt-8 rounded-[20px] border border-border bg-card p-6">
+            <h3 className="text-[18px] font-semibold tracking-tight text-foreground">
+              {t("limitations.storeTitle")}
+            </h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+              {t.rich("limitations.storeBody", {
+                steps: (chunks) => (
+                  <a
+                    href="#iphone"
+                    className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
+                  >
+                    {chunks}
+                  </a>
+                ),
+                help: (chunks) => (
+                  <a
+                    href="#help"
+                    className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          </div>
         </div>
       </section>
 

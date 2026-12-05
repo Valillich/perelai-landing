@@ -12,6 +12,8 @@ export type CtaPosition =
   | "install_hero_signup"
   | "install_login"
   | "install_final_signup"
+  /** The "Open perelai.app" button inside iPhone step 1 (an app login link). */
+  | "install_steps_open_app"
 export type CtaText = "create_workspace" | "log_in"
 export type CtaDestination = "signup" | "login"
 
@@ -106,6 +108,32 @@ export interface InstallHelpClickedEvent {
   }
 }
 
+/** Founder help on `/install`: which channel was used, never the address or message. */
+export interface InstallHelpRequestedEvent {
+  name: "install_help_requested"
+  properties: {
+    channel: "email" | "copy_email"
+    source_page: "/install"
+  }
+}
+
+/** An "I don't see it" disclosure under an iPhone step was opened. */
+export interface InstallStepsHelpOpenedEvent {
+  name: "install_steps_help_opened"
+  properties: {
+    step: "share" | "add"
+    source_page: "/install"
+  }
+}
+
+/** The "Want to work from your phone?" link beside the `/pricing` CTA. */
+export interface PricingPhoneLinkClickedEvent {
+  name: "pricing_phone_link_clicked"
+  properties: {
+    source_page: "/pricing"
+  }
+}
+
 /** Retained from LP8b; legal links are part of a separate, small funnel. */
 export interface LegalViewedEvent {
   name: "legal_viewed"
@@ -139,6 +167,9 @@ export type AnalyticsEvent =
   | CollaborationMessageViewedEvent
   | InstallGuideOpenedEvent
   | InstallHelpClickedEvent
+  | InstallHelpRequestedEvent
+  | InstallStepsHelpOpenedEvent
+  | PricingPhoneLinkClickedEvent
   | LegalViewedEvent
   | LegalReturnClickedEvent
 

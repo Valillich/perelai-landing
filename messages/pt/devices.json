@@ -45,13 +45,19 @@
     "fallbackTitle": "O navegador basta",
     "fallbackBody": "A instalação é opcional. O Perelai funciona num navegador suportado, e esse caminho continua a funcionar quer instale algo ou não."
   },
+  "result": {
+    "summary": "Uma tela de início do iPhone com o ícone do Perelai e a agenda que esse ícone abre em uma janela própria — dados de exemplo.",
+    "fromIcon": "Ícone na tela de início",
+    "ownWindow": "Agenda em janela própria",
+    "caption": "Dados de exemplo"
+  },
   "guides": {
     "title": "Por onde começar",
     "body": "O caminho é o mesmo em todo o lado: abra o endereço num navegador suportado e inicie sessão. Tudo depois disso é opcional.",
     "tablistLabel": "Plataforma",
     "iphone": {
       "title": "iPhone",
-      "body": "Abra o perelai.app no Safari e entre. Para deixá-lo na tela de início: Compartilhar e depois “Adicionar à Tela de Início”. O Perelai mostra os mesmos passos dentro do app."
+      "body": "Abra o perelai.app no Safari e entre. Para abrir o Perelai pelo próprio ícone, adicione-o à tela de início — três passos abaixo."
     },
     "ipad": {
       "title": "iPad",
@@ -70,12 +76,56 @@
       "body": "Se uma ligação abrir o Perelai no navegador integrado de outra app, abra perelai.app no seu navegador suportado habitual e inicie sessão."
     }
   },
+  "iphoneSteps": {
+    "intro": "Três passos no Safari. Leia antes: o menu Compartilhar cobre esta página. O Perelai mostra os mesmos passos dentro do app.",
+    "step1": {
+      "title": "Abra o menu e toque em “Compartilhar”",
+      "body": "Abra {host} no Safari. Toque no ícone de menu à esquerda na barra de endereço (ou “•••”) e escolha “Compartilhar”.",
+      "open": "Abrir {host}",
+      "troubleTitle": "Não vejo o botão “Compartilhar”",
+      "troubleBody": "O botão “Compartilhar” já pode estar na barra inferior — toque no ícone no centro."
+    },
+    "step2": {
+      "title": "Escolha “Adicionar à Tela de Início”",
+      "body": "Role a lista para baixo — fica abaixo da fileira de apps.",
+      "troubleTitle": "Não vejo essa opção",
+      "troubleBody": "O menu abre recolhido. Toque em “Mais” na fileira de botões redondos para ver a lista completa."
+    },
+    "step3": {
+      "title": "Deixe “Abrir como app web” ativado e toque em “Adicionar”",
+      "body": "O botão vem ativado por padrão. “Adicionar” fica no canto superior direito — dá para renomear antes.",
+      "after": "Enquanto o botão estiver ativado, o Perelai abre pelo próprio ícone em uma janela separada. Se você desativá-lo, a tela de início recebe um favorito comum do Safari."
+    },
+    "ios": {
+      "share": "Compartilhar",
+      "addBookmark": "Adicionar favorito",
+      "bookmarks": "Favoritos",
+      "copy": "Copiar",
+      "readingList": "Lista de Leitura",
+      "viewMore": "Mais",
+      "addToHome": "Adicionar à Tela de Início",
+      "openAsWebApp": "Abrir como app web",
+      "add": "Adicionar"
+    }
+  },
+  "help": {
+    "title": "Não deu certo?",
+    "body": "Eu ajudo você a adicionar o Perelai ao celular e configurar o primeiro agendamento.",
+    "details": "Conte qual celular você usa, com o que trabalha e qual horário é melhor. Quem responde é o fundador do Perelai.",
+    "button": "Pedir ajuda",
+    "copy": "Copiar endereço de e-mail",
+    "copied": "Endereço copiado",
+    "mailSubject": "Ajuda com o celular",
+    "mailBody": "Olá,\n\nVocê pode me ajudar a adicionar o Perelai ao meu celular?\n\nCelular:\nCom o que eu trabalho:\nMelhor horário:\n"
+  },
   "limitations": {
     "title": "O que esperar",
     "installVaries": "Se um navegador oferece instalar o Perelai depende do navegador e do dispositivo. Alguns não o oferecem de todo, e o Perelai não precisa disso.",
     "noStore": "Não há listagem na App Store nem no Google Play.",
     "online": "O Perelai precisa de uma ligação à internet.",
-    "browserDecides": "Esta página descreve o caminho geral. O seu próprio navegador decide que opção de instalação, se alguma, lhe oferece."
+    "browserDecides": "Esta página descreve o caminho geral. O seu próprio navegador decide que opção de instalação, se alguma, lhe oferece.",
+    "storeTitle": "Procurou o Perelai na App Store?",
+    "storeBody": "Não existe um app separado nas lojas. No iPhone, você pode adicionar o Perelai à tela de início — <steps>veja os passos acima</steps>. Se não der certo, <help>eu ajudo pessoalmente</help>."
   },
   "faq": {
     "title": "Perguntas",

@@ -73,10 +73,13 @@
     "q6": "Tek başıma çalışıyorum ama bir yönetici bana yardımcı oluyor. Hangi paketi seçmeliyim?",
     "a6": "Yöneticinin Perelai’ye kendi erişimi gerekiyorsa STUDIO’yu seçin. Hizmet vermiyorsa uzman kontenjanından yer kullanmaz. Perelai’deki işletmeyi kendiniz yönetiyor ve bir uzman kendi girişi olmadan hizmet veriyorsa SOLO uygundur.",
     "q7": "Birden fazla işletme için nasıl ödeme yaparım?",
-    "a7": "Perelai’de ayrı olarak oluşturulan her işletme için ayrı bir abonelik gerekir."
+    "a7": "Perelai’de ayrı olarak oluşturulan her işletme için ayrı bir abonelik gerekir.",
+    "q8": "App Store veya Google Play’de bir uygulama var mı?",
+    "a8": "Mağazalarda ayrı bir uygulama yok. Perelai desteklenen bir tarayıcıda çalışır. iPhone’da onu ana ekrana ekleyebilirsiniz; “Web Uygulaması Olarak Aç” açıkken kendi simgesinden açılır. Olmazsa kişisel olarak yardım ederiz."
   },
   "cta": {
     "button": "Ücretsiz deneyin",
-    "micro": "21 gün, kart gerekmez. Otomatik ücretlendirme yok."
+    "micro": "21 gün, kart gerekmez. Otomatik ücretlendirme yok.",
+    "phoneLink": "Telefondan mı çalışmak istiyorsunuz? Nasıl olduğunu gösterelim"
   }
 }

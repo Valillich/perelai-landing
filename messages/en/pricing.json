@@ -73,10 +73,13 @@
     "q6": "I work on my own but have an administrator helping me. Which plan should I choose?",
     "a6": "Choose STUDIO if your administrator needs their own access to Perelai. They do not use a professional place unless they provide services. SOLO fits if you manage your business in Perelai yourself and one professional provides services without their own login.",
     "q7": "How do I pay for several businesses?",
-    "a7": "Each business created separately in Perelai needs its own subscription."
+    "a7": "Each business created separately in Perelai needs its own subscription.",
+    "q8": "Is there an app on the App Store or Google Play?",
+    "a8": "There is no separate app in the stores. Perelai runs in a supported browser. On iPhone you can add it to your Home Screen, and with “Open as Web App” left on it opens from its own icon. If it doesn't work, we'll help you personally."
   },
   "cta": {
     "button": "Try for free",
-    "micro": "21 days, no card required. No automatic charges."
+    "micro": "21 days, no card required. No automatic charges.",
+    "phoneLink": "Want to work from your phone? Here's how"
   }
 }

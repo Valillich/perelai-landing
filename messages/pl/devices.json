@@ -41,9 +41,15 @@
   },
   "installBenefits": {
     "title": "Co się zmienia, gdy Perelai jest na ekranie początkowym",
-    "body": "Na iPhonie dodaj Perelai do ekranu początkowego. Podczas dodawania pozostaw włączoną opcję „Otwieraj jako aplikację internetową”. Po tym Perelai będzie uruchamiać się z osobnej ikony we własnym oknie — bez paska adresu i kart.",
+    "body": "Na iPhonie dodaj Perelai do ekranu początkowego. Podczas dodawania pozostaw włączoną opcję „Otwórz jako aplikację internetową”. Po tym Perelai będzie uruchamiać się z osobnej ikony we własnym oknie — bez paska adresu i kart.",
     "fallbackTitle": "Przeglądarka wystarczy",
     "fallbackBody": "Instalacja jest opcjonalna. Perelai działa w obsługiwanej przeglądarce i ta ścieżka działa niezależnie od tego, czy cokolwiek zainstalujesz."
+  },
+  "result": {
+    "summary": "Ekran początkowy iPhone’a z ikoną Perelai i harmonogram otwarty z tej ikony w osobnym oknie — przykładowe dane.",
+    "fromIcon": "Ikona na ekranie początkowym",
+    "ownWindow": "Harmonogram w osobnym oknie",
+    "caption": "Przykładowe dane"
   },
   "guides": {
     "title": "Od czego zacząć",
@@ -51,7 +57,7 @@
     "tablistLabel": "Platforma",
     "iphone": {
       "title": "iPhone",
-      "body": "Otwórz perelai.app w Safari i zaloguj się. Aby zostawić go na ekranie początkowym: „Udostępnij”, potem „Do ekranu początkowego”. Te same kroki Perelai pokazuje w aplikacji."
+      "body": "Otwórz perelai.app w Safari i zaloguj się. Aby Perelai otwierał się z własnej ikony, dodaj go do ekranu początkowego — trzy kroki poniżej."
     },
     "ipad": {
       "title": "iPad",
@@ -70,12 +76,56 @@
       "body": "Jeśli link otwiera Perelai we wbudowanej przeglądarce innej aplikacji, otwórz perelai.app w zwykłej obsługiwanej przeglądarce i zaloguj się."
     }
   },
+  "iphoneSteps": {
+    "intro": "Trzy kroki w Safari. Przeczytaj je wcześniej: menu „Udostępnij” zasłoni tę stronę. Te same kroki Perelai pokazuje w aplikacji.",
+    "step1": {
+      "title": "Otwórz menu i naciśnij „Udostępnij”",
+      "body": "Otwórz {host} w Safari. Naciśnij ikonę menu po lewej stronie paska adresu (lub „•••”) i wybierz „Udostępnij”.",
+      "open": "Otwórz {host}",
+      "troubleTitle": "Nie widzę przycisku „Udostępnij”",
+      "troubleBody": "Przycisk „Udostępnij” może być od razu na dolnym pasku — naciśnij ikonę na środku."
+    },
+    "step2": {
+      "title": "Wybierz „Do ekranu początkowego”",
+      "body": "Przewiń listę w dół — pozycja jest pod rzędem aplikacji.",
+      "troubleTitle": "Nie widzę tej pozycji",
+      "troubleBody": "Menu otwiera się zwinięte. Naciśnij „Więcej” w rzędzie okrągłych przycisków, aby rozwinąć pełną listę."
+    },
+    "step3": {
+      "title": "Zostaw włączone „Otwórz jako aplikację internetową” i naciśnij „Dodaj”",
+      "body": "Przełącznik jest domyślnie włączony. „Dodaj” jest w prawym górnym rogu — nazwę można wcześniej zmienić.",
+      "after": "Dopóki przełącznik jest włączony, Perelai otwiera się z własnej ikony w osobnym oknie. Jeśli go wyłączysz, na ekranie początkowym pojawi się zwykła zakładka Safari."
+    },
+    "ios": {
+      "share": "Udostępnij",
+      "addBookmark": "Dodaj zakładkę",
+      "bookmarks": "Zakładki",
+      "copy": "Kopiuj",
+      "readingList": "Lista czytelnicza",
+      "viewMore": "Więcej",
+      "addToHome": "Do ekranu początkowego",
+      "openAsWebApp": "Otwórz jako aplikację internetową",
+      "add": "Dodaj"
+    }
+  },
+  "help": {
+    "title": "Nie udało się?",
+    "body": "Pomogę dodać Perelai do telefonu i ustawić pierwszą wizytę.",
+    "details": "Napisz, jaki masz telefon, czym się zajmujesz i kiedy ci pasuje. Odpowiada założyciel Perelai.",
+    "button": "Poproś o pomoc",
+    "copy": "Skopiuj adres e-mail",
+    "copied": "Adres skopiowany",
+    "mailSubject": "Pomoc z telefonem",
+    "mailBody": "Dzień dobry!\n\nProszę o pomoc w dodaniu Perelai do telefonu.\n\nTelefon:\nCzym się zajmuję:\nKiedy mi pasuje:\n"
+  },
   "limitations": {
     "title": "Czego się spodziewać",
     "installVaries": "Czy przeglądarka proponuje instalację Perelai, zależy od przeglądarki i urządzenia. Niektóre w ogóle tego nie oferują, a Perelai tego nie potrzebuje.",
     "noStore": "Nie ma wpisu w App Store ani Google Play.",
     "online": "Perelai wymaga połączenia z internetem.",
-    "browserDecides": "Ta strona opisuje ogólną ścieżkę. To Twoja przeglądarka decyduje, jaką opcję instalacji — jeśli w ogóle — Ci pokazać."
+    "browserDecides": "Ta strona opisuje ogólną ścieżkę. To Twoja przeglądarka decyduje, jaką opcję instalacji — jeśli w ogóle — Ci pokazać.",
+    "storeTitle": "Szukasz Perelai w App Store?",
+    "storeBody": "Osobnej aplikacji w sklepach nie ma. Na iPhonie możesz dodać Perelai do ekranu początkowego — <steps>kroki powyżej</steps>. Jeśli się nie uda, <help>pomogę osobiście</help>."
   },
   "faq": {
     "title": "Pytania",

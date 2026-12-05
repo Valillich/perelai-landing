@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import {
   DeviceEmphasisPanel,
@@ -13,6 +14,8 @@ const GUIDE_IDS = ["iphone", "ipad", "android", "desktop", "embedded"] as const
 type GuideId = (typeof GUIDE_IDS)[number]
 
 interface PlatformGuideProps {
+  /** Server-rendered iPhone steps, shown under the iPhone guide's text. */
+  iphoneSteps?: ReactNode
   className?: string
 }
 
@@ -21,7 +24,7 @@ interface PlatformGuideProps {
  * guide at a time without unmounting the others. No UA sniffing, no install
  * button, no browser-version matrix.
  */
-export function PlatformGuide({ className }: PlatformGuideProps) {
+export function PlatformGuide({ iphoneSteps, className }: PlatformGuideProps) {
   const t = useTranslations("devices.guides")
 
   const guides = GUIDE_IDS.map((id) => ({
@@ -65,6 +68,9 @@ export function PlatformGuide({ className }: PlatformGuideProps) {
               <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
                 {guide.body}
               </p>
+              {guide.id === "iphone" && iphoneSteps ? (
+                <div className="mt-6">{iphoneSteps}</div>
+              ) : null}
             </DeviceEmphasisPanel>
           ))}
         </div>

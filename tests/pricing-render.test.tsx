@@ -39,6 +39,9 @@ describe("Pricing publication composition", () => {
     expect(html).toContain("/legal/privacy")
     expect(html).toContain("/legal/billing")
     expect(html).toContain("mailto:")
+    // The phone answer sits beside the CTA, not only in the FAQ.
+    expect(html).toContain('href="/install#iphone"')
+    expect(html).toContain(messagesByLocale[locale].pricing.faq.q8)
     expect(html).not.toMatch(/(?:pri|pro|ctm)_[a-z0-9]+|paddle\.js|\{limit\}/)
   })
 

@@ -4,6 +4,7 @@ import { LandingHeader } from "@/components/landing/landing-header"
 import { LandingFooter } from "@/components/landing/landing-footer"
 import { Reveal } from "@/components/landing/reveal"
 import { CtaButton } from "@/components/cta-button"
+import { PricingPhoneLink } from "@/components/pricing/pricing-phone-link"
 import { PRICING_CAPABILITY_KEYS, PRICING_PLANS } from "@/content/pricing"
 import { Link } from "@/i18n/navigation"
 import { isPaidSubscriptionsLive } from "@/lib/pricing-release"
@@ -109,6 +110,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                   <ArrowRight className="h-5 w-5" aria-hidden />
                 </CtaButton>
                 <p className="text-[13px] text-muted-foreground">{t("cta.micro")}</p>
+                <PricingPhoneLink>{t("cta.phoneLink")}</PricingPhoneLink>
               </div>
             </Reveal>
             <Reveal>
@@ -174,7 +176,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
           <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{t("faq.title")}</h2>
             <dl className="mt-8 space-y-8">
-              {(["q1", "q2", "q3", "q4", "q5", "q6", "q7"] as const).map((key) => (
+              {(["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"] as const).map((key) => (
                 <div key={key}>
                   <dt className="font-medium">{t(`faq.${key}`)}</dt>
                   <dd className="mt-2 text-[15px] leading-relaxed text-muted-foreground">

@@ -45,13 +45,19 @@
     "fallbackTitle": "Tarayıcı yeter",
     "fallbackBody": "Kurulum isteğe bağlıdır. Perelai desteklenen bir tarayıcıda çalışır ve bir şey kurup kurmamanızdan bağımsız olarak bu yol çalışmaya devam eder."
   },
+  "result": {
+    "summary": "Perelai simgesinin bulunduğu bir iPhone ana ekranı ve bu simgenin ayrı bir pencerede açtığı takvim — örnek veriler.",
+    "fromIcon": "Ana ekrandaki simge",
+    "ownWindow": "Ayrı penceredeki takvim",
+    "caption": "Örnek veriler"
+  },
   "guides": {
     "title": "Nereden başlanır",
     "body": "Yol her yerde aynıdır: adresi desteklenen bir tarayıcıda açın ve oturum açın. Bundan sonrası isteğe bağlıdır.",
     "tablistLabel": "Platform",
     "iphone": {
       "title": "iPhone",
-      "body": "perelai.app’i Safari’de açın ve giriş yapın. Ana ekranda tutmak için: Paylaş, sonra “Ana Ekrana Ekle”. Perelai aynı adımları uygulama içinde de gösterir."
+      "body": "perelai.app’i Safari’de açın ve giriş yapın. Perelai’nin kendi simgesinden açılması için onu ana ekrana ekleyin — aşağıda üç adım var."
     },
     "ipad": {
       "title": "iPad",
@@ -70,12 +76,56 @@
       "body": "Bir bağlantı Perelai’yi başka bir uygulamanın yerleşik tarayıcısında açarsa, perelai.app adresini olağan desteklenen tarayıcınızda açın ve oturum açın."
     }
   },
+  "iphoneSteps": {
+    "intro": "Safari’de üç adım. Önce okuyun: Paylaş menüsü bu sayfanın üstünü kapatır. Perelai aynı adımları uygulama içinde de gösterir.",
+    "step1": {
+      "title": "Menüyü açın ve “Paylaş”a dokunun",
+      "body": "{host} adresini Safari’de açın. Adres çubuğunun solundaki menü simgesine (veya “•••”) dokunun ve “Paylaş”ı seçin.",
+      "open": "{host} adresini aç",
+      "troubleTitle": "“Paylaş” düğmesini göremiyorum",
+      "troubleBody": "“Paylaş” düğmesi doğrudan alt çubukta olabilir — ortadaki simgeye dokunun."
+    },
+    "step2": {
+      "title": "“Ana Ekrana Ekle”yi seçin",
+      "body": "Listeyi aşağı kaydırın — uygulama sırasının altında.",
+      "troubleTitle": "Bu seçeneği göremiyorum",
+      "troubleBody": "Menü kapalı açılır. Tam listeyi görmek için yuvarlak düğmeler sırasındaki “Daha Fazla”ya dokunun."
+    },
+    "step3": {
+      "title": "“Web Uygulaması Olarak Aç”ı açık bırakın ve “Ekle”ye dokunun",
+      "body": "Anahtar varsayılan olarak açıktır. “Ekle” sağ üstte — simgenin adını önce değiştirebilirsiniz.",
+      "after": "Anahtar açık kaldığı sürece Perelai kendi simgesinden ayrı bir pencerede açılır. Kapatırsanız ana ekrana sıradan bir Safari yer işareti eklenir."
+    },
+    "ios": {
+      "share": "Paylaş",
+      "addBookmark": "Yer İşareti Ekle",
+      "bookmarks": "Yer İşaretleri",
+      "copy": "Kopyala",
+      "readingList": "Okuma Listesi",
+      "viewMore": "Daha Fazla",
+      "addToHome": "Ana Ekrana Ekle",
+      "openAsWebApp": "Web Uygulaması Olarak Aç",
+      "add": "Ekle"
+    }
+  },
+  "help": {
+    "title": "Olmadı mı?",
+    "body": "Perelai’yi telefonunuza eklemenize ve ilk randevunuzu ayarlamanıza yardım edeyim.",
+    "details": "Hangi telefonu kullandığınızı, ne iş yaptığınızı ve size uygun zamanı yazın. Perelai’nin kurucusu yanıtlar.",
+    "button": "Yardım iste",
+    "copy": "E-posta adresini kopyala",
+    "copied": "Adres kopyalandı",
+    "mailSubject": "Telefon için yardım",
+    "mailBody": "Merhaba,\n\nPerelai’yi telefonuma eklemem için yardım edebilir misiniz?\n\nTelefon:\nNe iş yapıyorum:\nBana uygun zaman:\n"
+  },
   "limitations": {
     "title": "Ne beklemelisiniz",
     "installVaries": "Bir tarayıcının Perelai’yi kurmayı önerip önermemesi tarayıcıya ve cihaza bağlıdır. Bazıları hiç sunmaz ve Perelai buna ihtiyaç duymaz.",
     "noStore": "App Store veya Google Play kaydı yoktur.",
     "online": "Perelai internet bağlantısı gerektirir.",
-    "browserDecides": "Bu sayfa genel yolu anlatır. Hangi kurulum seçeneğinin (varsa) sunulacağına kendi tarayıcınız karar verir."
+    "browserDecides": "Bu sayfa genel yolu anlatır. Hangi kurulum seçeneğinin (varsa) sunulacağına kendi tarayıcınız karar verir.",
+    "storeTitle": "Perelai’yi App Store’da mı aradınız?",
+    "storeBody": "Mağazalarda ayrı bir uygulama yok. iPhone’da Perelai’yi ana ekrana ekleyebilirsiniz — <steps>yukarıdaki adımlara bakın</steps>. Olmazsa <help>kişisel olarak yardım ederim</help>."
   },
   "faq": {
     "title": "Sorular",
