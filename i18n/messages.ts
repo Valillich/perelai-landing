@@ -176,3 +176,16 @@ export const messagesByLocale = {
     devices: trDevices,
   },
 } satisfies Record<PublishedLocale, Record<string, unknown>>
+
+/**
+ * Messages sent to the browser. Server-only copy is left out so it never
+ * appears in the page payload: the CF-15 pilot bonus (`devices.pilotBonus`)
+ * renders on the server, and only when its build flag is on, so while the
+ * flag is off the offer text must not ship in the HTML either.
+ */
+export function clientMessages<T extends Record<string, unknown>>(messages: T): T {
+  const devices = messages.devices
+  if (!devices || typeof devices !== "object" || !("pilotBonus" in devices)) return messages
+  const { pilotBonus, ...rest } = devices as Record<string, unknown>
+  return { ...messages, devices: rest }
+}

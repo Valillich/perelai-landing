@@ -2,10 +2,11 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
-import { setRequestLocale } from "next-intl/server"
+import { getMessages, setRequestLocale } from "next-intl/server"
 import { JsonLd } from "@/components/seo/json-ld"
 import { LegacyAttributionCleanup } from "@/lib/attribution"
 import { isPublishedLocale, PUBLISHED_LOCALES } from "@/i18n/locales"
+import { clientMessages } from "@/i18n/messages"
 import { env } from "@/lib/env"
 import {
   getOrganizationJsonLd,
@@ -69,7 +70,9 @@ export default async function LocaleLayout({
       <body>
         <JsonLd data={baseSchema} />
         <LegacyAttributionCleanup />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages(await getMessages())}>
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   )
