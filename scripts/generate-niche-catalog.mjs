@@ -112,6 +112,17 @@ const FIXED_UI_KEYS = [
   "memberships.apply_from_package",
   "calendar_create.checkout_pay_now",
   "calendar_create.checkout_total",
+
+  // DC1 — Hero Inbox demo (MockInboxSettleDemo): one past visit awaiting
+  // payment after a prepayment, closed by the card's "Paid" pill. Inbox and
+  // visit labels sit in the terminology profile; the prepayment breakdown
+  // labels come from QuickVisitPaymentSheet's `deposit.*` keys in common.json.
+  "inbox.unpaid_follow_ups",
+  "inbox.empty_caught_up",
+  "visit_detail.mark_as_paid",
+  "deposit.checkout_visit_cost",
+  "deposit.checkout_deposit_received",
+  "deposit.checkout_balance_due",
 ]
 
 /**
@@ -130,7 +141,7 @@ const COMMON_NS_KEYS = new Set([
   "notes.pinned_title",
   "notes.visit_note",
 ])
-const COMMON_NS_PREFIXES = ["templates.", "desktop_navigation.", "cash_drawer."]
+const COMMON_NS_PREFIXES = ["templates.", "desktop_navigation.", "cash_drawer.", "deposit."]
 
 function fail(message) {
   console.error(`generate-niche-catalog: ${message}`)

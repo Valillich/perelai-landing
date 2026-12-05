@@ -34,3 +34,41 @@ export const ADMIN_DEMO = {
   role: "Administrator" as const,
   isPerformer: false,
 } as const
+
+/**
+ * Visit prepayment example for the hero Inbox demo and `#how` (DC1, FC11).
+ * Balance due = total − prepayment; demo currency is fixed USD.
+ */
+export const VISIT_PREPAYMENT_DEMO = {
+  total: 250,
+  prepayment: 50,
+  balanceDue: 200,
+  currency: "USD" as const,
+  /** Visit start (UTC hour) shown on the card; formatted per locale. */
+  hourUtc: 16,
+} as const
+
+/**
+ * Formats a VISIT_PREPAYMENT_DEMO amount: fixed USD in US style ("$250") in
+ * every locale — the same shape the hero Calendar replica uses for its USD
+ * market — whole units and a Unicode minus for negatives. `locale` is kept in
+ * the signature so callers stay locale-explicit if the demo currency changes.
+ */
+export function formatVisitPrepaymentAmount(amount: number, _locale?: string): string {
+  const formatted = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: VISIT_PREPAYMENT_DEMO.currency,
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+  }).format(Math.abs(amount))
+  return amount < 0 ? `−${formatted}` : formatted
+}
+
+/** Placeholder values for strings that quote the demo amounts. */
+export function visitPrepaymentValues(locale: string) {
+  return {
+    total: formatVisitPrepaymentAmount(VISIT_PREPAYMENT_DEMO.total, locale),
+    prepayment: formatVisitPrepaymentAmount(VISIT_PREPAYMENT_DEMO.prepayment, locale),
+    balance: formatVisitPrepaymentAmount(VISIT_PREPAYMENT_DEMO.balanceDue, locale),
+  }
+}

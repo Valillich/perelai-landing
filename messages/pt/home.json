@@ -30,7 +30,9 @@
       "paid": "Quitado",
       "pending": "Pedido em aberto",
       "pauseAutoplay": "Pausar rotação automática",
-      "resumeAutoplay": "Retomar rotação automática"
+      "resumeAutoplay": "Retomar rotação automática",
+      "inboxReplay": "Ver de novo",
+      "inboxSummary": "Exemplo de caixa de entrada: um atendimento já realizado de {total}, adiantamento de {prepayment} recebido, saldo por pagar {balance}. O botão «{paid}» encerra o atendimento e a caixa de entrada fica vazia."
     },
     "deviceMicro": "Funciona no navegador do celular e do computador. No iPhone, você pode adicioná-lo à tela de início.",
     "trialMicro": "21 dias sem cartão bancário."
@@ -113,8 +115,31 @@
   },
   "setup": {
     "eyebrow": "Como funciona",
-    "title": "Comece com seus serviços e clientes.",
-    "body": "Configure seus serviços, importe seus contatos e compartilhe seu link de agendamento.",
+    "title": "Um atendimento, do agendamento ao pagamento",
+    "visit": {
+      "step1": {
+        "title": "Agendamento",
+        "body": "Um cliente agenda online uma coloração de {total}.",
+        "badge": "Agendamento online · {total}"
+      },
+      "step2": {
+        "title": "Adiantamento",
+        "body": "Sua regra de agendamento pede um adiantamento de {prepayment} pelo seu próprio link de pagamento. Você confirma o recebimento e o horário fica reservado.",
+        "badge": "Adiantamento {prepayment} · confirmado"
+      },
+      "step3": {
+        "title": "Atendimento",
+        "body": "Depois do atendimento, o Perelai o mantém na sua caixa de entrada até ser pago: preço {total}, adiantamento {prepayment}, saldo por pagar {balance}.",
+        "badge": "Saldo por pagar {balance}"
+      },
+      "step4": {
+        "title": "Acerto",
+        "body": "Quando o cliente paga o restante, você toca em «{paid}». O atendimento é encerrado, sua caixa de entrada fica vazia e o resumo da semana e do mês mostra receita, custos e lucro calculado.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "O adiantamento e o pagamento final são registrados nas suas contas nas datas em que o dinheiro chegou.",
+    "startTitle": "Como começar",
     "step1Title": "Configure seus serviços.",
     "step1Body": "Escolha um modelo adequado e edite a lista de serviços.",
     "step2Title": "Importe seus contatos.",

@@ -156,9 +156,9 @@ Exact phrase-to-evidence/role/plan/locale/revision register: [launch checklist](
 | G7 | SOLO USD19/STUDIO USD29 monthly per workspace; 1/5 active performers; STUDIO+ contact-only | Decisions 06.09, catalog, BILL7 display artifact + purchase/release gates |
 | G8 / F11 | Read Google Calendar events, only if released | Read-only scope and actual flow verified; omit by default |
 
-### 2.6 DC1 candidates: visit prepayment and day closing (2026-12-05) — PENDING OWNER APPROVAL
+### 2.6 DC1: visit prepayment and day closing — OWNER APPROVED 2026-12-05
 
-Mirror of FC11–FC12 in [`docs/finance-claim-contract.md`](../../../docs/finance-claim-contract.md) §4.1. Both sides are **candidates**: publication needs the owner's approval of this table *and* of the contract rows. Source checked read-only against `beauty-finance` `main` @ `f0ed77442`.
+Mirror of FC11–FC12 in [`docs/finance-claim-contract.md`](../../../docs/finance-claim-contract.md) §4.1. **Owner approved 2026-12-05** (reply to the DC1a report): this table and the contract rows FC11–FC12, so both approvals are in place. Copy approval is not release evidence. Source checked read-only against `beauty-finance` `main` @ `f0ed77442`.
 
 | # | Capability | Say | Never say | Source |
 |---|---|---|---|---|

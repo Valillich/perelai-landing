@@ -2,7 +2,7 @@
 
 **Document version:** v18
 **Last updated:** 2026-12-05
-**Scope:** DC1 (dopamine-control wave). **The POS2 RU SOURCE FREEZE of 2026-09-19 is lifted by the owner's decision of 2026-12-05** (plan pack `.cursor/plans/dopamine-control-2026-12/` README §2, D1). The new hero frames Perelai around closing the working day: which visits are paid and what is left to close. The new hero strings in all nine published locales and the finance-claim rows FC11–FC12 are **candidates pending owner approval** (two-approval rule); nothing here is evidence of a published release. General framing is unchanged: independent professionals and small teams working by appointment, not beauty-only and not "any profession/CRM".
+**Scope:** DC1 (dopamine-control wave). **The POS2 RU SOURCE FREEZE of 2026-09-19 is lifted by the owner's decision of 2026-12-05** (plan pack `.cursor/plans/dopamine-control-2026-12/` README §2, D1). The new hero frames Perelai around closing the working day: which visits are paid and what is left to close. The new hero strings in all nine published locales and the finance-claim rows FC11–FC12 were **approved by the owner on 2026-12-05** (reply to the DC1a report); approval of copy is not evidence of a published release or a native-speaker review. General framing is unchanged: independent professionals and small teams working by appointment, not beauty-only and not "any profession/CRM".
 
 ## Product Overview
 
@@ -18,7 +18,7 @@
 
 **Message strategy (historical POS2 wording, superseded for the hero by DC1 below):** Lead with a calm benefit—order in appointments, clarity about recorded payments—then explain the mechanism in one concrete sentence. Keep the audience in a short eyebrow and demonstrate the client/visit/payment/package connection below. The category remains appointment, client and payment tracking; the headline need not repeat that category verbatim. Do not claim the feature list is unique. No “finally”, “all in one”, “Apple/Stripe for beauty”, unsupported competitor comparisons or guaranteed results.
 
-**DC1 hero — CANDIDATE, pending owner approval (2026-12-05).** Source: `.cursor/plans/dopamine-control-2026-12/01-positioning-and-how-it-works.md` §3. Claim rows: FC12 (Inbox scope) and FC11 (prepayment) in `docs/finance-claim-contract.md` §4.1, mirrored as F27/F28 in `messaging-and-claims.md` §2.6.
+**DC1 hero — OWNER APPROVED 2026-12-05.** Source: `.cursor/plans/dopamine-control-2026-12/01-positioning-and-how-it-works.md` §3. Claim rows: FC12 (Inbox scope) and FC11 (prepayment) in `docs/finance-claim-contract.md` §4.1, mirrored as F27/F28 in `messaging-and-claims.md` §2.6.
 
 | Key | RU | EN |
 |---|---|---|
@@ -29,7 +29,7 @@
 | `hero.trialMicro` | 21 день без банковской карты. *(unchanged)* | 21 days, no card required. *(unchanged)* |
 | `hero.deviceMicro` | Работает в браузере на телефоне и компьютере. На iPhone можно добавить на экран «Домой». | Works in the browser on phone and computer. On iPhone, add it to your Home Screen. |
 
-Under the CTA only two helper lines remain (`trialMicro`, `deviceMicro`). The verification-email line moved to the final CTA (`closing.verifyMicro`); the billing explanation lives on `/pricing` only. UK, PL, DE, FR, ES, PT and TR are adapted by meaning at the same time (no calque of "Finish your day knowing") and are candidates too. Banned in every locale: "earned", "exactly", "net/real profit", "brought in", refunds (FC1/FC5/FC9/FC10).
+Under the CTA only two helper lines remain (`trialMicro`, `deviceMicro`). The verification-email line moved to the final CTA (`closing.verifyMicro`); the billing explanation lives on `/pricing` only. UK, PL, DE, FR, ES, PT and TR are adapted by meaning at the same time (no calque of "Finish your day knowing"); the owner approved them together with RU/EN (no separate native review). Banned in every locale: "earned", "exactly", "net/real profit", "brought in", refunds (FC1/FC5/FC9/FC10).
 
 **Superseded — approved Russian hero, owner, 2026-09-19 (POS2 freeze, lifted 2026-12-05):**
 
@@ -128,7 +128,7 @@ These are value themes, not claims that no other product offers them. Preserve t
 | Can an administrator help without seeing all reports? | Under STUDIO, scheduling and permitted client checkout without general financial reporting. Necessary checkout amounts and current OPEN drawer data may be visible; never “cannot see any financial data”. |
 | Is this a way to take card payments? | Perelai records client payments. This is not a promise of card acquiring; paying for Perelai is a separate subscription flow. |
 | Is a package a subscription? | No. A prepaid client package, recurring appointments and a Perelai subscription are three different things. |
-| Does Perelai take prepayments for me? | No. The client pays the prepayment to the business's own payment link or account; the owner or business manager records it in Perelai and sees how much is left to pay (FC11 candidate). No card acquiring, no guaranteed no-show protection, no refund promises. 24/48 h cancellation windows only with a supported-markets qualifier. |
+| Does Perelai take prepayments for me? | No. The client pays the prepayment to the business's own payment link or account; the owner or business manager records it in Perelai and sees how much is left to pay (FC11). No card acquiring, no guaranteed no-show protection, no refund promises. 24/48 h cancellation windows only with a supported-markets qualifier. |
 | Do I need a card? What happens later? | Approved launch policy: no card for 21-day STUDIO; explicitly purchase SOLO/STUDIO after expiry. Publish only with actual trial and conversion readiness. |
 | Will Revenue equal cash in the drawer or my bank? | No such promise. Package usage adds no new payment or revenue; cash counts and payment-account balances are separate from analytics. |
 | Can I import clients? | vCard import is the narrow current claim. No migration time guarantee, full competitor migration or two-way Google Calendar claim. |
@@ -225,7 +225,7 @@ The [launch checklist](../docs/launch-positioning-checklist.md) records exact so
 
 *Newest first. One line per revision: what changed and why.*
 
-- v18 (2026-12-05) — **DC1 supersedes POS2 (owner decision 2026-12-05):** lifted the September RU SOURCE FREEZE; recorded the "closing the day" internal compass and the new hero candidates (RU/EN table above; seven other locales adapted at the same time); added visit prepayment to one-liner, core story, JTBD, objections and glossary (≠ package ≠ subscription); two helper lines under the hero CTA. FC11/FC12 added to the finance claim contract as candidates. All new strings await owner approval; no release evidence.
+- v18 (2026-12-05) — **DC1 supersedes POS2 (owner decision 2026-12-05):** lifted the September RU SOURCE FREEZE; recorded the "closing the day" internal compass and the new hero candidates (RU/EN table above; seven other locales adapted at the same time); added visit prepayment to one-liner, core story, JTBD, objections and glossary (≠ package ≠ subscription); two helper lines under the hero CTA. FC11/FC12 added to the finance claim contract. Owner approved the hero strings in all nine locales and FC11/FC12 the same day (DC1a review); no release evidence. DC1b (same day): the hero showcase opens on an Inbox demo (one visit, $250 cost − $50 prepayment = $200 balance due, "Paid" clears the Inbox) and the new `#how` (one visit from booking to payment, plus "How to get started") sits directly under the hero, so the secondary CTA now lands on the matching story.
 
 - v17 (2026-10-12) — *(backfilled entry; the v17 header bump in `073504f` had no changelog line)* Launch niche scope: launch examples now colorists, lash artists, salon professionals and adult music teachers; barbers, nail and makeup pages queued, later enabled in all nine languages; photography and career coaching added after the owner's 2026-10-13 request; wellness on hold.
 

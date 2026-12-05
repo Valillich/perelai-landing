@@ -9,6 +9,8 @@ const OPERATIONS_PATH = resolve(ROOT, "components/homepage/operations.tsx")
 
 const EXPECTED_ORDER = [
   "<Hero",
+  // DC1: #how sits directly under the hero so the secondary CTA lands one screen down.
+  "<Setup",
   "<Operations",
   "<ConnectedRecords",
   "<CashReconciliation",
@@ -17,14 +19,13 @@ const EXPECTED_ORDER = [
   "<FinancialStates",
   "<Drivers",
   "<Devices",
-  "<Setup",
   "<Not",
   "<NicheRouter",
   "<Faq",
   "<FinalCta",
 ] as const
 
-describe("Homepage section order (POS2)", () => {
+describe("Homepage section order (DC1)", () => {
   it("renders sections in the binding order", () => {
     const source = readFileSync(HOMEPAGE_PATH, "utf8")
     let cursor = -1

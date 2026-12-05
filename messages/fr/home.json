@@ -30,7 +30,9 @@
       "paid": "Régler",
       "pending": "Commande en cours",
       "pauseAutoplay": "Mettre en pause la rotation automatique",
-      "resumeAutoplay": "Reprendre la rotation automatique"
+      "resumeAutoplay": "Reprendre la rotation automatique",
+      "inboxReplay": "Revoir",
+      "inboxSummary": "Exemple de boîte de réception : un rendez-vous passé à {total}, acompte de {prepayment} reçu, reste à payer {balance}. Le bouton « {paid} » clôt le rendez-vous et la boîte de réception est vide."
     },
     "deviceMicro": "Fonctionne dans le navigateur, sur téléphone et ordinateur. Sur iPhone, vous pouvez l’ajouter à l’écran d’accueil.",
     "trialMicro": "21 jours sans carte bancaire."
@@ -113,8 +115,31 @@
   },
   "setup": {
     "eyebrow": "Comment ça fonctionne",
-    "title": "Commencez par vos prestations et vos clients.",
-    "body": "Configurez vos prestations, importez vos contacts et partagez votre lien de réservation.",
+    "title": "Un rendez-vous, de la réservation au paiement",
+    "visit": {
+      "step1": {
+        "title": "Réservation",
+        "body": "Un client réserve en ligne une coloration à {total}.",
+        "badge": "Réservation en ligne · {total}"
+      },
+      "step2": {
+        "title": "Acompte",
+        "body": "Votre règle de réservation demande un acompte de {prepayment} via votre propre lien de paiement. Vous confirmez sa réception et le créneau est retenu.",
+        "badge": "Acompte {prepayment} · confirmé"
+      },
+      "step3": {
+        "title": "Rendez-vous",
+        "body": "Une fois le rendez-vous passé, Perelai le garde dans votre boîte de réception jusqu’à son paiement : prix {total}, acompte {prepayment}, reste à payer {balance}.",
+        "badge": "Reste à payer {balance}"
+      },
+      "step4": {
+        "title": "Règlement",
+        "body": "Quand le client règle le reste, vous touchez « {paid} ». Le rendez-vous est clos, votre boîte de réception est vide, et le récapitulatif de la semaine et du mois affiche le chiffre d’affaires, les dépenses et le bénéfice calculé.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "L’acompte et le solde sont enregistrés sur vos comptes aux dates où l’argent est arrivé.",
+    "startTitle": "Pour commencer",
     "step1Title": "Configurez vos prestations.",
     "step1Body": "Choisissez un modèle adapté et personnalisez la liste de vos prestations.",
     "step2Title": "Importez vos contacts.",

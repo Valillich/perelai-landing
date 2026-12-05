@@ -32,7 +32,9 @@
       "paid": "Settled",
       "pending": "Open order",
       "pauseAutoplay": "Pause automatic rotation",
-      "resumeAutoplay": "Resume automatic rotation"
+      "resumeAutoplay": "Resume automatic rotation",
+      "inboxReplay": "Show again",
+      "inboxSummary": "Example Inbox: a past visit priced at {total}, with a {prepayment} prepayment received and {balance} still to pay. The {paid} button closes the visit and the Inbox is clear."
     }
   },
   "finance": {
@@ -134,8 +136,31 @@
   },
   "setup": {
     "eyebrow": "How it works",
-    "title": "Start with your services and clients.",
-    "body": "Set up your services, import contacts and share your booking link.",
+    "title": "One visit, from booking to payment",
+    "visit": {
+      "step1": {
+        "title": "Booking",
+        "body": "A client books a {total} colour appointment online.",
+        "badge": "Online booking · {total}"
+      },
+      "step2": {
+        "title": "Prepayment",
+        "body": "Your booking rule asks for a {prepayment} prepayment via your own payment link. You confirm it arrived, and the slot is held.",
+        "badge": "Prepayment {prepayment} · confirmed"
+      },
+      "step3": {
+        "title": "Visit",
+        "body": "Once the appointment is over, Perelai keeps it in your Inbox until it's paid: {total} price, {prepayment} prepaid, {balance} to collect.",
+        "badge": "Balance due {balance}"
+      },
+      "step4": {
+        "title": "Payment",
+        "body": "When the client pays the rest, you tap {paid}. The visit is closed, your Inbox is clear, and your weekly and monthly summary shows revenue, expenses and calculated profit.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "The prepayment and the final payment are recorded on your accounts on the dates the money arrived.",
+    "startTitle": "How to get started",
     "step1Title": "Set up your services.",
     "step1Body": "Choose a suitable template and edit the service list.",
     "step2Title": "Import your contacts.",

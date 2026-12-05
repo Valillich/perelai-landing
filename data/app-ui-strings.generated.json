@@ -22,6 +22,9 @@
     "chart_labels.revenue",
     "clients",
     "coworker.busy_block_title",
+    "deposit.checkout_balance_due",
+    "deposit.checkout_deposit_received",
+    "deposit.checkout_visit_cost",
     "desktop_navigation.contextual_instalments",
     "desktop_navigation.contextual_memberships",
     "desktop_navigation.contextual_payment_accounts",
@@ -33,8 +36,10 @@
     "desktop_navigation.quick_settings",
     "desktop_navigation.workspace",
     "finance",
+    "inbox.empty_caught_up",
     "inbox.ready_to_confirm",
     "inbox.title",
+    "inbox.unpaid_follow_ups",
     "memberships.apply_from_package",
     "memberships.package_credit_applied",
     "memberships.package_credit_available",
@@ -228,6 +233,7 @@
     "templates.yoga_instructor.expenses.ye1",
     "templates.yoga_instructor.services.y1",
     "templates.yoga_instructor.services.y2",
+    "visit_detail.mark_as_paid",
     "week",
     "year"
   ],
@@ -253,6 +259,9 @@
       "chart_labels.revenue": "Revenue",
       "clients": "Clients",
       "coworker.busy_block_title": "Occupied",
+      "deposit.checkout_balance_due": "Balance due",
+      "deposit.checkout_deposit_received": "Deposit received",
+      "deposit.checkout_visit_cost": "Visit cost",
       "desktop_navigation.contextual_instalments": "Plans",
       "desktop_navigation.contextual_memberships": "Packages",
       "desktop_navigation.contextual_payment_accounts": "Accounts",
@@ -264,8 +273,10 @@
       "desktop_navigation.quick_settings": "Quick settings",
       "desktop_navigation.workspace": "Workspace",
       "finance": "Finance",
+      "inbox.empty_caught_up": "All caught up",
       "inbox.ready_to_confirm": "Bookings ({{count}})",
       "inbox.title": "Inbox",
+      "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})",
       "memberships.apply_from_package": "{{package}} · {{remaining}} left",
       "memberships.package_credit_applied": "Package applied",
       "memberships.package_credit_available": "Package available",
@@ -459,6 +470,7 @@
       "templates.yoga_instructor.expenses.ye1": "Mats & Props",
       "templates.yoga_instructor.services.y1": "Group Class",
       "templates.yoga_instructor.services.y2": "Private Session",
+      "visit_detail.mark_as_paid": "Paid",
       "week": "Week",
       "year": "Year"
     },
@@ -483,6 +495,9 @@
       "chart_labels.revenue": "Виручка",
       "clients": "Клієнти",
       "coworker.busy_block_title": "Зайнято",
+      "deposit.checkout_balance_due": "До доплати",
+      "deposit.checkout_deposit_received": "Внесений аванс",
+      "deposit.checkout_visit_cost": "Вартість візиту",
       "desktop_navigation.contextual_instalments": "Плани",
       "desktop_navigation.contextual_memberships": "Пакети",
       "desktop_navigation.contextual_payment_accounts": "Рахунки",
@@ -494,8 +509,10 @@
       "desktop_navigation.quick_settings": "Швидкі налаштування",
       "desktop_navigation.workspace": "Робочий простір",
       "finance": "Фінанси",
+      "inbox.empty_caught_up": "Усе розібрано",
       "inbox.ready_to_confirm": "Бронювання ({{count}})",
       "inbox.title": "Вхідні",
+      "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})",
       "memberships.apply_from_package": "{{package}} · залишилось {{remaining}}",
       "memberships.package_credit_applied": "Пакет застосовано",
       "memberships.package_credit_available": "Можна використати пакет",
@@ -689,6 +706,7 @@
       "templates.yoga_instructor.expenses.ye1": "Килимки та Інвентар",
       "templates.yoga_instructor.services.y1": "Групове Заняття",
       "templates.yoga_instructor.services.y2": "Індівідуальне Заняття",
+      "visit_detail.mark_as_paid": "Оплачено",
       "week": "Тиждень",
       "year": "Рік"
     },
@@ -713,6 +731,9 @@
       "chart_labels.revenue": "Przychód",
       "clients": "Klienci",
       "coworker.busy_block_title": "Zajęte",
+      "deposit.checkout_balance_due": "Do dopłaty",
+      "deposit.checkout_deposit_received": "Otrzymana zaliczka",
+      "deposit.checkout_visit_cost": "Koszt wizyty",
       "desktop_navigation.contextual_instalments": "Plany",
       "desktop_navigation.contextual_memberships": "Karnety",
       "desktop_navigation.contextual_payment_accounts": "Konta",
@@ -724,8 +745,10 @@
       "desktop_navigation.quick_settings": "Szybkie ustawienia",
       "desktop_navigation.workspace": "Obszar roboczy",
       "finance": "Finanse",
+      "inbox.empty_caught_up": "Wszystko ogarnięte",
       "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
       "inbox.title": "Skrzynka",
+      "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})",
       "memberships.apply_from_package": "{{package}} · pozostało {{remaining}}",
       "memberships.package_credit_applied": "Zastosowano pakiet",
       "memberships.package_credit_available": "Można wykorzystać pakiet",
@@ -919,6 +942,7 @@
       "templates.yoga_instructor.expenses.ye1": "Maty i Akcesoria",
       "templates.yoga_instructor.services.y1": "Zajęcia Grupowe",
       "templates.yoga_instructor.services.y2": "Sesja Indywidualna",
+      "visit_detail.mark_as_paid": "Opłacone",
       "week": "Tydzień",
       "year": "Rok"
     },
@@ -943,6 +967,9 @@
       "chart_labels.revenue": "Выручка",
       "clients": "Клиенты",
       "coworker.busy_block_title": "Занято",
+      "deposit.checkout_balance_due": "К доплате",
+      "deposit.checkout_deposit_received": "Внесённый аванс",
+      "deposit.checkout_visit_cost": "Стоимость визита",
       "desktop_navigation.contextual_instalments": "Планы",
       "desktop_navigation.contextual_memberships": "Пакеты",
       "desktop_navigation.contextual_payment_accounts": "Счета",
@@ -954,8 +981,10 @@
       "desktop_navigation.quick_settings": "Быстрые настройки",
       "desktop_navigation.workspace": "Рабочее пространство",
       "finance": "Финансы",
+      "inbox.empty_caught_up": "Всё разобрано",
       "inbox.ready_to_confirm": "Бронирования ({{count}})",
       "inbox.title": "Входящие",
+      "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})",
       "memberships.apply_from_package": "{{package}} · осталось {{remaining}}",
       "memberships.package_credit_applied": "Пакет применён",
       "memberships.package_credit_available": "Можно использовать пакет",
@@ -1149,6 +1178,7 @@
       "templates.yoga_instructor.expenses.ye1": "Коврики и Инвентарь",
       "templates.yoga_instructor.services.y1": "Групповое Занятие",
       "templates.yoga_instructor.services.y2": "Индивидуальное Занятие",
+      "visit_detail.mark_as_paid": "Оплачено",
       "week": "Неделя",
       "year": "Год"
     },
@@ -1173,6 +1203,9 @@
       "chart_labels.revenue": "Ingresos",
       "clients": "Clientela",
       "coworker.busy_block_title": "Ocupado",
+      "deposit.checkout_balance_due": "Saldo pendiente",
+      "deposit.checkout_deposit_received": "Anticipo recibido",
+      "deposit.checkout_visit_cost": "Precio de la cita",
       "desktop_navigation.contextual_instalments": "Planes",
       "desktop_navigation.contextual_memberships": "Paquetes",
       "desktop_navigation.contextual_payment_accounts": "Cuentas",
@@ -1184,8 +1217,10 @@
       "desktop_navigation.quick_settings": "Ajustes rápidos",
       "desktop_navigation.workspace": "Espacio de trabajo",
       "finance": "Finanzas",
+      "inbox.empty_caught_up": "Todo al día",
       "inbox.ready_to_confirm": "Reservas ({{count}})",
       "inbox.title": "Bandeja de entrada",
+      "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})",
       "memberships.apply_from_package": "{{package}} · quedan {{remaining}}",
       "memberships.package_credit_applied": "Paquete aplicado",
       "memberships.package_credit_available": "Paquete disponible",
@@ -1379,6 +1414,7 @@
       "templates.yoga_instructor.expenses.ye1": "Esterillas y Bloques",
       "templates.yoga_instructor.services.y1": "Clase Grupal",
       "templates.yoga_instructor.services.y2": "Sesión Privada",
+      "visit_detail.mark_as_paid": "Pagado",
       "week": "Semana",
       "year": "Año"
     },
@@ -1403,6 +1439,9 @@
       "chart_labels.revenue": "Revenu",
       "clients": "Clientèle",
       "coworker.busy_block_title": "Occupé",
+      "deposit.checkout_balance_due": "Reste à payer",
+      "deposit.checkout_deposit_received": "Acompte reçu",
+      "deposit.checkout_visit_cost": "Prix de la visite",
       "desktop_navigation.contextual_instalments": "Plans",
       "desktop_navigation.contextual_memberships": "Forfaits",
       "desktop_navigation.contextual_payment_accounts": "Comptes",
@@ -1414,8 +1453,10 @@
       "desktop_navigation.quick_settings": "Réglages rapides",
       "desktop_navigation.workspace": "Espace de travail",
       "finance": "Finance",
+      "inbox.empty_caught_up": "Tout est traité",
       "inbox.ready_to_confirm": "Réservations ({{count}})",
       "inbox.title": "Boîte de réception",
+      "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})",
       "memberships.apply_from_package": "{{package}} · {{remaining}} restant(s)",
       "memberships.package_credit_applied": "Forfait appliqué",
       "memberships.package_credit_available": "Forfait disponible",
@@ -1609,6 +1650,7 @@
       "templates.yoga_instructor.expenses.ye1": "Tapis & Briques",
       "templates.yoga_instructor.services.y1": "Cours Collectif",
       "templates.yoga_instructor.services.y2": "Cours Particulier",
+      "visit_detail.mark_as_paid": "Payé",
       "week": "Semaine",
       "year": "Année"
     },
@@ -1633,6 +1675,9 @@
       "chart_labels.revenue": "Umsatz",
       "clients": "Kunden",
       "coworker.busy_block_title": "Belegt",
+      "deposit.checkout_balance_due": "Offener Betrag",
+      "deposit.checkout_deposit_received": "Erhaltene Anzahlung",
+      "deposit.checkout_visit_cost": "Terminpreis",
       "desktop_navigation.contextual_instalments": "Pläne",
       "desktop_navigation.contextual_memberships": "Pakete",
       "desktop_navigation.contextual_payment_accounts": "Konten",
@@ -1644,8 +1689,10 @@
       "desktop_navigation.quick_settings": "Schnelleinstellungen",
       "desktop_navigation.workspace": "Arbeitsbereich",
       "finance": "Finanzen",
+      "inbox.empty_caught_up": "Alles erledigt",
       "inbox.ready_to_confirm": "Buchungen ({{count}})",
       "inbox.title": "Posteingang",
+      "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})",
       "memberships.apply_from_package": "{{package}} · {{remaining}} übrig",
       "memberships.package_credit_applied": "Paket angewendet",
       "memberships.package_credit_available": "Paket verfügbar",
@@ -1839,6 +1886,7 @@
       "templates.yoga_instructor.expenses.ye1": "Matten & Requisiten",
       "templates.yoga_instructor.services.y1": "Gruppenunterricht",
       "templates.yoga_instructor.services.y2": "Einzelstunde",
+      "visit_detail.mark_as_paid": "Bezahlt",
       "week": "Woche",
       "year": "Jahr"
     },
@@ -1863,6 +1911,9 @@
       "chart_labels.revenue": "Faturamento",
       "clients": "Clientes",
       "coworker.busy_block_title": "Ocupado",
+      "deposit.checkout_balance_due": "Saldo por pagar",
+      "deposit.checkout_deposit_received": "Adiantamento recebido",
+      "deposit.checkout_visit_cost": "Preço da visita",
       "desktop_navigation.contextual_instalments": "Planos",
       "desktop_navigation.contextual_memberships": "Pacotes",
       "desktop_navigation.contextual_payment_accounts": "Contas",
@@ -1874,8 +1925,10 @@
       "desktop_navigation.quick_settings": "Configurações rápidas",
       "desktop_navigation.workspace": "Espaço de trabalho",
       "finance": "Financeiro",
+      "inbox.empty_caught_up": "Tudo em dia",
       "inbox.ready_to_confirm": "Agendamentos ({{count}})",
       "inbox.title": "Caixa de entrada",
+      "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})",
       "memberships.apply_from_package": "{{package}} · {{remaining}} restantes",
       "memberships.package_credit_applied": "Pacote aplicado",
       "memberships.package_credit_available": "Pacote disponível",
@@ -2069,6 +2122,7 @@
       "templates.yoga_instructor.expenses.ye1": "Tapetes e adereços",
       "templates.yoga_instructor.services.y1": "Aula em grupo",
       "templates.yoga_instructor.services.y2": "Sessão Privada",
+      "visit_detail.mark_as_paid": "Paid",
       "week": "Semana",
       "year": "Ano"
     },
@@ -2093,6 +2147,9 @@
       "chart_labels.revenue": "Ciro",
       "clients": "Müşteriler",
       "coworker.busy_block_title": "Meşgul",
+      "deposit.checkout_balance_due": "Kalan ödeme",
+      "deposit.checkout_deposit_received": "Alınan kapora",
+      "deposit.checkout_visit_cost": "Randevu ücreti",
       "desktop_navigation.contextual_instalments": "Planlar",
       "desktop_navigation.contextual_memberships": "Paketler",
       "desktop_navigation.contextual_payment_accounts": "Hesaplar",
@@ -2104,8 +2161,10 @@
       "desktop_navigation.quick_settings": "Hızlı ayarlar",
       "desktop_navigation.workspace": "Çalışma alanı",
       "finance": "Finans",
+      "inbox.empty_caught_up": "Hepsi tamam",
       "inbox.ready_to_confirm": "Randevular ({{count}})",
       "inbox.title": "Gelen kutusu",
+      "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})",
       "memberships.apply_from_package": "{{package}} · {{remaining}} left",
       "memberships.package_credit_applied": "Paket uygulandı",
       "memberships.package_credit_available": "Paket kullanılabilir",
@@ -2299,6 +2358,7 @@
       "templates.yoga_instructor.expenses.ye1": "Paspaslar ve Aksesuarlar",
       "templates.yoga_instructor.services.y1": "Grup Sınıfı",
       "templates.yoga_instructor.services.y2": "Özel Oturum",
+      "visit_detail.mark_as_paid": "Paid",
       "week": "Hafta",
       "year": "Yıl"
     }
@@ -2310,8 +2370,10 @@
         "chart_labels.profit",
         "chart_labels.revenue",
         "coworker.busy_block_title",
+        "inbox.empty_caught_up",
         "inbox.ready_to_confirm",
-        "inbox.title"
+        "inbox.title",
+        "inbox.unpaid_follow_ups"
       ],
       "locales": {
         "en": {
@@ -2319,72 +2381,90 @@
           "chart_labels.profit": "Profit",
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
+          "inbox.empty_caught_up": "All caught up",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
-          "inbox.title": "Inbox"
+          "inbox.title": "Inbox",
+          "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})"
         },
         "uk": {
           "chart_labels.cost": "Витрати",
           "chart_labels.profit": "Прибуток",
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
+          "inbox.empty_caught_up": "Усе розібрано",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
-          "inbox.title": "Вхідні"
+          "inbox.title": "Вхідні",
+          "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})"
         },
         "pl": {
           "chart_labels.cost": "Koszt",
           "chart_labels.profit": "Zysk",
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
+          "inbox.empty_caught_up": "Wszystko ogarnięte",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
-          "inbox.title": "Skrzynka"
+          "inbox.title": "Skrzynka",
+          "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})"
         },
         "ru": {
           "chart_labels.cost": "Расходы",
           "chart_labels.profit": "Прибыль",
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
+          "inbox.empty_caught_up": "Всё разобрано",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
-          "inbox.title": "Входящие"
+          "inbox.title": "Входящие",
+          "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})"
         },
         "es": {
           "chart_labels.cost": "Costo",
           "chart_labels.profit": "Beneficio",
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
+          "inbox.empty_caught_up": "Todo al día",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
-          "inbox.title": "Bandeja de entrada"
+          "inbox.title": "Bandeja de entrada",
+          "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})"
         },
         "fr": {
           "chart_labels.cost": "Coût",
           "chart_labels.profit": "Profit",
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
+          "inbox.empty_caught_up": "Tout est traité",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
-          "inbox.title": "Boîte de réception"
+          "inbox.title": "Boîte de réception",
+          "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})"
         },
         "de": {
           "chart_labels.cost": "Kosten",
           "chart_labels.profit": "Gewinn",
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
+          "inbox.empty_caught_up": "Alles erledigt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
-          "inbox.title": "Posteingang"
+          "inbox.title": "Posteingang",
+          "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})"
         },
         "pt": {
           "chart_labels.cost": "Custo",
           "chart_labels.profit": "Lucro",
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
+          "inbox.empty_caught_up": "Tudo em dia",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
-          "inbox.title": "Caixa de entrada"
+          "inbox.title": "Caixa de entrada",
+          "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})"
         },
         "tr": {
           "chart_labels.cost": "Maliyet",
           "chart_labels.profit": "Kâr",
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
+          "inbox.empty_caught_up": "Hepsi tamam",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
-          "inbox.title": "Gelen kutusu"
+          "inbox.title": "Gelen kutusu",
+          "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})"
         }
       }
     },
@@ -2394,8 +2474,10 @@
         "chart_labels.profit",
         "chart_labels.revenue",
         "coworker.busy_block_title",
+        "inbox.empty_caught_up",
         "inbox.ready_to_confirm",
-        "inbox.title"
+        "inbox.title",
+        "inbox.unpaid_follow_ups"
       ],
       "locales": {
         "en": {
@@ -2403,72 +2485,90 @@
           "chart_labels.profit": "Profit",
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
+          "inbox.empty_caught_up": "All caught up",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
-          "inbox.title": "Inbox"
+          "inbox.title": "Inbox",
+          "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})"
         },
         "uk": {
           "chart_labels.cost": "Витрати",
           "chart_labels.profit": "Прибуток",
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
+          "inbox.empty_caught_up": "Усе розібрано",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
-          "inbox.title": "Вхідні"
+          "inbox.title": "Вхідні",
+          "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})"
         },
         "pl": {
           "chart_labels.cost": "Koszt",
           "chart_labels.profit": "Zysk",
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
+          "inbox.empty_caught_up": "Wszystko ogarnięte",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
-          "inbox.title": "Skrzynka"
+          "inbox.title": "Skrzynka",
+          "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})"
         },
         "ru": {
           "chart_labels.cost": "Расходы",
           "chart_labels.profit": "Прибыль",
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
+          "inbox.empty_caught_up": "Всё разобрано",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
-          "inbox.title": "Входящие"
+          "inbox.title": "Входящие",
+          "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})"
         },
         "es": {
           "chart_labels.cost": "Costo",
           "chart_labels.profit": "Beneficio",
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
+          "inbox.empty_caught_up": "Todo al día",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
-          "inbox.title": "Bandeja de entrada"
+          "inbox.title": "Bandeja de entrada",
+          "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})"
         },
         "fr": {
           "chart_labels.cost": "Coût",
           "chart_labels.profit": "Profit",
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
+          "inbox.empty_caught_up": "Tout est traité",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
-          "inbox.title": "Boîte de réception"
+          "inbox.title": "Boîte de réception",
+          "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})"
         },
         "de": {
           "chart_labels.cost": "Kosten",
           "chart_labels.profit": "Gewinn",
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
+          "inbox.empty_caught_up": "Alles erledigt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
-          "inbox.title": "Posteingang"
+          "inbox.title": "Posteingang",
+          "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})"
         },
         "pt": {
           "chart_labels.cost": "Custo",
           "chart_labels.profit": "Lucro",
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
+          "inbox.empty_caught_up": "Tudo em dia",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
-          "inbox.title": "Caixa de entrada"
+          "inbox.title": "Caixa de entrada",
+          "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})"
         },
         "tr": {
           "chart_labels.cost": "Maliyet",
           "chart_labels.profit": "Kâr",
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
+          "inbox.empty_caught_up": "Hepsi tamam",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
-          "inbox.title": "Gelen kutusu"
+          "inbox.title": "Gelen kutusu",
+          "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})"
         }
       }
     },
@@ -2478,8 +2578,10 @@
         "chart_labels.profit",
         "chart_labels.revenue",
         "coworker.busy_block_title",
+        "inbox.empty_caught_up",
         "inbox.ready_to_confirm",
-        "inbox.title"
+        "inbox.title",
+        "inbox.unpaid_follow_ups"
       ],
       "locales": {
         "en": {
@@ -2487,72 +2589,90 @@
           "chart_labels.profit": "Profit",
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
+          "inbox.empty_caught_up": "All caught up",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
-          "inbox.title": "Inbox"
+          "inbox.title": "Inbox",
+          "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})"
         },
         "uk": {
           "chart_labels.cost": "Витрати",
           "chart_labels.profit": "Прибуток",
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
+          "inbox.empty_caught_up": "Усе розібрано",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
-          "inbox.title": "Вхідні"
+          "inbox.title": "Вхідні",
+          "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})"
         },
         "pl": {
           "chart_labels.cost": "Koszt",
           "chart_labels.profit": "Zysk",
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
+          "inbox.empty_caught_up": "Wszystko ogarnięte",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
-          "inbox.title": "Skrzynka"
+          "inbox.title": "Skrzynka",
+          "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})"
         },
         "ru": {
           "chart_labels.cost": "Расходы",
           "chart_labels.profit": "Прибыль",
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
+          "inbox.empty_caught_up": "Всё разобрано",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
-          "inbox.title": "Входящие"
+          "inbox.title": "Входящие",
+          "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})"
         },
         "es": {
           "chart_labels.cost": "Costo",
           "chart_labels.profit": "Beneficio",
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
+          "inbox.empty_caught_up": "Todo al día",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
-          "inbox.title": "Bandeja de entrada"
+          "inbox.title": "Bandeja de entrada",
+          "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})"
         },
         "fr": {
           "chart_labels.cost": "Coût",
           "chart_labels.profit": "Profit",
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
+          "inbox.empty_caught_up": "Tout est traité",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
-          "inbox.title": "Boîte de réception"
+          "inbox.title": "Boîte de réception",
+          "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})"
         },
         "de": {
           "chart_labels.cost": "Kosten",
           "chart_labels.profit": "Gewinn",
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
+          "inbox.empty_caught_up": "Alles erledigt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
-          "inbox.title": "Posteingang"
+          "inbox.title": "Posteingang",
+          "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})"
         },
         "pt": {
           "chart_labels.cost": "Custo",
           "chart_labels.profit": "Lucro",
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
+          "inbox.empty_caught_up": "Tudo em dia",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
-          "inbox.title": "Caixa de entrada"
+          "inbox.title": "Caixa de entrada",
+          "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})"
         },
         "tr": {
           "chart_labels.cost": "Maliyet",
           "chart_labels.profit": "Kâr",
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
+          "inbox.empty_caught_up": "Hepsi tamam",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
-          "inbox.title": "Gelen kutusu"
+          "inbox.title": "Gelen kutusu",
+          "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})"
         }
       }
     }

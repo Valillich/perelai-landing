@@ -5,6 +5,8 @@ import { Pause, Play } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { MockCalendarScreen } from "@/components/mock/MockCalendarScreen"
 import { MockFinanceScreen } from "@/components/mock/MockFinanceScreen"
+import { MockInboxSettleDemo } from "@/components/mock/MockInboxSettleDemo"
+import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import { cn } from "@/lib/cn"
 import type { AppScreenDataset } from "@/lib/app-screen-mock"
 
@@ -22,16 +24,23 @@ interface HeroShowcaseProps {
     openOrders: string
     pauseAutoplay?: string
     resumeAutoplay?: string
+    /** Hero Inbox demo (DC1). */
+    inboxReplay: string
+    inboxSummary: string
   }
+  /** Localized service and client shown on the Inbox demo card. */
+  inboxVisit: { serviceName: string; clientName: string }
 }
 
 const ROTATE_MS = 7000
 
 /**
- * Hero product preview: two app-screen replicas that auto-advance and can be
- * switched by hand. Calendar renders first on load (POS2).
+ * Hero product preview: the interactive Inbox demo first (DC1), then the
+ * Calendar and Finance replicas. Screens auto-advance until the visitor picks a
+ * tab or uses the demo. All screens share one grid cell, so the tallest one
+ * reserves the height and switching never shifts layout.
  */
-export function HeroShowcase({ dataset, labels }: HeroShowcaseProps) {
+export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps) {
   const [index, setIndex] = useState(0)
   const [hoverOrFocusPaused, setHoverOrFocusPaused] = useState(false)
   const [explicitlyPaused, setExplicitlyPaused] = useState(false)
@@ -43,6 +52,7 @@ export function HeroShowcase({ dataset, labels }: HeroShowcaseProps) {
   const resumeLabel = labels.resumeAutoplay ?? "Resume automatic rotation"
 
   const screens = [
+    { key: "inbox", tab: inboxSettleLabel(dataset.locale, "inbox.title") },
     { key: "calendar", tab: labels.calendarTab },
     { key: "finance", tab: labels.financeTab },
   ] as const
@@ -101,7 +111,15 @@ export function HeroShowcase({ dataset, labels }: HeroShowcaseProps) {
                 }}
                 aria-hidden={!isActive}
               >
-                {screen.key === "calendar" ? (
+                {screen.key === "inbox" ? (
+                  <MockInboxSettleDemo
+                    locale={dataset.locale}
+                    serviceName={inboxVisit.serviceName}
+                    clientName={inboxVisit.clientName}
+                    labels={{ replay: labels.inboxReplay, summary: labels.inboxSummary }}
+                    onInteract={() => setUserPicked(true)}
+                  />
+                ) : screen.key === "calendar" ? (
                   <MockCalendarScreen
                     dataset={dataset}
                     paidLabel={labels.paid}
@@ -122,7 +140,7 @@ export function HeroShowcase({ dataset, labels }: HeroShowcaseProps) {
           })}
         </div>
 
-        <figcaption className="mt-3 flex items-center justify-between gap-3">
+        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1 rounded-full bg-secondary p-1">
               {screens.map((screen, screenIndex) => (

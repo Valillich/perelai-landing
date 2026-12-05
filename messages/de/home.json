@@ -30,7 +30,9 @@
       "paid": "Beglichen",
       "pending": "Offener Auftrag",
       "pauseAutoplay": "Automatischen Wechsel anhalten",
-      "resumeAutoplay": "Automatischen Wechsel fortsetzen"
+      "resumeAutoplay": "Automatischen Wechsel fortsetzen",
+      "inboxReplay": "Erneut zeigen",
+      "inboxSummary": "Beispiel-Posteingang: ein vergangener Termin für {total}, Anzahlung {prepayment} erhalten, offener Betrag {balance}. Die Schaltfläche „{paid}“ schließt den Termin ab, danach ist der Posteingang leer."
     },
     "deviceMicro": "Läuft im Browser auf Smartphone und Computer. Auf dem iPhone können Sie Perelai zum Home-Bildschirm hinzufügen.",
     "trialMicro": "21 Tage ohne Zahlungskarte."
@@ -113,8 +115,31 @@
   },
   "setup": {
     "eyebrow": "So funktioniert es",
-    "title": "Starten Sie mit Ihren Leistungen und Kunden.",
-    "body": "Richten Sie Ihre Leistungen ein, importieren Sie Kontakte und teilen Sie Ihren Buchungslink.",
+    "title": "Ein Termin – von der Buchung bis zur Zahlung",
+    "visit": {
+      "step1": {
+        "title": "Buchung",
+        "body": "Ein Kunde bucht online eine Färbung für {total}.",
+        "badge": "Online-Buchung · {total}"
+      },
+      "step2": {
+        "title": "Anzahlung",
+        "body": "Ihre Buchungsregel verlangt eine Anzahlung von {prepayment} über Ihren eigenen Zahlungslink. Sie bestätigen den Eingang, und der Termin ist reserviert.",
+        "badge": "Anzahlung {prepayment} · bestätigt"
+      },
+      "step3": {
+        "title": "Termin",
+        "body": "Nach dem Termin bleibt er in Ihrem Posteingang, bis er bezahlt ist: Preis {total}, Anzahlung {prepayment}, offener Betrag {balance}.",
+        "badge": "Offener Betrag {balance}"
+      },
+      "step4": {
+        "title": "Abschluss",
+        "body": "Zahlt der Kunde den Rest, tippen Sie auf „{paid}“. Der Termin ist abgeschlossen, Ihr Posteingang ist leer, und die Wochen- und Monatsübersicht zeigt Umsatz, Kosten und berechneten Gewinn.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "Anzahlung und Restzahlung werden an den Tagen auf Ihren Konten erfasst, an denen das Geld eingegangen ist.",
+    "startTitle": "So starten Sie",
     "step1Title": "Richten Sie Ihre Leistungen ein.",
     "step1Body": "Wählen Sie eine passende Vorlage und passen Sie die Leistungsliste an.",
     "step2Title": "Importieren Sie Ihre Kontakte.",

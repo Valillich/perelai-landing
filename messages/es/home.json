@@ -30,7 +30,9 @@
       "paid": "Liquidado",
       "pending": "Pedido abierto",
       "pauseAutoplay": "Pausar rotación automática",
-      "resumeAutoplay": "Reanudar rotación automática"
+      "resumeAutoplay": "Reanudar rotación automática",
+      "inboxReplay": "Ver de nuevo",
+      "inboxSummary": "Ejemplo de bandeja de entrada: una cita ya realizada de {total}, anticipo de {prepayment} recibido, saldo pendiente {balance}. El botón «{paid}» cierra la cita y la bandeja queda vacía."
     },
     "deviceMicro": "Funciona en el navegador del móvil y del ordenador. En iPhone, puedes añadirlo a la pantalla de inicio.",
     "trialMicro": "21 días sin tarjeta bancaria."
@@ -113,8 +115,31 @@
   },
   "setup": {
     "eyebrow": "Cómo funciona",
-    "title": "Empieza con tus servicios y tus clientes.",
-    "body": "Configura tus servicios, importa tus contactos y comparte tu enlace de reserva.",
+    "title": "Una cita, de la reserva al pago",
+    "visit": {
+      "step1": {
+        "title": "Reserva",
+        "body": "Un cliente reserva online una coloración de {total}.",
+        "badge": "Reserva online · {total}"
+      },
+      "step2": {
+        "title": "Anticipo",
+        "body": "Tu regla de reserva pide un anticipo de {prepayment} mediante tu propio enlace de pago. Confirmas que llegó y la cita queda reservada.",
+        "badge": "Anticipo {prepayment} · confirmado"
+      },
+      "step3": {
+        "title": "Cita",
+        "body": "Cuando termina la cita, Perelai la mantiene en tu bandeja de entrada hasta que se pague: precio {total}, anticipo {prepayment}, saldo pendiente {balance}.",
+        "badge": "Saldo pendiente {balance}"
+      },
+      "step4": {
+        "title": "Cobro",
+        "body": "Cuando el cliente paga el resto, pulsas «{paid}». La cita queda cerrada, tu bandeja de entrada está vacía y el resumen semanal y mensual muestra ingresos, costes y beneficio calculado.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "El anticipo y el pago final se registran en tus cuentas en las fechas en que llegó el dinero.",
+    "startTitle": "Cómo empezar",
     "step1Title": "Configura tus servicios.",
     "step1Body": "Elige una plantilla adecuada y edita la lista de servicios.",
     "step2Title": "Importa tus contactos.",

@@ -4,6 +4,8 @@ import { CtaButton } from "@/components/cta-button"
 import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { Reveal } from "@/components/landing/reveal"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
+import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
 import { localePrimaryMarket } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
 
@@ -14,6 +16,14 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
     locale,
     localePrimaryMarket(locale),
   )
+  // Inbox demo visit: a colour service from the same colorist template and a
+  // client from the same localized fixture the Calendar replica uses.
+  const inboxVisit = {
+    serviceName:
+      dataset.base.services.find((service) => service.nameKey.endsWith(".ic3"))?.name ??
+      dataset.base.services[0].name,
+    clientName: dataset.base.clients[2] ?? dataset.base.clients[0],
+  }
 
   return (
     <section className="overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-24">
@@ -100,7 +110,13 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
                   openOrders: t("finance.fixture.openOrders"),
                   pauseAutoplay: t("hero.showcase.pauseAutoplay"),
                   resumeAutoplay: t("hero.showcase.resumeAutoplay"),
+                  inboxReplay: t("hero.showcase.inboxReplay"),
+                  inboxSummary: t("hero.showcase.inboxSummary", {
+                    ...visitPrepaymentValues(locale),
+                    paid: inboxSettleLabel(locale, "visit_detail.mark_as_paid"),
+                  }),
                 }}
+                inboxVisit={inboxVisit}
               />
             </Reveal>
           </div>

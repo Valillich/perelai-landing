@@ -30,7 +30,9 @@
       "paid": "Rozliczone",
       "pending": "Otwarte zamówienie",
       "pauseAutoplay": "Wstrzymaj automatyczne przewijanie",
-      "resumeAutoplay": "Wznów automatyczne przewijanie"
+      "resumeAutoplay": "Wznów automatyczne przewijanie",
+      "inboxReplay": "Pokaż ponownie",
+      "inboxSummary": "Przykładowa skrzynka: wizyta, która już się odbyła, cena {total}, otrzymana zaliczka {prepayment}, do dopłaty {balance}. Przycisk „{paid}” rozlicza wizytę i skrzynka jest pusta."
     },
     "deviceMicro": "Działa w przeglądarce na telefonie i komputerze. Na iPhonie możesz dodać Perelai do ekranu początkowego.",
     "trialMicro": "21 dni bez karty płatniczej."
@@ -113,8 +115,31 @@
   },
   "setup": {
     "eyebrow": "Jak to działa",
-    "title": "Zacznij od swoich usług i klientów.",
-    "body": "Skonfiguruj usługi, zaimportuj kontakty i udostępnij link do rezerwacji.",
+    "title": "Jedna wizyta — od rezerwacji do rozliczenia",
+    "visit": {
+      "step1": {
+        "title": "Rezerwacja",
+        "body": "Klient rezerwuje online koloryzację za {total}.",
+        "badge": "Rezerwacja online · {total}"
+      },
+      "step2": {
+        "title": "Zaliczka",
+        "body": "Zgodnie z zasadą rezerwacji klient wpłaca zaliczkę {prepayment} przez Twój link do płatności. Potwierdzasz wpływ i termin jest zarezerwowany.",
+        "badge": "Zaliczka {prepayment} · potwierdzona"
+      },
+      "step3": {
+        "title": "Wizyta",
+        "body": "Po wizycie Perelai trzyma ją w skrzynce, dopóki nie zostanie opłacona: cena {total}, zaliczka {prepayment}, do dopłaty {balance}.",
+        "badge": "Do dopłaty {balance}"
+      },
+      "step4": {
+        "title": "Rozliczenie",
+        "body": "Gdy klient dopłaci resztę, klikasz „{paid}”. Wizyta jest rozliczona, skrzynka pusta, a w podsumowaniu tygodnia i miesiąca widać przychód, koszty i obliczony zysk.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "Zaliczka i dopłata są zapisywane na kontach w dniach, w których wpłynęły pieniądze.",
+    "startTitle": "Jak zacząć",
     "step1Title": "Skonfiguruj usługi.",
     "step1Body": "Wybierz odpowiedni szablon i edytuj listę usług.",
     "step2Title": "Przenieś kontakty.",

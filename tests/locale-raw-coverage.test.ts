@@ -58,7 +58,22 @@ const MANIFEST_KEYS = [
   "drivers.body",
   "setup.eyebrow",
   "setup.title",
-  "setup.body",
+  "setup.visit.step1.title",
+  "setup.visit.step1.body",
+  "setup.visit.step1.badge",
+  "setup.visit.step2.title",
+  "setup.visit.step2.body",
+  "setup.visit.step2.badge",
+  "setup.visit.step3.title",
+  "setup.visit.step3.body",
+  "setup.visit.step3.badge",
+  "setup.visit.step4.title",
+  "setup.visit.step4.body",
+  "setup.visit.step4.badge",
+  "setup.footnote",
+  "setup.startTitle",
+  "hero.showcase.inboxReplay",
+  "hero.showcase.inboxSummary",
   "setup.step1Title",
   "setup.step1Body",
   "setup.step2Title",
@@ -164,7 +179,7 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
     }
   })
 
-  test("ru: hero strings match the DC1 candidates (supersede POS2, pending owner approval)", () => {
+  test("ru: hero strings match the DC1 owner-approved set (2026-12-05, supersedes POS2)", () => {
     const ru = rawLocales.ru
     expect(getPath(ru, "hero.title")).toBe("К концу дня видно,")
     expect(getPath(ru, "hero.accent")).toBe("какие визиты оплачены и что осталось закрыть.")
@@ -225,6 +240,12 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
       "closing.title",
       "closing.body",
       "closing.verifyMicro",
+      "setup.title",
+      "setup.visit.step2.body",
+      "setup.visit.step3.body",
+      "setup.visit.step4.body",
+      "setup.footnote",
+      "hero.showcase.inboxSummary",
       "meta.description",
       "footer.description",
     ]

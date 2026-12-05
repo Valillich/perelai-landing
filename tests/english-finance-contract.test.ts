@@ -4,8 +4,8 @@ import { siteConfig } from "@/lib/site"
 
 describe("English Message Contract & Freeze Verification (POS2)", () => {
   test("matches POS2 English source set (editorial candidates)", () => {
-    // DC1 Hero candidates (supersede POS2, owner decision 2026-12-05; pending
-    // owner approval). Source: dopamine-control-2026-12/01 §3.
+    // DC1 Hero (supersedes POS2; owner approved 2026-12-05).
+    // Source: dopamine-control-2026-12/01 §3.
     expect(homeEn.hero.eyebrow).toBe("For independent professionals and small teams")
     expect(homeEn.hero.title).toBe("Finish your day knowing")
     expect(homeEn.hero.accent).toBe("what's paid and what still needs attention.")

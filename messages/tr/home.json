@@ -30,7 +30,9 @@
       "paid": "Kapatıldı",
       "pending": "Açık sipariş",
       "pauseAutoplay": "Otomatik geçişi duraklat",
-      "resumeAutoplay": "Otomatik geçişi sürdür"
+      "resumeAutoplay": "Otomatik geçişi sürdür",
+      "inboxReplay": "Yeniden göster",
+      "inboxSummary": "Örnek gelen kutusu: {total} tutarında geçmiş bir randevu, {prepayment} kapora alındı, kalan ödeme {balance}. «{paid}» düğmesi randevuyu kapatır ve gelen kutusu boşalır."
     },
     "deviceMicro": "Telefonda ve bilgisayarda tarayıcıda çalışır. iPhone’da ana ekrana ekleyebilirsiniz.",
     "trialMicro": "Banka kartı olmadan 21 gün."
@@ -113,8 +115,31 @@
   },
   "setup": {
     "eyebrow": "Nasıl çalışır",
-    "title": "Hizmetleriniz ve müşterilerinizle başlayın.",
-    "body": "Hizmetlerinizi ayarlayın, kişilerinizi içe aktarın ve randevu bağlantınızı paylaşın.",
+    "title": "Bir randevu, rezervasyondan ödemeye",
+    "visit": {
+      "step1": {
+        "title": "Rezervasyon",
+        "body": "Bir müşteri {total} tutarında boya randevusunu online alır.",
+        "badge": "Online rezervasyon · {total}"
+      },
+      "step2": {
+        "title": "Kapora",
+        "body": "Rezervasyon kuralınız, kendi ödeme bağlantınız üzerinden {prepayment} kapora ister. Ödemenin geldiğini onaylarsınız ve saat ayrılır.",
+        "badge": "Kapora {prepayment} · onaylandı"
+      },
+      "step3": {
+        "title": "Randevu",
+        "body": "Randevu bittikten sonra Perelai onu ödenene kadar gelen kutunuzda tutar: ücret {total}, kapora {prepayment}, kalan ödeme {balance}.",
+        "badge": "Kalan ödeme {balance}"
+      },
+      "step4": {
+        "title": "Ödeme",
+        "body": "Müşteri kalanı ödediğinde «{paid}» düğmesine dokunursunuz. Randevu kapanır, gelen kutunuz boşalır; haftalık ve aylık özette ciro, giderler ve hesaplanan kâr görünür.",
+        "badge": "{paid} · {inbox} 0"
+      }
+    },
+    "footnote": "Kapora ve son ödeme, paranın geldiği tarihlerde hesaplarınıza kaydedilir.",
+    "startTitle": "Nasıl başlanır",
     "step1Title": "Hizmetlerinizi belirleyin.",
     "step1Body": "Uygun bir şablon seçin ve hizmet listesini düzenleyin.",
     "step2Title": "Kişilerinizi aktarın.",

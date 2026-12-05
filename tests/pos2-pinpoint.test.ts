@@ -32,10 +32,10 @@ function readSource(path: string): string {
 
 describe("POS2 pinpoint checks", () => {
   // DC1 supersedes POS2 (owner decision 2026-12-05): the September RU freeze is
-  // lifted. These strings are the DC1 candidates from
+  // lifted. These strings are the DC1 hero (owner approved 2026-12-05) from
   // .cursor/plans/dopamine-control-2026-12/01-positioning-and-how-it-works.md §3,
-  // pinned so any edit is deliberate while they await owner approval.
-  describe("RU hero strings (DC1 candidates, pending owner approval)", () => {
+  // pinned so any edit is deliberate.
+  describe("RU hero strings (DC1, OWNER APPROVED 2026-12-05)", () => {
     const ru = readJson("messages/ru/home.json") as Record<string, Record<string, string>>
 
     it("hero.title is verbatim", () => {
@@ -97,15 +97,16 @@ describe("POS2 pinpoint checks", () => {
     })
   })
 
-  describe("HeroShowcase tab order", () => {
+  describe("HeroShowcase tab order (DC1: Inbox demo first)", () => {
     const source = readSource("components/homepage/hero-showcase.tsx")
 
-    it("Calendar is first in the screens array", () => {
-      const calendarIndex = source.indexOf('"calendar"')
-      const financeIndex = source.indexOf('"finance"')
-      expect(calendarIndex).toBeGreaterThan(-1)
-      expect(financeIndex).toBeGreaterThan(-1)
-      expect(calendarIndex).toBeLessThan(financeIndex)
+    it("Inbox, Calendar, Finance in the screens array", () => {
+      const inboxIndex = source.indexOf('key: "inbox"')
+      const calendarIndex = source.indexOf('key: "calendar"')
+      const financeIndex = source.indexOf('key: "finance"')
+      expect(inboxIndex).toBeGreaterThan(-1)
+      expect(calendarIndex).toBeGreaterThan(inboxIndex)
+      expect(financeIndex).toBeGreaterThan(calendarIndex)
     })
   })
 

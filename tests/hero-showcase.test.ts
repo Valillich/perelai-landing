@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl"
 import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import enHome from "@/messages/en/home.json"
+import uiStrings from "@/data/app-ui-strings.generated.json"
 
 const REFERENCE = "2026-07-15T12:00:00.000Z"
 
@@ -21,7 +22,11 @@ const labels = {
   openOrders: enHome.finance.fixture.openOrders,
   pauseAutoplay: enHome.hero.showcase.pauseAutoplay,
   resumeAutoplay: enHome.hero.showcase.resumeAutoplay,
+  inboxReplay: enHome.hero.showcase.inboxReplay,
+  inboxSummary: "Example Inbox summary",
 }
+const inboxVisit = { serviceName: "Dimensional Color / Balayage", clientName: "Ana" }
+const inboxTab = uiStrings.locales.en["inbox.title"]
 
 /**
  * State machine harness for HeroShowcase carousel rotation invariants.
@@ -49,7 +54,7 @@ function createShowcaseStateHarness(options: {
     }
     if (!getIsPaused()) {
       timerId = setInterval(() => {
-        index = (index + 1) % 2
+        index = (index + 1) % 3
       }, rotateMs)
     }
   }
@@ -78,7 +83,7 @@ function createShowcaseStateHarness(options: {
   }
 }
 
-describe("HeroShowcase calendar-first order and accessibility contract (POS2)", () => {
+describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () => {
   beforeEach(() => {
     vi.useFakeTimers()
   })
@@ -87,39 +92,43 @@ describe("HeroShowcase calendar-first order and accessibility contract (POS2)", 
     vi.useRealTimers()
   })
 
-  it("renders Calendar before Finance in the sr-only summary and initial markup", () => {
+  it("renders Inbox, then Calendar, then Finance in the sr-only summary and tab markup", () => {
     const html = renderToStaticMarkup(
       createElement(NextIntlClientProvider, {
         locale: "en",
         messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels }),
+        children: createElement(HeroShowcase, { dataset, labels, inboxVisit }),
       }),
     )
 
     const srOnlyMatch = html.match(/sr-only[^>]*>([^<]+)/)
-    expect(srOnlyMatch?.[1]).toContain(`${labels.calendarTab}, ${labels.financeTab}`)
+    expect(srOnlyMatch?.[1]).toContain(`${inboxTab}, ${labels.calendarTab}, ${labels.financeTab}`)
 
-    const financeTabIndex = html.indexOf(labels.financeTab)
-    const calendarTabIndex = html.indexOf(labels.calendarTab)
-    expect(calendarTabIndex).toBeGreaterThan(-1)
+    const inboxTabIndex = html.indexOf(`>${inboxTab}</button>`)
+    const calendarTabIndex = html.indexOf(`>${labels.calendarTab}</button>`)
+    const financeTabIndex = html.indexOf(`>${labels.financeTab}</button>`)
+    expect(inboxTabIndex).toBeGreaterThan(-1)
+    expect(calendarTabIndex).toBeGreaterThan(inboxTabIndex)
     expect(financeTabIndex).toBeGreaterThan(calendarTabIndex)
 
-    // Calendar indicators are present on first paint (Calendar is index 0).
+    // All screens share one grid cell, so Calendar markup is present on first
+    // paint and reserves the height (CLS 0), only hidden.
     expect(html).toContain(labels.paid)
     expect(html).toContain(labels.pending)
   })
 
-  it("a. renders Calendar as the first active state and includes keyboard-accessible pause control", () => {
+  it("a. renders the Inbox demo as the first active state and includes keyboard-accessible pause control", () => {
     const html = renderToStaticMarkup(
       createElement(NextIntlClientProvider, {
         locale: "en",
         messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels }),
+        children: createElement(HeroShowcase, { dataset, labels, inboxVisit }),
       }),
     )
 
-    // Calendar tab is selected on initial render
-    expect(html).toMatch(new RegExp(`aria-current="true"[^>]*>${labels.calendarTab}</button>`))
+    // Inbox tab is selected on initial render; Calendar and Finance follow
+    expect(html).toMatch(new RegExp(`aria-current="true"[^>]*>${inboxTab}</button>`))
+    expect(html).toMatch(new RegExp(`aria-current="false"[^>]*>${labels.calendarTab}</button>`))
     expect(html).toMatch(new RegExp(`aria-current="false"[^>]*>${labels.financeTab}</button>`))
 
     // Explicit pause button exists with aria-pressed="false" and accessible label
@@ -133,11 +142,13 @@ describe("HeroShowcase calendar-first order and accessibility contract (POS2)", 
     expect(harness.getIndex()).toBe(0)
     expect(harness.isPaused()).toBe(false)
 
-    // Advance 7000ms -> Finance (index 1)
+    // Advance 7000ms -> Calendar (index 1)
     vi.advanceTimersByTime(7000)
     expect(harness.getIndex()).toBe(1)
 
-    // Advance another 7000ms -> Calendar (index 0)
+    // -> Finance (index 2), then back to Inbox (index 0)
+    vi.advanceTimersByTime(7000)
+    expect(harness.getIndex()).toBe(2)
     vi.advanceTimersByTime(7000)
     expect(harness.getIndex()).toBe(0)
 

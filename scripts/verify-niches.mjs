@@ -67,6 +67,12 @@ const DECLARED_KEY_SOURCES = [
     exportName: "PACKAGE_CHECKOUT_UI_KEYS",
     emptyMessage: "the package checkout mock would render hand-typed labels",
   },
+  {
+    component: "MockInboxSettleDemo",
+    file: path.join(ROOT, "lib/inbox-settle-demo.ts"),
+    exportName: "INBOX_SETTLE_UI_KEYS",
+    emptyMessage: "the hero Inbox demo would render hand-typed labels",
+  },
 ]
 
 const errors = []

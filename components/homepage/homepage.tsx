@@ -25,6 +25,7 @@ export function Homepage({ locale }: { locale: PublishedLocale }) {
       <LandingHeader locale={locale} sectionAnchors />
       <div className="flex-1">
         <Hero locale={locale} />
+        <Setup locale={locale} />
         <div data-feature-zone className="relative pb-[calc(6rem+env(safe-area-inset-bottom))] feature-compact:grid feature-compact:grid-cols-[minmax(0,1fr)_minmax(0,72rem)_minmax(0,1fr)] feature-compact:pb-0">
           <FeatureNavigator />
           <div data-feature-content className="min-w-0 feature-compact:col-start-2 feature-compact:row-start-1">
@@ -38,7 +39,6 @@ export function Homepage({ locale }: { locale: PublishedLocale }) {
             <Devices locale={locale} />
           </div>
         </div>
-        <Setup />
         <Not />
         <NicheRouter />
         <Faq />
