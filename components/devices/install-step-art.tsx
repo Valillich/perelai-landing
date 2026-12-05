@@ -431,8 +431,11 @@ function ShareSheetRow({
   return (
     <div
       className={cn(
-        "relative flex items-center justify-between gap-3 px-3 py-2.5",
-        highlighted && "bg-primary/10",
+        "relative flex items-center justify-between gap-3 py-2.5",
+        // The target row is an inset pill, so its ring sits fully inside the
+        // sheet's rounded, clipped edge instead of being cut by it. Margin plus
+        // padding keep its label and icon in line with the other rows.
+        highlighted ? "m-1.5 rounded-xl bg-primary/10 px-1.5" : "px-3",
       )}
     >
       <span
@@ -446,7 +449,7 @@ function ShareSheetRow({
       <span className={cn("shrink-0", highlighted ? "text-primary" : "text-muted-foreground/60")}>
         {icon}
       </span>
-      {highlighted && <RowTargetRing />}
+      {highlighted && <RowTargetRing className="rounded-xl" />}
     </div>
   )
 }
