@@ -53,17 +53,16 @@ export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps)
             return (
               <motion.div
                 key={screen.key}
-                className="col-start-1 row-start-1"
+                // A child can override visibility, so hide the whole layer while
+                // keeping its grid height and the demo state.
+                className={cn("col-start-1 row-start-1", !isActive && "invisible opacity-0")}
                 initial={false}
                 animate={{
-                  // Slide only — opacity on glass mocks flashes the shell underlay on iOS.
+                  // Slide only — fading glass mocks flashes the shell underlay on iOS.
                   x: prefersReducedMotion || isActive ? 0 : screenIndex < index ? -28 : 28,
                 }}
                 transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
-                style={{
-                  visibility: isActive ? "visible" : "hidden",
-                  pointerEvents: isActive ? "auto" : "none",
-                }}
+                inert={!isActive}
                 aria-hidden={!isActive}
               >
                 {screen.key === "inbox" ? (
