@@ -5,7 +5,7 @@ export function Not() {
   const t = useTranslations("home");
 
   return (
-    <section className="py-20 sm:py-28 bg-secondary/30">
+    <section className="home-band-raised border-y border-border py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <Reveal>
@@ -23,7 +23,7 @@ export function Not() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Reveal delay={0.04}>
-            <div className="h-full rounded-3xl border border-border bg-card p-8">
+            <div className="h-full rounded-3xl border border-border bg-background p-8">
               <h3 className="text-xl font-semibold text-foreground mb-3">
                 {t("not.item1Title")}
               </h3>
@@ -34,7 +34,7 @@ export function Not() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="h-full rounded-3xl border border-border bg-card p-8">
+            <div className="h-full rounded-3xl border border-border bg-background p-8">
               <h3 className="text-xl font-semibold text-foreground mb-3">
                 {t("not.item2Title")}
               </h3>
@@ -45,7 +45,7 @@ export function Not() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="h-full rounded-3xl border border-border bg-card p-8">
+            <div className="h-full rounded-3xl border border-border bg-background p-8">
               <h3 className="text-xl font-semibold text-foreground mb-3">
                 {t("not.item3Title")}
               </h3>

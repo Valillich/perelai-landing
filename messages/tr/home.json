@@ -18,7 +18,7 @@
     "eyebrow": "Bağımsız profesyoneller ve küçük ekipler için",
     "title": "Günü kapatırken görün:",
     "accent": "hangi randevular ödendi, hangileri hâlâ bekliyor.",
-    "body": "Randevuları ve kaporaları takip edin, ödemeleri kaydedin. Perelai haftalık ve aylık ciroyu, girilen giderleri ve hesaplanan kârı gösterir.",
+    "body": "Randevuları ve ön ödemeleri takip edin, ödemeleri kaydedin. Perelai haftalık ve aylık ciroyu, girilen giderleri ve hesaplanan kârı gösterir.",
     "signup": "Ücretsiz deneyin",
     "how": "Bir randevu, baştan sona",
     "imageAlt": "Örnek Perelai: randevu takvimi ve finansal genel bakış.",
@@ -31,7 +31,7 @@
       "pending": "Açık sipariş",
       "inboxReplay": "Yeniden göster",
       "calendarUnpaid": "Ödenmedi",
-      "inboxSummary": "Örnek gelen kutusunda ödeme bekleyen iki randevu var. {total} tutarındaki randevunun {prepayment} kaporası ödendi, kalan tutar {balance}. Gelen kutusunu boşaltmak için iki randevuda da “{paid}” seçeneğine dokunun. İkisini birlikte kapatmak için “{bulkPaid}” seçeneğini kullanın."
+      "inboxSummary": "Örnek gelen kutusunda ödeme bekleyen iki randevu var. {total} tutarındaki randevunun {prepayment} ön ödemesi yapıldı, kalan tutar {balance}. Gelen kutusunu boşaltmak için iki randevuda da “{paid}” seçeneğine dokunun. İkisini birlikte kapatmak için “{bulkPaid}” seçeneğini kullanın."
     },
     "deviceMicro": "Telefonda ve bilgisayarda tarayıcıda çalışır. iPhone’da ana ekrana ekleyebilirsiniz.",
     "trialMicro": "Banka kartı olmadan 21 gün."
@@ -47,6 +47,23 @@
   "operations": {
     "title": "Randevudan tamamlanan ziyarete.",
     "body": "Müşteriyi kaydedin, ziyareti gerçekleştirin, ardından ödemeyi işleyin veya paket kullanın. Karar bekleyen işlemler Gelen Kutunuzda kalır."
+  },
+  "prepayments": {
+    "title": "Randevudan önce ön ödeme, kalanı randevuda",
+    "body": "Randevunun ön ödemesini kaydedin, kalan ödemeyi hemen görün. Desteklenen pazarlarda ön ödeme koşullarınızı yayımladıktan sonra çevrimiçi randevular için sabit tutar ya da yüzde olarak ön ödeme de belirleyebilirsiniz.",
+    "point1": "Çevrimiçi randevu kurallarının olduğu yerlerde düzenli müşterileri ön ödemeden muaf tutun ya da randevuyu ön ödemesiz onaylayın.",
+    "point2": "Ön ödeme mesajla mı geldi? Randevuya kendiniz kaydedin.",
+    "point3": "Para doğrudan size gelir. Perelai müşterilerinizin kart ödemelerini işlemez.",
+    "summary": "Örnek ön ödeme: %20 kuralıyla $250 tutarındaki bir boya randevusu için çevrimiçi talep; $50 ön ödeme alındı ve randevu onaylandı. Randevuda $250 tutardan $50 ön ödeme düşülür, kalan ödeme $200.",
+    "mock": {
+      "tablist": "Ön ödeme örneği",
+      "tabBefore": "Randevudan önce",
+      "tabAt": "Randevuda",
+      "onlineBooking": "Çevrimiçi randevu",
+      "status": "{amount} ön ödeme alındı · randevu onaylandı",
+      "waiveHint": "Düzenli müşteri mi?",
+      "marketNote": "Çevrimiçi randevu ön ödeme kuralları desteklenen pazarlarda kullanılabilir."
+    }
   },
   "records": {
     "title": "Hangi ödemenin ne için yapıldığını görün.",
@@ -122,13 +139,13 @@
         "badge": "Saç boyama · {total}"
       },
       "step2": {
-        "title": "Kapora",
-        "body": "Bu randevu için {prepayment} kapora isteyin. Müşteri ödeme bağlantınızı kullanır, siz de ödemenin ulaştığını onaylarsınız.",
-        "badge": "Kapora {prepayment} · onaylandı"
+        "title": "Ön ödeme",
+        "body": "Bu randevu için {prepayment} ön ödeme isteyin. Müşteri ödeme bağlantınızı kullanır, siz de ödemenin ulaştığını onaylarsınız.",
+        "badge": "Ön ödeme {prepayment} · onaylandı"
       },
       "step3": {
         "title": "Randevu",
-        "body": "Saati geçmiş bu randevu hâlâ gelen kutunuzda. Ücret {total}, kapora {prepayment}, kalan ödeme {balance}.",
+        "body": "Saati geçmiş bu randevu hâlâ gelen kutunuzda. Ücret {total}, ön ödeme {prepayment}, kalan ödeme {balance}.",
         "badge": "Kalan ödeme {balance}"
       },
       "step4": {
@@ -137,7 +154,7 @@
         "badge": "{paid}"
       }
     },
-    "footnote": "Kapora ve son ödeme, paranın geldiği tarihlerde hesaplarınıza kaydedilir.",
+    "footnote": "Ön ödeme ve son ödeme, paranın geldiği tarihlerde hesaplarınıza kaydedilir.",
     "startTitle": "Nasıl başlanır",
     "step1Title": "Hizmetlerinizi belirleyin.",
     "step1Body": "Uygun bir şablon seçin ve hizmet listesini düzenleyin.",
@@ -207,7 +224,9 @@
     "q_bank": {
       "question": "Bu rakam bankamla eşleşir mi?",
       "answer": "Her zaman değil. PAID, bir randevunun kapatıldığı anlamına gelir; para alındığının kanıtı değildir. Paket satışı bir kez kaydedilir; kredi kullanımı yeni ödeme veya gelir eklemez. Kaydedilen ödemeler ve ödeme hesabı bakiyeleri para hareketini ayrı olarak gösterir."
-    }
+    },
+    "q9": "Perelai müşterilerimin kartından ön ödeme alıyor mu?",
+    "a9": "Hayır. Para doğrudan hesaplarınıza ya da kendi ödeme bağlantınız üzerinden gelir. Perelai ön ödemeyi randevuya kaydetmenize yardımcı olur ve randevuyu kapatırken tutardan düşer. Desteklenen pazarlarda çevrimiçi randevu, müşteriye ön ödeme koşullarınızı da gösterir."
   },
   "closing": {
     "title": "Perelai’yi bir sonraki çalışma haftanızda deneyin.",
@@ -274,23 +293,19 @@
     "previous": "Önceki özellik",
     "next": "Sonraki özellik",
     "topics": {
-      "booking": "Rezervasyonlar ve randevular",
-      "google": "Google Takvim",
+      "booking": "Randevular ve gelen kutusu",
+      "prepayments": "Randevu ön ödemeleri",
       "payments": "Ödemeler ve paketler",
-      "cash": "Kasa mutabakatı",
+      "finance": "Finansal özet",
       "team": "Ekip ve erişim",
-      "finance": "Gelir, gider ve kâr",
-      "breakdown": "Gelir analizi",
       "devices": "Her cihazda"
     },
     "shortTopics": {
       "booking": "Randevular",
-      "google": "Google",
+      "prepayments": "Ön ödeme",
       "payments": "Ödemeler",
-      "cash": "Kasa",
-      "team": "Ekip",
       "finance": "Finans",
-      "breakdown": "Analiz",
+      "team": "Ekip",
       "devices": "Cihazlar"
     }
   }

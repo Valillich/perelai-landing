@@ -123,6 +123,14 @@ const FIXED_UI_KEYS = [
   "deposit.checkout_visit_cost",
   "deposit.checkout_deposit_received",
   "deposit.checkout_balance_due",
+
+  // DC3 — #prepayments chapter (MockVisitPrepaymentFlow): the online-booking
+  // prepayment rule (DepositRuleFields) and the waiver action
+  // (VisitDepositRequestSheet), both read from `deposit_rules.*` in common.json.
+  "deposit_rules.online_title",
+  "deposit_rules.new",
+  "deposit_rules.example",
+  "deposit_rules.waive_confirm_btn",
 ]
 
 /**
@@ -141,7 +149,7 @@ const COMMON_NS_KEYS = new Set([
   "notes.pinned_title",
   "notes.visit_note",
 ])
-const COMMON_NS_PREFIXES = ["templates.", "desktop_navigation.", "cash_drawer.", "deposit."]
+const COMMON_NS_PREFIXES = ["templates.", "desktop_navigation.", "cash_drawer.", "deposit.", "deposit_rules."]
 
 function fail(message) {
   console.error(`generate-niche-catalog: ${message}`)

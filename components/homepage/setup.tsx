@@ -27,7 +27,7 @@ export function Setup({ locale }: { locale: PublishedLocale }) {
   }
 
   return (
-    <section id="how" className="scroll-mt-24 bg-background py-20 sm:py-28">
+    <section id="how" className="home-band-raised scroll-mt-24 border-y border-border py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-3xl space-y-4 text-center sm:mb-16">
           <Reveal>
@@ -89,7 +89,7 @@ export function Setup({ locale }: { locale: PublishedLocale }) {
         </Reveal>
 
         <Reveal>
-          <div className="mt-12 rounded-[20px] border border-border bg-card/60 p-5 sm:p-6">
+          <div className="mt-12 rounded-[20px] border border-border bg-background p-5 sm:p-6">
             <h3 className="text-[15px] font-semibold text-foreground">{t("startTitle")}</h3>
             <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {START_STEPS.map(({ step, Icon }) => (

@@ -48,6 +48,23 @@
     "title": "De la cita a la sesión completada.",
     "body": "Apunta al cliente, atiende la visita y después registra el cobro o aplica un paquete. Lo que requiera una decisión se queda en tu Buzón."
   },
+  "prepayments": {
+    "title": "Anticipo antes de la cita, el resto en la cita",
+    "body": "Registra el anticipo de una cita y ve al instante el saldo pendiente. En los mercados compatibles también puedes fijar un anticipo de importe fijo o porcentual para las reservas en línea, una vez publicadas tus condiciones de anticipo.",
+    "point1": "Donde haya reglas de reserva en línea, exime del anticipo a tus clientes habituales o confirma una reserva sin él.",
+    "point2": "¿Te pagaron un anticipo por chat? Regístralo tú mismo en la cita.",
+    "point3": "El dinero llega directamente a ti. Perelai no procesa los pagos con tarjeta de tus clientes.",
+    "summary": "Ejemplo de anticipo: una reserva en línea para una coloración de $250 con una regla del 20 %, el anticipo de $50 recibido y la reserva confirmada. En la cita se descuentan los $50 del anticipo de los $250 y quedan $200 de saldo pendiente.",
+    "mock": {
+      "tablist": "Ejemplo de anticipo",
+      "tabBefore": "Antes de la cita",
+      "tabAt": "En la cita",
+      "onlineBooking": "Reserva en línea",
+      "status": "Anticipo de {amount} recibido · reserva confirmada",
+      "waiveHint": "¿Cliente habitual?",
+      "marketNote": "Las reglas de anticipo para reservas en línea están disponibles en los mercados compatibles."
+    }
+  },
   "records": {
     "title": "Ten claro a qué corresponde cada cobro.",
     "body": "Los cobros registrados permanecen vinculados a las citas o pedidos de cada cliente. El uso de paquetes se refleja de forma separada del dinero nuevo recibido."
@@ -207,7 +224,9 @@
     "q_bank": {
       "question": "¿La cifra coincidirá con mi banco?",
       "answer": "No siempre. PAID significa que una visita está liquidada, no que se recibió dinero. La venta de un paquete se registra una vez; canjear su crédito no añade un nuevo pago ni ingreso. Los pagos registrados y los saldos de las cuentas de pago muestran el movimiento de dinero por separado."
-    }
+    },
+    "q9": "¿Perelai cobra anticipos con la tarjeta de mis clientes?",
+    "a9": "No. El dinero llega directamente a tus cuentas o a través de tu propio enlace de pago. Perelai te ayuda a registrar el anticipo en la cita y lo descuenta al cerrarla. En los mercados compatibles, la reserva en línea también muestra al cliente tus condiciones de anticipo."
   },
   "closing": {
     "title": "Prueba Perelai en tu próxima semana de trabajo.",
@@ -274,23 +293,19 @@
     "previous": "Función anterior",
     "next": "Siguiente función",
     "topics": {
-      "booking": "Reservas y citas",
-      "google": "Google Calendar",
+      "booking": "Reservas y bandeja de entrada",
+      "prepayments": "Anticipos de citas",
       "payments": "Pagos y paquetes",
-      "cash": "Cierre de caja",
+      "finance": "Resumen financiero",
       "team": "Equipo y acceso",
-      "finance": "Ingresos, gastos y beneficio",
-      "breakdown": "Análisis de ingresos",
       "devices": "En cualquier dispositivo"
     },
     "shortTopics": {
       "booking": "Reservas",
-      "google": "Google",
+      "prepayments": "Anticipos",
       "payments": "Pagos",
-      "cash": "Caja",
-      "team": "Equipo",
       "finance": "Finanzas",
-      "breakdown": "Análisis",
+      "team": "Equipo",
       "devices": "Dispositivos"
     }
   }

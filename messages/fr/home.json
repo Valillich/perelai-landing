@@ -48,6 +48,23 @@
     "title": "Du rendez-vous à la prestation terminée.",
     "body": "Planifiez le client, réalisez la séance, puis enregistrez le paiement ou appliquez un forfait. Les éléments nécessitant une décision restent dans votre boîte de réception."
   },
+  "prepayments": {
+    "title": "L’acompte avant le rendez-vous, le reste sur place",
+    "body": "Enregistrez l’acompte d’un rendez-vous et voyez tout de suite le reste à payer. Sur les marchés pris en charge, vous pouvez aussi fixer un acompte forfaitaire ou en pourcentage pour la réservation en ligne, une fois vos conditions d’acompte publiées.",
+    "point1": "Là où les règles de réservation en ligne sont disponibles, dispensez vos clients réguliers d’acompte ou confirmez une réservation sans acompte.",
+    "point2": "Acompte reçu par message ? Ajoutez-le vous-même au rendez-vous.",
+    "point3": "L’argent arrive directement chez vous. Perelai ne traite pas les paiements par carte de vos clients.",
+    "summary": "Exemple d’acompte : une réservation en ligne pour une coloration à $250 avec une règle de 20 %, l’acompte de $50 reçu et la réservation confirmée. Au rendez-vous, l’acompte de $50 est déduit des $250 : il reste $200 à payer.",
+    "mock": {
+      "tablist": "Exemple d’acompte",
+      "tabBefore": "Avant le rendez-vous",
+      "tabAt": "Au rendez-vous",
+      "onlineBooking": "Réservation en ligne",
+      "status": "Acompte de {amount} reçu · réservation confirmée",
+      "waiveHint": "Client régulier ?",
+      "marketNote": "Règles d’acompte pour la réservation en ligne : sur les marchés pris en charge."
+    }
+  },
   "records": {
     "title": "Voyez exactement à quoi correspond chaque paiement.",
     "body": "Les enregistrements de paiement restent reliés aux rendez-vous ou commandes du client. L’utilisation d'un forfait reste séparée des nouvelles rentrées d'argent."
@@ -207,7 +224,9 @@
     "q_bank": {
       "question": "Le chiffre correspondra-t-il à ma banque ?",
       "answer": "Pas toujours. PAID signifie qu’une visite est réglée, pas que de l’argent a été reçu. La vente d’un forfait est enregistrée une fois ; utiliser son crédit n’ajoute ni paiement ni revenu. Les paiements enregistrés et les soldes des comptes de paiement montrent le mouvement d'argent séparément."
-    }
+    },
+    "q9": "Perelai encaisse-t-il les acomptes par carte de mes clients ?",
+    "a9": "Non. L’argent arrive directement sur vos comptes ou via votre propre lien de paiement. Perelai vous aide à enregistrer l’acompte sur le rendez-vous et le déduit lors du règlement. Sur les marchés pris en charge, la réservation en ligne montre aussi au client vos conditions d’acompte."
   },
   "closing": {
     "title": "Essayez Perelai dès votre prochaine semaine de travail.",
@@ -274,23 +293,19 @@
     "previous": "Fonctionnalité précédente",
     "next": "Fonctionnalité suivante",
     "topics": {
-      "booking": "Réservations et rendez-vous",
-      "google": "Google Agenda",
+      "booking": "Réservations et boîte de réception",
+      "prepayments": "Acomptes de rendez-vous",
       "payments": "Paiements et forfaits",
-      "cash": "Clôture de caisse",
+      "finance": "Bilan financier",
       "team": "Équipe et accès",
-      "finance": "Revenus, dépenses et bénéfice",
-      "breakdown": "Analyse des revenus",
       "devices": "Sur tous vos appareils"
     },
     "shortTopics": {
       "booking": "Réservations",
-      "google": "Google",
+      "prepayments": "Acomptes",
       "payments": "Paiements",
-      "cash": "Caisse",
-      "team": "Équipe",
       "finance": "Finances",
-      "breakdown": "Analyse",
+      "team": "Équipe",
       "devices": "Appareils"
     }
   }

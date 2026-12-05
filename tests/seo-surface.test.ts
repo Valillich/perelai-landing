@@ -344,7 +344,8 @@ describe("finance-first machine-readable order and FM6 contract", () => {
     const pageTsx = fs.readFileSync("app/[locale]/page.tsx", "utf-8")
     const ogTsx = fs.readFileSync("app/[locale]/opengraph-image.tsx", "utf-8")
 
-    expect(pageTsx).toContain('featureList: [t("operations.body"), t("records.body"), t("finance.body")]')
+    // DC3: JSON-LD follows the chapter order, prepayments included.
+    expect(pageTsx).toContain('featureList: [t("operations.body"), t("prepayments.body"), t("records.body"), t("finance.body")]')
     expect(ogTsx).toContain('featureLines: [home.operations.body, home.records.body, home.finance.body]')
   })
 

@@ -43,6 +43,7 @@
     "booking": "Tu enlace de reservas — los clientes eligen el servicio y la hora",
     "clients": "Historial de clientes, notas fijadas y notas de las citas",
     "payments": "Registro de pagos vinculados a las citas y los pedidos",
+    "prepayments": "Anticipos de citas — registro del anticipo y cálculo del saldo pendiente",
     "packages": "Paquetes de servicios prepagados — ventas, uso y sesiones restantes",
     "cashDrawer": "Sesiones de caja — registro del efectivo y comprobación al cierre",
     "orders": "Pedidos — calendarios de pagos, vencimientos e importes pendientes",
@@ -75,7 +76,9 @@
     "q7": "¿Cómo pago por varios negocios?",
     "a7": "Cada negocio creado por separado en Perelai necesita su propia suscripción.",
     "q8": "¿Hay una app en el App Store o Google Play?",
-    "a8": "No hay una app aparte en las tiendas. Perelai funciona en un navegador compatible. En iPhone puedes añadirlo a la pantalla de inicio y, con «Abrir como app web» activado, se abre desde su propio icono. Si no funciona, te ayudamos personalmente."
+    "a8": "No hay una app aparte en las tiendas. Perelai funciona en un navegador compatible. En iPhone puedes añadirlo a la pantalla de inicio y, con «Abrir como app web» activado, se abre desde su propio icono. Si no funciona, te ayudamos personalmente.",
+    "q9": "¿Perelai cobra anticipos con la tarjeta de mis clientes?",
+    "a9": "No. El dinero llega directamente a tus cuentas o a través de tu propio enlace de pago. Perelai te ayuda a registrar el anticipo en la cita y lo descuenta al cerrarla. En los mercados compatibles, la reserva en línea también muestra al cliente tus condiciones de anticipo."
   },
   "cta": {
     "button": "Probar gratis",

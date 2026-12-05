@@ -73,6 +73,12 @@ const DECLARED_KEY_SOURCES = [
     exportName: "INBOX_SETTLE_UI_KEYS",
     emptyMessage: "the hero Inbox demo would render hand-typed labels",
   },
+  {
+    component: "MockVisitPrepaymentFlow",
+    file: path.join(ROOT, "lib/visit-prepayment-demo.ts"),
+    exportName: "VISIT_PREPAYMENT_UI_KEYS",
+    emptyMessage: "the #prepayments mock would render hand-typed labels",
+  },
 ]
 
 const errors = []

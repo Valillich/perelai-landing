@@ -3,6 +3,7 @@ import { MockCollaborationWorkspace } from "@/components/mock/MockCollaborationW
 import { MockWorkspaceAccessSummary } from "@/components/mock/MockWorkspaceAccessSummary"
 import { CollaborationSectionTracker } from "@/components/analytics/collaboration-section-tracker"
 import type { PublishedLocale } from "@/i18n/locales"
+import { ChapterEyebrow } from "./chapter-eyebrow"
 
 interface CollaborationProps {
   locale: PublishedLocale
@@ -12,12 +13,13 @@ export function Collaboration({ locale }: CollaborationProps) {
   const t = useTranslations("home")
 
   return (
-    <section id="team-access" className="relative py-20 sm:py-28 bg-background border-t border-border">
+    <section id="team-access" className="home-band-raised relative border-y border-border py-20 sm:py-28">
       <CollaborationSectionTracker locale={locale} />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
+            <ChapterEyebrow id="team-access" className="mb-0" />
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
               {t("collaboration.title")}
             </h2>

@@ -43,6 +43,7 @@
     "booking": "Votre lien de réservation — les clients choisissent la prestation et le créneau",
     "clients": "Historique client, notes épinglées et notes des rendez-vous",
     "payments": "Paiements enregistrés et associés aux rendez-vous et aux commandes",
+    "prepayments": "Acomptes de rendez-vous — enregistrement de l’acompte et calcul du reste à payer",
     "packages": "Forfaits de prestations prépayés — ventes, utilisation et séances restantes",
     "cashDrawer": "Sessions de caisse — suivi des espèces et rapprochement à la clôture",
     "orders": "Commandes — échéanciers de paiement, dates d’échéance et montants impayés",
@@ -75,7 +76,9 @@
     "q7": "Comment payer pour plusieurs entreprises ?",
     "a7": "Chaque entreprise créée séparément dans Perelai nécessite son propre abonnement.",
     "q8": "Existe-t-il une app sur l’App Store ou Google Play ?",
-    "a8": "Il n’y a pas d’app séparée dans les stores. Perelai fonctionne dans un navigateur pris en charge. Sur iPhone, vous pouvez l’ajouter à l’écran d’accueil ; avec « Ouvrir comme app web » activé, il s’ouvre depuis sa propre icône. Si ça ne marche pas, nous vous aidons personnellement."
+    "a8": "Il n’y a pas d’app séparée dans les stores. Perelai fonctionne dans un navigateur pris en charge. Sur iPhone, vous pouvez l’ajouter à l’écran d’accueil ; avec « Ouvrir comme app web » activé, il s’ouvre depuis sa propre icône. Si ça ne marche pas, nous vous aidons personnellement.",
+    "q9": "Perelai encaisse-t-il les acomptes par carte de mes clients ?",
+    "a9": "Non. L’argent arrive directement sur vos comptes ou via votre propre lien de paiement. Perelai vous aide à enregistrer l’acompte sur le rendez-vous et le déduit lors du règlement. Sur les marchés pris en charge, la réservation en ligne montre aussi au client vos conditions d’acompte."
   },
   "cta": {
     "button": "Essayer gratuitement",

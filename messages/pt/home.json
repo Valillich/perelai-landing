@@ -48,6 +48,23 @@
     "title": "Do agendamento ao atendimento concluído.",
     "body": "Agende o cliente, realize o atendimento e, em seguida, registre o pagamento ou use um pacote. Itens que precisam de decisão ficam na sua Caixa de entrada."
   },
+  "prepayments": {
+    "title": "Adiantamento antes do atendimento, o restante na hora",
+    "body": "Registre o adiantamento de um atendimento e veja na hora o saldo a pagar. Nos mercados compatíveis, você também pode definir um adiantamento fixo ou percentual para agendamentos on-line depois de publicar suas condições de adiantamento.",
+    "point1": "Onde houver regras de agendamento on-line, dispense clientes fiéis do adiantamento ou confirme um agendamento sem ele.",
+    "point2": "Recebeu um adiantamento pelo chat? Registre-o você mesmo no atendimento.",
+    "point3": "O dinheiro vai direto para você. O Perelai não processa pagamentos com cartão dos seus clientes.",
+    "summary": "Exemplo de adiantamento: um agendamento on-line de uma coloração de $250 com regra de 20%, o adiantamento de $50 recebido e o agendamento confirmado. No atendimento, os $50 do adiantamento são descontados dos $250 e restam $200 a pagar.",
+    "mock": {
+      "tablist": "Exemplo de adiantamento",
+      "tabBefore": "Antes do atendimento",
+      "tabAt": "No atendimento",
+      "onlineBooking": "Agendamento on-line",
+      "status": "Adiantamento de {amount} recebido · agendamento confirmado",
+      "waiveHint": "Cliente fiel?",
+      "marketNote": "Regras de adiantamento para agendamento on-line: nos mercados compatíveis."
+    }
+  },
   "records": {
     "title": "Veja claramente a que se refere cada pagamento.",
     "body": "Os registros de pagamento permanecem vinculados aos atendimentos ou pedidos dos clientes. O uso de pacotes é exibido separadamente do dinheiro novo recebido."
@@ -207,7 +224,9 @@
     "q_bank": {
       "question": "O número vai bater com o meu banco?",
       "answer": "Nem sempre. PAID significa que um atendimento está liquidado, não que dinheiro foi recebido. A venda de um pacote é registrada uma vez; resgatar seu crédito não adiciona novo pagamento nem receita. Pagamentos registrados e saldos das contas de pagamento mostram a movimentação de dinheiro separadamente."
-    }
+    },
+    "q9": "O Perelai cobra adiantamentos no cartão dos meus clientes?",
+    "a9": "Não. O dinheiro vai direto para suas contas ou pelo seu próprio link de pagamento. O Perelai ajuda você a registrar o adiantamento no atendimento e o desconta ao fechá-lo. Nos mercados compatíveis, o agendamento on-line também mostra ao cliente suas condições de adiantamento."
   },
   "closing": {
     "title": "Experimente o Perelai na sua próxima semana de trabalho.",
@@ -274,23 +293,19 @@
     "previous": "Recurso anterior",
     "next": "Próximo recurso",
     "topics": {
-      "booking": "Agendamentos e atendimentos",
-      "google": "Google Agenda",
+      "booking": "Agendamentos e caixa de entrada",
+      "prepayments": "Adiantamentos de atendimentos",
       "payments": "Pagamentos e pacotes",
-      "cash": "Fechamento de caixa",
+      "finance": "Resumo financeiro",
       "team": "Equipe e acesso",
-      "finance": "Receita, despesas e lucro",
-      "breakdown": "Análise da receita",
       "devices": "Em qualquer dispositivo"
     },
     "shortTopics": {
       "booking": "Agenda",
-      "google": "Google",
+      "prepayments": "Adiantamentos",
       "payments": "Pagamentos",
-      "cash": "Caixa",
-      "team": "Equipe",
       "finance": "Finanças",
-      "breakdown": "Análise",
+      "team": "Equipe",
       "devices": "Dispositivos"
     }
   }

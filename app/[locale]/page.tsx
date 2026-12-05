@@ -46,7 +46,7 @@ export default async function HomePage({ params }: PageProps) {
       locale,
       url: pageUrl,
       description: t("meta.description"),
-      featureList: [t("operations.body"), t("records.body"), t("finance.body")],
+      featureList: [t("operations.body"), t("prepayments.body"), t("records.body"), t("finance.body")],
     }),
     getFaqPageJsonLd(visibleFaqs),
   ])
