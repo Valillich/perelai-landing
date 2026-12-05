@@ -30,8 +30,6 @@ export function CashReconciliation() {
             <MockCashDrawerSummary
               locale={locale}
               labels={{
-                title: t("drawer.title"),
-                body: t("drawer.body"),
                 summary: t("drawer.summary"),
                 caption: t("drawer.caption"),
               }}

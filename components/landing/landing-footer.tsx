@@ -1,6 +1,6 @@
-import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { InstallHelpLink } from "@/components/devices/install-help-link"
+import { BrandMark } from "@/components/landing/brand-mark"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { Link } from "@/i18n/navigation"
 import type { PublishedLocale } from "@/i18n/locales"
@@ -30,13 +30,7 @@ export function LandingFooter({
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/brand/perelai-mark-64.png"
-                alt="Perelai"
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-xl shadow-[0_4px_12px_rgba(106,76,255,0.32)]"
-              />
+              <BrandMark />
               <span className="text-[17px] font-semibold tracking-tight text-foreground">Perelai</span>
             </Link>
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-muted-foreground">

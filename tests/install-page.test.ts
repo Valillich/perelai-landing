@@ -209,11 +209,13 @@ describe("navigation to /install", () => {
     const header = source("components/landing/landing-header.tsx")
     const navBlock = header.slice(
       header.indexOf("const navItems"),
-      header.indexOf("const nicheItems"),
+      header.indexOf("\n  return ("),
     )
-    // Four link items plus the niche menu trigger.
+    // Three direct links plus the Features menu trigger on both breakpoints.
     const itemCount = (navBlock.match(/\{ href:/g) ?? []).length
-    expect(itemCount).toBe(4)
+    expect(itemCount).toBe(3)
+    expect(header).toContain('<FeatureMenu label={t("features")} items={featureItems} />')
+    expect(header).toContain('group={{ label: t("features"), items: featureItems }}')
     expect(itemCount + 1).toBeGreaterThanOrEqual(4)
     expect(itemCount + 1).toBeLessThanOrEqual(7)
   })

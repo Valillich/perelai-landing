@@ -54,8 +54,6 @@ export function formatDrawerAmount(amount: number, locale: AppLocale, currency =
 interface MockCashDrawerSummaryProps {
   locale: AppLocale
   labels: {
-    title: string
-    body: string
     summary: string
     caption: string
   }
@@ -82,15 +80,8 @@ export function MockCashDrawerSummary({ locale, labels, className }: MockCashDra
     <figure className={cn("mock-surface-elevated-shadow overflow-hidden rounded-[24px] border border-border bg-card p-5", className)}>
       <p className="sr-only">{labels.summary}</p>
       <div aria-hidden="true">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <h3 className="text-[14px] font-semibold text-foreground">{labels.title}</h3>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">{labels.body}</p>
-          </div>
-        </div>
-
         {/* Manual tabs: Open session vs Close preview (no autoplay) */}
-        <div className="mt-4 flex rounded-xl bg-secondary/50 p-1 text-[12px] font-medium">
+        <div className="flex rounded-xl bg-secondary/50 p-1 text-[12px] font-medium">
           <button
             type="button"
             onClick={() => setActiveTab("open")}

@@ -116,9 +116,9 @@
   },
   "collaboration": {
     "title": "Work solo or bring in your team.",
-    "body": "Invite people with the appropriate access. Manage schedules, time off and assigned services for your service professionals.",
+    "body": "Invite people with the appropriate access.",
     "teamTitle": "Your team",
-    "teamBody": "Invite people with the appropriate access. Manage schedules, time off and assigned services for your service professionals.",
+    "teamBody": "Manage schedules, time off and assigned services for your service professionals.",
     "notesDetail": "Pinned client notes and visit notes stay with the client history.",
     "summary": "Example Perelai workspace showing team roles, schedules and a pinned client note inside one business.",
     "caption": "Example data",

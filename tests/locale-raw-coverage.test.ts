@@ -226,15 +226,14 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
     const data = rawLocales[locale] as any
 
     const drawerLabels = {
-      title: data.drawer.title,
-      body: data.drawer.body,
       summary: data.drawer.summary,
       caption: data.drawer.caption,
     }
     const drawerHtml = renderToStaticMarkup(createElement(MockCashDrawerSummary, { locale, labels: drawerLabels }))
     const drawerDecoded = drawerHtml.replace(/&#x27;/g, "'")
-    expect(drawerDecoded).toContain(drawerLabels.summary)
-    expect(drawerDecoded).toContain(drawerLabels.title)
+    expect(drawerDecoded).toContain(`<p class="sr-only">${drawerLabels.summary}</p>`)
+    expect(drawerDecoded).not.toContain(data.drawer.title)
+    expect(drawerDecoded).not.toContain(data.drawer.body)
 
     const accessLabels = {
       accessTitle: data.collaboration.accessTitle,

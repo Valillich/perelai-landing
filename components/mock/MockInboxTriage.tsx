@@ -19,11 +19,7 @@ interface MockInboxTriageProps {
   className?: string
 }
 
-/**
- * Operational Inbox differentiator (F1) — trust sentence is a semantic sibling
- * outside decorative chrome (aria-hidden).
- * Client updates both trust sentence and total amount in sync using detected market currency.
- */
+/** Operational Inbox preview with amounts in the detected market currency. */
 export function MockInboxTriage({
   dataset,
   showCaption = true,

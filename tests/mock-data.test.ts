@@ -12,7 +12,6 @@ import { APP_LOCALES } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import {
   buildMockDataset,
-  buildTrustSentence,
   formatTrustAmount,
 } from "@/lib/mock-data"
 import { formatCurrency } from "@/lib/region"
@@ -49,7 +48,6 @@ describe("buildMockDataset", () => {
     expect(formatted).toMatch(/zł|PLN/i)
     expect(trust.startsWith("~$")).toBe(false)
     expect(trust).toContain("~")
-    expect(buildTrustSentence(pl, "PL")).not.toMatch(/~\$\d/)
   })
 })
 
@@ -134,7 +132,7 @@ describe("music teacher HTML mock", () => {
   it.each(APP_LOCALES)("uses edu labels and only music services for %s", locale => {
     const dataset = buildMockDataset("music_teacher", locale, "US", REFERENCE)
     const screenDataset = buildAppScreenDataset("music_teacher", locale, "US", REFERENCE)
-    expect(dataset.labels["inbox.trust_visits_count"]).toBe(uiStrings.profiles.edu.locales[locale]["inbox.trust_visits_count"])
+    expect(dataset.labels["inbox.ready_to_confirm"]).toBe(uiStrings.profiles.edu.locales[locale]["inbox.ready_to_confirm"])
     expect(dataset.services.map(service => service.nameKey)).toEqual([
       "templates.music_teacher.services.mt1", "templates.music_teacher.services.mt2",
     ])
@@ -145,12 +143,6 @@ describe("music teacher HTML mock", () => {
     expect(html).not.toContain("<img")
     expect(html).not.toContain("music-calendar-")
     expect(html).toContain(dataset.exampleCaption)
-  })
-  it("keeps lesson count distinct from beauty visit count", () => {
-    const music = buildMockDataset("music_teacher", "en", "US", REFERENCE)
-    const beauty = buildMockDataset("independent_colorist", "en", "US", REFERENCE)
-    expect(buildTrustSentence(music)).toContain("3 lessons")
-    expect(buildTrustSentence(beauty)).toContain("3 visits")
   })
 })
 

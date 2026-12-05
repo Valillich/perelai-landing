@@ -67,9 +67,9 @@
   },
   "collaboration": {
     "title": "Trabalhe sozinho ou traga sua equipe.",
-    "body": "Convide participantes com o nível de acesso adequado. Gerencie escalas, ausências e serviços atribuídos para seus profissionais prestadores de serviço.",
+    "body": "Convide participantes com o nível de acesso adequado.",
     "teamTitle": "Sua equipe",
-    "teamBody": "Convide participantes com o nível de acesso adequado. Gerencie escalas, ausências e serviços atribuídos para seus profissionais prestadores de serviço.",
+    "teamBody": "Gerencie escalas, ausências e serviços atribuídos para seus profissionais prestadores de serviço.",
     "notesDetail": "Notas fixadas do cliente e anotações dos atendimentos permanecem salvas no histórico do cliente.",
     "summary": "Exemplo de espaço de trabalho do Perelai com funções de equipe, horários e uma nota fixada de cliente em uma mesma empresa.",
     "caption": "Dados de exemplo",

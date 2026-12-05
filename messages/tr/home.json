@@ -67,9 +67,9 @@
   },
   "collaboration": {
     "title": "Tek başınıza çalışın veya ekibinizi dahil edin.",
-    "body": "Ekip üyelerini uygun yetkilerle davet edin. Hizmet sunan uzmanlarınız için çalışma saatlerini, izinleri ve atanmış hizmetleri yönetin.",
+    "body": "Ekip üyelerini uygun yetkilerle davet edin.",
     "teamTitle": "Ekibiniz",
-    "teamBody": "Ekip üyelerini uygun yetkilerle davet edin. Hizmet sunan uzmanlarınız için çalışma saatlerini, izinleri ve atanmış hizmetleri yönetin.",
+    "teamBody": "Hizmet sunan uzmanlarınız için çalışma saatlerini, izinleri ve atanmış hizmetleri yönetin.",
     "notesDetail": "Sabitlenmiş müşteri notları ve ziyaret notları müşteri geçmişinde kalır.",
     "summary": "Tek bir işletme içinde ekip rolleri, çalışma saatleri ve sabitlenmiş müşteri notunu gösteren örnek Perelai çalışma alanı.",
     "caption": "Örnek veriler",

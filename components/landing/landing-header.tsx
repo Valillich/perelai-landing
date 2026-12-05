@@ -1,10 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import { MonitorSmartphone } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { CtaButton } from "@/components/cta-button"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import { BrandMark } from "@/components/landing/brand-mark"
 import { MobileNav, type MobileNavItem } from "@/components/landing/mobile-nav"
 import { FeatureMenu } from "@/components/landing/feature-menu"
 import { FEATURE_TOPICS, featureHref } from "@/lib/feature-navigation"
@@ -66,16 +66,7 @@ export function LandingHeader({
         <div className="mt-3 flex items-center justify-between gap-3 rounded-full border border-border bg-background/70 px-4 py-2.5 shadow-[0_6px_20px_rgba(16,24,40,0.06)] backdrop-blur-xl sm:px-5">
           {/* Logo — never compresses, or a long localized CTA overlaps the wordmark. */}
           <Link href="/" className="flex shrink-0 items-center gap-2">
-            <Image
-              src="/brand/perelai-mark-64.png"
-              alt=""
-              width={32}
-              height={32}
-              unoptimized
-              loading="eager"
-              fetchPriority="high"
-              className="h-8 w-8 rounded-xl shadow-[0_4px_12px_rgba(106,76,255,0.32)]"
-            />
+            <BrandMark />
             <span className="text-[17px] font-semibold tracking-tight text-foreground">Perelai</span>
           </Link>
 

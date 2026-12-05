@@ -129,6 +129,7 @@ describe("All-locale Collaboration render test", () => {
       expect(markup).toContain(messages.collaboration.body)
       expect(markup).toContain(messages.collaboration.teamTitle)
       expect(markup).toContain(messages.collaboration.teamBody)
+      expect(messages.collaboration.body).not.toContain(messages.collaboration.teamBody)
       expect(markup).toContain(messages.collaboration.notesDetail)
       expect(markup).not.toContain("home.collaboration.")
     })

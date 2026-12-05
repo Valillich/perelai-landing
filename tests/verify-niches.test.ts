@@ -99,13 +99,13 @@ describe("verify:niches", () => {
     dirs.push(dir)
     const stringsPath = path.join(dir, "app-ui-strings.generated.json")
     const strings = JSON.parse(readFileSync(path.join(ROOT, "data/app-ui-strings.generated.json"), "utf8"))
-    delete strings.profiles[profile].locales.uk["inbox.trust_visits_count"]
+    delete strings.profiles[profile].locales.uk["inbox.ready_to_confirm"]
     writeFileSync(stringsPath, `${JSON.stringify(strings, null, 2)}\n`)
     const result = spawnSync("pnpm", ["verify:niches"], {
       cwd: ROOT, encoding: "utf8", env: { ...process.env, VERIFY_STRINGS_PATH: stringsPath },
     })
     expect(result.status).not.toBe(0)
-    expect(`${result.stdout}\n${result.stderr}`).toContain(`${profile} mock key "inbox.trust_visits_count" missing from locale=uk`)
+    expect(`${result.stdout}\n${result.stderr}`).toContain(`${profile} mock key "inbox.ready_to_confirm" missing from locale=uk`)
   }, 15000)
 
 })

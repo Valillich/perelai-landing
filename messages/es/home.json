@@ -67,9 +67,9 @@
   },
   "collaboration": {
     "title": "Trabaja en solitario o incorpora a tu equipo.",
-    "body": "Invita a colaboradores con el acceso adecuado. Gestiona horarios, ausencias y servicios asignados para los profesionales que prestan servicios.",
+    "body": "Invita a colaboradores con el acceso adecuado.",
     "teamTitle": "Tu equipo",
-    "teamBody": "Invita a colaboradores con el acceso adecuado. Gestiona horarios, ausencias y servicios asignados para los profesionales que prestan servicios.",
+    "teamBody": "Gestiona horarios, ausencias y servicios asignados para los profesionales que prestan servicios.",
     "notesDetail": "Las notas fijadas sobre el cliente y las notas de cada cita se conservan en el historial del cliente.",
     "summary": "Ejemplo de espacio de trabajo de Perelai con roles de equipo, horarios y una nota fijada del cliente en un mismo negocio.",
     "caption": "Datos de ejemplo",

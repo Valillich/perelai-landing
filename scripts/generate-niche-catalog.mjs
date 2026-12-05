@@ -10,7 +10,6 @@ import {
   mkdirSync,
   readFileSync,
   renameSync,
-  unlinkSync,
   writeFileSync,
 } from "node:fs"
 import path from "node:path"
@@ -36,13 +35,6 @@ const PROFILE_NS = {
 }
 
 const FIXED_UI_KEYS = [
-  "inbox.trust_confirming",
-  "inbox.trust_next",
-  "inbox.trust_visits_count",
-  "inbox.trust_will_generate",
-  "inbox.trust_amount",
-  "inbox.trust_in_reports",
-  "inbox.trust_confirm_secure",
   "inbox.title",
   "inbox.ready_to_confirm",
   "chart_labels.revenue",
@@ -191,8 +183,6 @@ function dumpCatalogViaTsx(appRepo) {
     fail(`tsx not found at ${tsxBin}; install deps in the app repo or set PERELAI_APP_REPO`)
   }
 
-  const tmpDumpFile = path.join(appRepo, ".tmp-catalog-dump.json")
-
   const dumpScript = `
 import { evaluateBusinessTemplateAdmission } from ${JSON.stringify(
     path.join(appRepo, "libs/core/src/templates/business-templates.ts"),
@@ -244,9 +234,7 @@ const markets = SUPPORTED_MARKETS.map((m) => ({
   name: m.name,
 }));
 
-import fs from "node:fs";
-
-fs.writeFileSync(${JSON.stringify(tmpDumpFile)}, JSON.stringify({
+process.stdout.write(JSON.stringify({
   supportedLocales: [...I18N_SUPPORTED_LANGUAGE_CODES],
   templates,
   groups,
@@ -265,14 +253,9 @@ fs.writeFileSync(${JSON.stringify(tmpDumpFile)}, JSON.stringify({
   }
 
   try {
-    const raw = readFileSync(tmpDumpFile, "utf8")
-    return JSON.parse(raw)
+    return JSON.parse(result.stdout)
   } catch (error) {
     fail(`tsx dump returned invalid JSON: ${error.message}`)
-  } finally {
-    try {
-      if (existsSync(tmpDumpFile)) unlinkSync(tmpDumpFile)
-    } catch {}
   }
 }
 

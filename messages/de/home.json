@@ -67,9 +67,9 @@
   },
   "collaboration": {
     "title": "Arbeiten Sie alleine oder bringen Sie Ihr Team mit.",
-    "body": "Laden Sie Teammitglieder mit den passenden Zugriffsrechten ein. Verwalten Sie Zeitpläne, Abwesenheiten und zugewiesene Leistungen für Ihre Fachkräfte.",
+    "body": "Laden Sie Teammitglieder mit den passenden Zugriffsrechten ein.",
     "teamTitle": "Ihr Team",
-    "teamBody": "Laden Sie Teammitglieder mit den passenden Zugriffsrechten ein. Verwalten Sie Zeitpläne, Abwesenheiten und zugewiesene Leistungen für Ihre Fachkräfte.",
+    "teamBody": "Verwalten Sie Zeitpläne, Abwesenheiten und zugewiesene Leistungen für Ihre Fachkräfte.",
     "notesDetail": "Angeheftete Kundennotizen und Besuchsnotizen bleiben dauerhaft in der Kundenhistorie erhalten.",
     "summary": "Beispiel eines Perelai-Arbeitsbereichs mit Teamrollen, Zeitplänen und einer angehefteten Kundennotiz innerhalb eines Unternehmens.",
     "caption": "Beispieldaten",

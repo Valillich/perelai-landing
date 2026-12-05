@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "319a577c1204d3da7204cbc8d39706dd4cc30f4e",
-  "generatedAt": "2026-10-13T21:34:35+07:00",
+  "sourceCommit": "f0ed77442b7629039fced5286d604826fd312a64",
+  "generatedAt": "2026-12-05T19:08:41+07:00",
   "allowlist": [
     "calendar.desktop_create_description",
     "calendar.desktop_create_title",
@@ -35,13 +35,6 @@
     "finance",
     "inbox.ready_to_confirm",
     "inbox.title",
-    "inbox.trust_amount",
-    "inbox.trust_confirm_secure",
-    "inbox.trust_confirming",
-    "inbox.trust_in_reports",
-    "inbox.trust_next",
-    "inbox.trust_visits_count",
-    "inbox.trust_will_generate",
     "memberships.apply_from_package",
     "memberships.package_credit_applied",
     "memberships.package_credit_available",
@@ -273,13 +266,6 @@
       "finance": "Finance",
       "inbox.ready_to_confirm": "Bookings ({{count}})",
       "inbox.title": "Inbox",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Confirm to secure your revenue in finance.",
-      "inbox.trust_confirming": "Confirming",
-      "inbox.trust_in_reports": "in your finance reports.",
-      "inbox.trust_next": "The next",
-      "inbox.trust_visits_count": "{{count}} visits",
-      "inbox.trust_will_generate": "will generate",
       "memberships.apply_from_package": "{{package}} · {{remaining}} left",
       "memberships.package_credit_applied": "Package applied",
       "memberships.package_credit_available": "Package available",
@@ -510,13 +496,6 @@
       "finance": "Фінанси",
       "inbox.ready_to_confirm": "Бронювання ({{count}})",
       "inbox.title": "Вхідні",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Підтвердіть, щоб закріпити дохід у фінансах.",
-      "inbox.trust_confirming": "Підтвердження",
-      "inbox.trust_in_reports": "у фінансових звітах.",
-      "inbox.trust_next": "Наступні",
-      "inbox.trust_visits_count": "{{count}} візитів",
-      "inbox.trust_will_generate": "принесуть",
       "memberships.apply_from_package": "{{package}} · залишилось {{remaining}}",
       "memberships.package_credit_applied": "Пакет застосовано",
       "memberships.package_credit_available": "Можна використати пакет",
@@ -747,13 +726,6 @@
       "finance": "Finanse",
       "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
       "inbox.title": "Skrzynka",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Potwierdź, aby zabezpieczyć przychód w finansach.",
-      "inbox.trust_confirming": "Potwierdzanie",
-      "inbox.trust_in_reports": "w raportach finansowych.",
-      "inbox.trust_next": "Następne",
-      "inbox.trust_visits_count": "{{count}} wizyt",
-      "inbox.trust_will_generate": "przyniosą",
       "memberships.apply_from_package": "{{package}} · pozostało {{remaining}}",
       "memberships.package_credit_applied": "Zastosowano pakiet",
       "memberships.package_credit_available": "Można wykorzystać pakiet",
@@ -984,13 +956,6 @@
       "finance": "Финансы",
       "inbox.ready_to_confirm": "Бронирования ({{count}})",
       "inbox.title": "Входящие",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Подтвердите, чтобы закрепить доход в финансах.",
-      "inbox.trust_confirming": "Подтверждение",
-      "inbox.trust_in_reports": "в финансовых отчётах.",
-      "inbox.trust_next": "Следующие",
-      "inbox.trust_visits_count": "{{count}} визитов",
-      "inbox.trust_will_generate": "принесут",
       "memberships.apply_from_package": "{{package}} · осталось {{remaining}}",
       "memberships.package_credit_applied": "Пакет применён",
       "memberships.package_credit_available": "Можно использовать пакет",
@@ -1221,13 +1186,6 @@
       "finance": "Finanzas",
       "inbox.ready_to_confirm": "Reservas ({{count}})",
       "inbox.title": "Bandeja de entrada",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Confirme para asegurar sus ingresos en finanzas.",
-      "inbox.trust_confirming": "Confirmando",
-      "inbox.trust_in_reports": "en sus informes financieros.",
-      "inbox.trust_next": "El próximo",
-      "inbox.trust_visits_count": "{{count}} visitas",
-      "inbox.trust_will_generate": "generará",
       "memberships.apply_from_package": "{{package}} · quedan {{remaining}}",
       "memberships.package_credit_applied": "Paquete aplicado",
       "memberships.package_credit_available": "Paquete disponible",
@@ -1458,13 +1416,6 @@
       "finance": "Finance",
       "inbox.ready_to_confirm": "Réservations ({{count}})",
       "inbox.title": "Boîte de réception",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Confirmez pour sécuriser vos revenus en finance.",
-      "inbox.trust_confirming": "Confirmation",
-      "inbox.trust_in_reports": "dans vos rapports financiers.",
-      "inbox.trust_next": "Le prochain",
-      "inbox.trust_visits_count": "{{count}} visites",
-      "inbox.trust_will_generate": "générera",
       "memberships.apply_from_package": "{{package}} · {{remaining}} restant(s)",
       "memberships.package_credit_applied": "Forfait appliqué",
       "memberships.package_credit_available": "Forfait disponible",
@@ -1695,13 +1646,6 @@
       "finance": "Finanzen",
       "inbox.ready_to_confirm": "Buchungen ({{count}})",
       "inbox.title": "Posteingang",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Bestätigen Sie, um Ihre Einnahmen im Finanzbereich zu sichern.",
-      "inbox.trust_confirming": "Bestätigen",
-      "inbox.trust_in_reports": "in Ihren Finanzberichten.",
-      "inbox.trust_next": "Der nächste",
-      "inbox.trust_visits_count": "{{count}} Besuche",
-      "inbox.trust_will_generate": "wird erzeugen",
       "memberships.apply_from_package": "{{package}} · {{remaining}} übrig",
       "memberships.package_credit_applied": "Paket angewendet",
       "memberships.package_credit_available": "Paket verfügbar",
@@ -1932,13 +1876,6 @@
       "finance": "Financeiro",
       "inbox.ready_to_confirm": "Agendamentos ({{count}})",
       "inbox.title": "Caixa de entrada",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Confirme para garantir sua receita no financeiro.",
-      "inbox.trust_confirming": "Confirmando",
-      "inbox.trust_in_reports": "nos seus relatórios financeiros.",
-      "inbox.trust_next": "Os próximos",
-      "inbox.trust_visits_count": "{{count}} agendamentos",
-      "inbox.trust_will_generate": "gerarão",
       "memberships.apply_from_package": "{{package}} · {{remaining}} restantes",
       "memberships.package_credit_applied": "Pacote aplicado",
       "memberships.package_credit_available": "Pacote disponível",
@@ -2169,13 +2106,6 @@
       "finance": "Finans",
       "inbox.ready_to_confirm": "Randevular ({{count}})",
       "inbox.title": "Gelen kutusu",
-      "inbox.trust_amount": "~{{amount}}",
-      "inbox.trust_confirm_secure": "Gelirinizi finansta güvenceye almak için onaylayın.",
-      "inbox.trust_confirming": "Onaylanıyor",
-      "inbox.trust_in_reports": "finans raporlarınızda.",
-      "inbox.trust_next": "Sonraki",
-      "inbox.trust_visits_count": "{{count}} randevu",
-      "inbox.trust_will_generate": "oluşturacak",
       "memberships.apply_from_package": "{{package}} · {{remaining}} left",
       "memberships.package_credit_applied": "Paket uygulandı",
       "memberships.package_credit_available": "Paket kullanılabilir",
@@ -2381,14 +2311,7 @@
         "chart_labels.revenue",
         "coworker.busy_block_title",
         "inbox.ready_to_confirm",
-        "inbox.title",
-        "inbox.trust_amount",
-        "inbox.trust_confirm_secure",
-        "inbox.trust_confirming",
-        "inbox.trust_in_reports",
-        "inbox.trust_next",
-        "inbox.trust_visits_count",
-        "inbox.trust_will_generate"
+        "inbox.title"
       ],
       "locales": {
         "en": {
@@ -2397,14 +2320,7 @@
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
-          "inbox.title": "Inbox",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirm to secure your revenue in finance.",
-          "inbox.trust_confirming": "Confirming",
-          "inbox.trust_in_reports": "in your finance reports.",
-          "inbox.trust_next": "The next",
-          "inbox.trust_visits_count": "{{count}} lessons",
-          "inbox.trust_will_generate": "will generate"
+          "inbox.title": "Inbox"
         },
         "uk": {
           "chart_labels.cost": "Витрати",
@@ -2412,14 +2328,7 @@
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
-          "inbox.title": "Вхідні",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Підтвердіть, щоб закріпити дохід у фінансах.",
-          "inbox.trust_confirming": "Підтвердження",
-          "inbox.trust_in_reports": "у фінансових звітах.",
-          "inbox.trust_next": "Наступні",
-          "inbox.trust_visits_count": "{{count}} уроків",
-          "inbox.trust_will_generate": "принесуть"
+          "inbox.title": "Вхідні"
         },
         "pl": {
           "chart_labels.cost": "Koszt",
@@ -2427,14 +2336,7 @@
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
-          "inbox.title": "Skrzynka",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Potwierdź, aby zabezpieczyć przychód w finansach.",
-          "inbox.trust_confirming": "Potwierdzanie",
-          "inbox.trust_in_reports": "w raportach finansowych.",
-          "inbox.trust_next": "Następne",
-          "inbox.trust_visits_count": "{{count}} lekcji",
-          "inbox.trust_will_generate": "przyniosą"
+          "inbox.title": "Skrzynka"
         },
         "ru": {
           "chart_labels.cost": "Расходы",
@@ -2442,14 +2344,7 @@
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
-          "inbox.title": "Входящие",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Подтвердите, чтобы закрепить доход в финансах.",
-          "inbox.trust_confirming": "Подтверждение",
-          "inbox.trust_in_reports": "в финансовых отчётах.",
-          "inbox.trust_next": "Следующие",
-          "inbox.trust_visits_count": "{{count}} уроков",
-          "inbox.trust_will_generate": "принесут"
+          "inbox.title": "Входящие"
         },
         "es": {
           "chart_labels.cost": "Costo",
@@ -2457,14 +2352,7 @@
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
-          "inbox.title": "Bandeja de entrada",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirme para asegurar sus ingresos en finanzas.",
-          "inbox.trust_confirming": "Confirmando",
-          "inbox.trust_in_reports": "en sus informes financieros.",
-          "inbox.trust_next": "El próximo",
-          "inbox.trust_visits_count": "{{count}} lecciones",
-          "inbox.trust_will_generate": "generará"
+          "inbox.title": "Bandeja de entrada"
         },
         "fr": {
           "chart_labels.cost": "Coût",
@@ -2472,14 +2360,7 @@
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
-          "inbox.title": "Boîte de réception",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirmez pour sécuriser vos revenus en finance.",
-          "inbox.trust_confirming": "Confirmation",
-          "inbox.trust_in_reports": "dans vos rapports financiers.",
-          "inbox.trust_next": "Le prochain",
-          "inbox.trust_visits_count": "{{count}} leçons",
-          "inbox.trust_will_generate": "générera"
+          "inbox.title": "Boîte de réception"
         },
         "de": {
           "chart_labels.cost": "Kosten",
@@ -2487,14 +2368,7 @@
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
-          "inbox.title": "Posteingang",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Bestätigen Sie, um Ihre Einnahmen im Finanzbereich zu sichern.",
-          "inbox.trust_confirming": "Bestätigen",
-          "inbox.trust_in_reports": "in Ihren Finanzberichten.",
-          "inbox.trust_next": "Der nächste",
-          "inbox.trust_visits_count": "{{count}} Lektionen",
-          "inbox.trust_will_generate": "wird erzeugen"
+          "inbox.title": "Posteingang"
         },
         "pt": {
           "chart_labels.cost": "Custo",
@@ -2502,14 +2376,7 @@
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
-          "inbox.title": "Caixa de entrada",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirme para garantir sua receita no financeiro.",
-          "inbox.trust_confirming": "Confirmando",
-          "inbox.trust_in_reports": "nos seus relatórios financeiros.",
-          "inbox.trust_next": "Os próximos",
-          "inbox.trust_visits_count": "{{count}} agendamentos",
-          "inbox.trust_will_generate": "gerarão"
+          "inbox.title": "Caixa de entrada"
         },
         "tr": {
           "chart_labels.cost": "Maliyet",
@@ -2517,14 +2384,7 @@
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
-          "inbox.title": "Gelen kutusu",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Gelirinizi finansta güvenceye almak için onaylayın.",
-          "inbox.trust_confirming": "Onaylanıyor",
-          "inbox.trust_in_reports": "finans raporlarınızda.",
-          "inbox.trust_next": "Sonraki",
-          "inbox.trust_visits_count": "{{count}} randevu",
-          "inbox.trust_will_generate": "oluşturacak"
+          "inbox.title": "Gelen kutusu"
         }
       }
     },
@@ -2535,14 +2395,7 @@
         "chart_labels.revenue",
         "coworker.busy_block_title",
         "inbox.ready_to_confirm",
-        "inbox.title",
-        "inbox.trust_amount",
-        "inbox.trust_confirm_secure",
-        "inbox.trust_confirming",
-        "inbox.trust_in_reports",
-        "inbox.trust_next",
-        "inbox.trust_visits_count",
-        "inbox.trust_will_generate"
+        "inbox.title"
       ],
       "locales": {
         "en": {
@@ -2551,14 +2404,7 @@
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
-          "inbox.title": "Inbox",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirm to secure your revenue in finance.",
-          "inbox.trust_confirming": "Confirming",
-          "inbox.trust_in_reports": "in your finance reports.",
-          "inbox.trust_next": "The next",
-          "inbox.trust_visits_count": "{{count}} sessions",
-          "inbox.trust_will_generate": "will generate"
+          "inbox.title": "Inbox"
         },
         "uk": {
           "chart_labels.cost": "Витрати",
@@ -2566,14 +2412,7 @@
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
-          "inbox.title": "Вхідні",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Підтвердіть, щоб закріпити дохід у фінансах.",
-          "inbox.trust_confirming": "Підтвердження",
-          "inbox.trust_in_reports": "у фінансових звітах.",
-          "inbox.trust_next": "Наступні",
-          "inbox.trust_visits_count": "{{count}} сесій",
-          "inbox.trust_will_generate": "принесуть"
+          "inbox.title": "Вхідні"
         },
         "pl": {
           "chart_labels.cost": "Koszt",
@@ -2581,14 +2420,7 @@
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
-          "inbox.title": "Skrzynka",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Potwierdź, aby zabezpieczyć przychód w finansach.",
-          "inbox.trust_confirming": "Potwierdzanie",
-          "inbox.trust_in_reports": "w raportach finansowych.",
-          "inbox.trust_next": "Następne",
-          "inbox.trust_visits_count": "{{count}} sesji",
-          "inbox.trust_will_generate": "przyniosą"
+          "inbox.title": "Skrzynka"
         },
         "ru": {
           "chart_labels.cost": "Расходы",
@@ -2596,14 +2428,7 @@
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
-          "inbox.title": "Входящие",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Подтвердите, чтобы закрепить доход в финансах.",
-          "inbox.trust_confirming": "Подтверждение",
-          "inbox.trust_in_reports": "в финансовых отчётах.",
-          "inbox.trust_next": "Следующие",
-          "inbox.trust_visits_count": "{{count}} сессий",
-          "inbox.trust_will_generate": "принесут"
+          "inbox.title": "Входящие"
         },
         "es": {
           "chart_labels.cost": "Costo",
@@ -2611,14 +2436,7 @@
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
-          "inbox.title": "Bandeja de entrada",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirme para asegurar sus ingresos en finanzas.",
-          "inbox.trust_confirming": "Confirmando",
-          "inbox.trust_in_reports": "en sus informes financieros.",
-          "inbox.trust_next": "El próximo",
-          "inbox.trust_visits_count": "{{count}} sesiones",
-          "inbox.trust_will_generate": "generará"
+          "inbox.title": "Bandeja de entrada"
         },
         "fr": {
           "chart_labels.cost": "Coût",
@@ -2626,14 +2444,7 @@
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
-          "inbox.title": "Boîte de réception",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirmez pour sécuriser vos revenus en finance.",
-          "inbox.trust_confirming": "Confirmation",
-          "inbox.trust_in_reports": "dans vos rapports financiers.",
-          "inbox.trust_next": "Le prochain",
-          "inbox.trust_visits_count": "{{count}} séances",
-          "inbox.trust_will_generate": "générera"
+          "inbox.title": "Boîte de réception"
         },
         "de": {
           "chart_labels.cost": "Kosten",
@@ -2641,14 +2452,7 @@
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
-          "inbox.title": "Posteingang",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Bestätigen Sie, um Ihre Einnahmen im Finanzbereich zu sichern.",
-          "inbox.trust_confirming": "Bestätigen",
-          "inbox.trust_in_reports": "in Ihren Finanzberichten.",
-          "inbox.trust_next": "Der nächste",
-          "inbox.trust_visits_count": "{{count}} Sitzungen",
-          "inbox.trust_will_generate": "wird erzeugen"
+          "inbox.title": "Posteingang"
         },
         "pt": {
           "chart_labels.cost": "Custo",
@@ -2656,14 +2460,7 @@
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
-          "inbox.title": "Caixa de entrada",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirme para garantir sua receita no financeiro.",
-          "inbox.trust_confirming": "Confirmando",
-          "inbox.trust_in_reports": "nos seus relatórios financeiros.",
-          "inbox.trust_next": "Os próximos",
-          "inbox.trust_visits_count": "{{count}} agendamentos",
-          "inbox.trust_will_generate": "gerarão"
+          "inbox.title": "Caixa de entrada"
         },
         "tr": {
           "chart_labels.cost": "Maliyet",
@@ -2671,14 +2468,7 @@
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
-          "inbox.title": "Gelen kutusu",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Gelirinizi finansta güvenceye almak için onaylayın.",
-          "inbox.trust_confirming": "Onaylanıyor",
-          "inbox.trust_in_reports": "finans raporlarınızda.",
-          "inbox.trust_next": "Sonraki",
-          "inbox.trust_visits_count": "{{count}} randevu",
-          "inbox.trust_will_generate": "oluşturacak"
+          "inbox.title": "Gelen kutusu"
         }
       }
     },
@@ -2689,14 +2479,7 @@
         "chart_labels.revenue",
         "coworker.busy_block_title",
         "inbox.ready_to_confirm",
-        "inbox.title",
-        "inbox.trust_amount",
-        "inbox.trust_confirm_secure",
-        "inbox.trust_confirming",
-        "inbox.trust_in_reports",
-        "inbox.trust_next",
-        "inbox.trust_visits_count",
-        "inbox.trust_will_generate"
+        "inbox.title"
       ],
       "locales": {
         "en": {
@@ -2705,14 +2488,7 @@
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
-          "inbox.title": "Inbox",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirm to secure your revenue in finance.",
-          "inbox.trust_confirming": "Confirming",
-          "inbox.trust_in_reports": "in your finance reports.",
-          "inbox.trust_next": "The next",
-          "inbox.trust_visits_count": "{{count}} lessons",
-          "inbox.trust_will_generate": "will generate"
+          "inbox.title": "Inbox"
         },
         "uk": {
           "chart_labels.cost": "Витрати",
@@ -2720,14 +2496,7 @@
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
-          "inbox.title": "Вхідні",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Підтвердіть, щоб закріпити дохід у фінансах.",
-          "inbox.trust_confirming": "Підтвердження",
-          "inbox.trust_in_reports": "у фінансових звітах.",
-          "inbox.trust_next": "Наступні",
-          "inbox.trust_visits_count": "{{count}} уроків",
-          "inbox.trust_will_generate": "принесуть"
+          "inbox.title": "Вхідні"
         },
         "pl": {
           "chart_labels.cost": "Koszt",
@@ -2735,14 +2504,7 @@
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
-          "inbox.title": "Skrzynka",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Potwierdź, aby zabezpieczyć przychód w finansach.",
-          "inbox.trust_confirming": "Potwierdzanie",
-          "inbox.trust_in_reports": "w raportach finansowych.",
-          "inbox.trust_next": "Następne",
-          "inbox.trust_visits_count": "{{count}} lekcji",
-          "inbox.trust_will_generate": "przyniosą"
+          "inbox.title": "Skrzynka"
         },
         "ru": {
           "chart_labels.cost": "Расходы",
@@ -2750,14 +2512,7 @@
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
-          "inbox.title": "Входящие",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Подтвердите, чтобы закрепить доход в финансах.",
-          "inbox.trust_confirming": "Подтверждение",
-          "inbox.trust_in_reports": "в финансовых отчётах.",
-          "inbox.trust_next": "Следующие",
-          "inbox.trust_visits_count": "{{count}} уроков",
-          "inbox.trust_will_generate": "принесут"
+          "inbox.title": "Входящие"
         },
         "es": {
           "chart_labels.cost": "Costo",
@@ -2765,14 +2520,7 @@
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
-          "inbox.title": "Bandeja de entrada",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirme para asegurar sus ingresos en finanzas.",
-          "inbox.trust_confirming": "Confirmando",
-          "inbox.trust_in_reports": "en sus informes financieros.",
-          "inbox.trust_next": "El próximo",
-          "inbox.trust_visits_count": "{{count}} lecciones",
-          "inbox.trust_will_generate": "generará"
+          "inbox.title": "Bandeja de entrada"
         },
         "fr": {
           "chart_labels.cost": "Coût",
@@ -2780,14 +2528,7 @@
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
-          "inbox.title": "Boîte de réception",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirmez pour sécuriser vos revenus en finance.",
-          "inbox.trust_confirming": "Confirmation",
-          "inbox.trust_in_reports": "dans vos rapports financiers.",
-          "inbox.trust_next": "Le prochain",
-          "inbox.trust_visits_count": "{{count}} leçons",
-          "inbox.trust_will_generate": "générera"
+          "inbox.title": "Boîte de réception"
         },
         "de": {
           "chart_labels.cost": "Kosten",
@@ -2795,14 +2536,7 @@
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
-          "inbox.title": "Posteingang",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Bestätigen Sie, um Ihre Einnahmen im Finanzbereich zu sichern.",
-          "inbox.trust_confirming": "Bestätigen",
-          "inbox.trust_in_reports": "in Ihren Finanzberichten.",
-          "inbox.trust_next": "Der nächste",
-          "inbox.trust_visits_count": "{{count}} Lektionen",
-          "inbox.trust_will_generate": "wird erzeugen"
+          "inbox.title": "Posteingang"
         },
         "pt": {
           "chart_labels.cost": "Custo",
@@ -2810,14 +2544,7 @@
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
-          "inbox.title": "Caixa de entrada",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Confirme para garantir sua receita no financeiro.",
-          "inbox.trust_confirming": "Confirmando",
-          "inbox.trust_in_reports": "nos seus relatórios financeiros.",
-          "inbox.trust_next": "Os próximos",
-          "inbox.trust_visits_count": "{{count}} agendamentos",
-          "inbox.trust_will_generate": "gerarão"
+          "inbox.title": "Caixa de entrada"
         },
         "tr": {
           "chart_labels.cost": "Maliyet",
@@ -2825,14 +2552,7 @@
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
-          "inbox.title": "Gelen kutusu",
-          "inbox.trust_amount": "~{{amount}}",
-          "inbox.trust_confirm_secure": "Gelirinizi finansta güvenceye almak için onaylayın.",
-          "inbox.trust_confirming": "Onaylanıyor",
-          "inbox.trust_in_reports": "finans raporlarınızda.",
-          "inbox.trust_next": "Sonraki",
-          "inbox.trust_visits_count": "{{count}} randevu",
-          "inbox.trust_will_generate": "oluşturacak"
+          "inbox.title": "Gelen kutusu"
         }
       }
     }

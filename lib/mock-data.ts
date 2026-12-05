@@ -10,13 +10,6 @@ import {
 
 /** Keys the mock kit reads from app-ui-strings.generated.json (verify:niches scans this). */
 export const MOCK_UI_KEYS = [
-  "inbox.trust_confirming",
-  "inbox.trust_next",
-  "inbox.trust_visits_count",
-  "inbox.trust_will_generate",
-  "inbox.trust_amount",
-  "inbox.trust_in_reports",
-  "inbox.trust_confirm_secure",
   "inbox.title",
   "inbox.ready_to_confirm",
   "chart_labels.revenue",
@@ -258,27 +251,9 @@ export function buildMockDataset(
   }
 }
 
-/** Formats trust amount with market currency — never reuse inbox.trust_amount's `$`. */
+/** Formats the approximate amount with the market's currency. */
 export function formatTrustAmount(amount: number, market: SupportedMarket): string {
   return `~${formatCurrency(amount, market)}`
-}
-
-export function buildTrustSentence(
-  dataset: MockDataset,
-  market: SupportedMarket = dataset.market,
-): string {
-  const amount = formatTrustAmount(dataset.trustTotal, market)
-  const countLabel = interpolate(dataset.labels["inbox.trust_visits_count"], {
-    count: dataset.inboxCount,
-  })
-
-  return [
-    dataset.labels["inbox.trust_confirming"],
-    countLabel,
-    dataset.labels["inbox.trust_will_generate"],
-    amount,
-    dataset.labels["inbox.trust_in_reports"],
-  ].join(" ")
 }
 
 export function formatReadyToConfirm(dataset: MockDataset): string {

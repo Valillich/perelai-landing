@@ -143,8 +143,6 @@ describe("POS2 pinpoint checks", () => {
 
   describe("MockCashDrawerSummary (R1 contract)", () => {
     const defaultLabels = {
-      title: "Title",
-      body: "Body",
       summary: "Summary",
       caption: "Caption",
     }

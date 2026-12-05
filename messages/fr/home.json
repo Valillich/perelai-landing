@@ -67,9 +67,9 @@
   },
   "collaboration": {
     "title": "Travaillez seul ou intégrez votre équipe.",
-    "body": "Invitez des collaborateurs avec l'accès adapté. Gérez les plannings, les absences et les prestations attribuées à vos professionnels.",
+    "body": "Invitez des collaborateurs avec l'accès adapté.",
     "teamTitle": "Votre équipe",
-    "teamBody": "Invitez des collaborateurs avec l'accès adapté. Gérez les plannings, les absences et les prestations attribuées à vos professionnels.",
+    "teamBody": "Gérez les plannings, les absences et les prestations attribuées à vos professionnels.",
     "notesDetail": "Les notes client épinglées et les notes de rendez-vous restent associées à l'historique client.",
     "summary": "Exemple d'espace de travail Perelai montrant les rôles d'équipe, les plannings et une note client épinglée au sein d'une même entreprise.",
     "caption": "Données d’exemple",
