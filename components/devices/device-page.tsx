@@ -4,6 +4,7 @@ import { CtaButton } from "@/components/cta-button"
 import { DeviceFrame } from "@/components/devices/device-frame"
 import { DeviceShowcase } from "@/components/devices/device-showcase"
 import { InstallHelpCard } from "@/components/devices/install-help-card"
+import { InstallPilotBonus } from "@/components/devices/install-pilot-bonus"
 import { InstallSteps } from "@/components/devices/install-steps"
 import { PhoneResult } from "@/components/devices/phone-result"
 import { IphoneGuideLink, PlatformGuide } from "@/components/devices/platform-guide"
@@ -165,6 +166,7 @@ export function DevicePage({ locale }: DevicePageProps) {
         <div className="mx-auto max-w-6xl">
           <PlatformGuide iphoneSteps={<InstallSteps locale={locale} appHost={APP_HOST} />} />
           <InstallHelpCard email={supportEmail} className="mx-auto mt-10 max-w-3xl" />
+          <InstallPilotBonus locale={locale} className="mx-auto mt-6 max-w-3xl" />
         </div>
       </section>
 
