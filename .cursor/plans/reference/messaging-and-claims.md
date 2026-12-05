@@ -168,9 +168,9 @@ Mirror of FC11–FC12 in [`docs/finance-claim-contract.md`](../../../docs/financ
 **Glossary.** Prepayment / аванс за визит ≠ prepaid package (F8) ≠ Perelai subscription. It belongs to one visit and is recorded money (FC7), not revenue until the visit is settled (FC2).
 
 
-### 2.7 DC3: online-booking prepayment rules — CANDIDATE (awaiting owner approval)
+### 2.7 DC3: online-booking prepayment rules — OWNER APPROVED 2026-12-05
 
-Mirror of FC11a in [`docs/finance-claim-contract.md`](../../../docs/finance-claim-contract.md) §4.2. Not approved: both approvals of the two-approval rule are still needed.
+Mirror of FC11a in [`docs/finance-claim-contract.md`](../../../docs/finance-claim-contract.md) §4.2. **Owner approved 2026-12-05** (reply to the DC3+DC4 review-fix report), with the copy in all 9 published locales and the Turkish Hero «ön ödeme».
 
 | # | Capability | Say | Never say | Source |
 |---|---|---|---|---|
