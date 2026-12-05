@@ -30,7 +30,8 @@
       "paid": "Beglichen",
       "pending": "Offener Auftrag",
       "inboxReplay": "Erneut zeigen",
-      "inboxSummary": "Beispiel-Posteingang: ein vergangener Termin für {total}, Anzahlung {prepayment} erhalten, offener Betrag {balance}. Die Schaltfläche „{paid}“ schließt den Termin ab, danach ist der Posteingang leer."
+      "calendarUnpaid": "Unbezahlt",
+      "inboxSummary": "Beispiel-Posteingang: Zwei Termine warten auf Zahlung. Für den Termin über {total} wurden {prepayment} angezahlt, {balance} sind noch offen. Markieren Sie beide Termine als {paid}, um den Posteingang zu leeren. Mit „{bulkPaid}“ schließen Sie beide auf einmal ab."
     },
     "deviceMicro": "Läuft im Browser auf Smartphone und Computer. Auf dem iPhone können Sie Perelai zum Home-Bildschirm hinzufügen.",
     "trialMicro": "21 Tage ohne Zahlungskarte."
@@ -117,12 +118,12 @@
     "visit": {
       "step1": {
         "title": "Buchung",
-        "body": "Ein Kunde bucht online eine Färbung für {total}.",
-        "badge": "Online-Buchung · {total}"
+        "body": "Tragen Sie den Termin selbst ein oder lassen Sie ihn über Ihren Link buchen. Im Beispiel ist es eine Coloration für {total}.",
+        "badge": "Coloration · {total}"
       },
       "step2": {
         "title": "Anzahlung",
-        "body": "Ihre Buchungsregel verlangt eine Anzahlung von {prepayment} über Ihren eigenen Zahlungslink. Sie bestätigen den Eingang, und der Termin ist reserviert.",
+        "body": "Für diesen Termin bitten Sie um eine Anzahlung von {prepayment}. Der Kunde zahlt über Ihren Zahlungslink, und Sie bestätigen den Eingang.",
         "badge": "Anzahlung {prepayment} · bestätigt"
       },
       "step3": {
@@ -132,8 +133,8 @@
       },
       "step4": {
         "title": "Abschluss",
-        "body": "Zahlt der Kunde den Rest, tippen Sie auf „{paid}“. Der Termin ist abgeschlossen, Ihr Posteingang ist leer, und die Wochen- und Monatsübersicht zeigt Umsatz, Kosten und berechneten Gewinn.",
-        "badge": "{paid} · {inbox} 0"
+        "body": "Wenn der Restbetrag eingeht, tippen Sie auf {paid}. Der Termin verschwindet aus dem Posteingang. Ihre Wochen- und Monatsübersicht zeigt Umsatz, Ausgaben und den berechneten Gewinn.",
+        "badge": "{paid}"
       }
     },
     "footnote": "Anzahlung und Restzahlung werden an den Tagen auf Ihren Konten erfasst, an denen das Geld eingegangen ist.",
@@ -142,8 +143,8 @@
     "step1Body": "Wählen Sie eine passende Vorlage und passen Sie die Leistungsliste an.",
     "step2Title": "Importieren Sie Ihre Kontakte.",
     "step2Body": "Übertragen Sie Kontakte von Ihrem Smartphone per vCard.",
-    "step3Title": "Teilen Sie Ihren Link.",
-    "step3Body": "Kunden wählen Leistung und Wunschtermin direkt auf Ihrer Buchungsseite."
+    "step3Title": "Tragen Sie den ersten Termin ein.",
+    "step3Body": "Fügen Sie den nächsten Termin im Kalender hinzu. Wenn Sie Online-Buchungen annehmen möchten, teilen Sie Ihren Buchungslink."
   },
   "not": {
     "title": "Was Perelai NICHT ist",

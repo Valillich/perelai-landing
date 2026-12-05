@@ -48,6 +48,9 @@ export const VISIT_PREPAYMENT_DEMO = {
   hourUtc: 16,
 } as const
 
+/** A second visit in the Inbox example, payable in full at checkout. */
+export const VISIT_WITHOUT_PREPAYMENT_DEMO = { total: 120, prepayment: 0, hourUtc: 17 } as const
+
 /**
  * Formats a VISIT_PREPAYMENT_DEMO amount: fixed USD in US style ("$250") in
  * every locale — the same shape the hero Calendar replica uses for its USD

@@ -30,7 +30,8 @@
       "paid": "Kapatıldı",
       "pending": "Açık sipariş",
       "inboxReplay": "Yeniden göster",
-      "inboxSummary": "Örnek gelen kutusu: {total} tutarında geçmiş bir randevu, {prepayment} kapora alındı, kalan ödeme {balance}. «{paid}» düğmesi randevuyu kapatır ve gelen kutusu boşalır."
+      "calendarUnpaid": "Ödenmedi",
+      "inboxSummary": "Örnek gelen kutusunda ödeme bekleyen iki randevu var. {total} tutarındaki randevunun {prepayment} kaporası ödendi, kalan tutar {balance}. Gelen kutusunu boşaltmak için iki randevuda da “{paid}” seçeneğine dokunun. İkisini birlikte kapatmak için “{bulkPaid}” seçeneğini kullanın."
     },
     "deviceMicro": "Telefonda ve bilgisayarda tarayıcıda çalışır. iPhone’da ana ekrana ekleyebilirsiniz.",
     "trialMicro": "Banka kartı olmadan 21 gün."
@@ -117,12 +118,12 @@
     "visit": {
       "step1": {
         "title": "Rezervasyon",
-        "body": "Bir müşteri {total} tutarında boya randevusunu online alır.",
-        "badge": "Online rezervasyon · {total}"
+        "body": "Randevuyu kendiniz ekleyin veya müşteriniz bağlantınız üzerinden randevu alsın. Bu örnekte saç boyama ücreti {total}.",
+        "badge": "Saç boyama · {total}"
       },
       "step2": {
         "title": "Kapora",
-        "body": "Rezervasyon kuralınız, kendi ödeme bağlantınız üzerinden {prepayment} kapora ister. Ödemenin geldiğini onaylarsınız ve saat ayrılır.",
+        "body": "Bu randevu için {prepayment} kapora isteyin. Müşteri ödeme bağlantınızı kullanır, siz de ödemenin ulaştığını onaylarsınız.",
         "badge": "Kapora {prepayment} · onaylandı"
       },
       "step3": {
@@ -132,8 +133,8 @@
       },
       "step4": {
         "title": "Ödeme",
-        "body": "Müşteri kalanı ödediğinde «{paid}» düğmesine dokunursunuz. Randevu kapanır, gelen kutunuz boşalır; haftalık ve aylık özette ciro, giderler ve hesaplanan kâr görünür.",
-        "badge": "{paid} · {inbox} 0"
+        "body": "Kalan ödeme ulaştığında “{paid}” seçeneğine dokunun. Randevu gelen kutusundan çıkar. Haftalık ve aylık raporlarda ciro, giderler ve hesaplanan kâr görünür.",
+        "badge": "{paid}"
       }
     },
     "footnote": "Kapora ve son ödeme, paranın geldiği tarihlerde hesaplarınıza kaydedilir.",
@@ -142,8 +143,8 @@
     "step1Body": "Uygun bir şablon seçin ve hizmet listesini düzenleyin.",
     "step2Title": "Kişilerinizi aktarın.",
     "step2Body": "vCard kullanarak telefonunuzdaki kişileri kolayca içe aktarın.",
-    "step3Title": "Bağlantınızı paylaşın.",
-    "step3Body": "Müşteriler randevu sayfanızdan hizmet ve saat seçimi yapsın."
+    "step3Title": "İlk randevunuzu ekleyin.",
+    "step3Body": "Sıradaki randevunuzu takvime ekleyin. İnternetten randevu almak isterseniz bağlantınızı müşterilerinizle paylaşın."
   },
   "not": {
     "title": "Perelai NE DEĞİLDİR",

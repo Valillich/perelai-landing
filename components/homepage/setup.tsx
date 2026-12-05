@@ -1,4 +1,4 @@
-import { CalendarCheck, Check, Contact, LayoutList, Link2, Wallet } from "lucide-react"
+import { CalendarCheck, CalendarPlus, Check, Contact, LayoutList, Wallet } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Reveal } from "@/components/landing/reveal"
 import { cn } from "@/lib/cn"
@@ -10,13 +10,13 @@ const VISIT_STEPS = [1, 2, 3, 4] as const
 const START_STEPS = [
   { step: 1, Icon: LayoutList },
   { step: 2, Icon: Contact },
-  { step: 3, Icon: Link2 },
+  { step: 3, Icon: CalendarPlus },
 ] as const
 
 /**
  * `#how` (DC1): one visit from booking to payment — the same $250 / $50 / $200
  * story the hero Inbox demo closes — followed by a compact "how to start"
- * block (templates, vCard, booking link). Sits directly under the hero so the
+ * block (templates, vCard, first booking). Sits directly under the hero so the
  * secondary hero CTA lands one screen down.
  */
 export function Setup({ locale }: { locale: PublishedLocale }) {
@@ -24,7 +24,6 @@ export function Setup({ locale }: { locale: PublishedLocale }) {
   const values = {
     ...visitPrepaymentValues(locale),
     paid: inboxSettleLabel(locale, "visit_detail.mark_as_paid"),
-    inbox: inboxSettleLabel(locale, "inbox.title"),
   }
 
   return (

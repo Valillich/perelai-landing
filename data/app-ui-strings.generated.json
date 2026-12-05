@@ -37,6 +37,7 @@
     "desktop_navigation.workspace",
     "finance",
     "inbox.empty_caught_up",
+    "inbox.mark_all_paid",
     "inbox.ready_to_confirm",
     "inbox.title",
     "inbox.unpaid_follow_ups",
@@ -274,6 +275,7 @@
       "desktop_navigation.workspace": "Workspace",
       "finance": "Finance",
       "inbox.empty_caught_up": "All caught up",
+      "inbox.mark_all_paid": "Mark all paid",
       "inbox.ready_to_confirm": "Bookings ({{count}})",
       "inbox.title": "Inbox",
       "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})",
@@ -510,6 +512,7 @@
       "desktop_navigation.workspace": "Робочий простір",
       "finance": "Фінанси",
       "inbox.empty_caught_up": "Усе розібрано",
+      "inbox.mark_all_paid": "Всі оплачені",
       "inbox.ready_to_confirm": "Бронювання ({{count}})",
       "inbox.title": "Вхідні",
       "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})",
@@ -746,6 +749,7 @@
       "desktop_navigation.workspace": "Obszar roboczy",
       "finance": "Finanse",
       "inbox.empty_caught_up": "Wszystko ogarnięte",
+      "inbox.mark_all_paid": "Wszystkie opłacone",
       "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
       "inbox.title": "Skrzynka",
       "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})",
@@ -982,6 +986,7 @@
       "desktop_navigation.workspace": "Рабочее пространство",
       "finance": "Финансы",
       "inbox.empty_caught_up": "Всё разобрано",
+      "inbox.mark_all_paid": "Все оплачены",
       "inbox.ready_to_confirm": "Бронирования ({{count}})",
       "inbox.title": "Входящие",
       "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})",
@@ -1218,6 +1223,7 @@
       "desktop_navigation.workspace": "Espacio de trabajo",
       "finance": "Finanzas",
       "inbox.empty_caught_up": "Todo al día",
+      "inbox.mark_all_paid": "Todo pagado",
       "inbox.ready_to_confirm": "Reservas ({{count}})",
       "inbox.title": "Bandeja de entrada",
       "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})",
@@ -1454,6 +1460,7 @@
       "desktop_navigation.workspace": "Espace de travail",
       "finance": "Finance",
       "inbox.empty_caught_up": "Tout est traité",
+      "inbox.mark_all_paid": "Tout payé",
       "inbox.ready_to_confirm": "Réservations ({{count}})",
       "inbox.title": "Boîte de réception",
       "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})",
@@ -1690,6 +1697,7 @@
       "desktop_navigation.workspace": "Arbeitsbereich",
       "finance": "Finanzen",
       "inbox.empty_caught_up": "Alles erledigt",
+      "inbox.mark_all_paid": "Alle bezahlt",
       "inbox.ready_to_confirm": "Buchungen ({{count}})",
       "inbox.title": "Posteingang",
       "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})",
@@ -1926,6 +1934,7 @@
       "desktop_navigation.workspace": "Espaço de trabalho",
       "finance": "Financeiro",
       "inbox.empty_caught_up": "Tudo em dia",
+      "inbox.mark_all_paid": "Marcar todos como pagos",
       "inbox.ready_to_confirm": "Agendamentos ({{count}})",
       "inbox.title": "Caixa de entrada",
       "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})",
@@ -2162,6 +2171,7 @@
       "desktop_navigation.workspace": "Çalışma alanı",
       "finance": "Finans",
       "inbox.empty_caught_up": "Hepsi tamam",
+      "inbox.mark_all_paid": "Tümünü ödendi işaretle",
       "inbox.ready_to_confirm": "Randevular ({{count}})",
       "inbox.title": "Gelen kutusu",
       "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})",
@@ -2371,6 +2381,7 @@
         "chart_labels.revenue",
         "coworker.busy_block_title",
         "inbox.empty_caught_up",
+        "inbox.mark_all_paid",
         "inbox.ready_to_confirm",
         "inbox.title",
         "inbox.unpaid_follow_ups"
@@ -2382,6 +2393,7 @@
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
           "inbox.empty_caught_up": "All caught up",
+          "inbox.mark_all_paid": "Mark all paid",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
           "inbox.title": "Inbox",
           "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})"
@@ -2392,6 +2404,7 @@
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
           "inbox.empty_caught_up": "Усе розібрано",
+          "inbox.mark_all_paid": "Всі оплачені",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
           "inbox.title": "Вхідні",
           "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})"
@@ -2402,6 +2415,7 @@
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
           "inbox.empty_caught_up": "Wszystko ogarnięte",
+          "inbox.mark_all_paid": "Wszystkie opłacone",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
           "inbox.title": "Skrzynka",
           "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})"
@@ -2412,6 +2426,7 @@
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
           "inbox.empty_caught_up": "Всё разобрано",
+          "inbox.mark_all_paid": "Все оплачены",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
           "inbox.title": "Входящие",
           "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})"
@@ -2422,6 +2437,7 @@
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
           "inbox.empty_caught_up": "Todo al día",
+          "inbox.mark_all_paid": "Todo pagado",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
           "inbox.title": "Bandeja de entrada",
           "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})"
@@ -2432,6 +2448,7 @@
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
           "inbox.empty_caught_up": "Tout est traité",
+          "inbox.mark_all_paid": "Tout payé",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
           "inbox.title": "Boîte de réception",
           "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})"
@@ -2442,6 +2459,7 @@
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
           "inbox.empty_caught_up": "Alles erledigt",
+          "inbox.mark_all_paid": "Alle bezahlt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
           "inbox.title": "Posteingang",
           "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})"
@@ -2452,6 +2470,7 @@
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
           "inbox.empty_caught_up": "Tudo em dia",
+          "inbox.mark_all_paid": "Marcar todos como pagos",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
           "inbox.title": "Caixa de entrada",
           "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})"
@@ -2462,6 +2481,7 @@
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
           "inbox.empty_caught_up": "Hepsi tamam",
+          "inbox.mark_all_paid": "Tümünü ödendi işaretle",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
           "inbox.title": "Gelen kutusu",
           "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})"
@@ -2475,6 +2495,7 @@
         "chart_labels.revenue",
         "coworker.busy_block_title",
         "inbox.empty_caught_up",
+        "inbox.mark_all_paid",
         "inbox.ready_to_confirm",
         "inbox.title",
         "inbox.unpaid_follow_ups"
@@ -2486,6 +2507,7 @@
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
           "inbox.empty_caught_up": "All caught up",
+          "inbox.mark_all_paid": "Mark all paid",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
           "inbox.title": "Inbox",
           "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})"
@@ -2496,6 +2518,7 @@
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
           "inbox.empty_caught_up": "Усе розібрано",
+          "inbox.mark_all_paid": "Всі оплачені",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
           "inbox.title": "Вхідні",
           "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})"
@@ -2506,6 +2529,7 @@
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
           "inbox.empty_caught_up": "Wszystko ogarnięte",
+          "inbox.mark_all_paid": "Wszystkie opłacone",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
           "inbox.title": "Skrzynka",
           "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})"
@@ -2516,6 +2540,7 @@
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
           "inbox.empty_caught_up": "Всё разобрано",
+          "inbox.mark_all_paid": "Все оплачены",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
           "inbox.title": "Входящие",
           "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})"
@@ -2526,6 +2551,7 @@
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
           "inbox.empty_caught_up": "Todo al día",
+          "inbox.mark_all_paid": "Todo pagado",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
           "inbox.title": "Bandeja de entrada",
           "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})"
@@ -2536,6 +2562,7 @@
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
           "inbox.empty_caught_up": "Tout est traité",
+          "inbox.mark_all_paid": "Tout payé",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
           "inbox.title": "Boîte de réception",
           "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})"
@@ -2546,6 +2573,7 @@
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
           "inbox.empty_caught_up": "Alles erledigt",
+          "inbox.mark_all_paid": "Alle bezahlt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
           "inbox.title": "Posteingang",
           "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})"
@@ -2556,6 +2584,7 @@
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
           "inbox.empty_caught_up": "Tudo em dia",
+          "inbox.mark_all_paid": "Marcar todos como pagos",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
           "inbox.title": "Caixa de entrada",
           "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})"
@@ -2566,6 +2595,7 @@
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
           "inbox.empty_caught_up": "Hepsi tamam",
+          "inbox.mark_all_paid": "Tümünü ödendi işaretle",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
           "inbox.title": "Gelen kutusu",
           "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})"
@@ -2579,6 +2609,7 @@
         "chart_labels.revenue",
         "coworker.busy_block_title",
         "inbox.empty_caught_up",
+        "inbox.mark_all_paid",
         "inbox.ready_to_confirm",
         "inbox.title",
         "inbox.unpaid_follow_ups"
@@ -2590,6 +2621,7 @@
           "chart_labels.revenue": "Revenue",
           "coworker.busy_block_title": "Occupied",
           "inbox.empty_caught_up": "All caught up",
+          "inbox.mark_all_paid": "Mark all paid",
           "inbox.ready_to_confirm": "Bookings ({{count}})",
           "inbox.title": "Inbox",
           "inbox.unpaid_follow_ups": "Awaiting payment ({{count}})"
@@ -2600,6 +2632,7 @@
           "chart_labels.revenue": "Виручка",
           "coworker.busy_block_title": "Зайнято",
           "inbox.empty_caught_up": "Усе розібрано",
+          "inbox.mark_all_paid": "Всі оплачені",
           "inbox.ready_to_confirm": "Бронювання ({{count}})",
           "inbox.title": "Вхідні",
           "inbox.unpaid_follow_ups": "Очікують оплати ({{count}})"
@@ -2610,6 +2643,7 @@
           "chart_labels.revenue": "Przychód",
           "coworker.busy_block_title": "Zajęte",
           "inbox.empty_caught_up": "Wszystko ogarnięte",
+          "inbox.mark_all_paid": "Wszystkie opłacone",
           "inbox.ready_to_confirm": "Rezerwacje ({{count}})",
           "inbox.title": "Skrzynka",
           "inbox.unpaid_follow_ups": "Oczekują na płatność ({{count}})"
@@ -2620,6 +2654,7 @@
           "chart_labels.revenue": "Выручка",
           "coworker.busy_block_title": "Занято",
           "inbox.empty_caught_up": "Всё разобрано",
+          "inbox.mark_all_paid": "Все оплачены",
           "inbox.ready_to_confirm": "Бронирования ({{count}})",
           "inbox.title": "Входящие",
           "inbox.unpaid_follow_ups": "Ожидают оплаты ({{count}})"
@@ -2630,6 +2665,7 @@
           "chart_labels.revenue": "Ingresos",
           "coworker.busy_block_title": "Ocupado",
           "inbox.empty_caught_up": "Todo al día",
+          "inbox.mark_all_paid": "Todo pagado",
           "inbox.ready_to_confirm": "Reservas ({{count}})",
           "inbox.title": "Bandeja de entrada",
           "inbox.unpaid_follow_ups": "Pendiente de pago ({{count}})"
@@ -2640,6 +2676,7 @@
           "chart_labels.revenue": "Revenu",
           "coworker.busy_block_title": "Occupé",
           "inbox.empty_caught_up": "Tout est traité",
+          "inbox.mark_all_paid": "Tout payé",
           "inbox.ready_to_confirm": "Réservations ({{count}})",
           "inbox.title": "Boîte de réception",
           "inbox.unpaid_follow_ups": "Paiement attendu ({{count}})"
@@ -2650,6 +2687,7 @@
           "chart_labels.revenue": "Umsatz",
           "coworker.busy_block_title": "Belegt",
           "inbox.empty_caught_up": "Alles erledigt",
+          "inbox.mark_all_paid": "Alle bezahlt",
           "inbox.ready_to_confirm": "Buchungen ({{count}})",
           "inbox.title": "Posteingang",
           "inbox.unpaid_follow_ups": "Zahlung ausstehend ({{count}})"
@@ -2660,6 +2698,7 @@
           "chart_labels.revenue": "Faturamento",
           "coworker.busy_block_title": "Ocupado",
           "inbox.empty_caught_up": "Tudo em dia",
+          "inbox.mark_all_paid": "Marcar todos como pagos",
           "inbox.ready_to_confirm": "Agendamentos ({{count}})",
           "inbox.title": "Caixa de entrada",
           "inbox.unpaid_follow_ups": "Aguardando pagamento ({{count}})"
@@ -2670,6 +2709,7 @@
           "chart_labels.revenue": "Ciro",
           "coworker.busy_block_title": "Meşgul",
           "inbox.empty_caught_up": "Hepsi tamam",
+          "inbox.mark_all_paid": "Tümünü ödendi işaretle",
           "inbox.ready_to_confirm": "Randevular ({{count}})",
           "inbox.title": "Gelen kutusu",
           "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})"

@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Check, Copy, Mail } from "lucide-react"
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
@@ -77,41 +77,52 @@ export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
       </h2>
       <p className="mt-2 text-pretty text-[16px] leading-relaxed text-foreground sm:text-[17px]">{t("body")}</p>
       <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{t("details")}</p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a
-          href={mailto}
-          onClick={() =>
-            analytics.track({
-              name: "install_help_requested",
-              properties: { channel: "email", source_page: "/install" },
-            })
-          }
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-brand-700"
-        >
-          <Mail aria-hidden="true" className="h-4 w-4" />
-          {t("button")}
-        </a>
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background px-6 py-3 text-[15px] font-semibold text-foreground transition-colors hover:bg-secondary"
-        >
-          {copied ? (
-            <Check aria-hidden="true" className="h-4 w-4 text-brand-600" />
-          ) : (
-            <Copy aria-hidden="true" className="h-4 w-4" />
-          )}
-          {copied ? t("copied") : t("copy")}
-        </button>
+      <div className="mt-6 grid items-start gap-5 sm:grid-cols-2">
+        <div>
+          <a
+            href={mailto}
+            aria-describedby="install-help-email-hint"
+            onClick={() =>
+              analytics.track({
+                name: "install_help_requested",
+                properties: { channel: "email", source_page: "/install" },
+              })
+            }
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-center text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500"
+          >
+            <Mail aria-hidden="true" className="size-4 shrink-0" />
+            {t("button")}
+            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+          </a>
+          <p id="install-help-email-hint" className="mt-1.5 text-center text-[13px] text-muted-foreground">
+            {t("emailHint")}
+          </p>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            onClick={copyEmail}
+            aria-describedby="install-help-email-address"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-background px-5 py-3 text-center text-[15px] font-semibold text-foreground transition-colors hover:bg-secondary"
+          >
+            {copied ? (
+              <Check aria-hidden="true" className="size-4 shrink-0 text-brand-600" />
+            ) : (
+              <Copy aria-hidden="true" className="size-4 shrink-0" />
+            )}
+            {copied ? t("copied") : t("copy")}
+          </button>
+          <p id="install-help-email-address" className="mt-1.5 break-all text-center text-[13px]">
+            <span ref={addressRef} className="select-all font-medium text-muted-foreground">
+              {email}
+            </span>
+          </p>
+          <p role="status" className={copyStatus === "failed" ? "mt-2 text-center text-[13px] text-muted-foreground" : "sr-only"}>
+            {copied ? t("copied") : copyStatus === "failed" ? t("copyFailed") : ""}
+          </p>
+        </div>
       </div>
-      <p className="mt-4 text-[13px] text-subtle-text">
-        <span ref={addressRef} className="select-all font-medium text-muted-foreground">
-          {email}
-        </span>
-      </p>
-      <p role="status" className={copyStatus === "failed" ? "mt-2 text-[13px] text-muted-foreground" : "sr-only"}>
-        {copied ? t("copied") : copyStatus === "failed" ? t("copyFailed") : ""}
-      </p>
     </section>
   )
 }

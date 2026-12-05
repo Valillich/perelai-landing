@@ -30,7 +30,8 @@
       "paid": "Liquidado",
       "pending": "Pedido abierto",
       "inboxReplay": "Ver de nuevo",
-      "inboxSummary": "Ejemplo de bandeja de entrada: una cita ya realizada de {total}, anticipo de {prepayment} recibido, saldo pendiente {balance}. El botón «{paid}» cierra la cita y la bandeja queda vacía."
+      "calendarUnpaid": "Sin pagar",
+      "inboxSummary": "Ejemplo de bandeja de entrada: hay dos citas pendientes de pago. La cita de {total} tiene un anticipo de {prepayment} y quedan {balance} por cobrar. Pulsa «{paid}» en ambas citas para vaciar la bandeja. Con «{bulkPaid}» puedes cerrar ambas de una vez."
     },
     "deviceMicro": "Funciona en el navegador del móvil y del ordenador. En iPhone, puedes añadirlo a la pantalla de inicio.",
     "trialMicro": "21 días sin tarjeta bancaria."
@@ -117,12 +118,12 @@
     "visit": {
       "step1": {
         "title": "Reserva",
-        "body": "Un cliente reserva online una coloración de {total}.",
-        "badge": "Reserva online · {total}"
+        "body": "Añade la cita tú o deja que el cliente reserve a través de tu enlace. En este ejemplo, es una sesión de color por {total}.",
+        "badge": "Sesión de color · {total}"
       },
       "step2": {
         "title": "Anticipo",
-        "body": "Tu regla de reserva pide un anticipo de {prepayment} mediante tu propio enlace de pago. Confirmas que llegó y la cita queda reservada.",
+        "body": "Para esta cita pides un anticipo de {prepayment}. El cliente usa tu enlace de pago y tú confirmas que lo has recibido.",
         "badge": "Anticipo {prepayment} · confirmado"
       },
       "step3": {
@@ -132,8 +133,8 @@
       },
       "step4": {
         "title": "Cobro",
-        "body": "Cuando el cliente paga el resto, pulsas «{paid}». La cita queda cerrada, tu bandeja de entrada está vacía y el resumen semanal y mensual muestra ingresos, costes y beneficio calculado.",
-        "badge": "{paid} · {inbox} 0"
+        "body": "Cuando recibas el pago restante, pulsa «{paid}». La cita sale de la bandeja de entrada. Los informes semanales y mensuales muestran los ingresos, los gastos y el beneficio calculado.",
+        "badge": "{paid}"
       }
     },
     "footnote": "El anticipo y el pago final se registran en tus cuentas en las fechas en que llegó el dinero.",
@@ -142,8 +143,8 @@
     "step1Body": "Elige una plantilla adecuada y edita la lista de servicios.",
     "step2Title": "Importa tus contactos.",
     "step2Body": "Trae los contactos de tu teléfono usando vCard.",
-    "step3Title": "Comparte tu enlace.",
-    "step3Body": "Los clientes eligen servicio y hora directamente en tu página de reservas."
+    "step3Title": "Añade tu primera cita.",
+    "step3Body": "Anota tu próxima cita en el calendario. Si quieres aceptar reservas en línea, comparte tu enlace con los clientes."
   },
   "not": {
     "title": "Lo que Perelai NO es",

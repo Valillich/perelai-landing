@@ -74,6 +74,7 @@ const MANIFEST_KEYS = [
   "setup.startTitle",
   "hero.showcase.inboxReplay",
   "hero.showcase.inboxSummary",
+  "hero.showcase.calendarUnpaid",
   "setup.step1Title",
   "setup.step1Body",
   "setup.step2Title",

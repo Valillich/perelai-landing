@@ -30,7 +30,8 @@
       "paid": "Régler",
       "pending": "Commande en cours",
       "inboxReplay": "Revoir",
-      "inboxSummary": "Exemple de boîte de réception : un rendez-vous passé à {total}, acompte de {prepayment} reçu, reste à payer {balance}. Le bouton « {paid} » clôt le rendez-vous et la boîte de réception est vide."
+      "calendarUnpaid": "Non payé",
+      "inboxSummary": "Exemple de boîte de réception. Deux rendez-vous sont en attente de paiement. Pour celui de {total}, un acompte de {prepayment} a été versé et il reste {balance} à encaisser. Marquez les deux rendez-vous comme « {paid} » pour vider la boîte. Choisissez « {bulkPaid} » pour les clôturer ensemble."
     },
     "deviceMicro": "Fonctionne dans le navigateur, sur téléphone et ordinateur. Sur iPhone, vous pouvez l’ajouter à l’écran d’accueil.",
     "trialMicro": "21 jours sans carte bancaire."
@@ -117,12 +118,12 @@
     "visit": {
       "step1": {
         "title": "Réservation",
-        "body": "Un client réserve en ligne une coloration à {total}.",
-        "badge": "Réservation en ligne · {total}"
+        "body": "Ajoutez vous-même le rendez-vous ou laissez votre client réserver via votre lien. Dans cet exemple, la coloration coûte {total}.",
+        "badge": "Coloration · {total}"
       },
       "step2": {
         "title": "Acompte",
-        "body": "Votre règle de réservation demande un acompte de {prepayment} via votre propre lien de paiement. Vous confirmez sa réception et le créneau est retenu.",
+        "body": "Pour ce rendez-vous, vous demandez un acompte de {prepayment}. Le client utilise votre lien de paiement et vous confirmez la réception.",
         "badge": "Acompte {prepayment} · confirmé"
       },
       "step3": {
@@ -132,8 +133,8 @@
       },
       "step4": {
         "title": "Règlement",
-        "body": "Quand le client règle le reste, vous touchez « {paid} ». Le rendez-vous est clos, votre boîte de réception est vide, et le récapitulatif de la semaine et du mois affiche le chiffre d’affaires, les dépenses et le bénéfice calculé.",
-        "badge": "{paid} · {inbox} 0"
+        "body": "À réception du solde, touchez « {paid} ». Le rendez-vous quitte la boîte de réception. Les rapports de la semaine et du mois affichent le chiffre d’affaires, les dépenses et le bénéfice calculé.",
+        "badge": "{paid}"
       }
     },
     "footnote": "L’acompte et le solde sont enregistrés sur vos comptes aux dates où l’argent est arrivé.",
@@ -142,8 +143,8 @@
     "step1Body": "Choisissez un modèle adapté et personnalisez la liste de vos prestations.",
     "step2Title": "Importez vos contacts.",
     "step2Body": "Transférez les contacts de votre téléphone via un fichier vCard.",
-    "step3Title": "Partagez votre lien.",
-    "step3Body": "Vos clients choisissent leur prestation et leur horaire directement sur votre page de réservation."
+    "step3Title": "Ajoutez votre premier rendez-vous.",
+    "step3Body": "Ajoutez votre prochain rendez-vous au calendrier. Si vous souhaitez recevoir des réservations en ligne, partagez votre lien avec vos clients."
   },
   "not": {
     "title": "Ce que Perelai N’EST PAS",

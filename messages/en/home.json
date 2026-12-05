@@ -32,7 +32,8 @@
       "paid": "Settled",
       "pending": "Open order",
       "inboxReplay": "Show again",
-      "inboxSummary": "Example Inbox: a past visit priced at {total}, with a {prepayment} prepayment received and {balance} still to pay. The {paid} button closes the visit and the Inbox is clear."
+      "calendarUnpaid": "Unpaid",
+      "inboxSummary": "Example Inbox: two visits are awaiting payment. On the {total} visit, {prepayment} was prepaid and {balance} is due. Mark both visits as {paid} to clear the Inbox. Use {bulkPaid} to close them together."
     }
   },
   "finance": {
@@ -138,12 +139,12 @@
     "visit": {
       "step1": {
         "title": "Booking",
-        "body": "A client books a {total} colour appointment online.",
-        "badge": "Online booking · {total}"
+        "body": "Add the visit yourself or let the client book through your link. In this example, it’s a color appointment for {total}.",
+        "badge": "Color appointment · {total}"
       },
       "step2": {
         "title": "Prepayment",
-        "body": "Your booking rule asks for a {prepayment} prepayment via your own payment link. You confirm it arrived, and the slot is held.",
+        "body": "For this visit, you request a {prepayment} prepayment. The client uses your payment link, and you confirm it arrived.",
         "badge": "Prepayment {prepayment} · confirmed"
       },
       "step3": {
@@ -153,8 +154,8 @@
       },
       "step4": {
         "title": "Payment",
-        "body": "When the client pays the rest, you tap {paid}. The visit is closed, your Inbox is clear, and your weekly and monthly summary shows revenue, expenses and calculated profit.",
-        "badge": "{paid} · {inbox} 0"
+        "body": "When the client pays the rest, tap {paid}. The visit leaves your Inbox. Your weekly and monthly reports show revenue, expenses and calculated profit.",
+        "badge": "{paid}"
       }
     },
     "footnote": "The prepayment and the final payment are recorded on your accounts on the dates the money arrived.",
@@ -163,8 +164,8 @@
     "step1Body": "Choose a suitable template and edit the service list.",
     "step2Title": "Import your contacts.",
     "step2Body": "Bring contacts from your phone using vCard.",
-    "step3Title": "Share your booking link.",
-    "step3Body": "Clients choose a service and time on your booking page."
+    "step3Title": "Add your first appointment.",
+    "step3Body": "Put your next appointment on the calendar. If you want to take bookings online, share your booking link."
   },
   "not": {
     "title": "What Perelai is not",

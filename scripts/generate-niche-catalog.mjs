@@ -113,11 +113,11 @@ const FIXED_UI_KEYS = [
   "calendar_create.checkout_pay_now",
   "calendar_create.checkout_total",
 
-  // DC1 — Hero Inbox demo (MockInboxSettleDemo): one past visit awaiting
-  // payment after a prepayment, closed by the card's "Paid" pill. Inbox and
+  // Hero Inbox demo: past visits can be marked paid individually or together. Inbox and
   // visit labels sit in the terminology profile; the prepayment breakdown
   // labels come from QuickVisitPaymentSheet's `deposit.*` keys in common.json.
   "inbox.unpaid_follow_ups",
+  "inbox.mark_all_paid",
   "inbox.empty_caught_up",
   "visit_detail.mark_as_paid",
   "deposit.checkout_visit_cost",

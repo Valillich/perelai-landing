@@ -30,6 +30,7 @@ interface MockMobileShellProps {
   paidLabel: string
   pendingLabel: string
   activeTab?: BottomNavTabId
+  compactCalendar?: boolean
   className?: string
 }
 
@@ -48,6 +49,7 @@ export function MockMobileShell({
   paidLabel,
   pendingLabel,
   activeTab = "calendar",
+  compactCalendar = false,
   className,
 }: MockMobileShellProps) {
   return (
@@ -65,6 +67,7 @@ export function MockMobileShell({
           dataset={dataset}
           paidLabel={paidLabel}
           pendingLabel={pendingLabel}
+          compact={compactCalendar}
         />
       </div>
 
@@ -78,14 +81,18 @@ export function MockMobileShell({
               <div
                 key={tab.id}
                 className={cn(
-                  "flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-full py-2",
+                  "flex min-w-0 flex-col items-center justify-center gap-[3px] rounded-full py-2",
+                  compactCalendar && isActive ? "flex-[1.35]" : "flex-1",
                   isActive ? "bg-brand-600/[0.08] text-brand-600" : "text-muted-foreground",
                 )}
               >
                 <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
                 {/* The app labels the current tab only. */}
                 {isActive ? (
-                  <span className="max-w-full truncate text-[9px] font-bold leading-none">
+                  <span className={cn(
+                    "max-w-full truncate font-bold leading-none",
+                    compactCalendar ? "px-0.5 text-center text-[8px]" : "text-[9px]",
+                  )}>
                     {railLabel(dataset.locale, tab.key)}
                   </span>
                 ) : null}

@@ -10,6 +10,7 @@ import { Setup } from "@/components/homepage/setup"
 import { INBOX_SETTLE_UI_KEYS, inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import {
   VISIT_PREPAYMENT_DEMO,
+  VISIT_WITHOUT_PREPAYMENT_DEMO,
   formatVisitPrepaymentAmount,
 } from "@/lib/launch-demo-fixture"
 import { messagesByLocale } from "@/i18n/messages"
@@ -23,8 +24,10 @@ function renderDemo(locale: (typeof PUBLISHED_LOCALES)[number]) {
     renderToStaticMarkup(
       createElement(MockInboxSettleDemo, {
         locale,
-        serviceName: "Service",
-        clientName: "Client",
+        visits: [
+          { ...VISIT_PREPAYMENT_DEMO, serviceName: "Colour", clientName: "First client" },
+          { ...VISIT_WITHOUT_PREPAYMENT_DEMO, serviceName: "Consultation", clientName: "Second client" },
+        ],
         labels: { replay: "Replay", summary: "Summary" },
       }),
     ),
@@ -53,34 +56,35 @@ describe("MockInboxSettleDemo (DC1 hero demo)", () => {
     }
   })
 
-  it.each(PUBLISHED_LOCALES)("%s: shows one money story ($250 − $50 = $200) with app labels", (locale) => {
+  it.each(PUBLISHED_LOCALES)("%s: shows two visits, one with a prepayment, with app labels", (locale) => {
     const html = renderDemo(locale)
     const amount = (value: number) => formatVisitPrepaymentAmount(value, locale)
 
     expect(html).toContain(amount(250))
     expect(html).toContain(amount(-50))
     expect(html).toContain(amount(200))
+    expect(html).toContain(amount(120))
     expect(html).toContain(inboxSettleLabel(locale, "visit_detail.mark_as_paid"))
+    expect(html).toContain(inboxSettleLabel(locale, "inbox.mark_all_paid"))
     expect(html).toContain(inboxSettleLabel(locale, "deposit.checkout_balance_due"))
     expect(html).toContain(
-      inboxSettleLabel(locale, "inbox.unpaid_follow_ups").replace("{{count}}", "1"),
+      inboxSettleLabel(locale, "inbox.unpaid_follow_ups").replace("{{count}}", "2"),
     )
     // The app hint msg_unpaid_one ("…to add $250 to revenue") is deliberately
     // absent: next to "Balance due $200" it would be a second, unexplained sum.
     expect(html).not.toMatch(/\{\{|<b>/)
   })
 
-  it("renders the open state first with a real, focusable pay button", () => {
+  it("offers both individual pay actions and the bulk action before replay", () => {
     const html = renderDemo("en")
-    expect(html).toMatch(/<button[^>]*type="button"[^>]*>[\s\S]*Paid<\/span><\/button>/)
-    // The empty layer is mounted (it shares the card's grid cell so height
-    // never changes) but hidden from sight, focus and assistive tech.
-    const emptyLayer = html.slice(html.lastIndexOf('<div class="col-start-1 row-start-1'))
-    expect(emptyLayer).toContain(inboxSettleLabel("en", "inbox.empty_caught_up"))
-    expect(emptyLayer.slice(0, emptyLayer.indexOf(">")))
-      .toMatch(/aria-hidden="true" style="visibility:hidden/)
-    expect(html).toMatch(/<div class="col-start-1 row-start-1" aria-hidden="false" style="visibility:visible/)
-    expect(html).toContain('<p class="sr-only" aria-live="polite"></p>')
+    expect(html.match(/<button[^>]*type="button"/g)).toHaveLength(3)
+    expect(html).toContain("Mark all paid")
+    expect(html).toContain("Paid</span>")
+    expect(html).toContain("First client")
+    expect(html).toContain("Second client")
+    expect(html).toContain('role="status"')
+    expect(html).not.toContain(inboxSettleLabel("en", "inbox.empty_caught_up"))
+    expect(html).not.toContain("Replay")
   })
 
   it("animates only transform and opacity", () => {

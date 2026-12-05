@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { NextIntlClientProvider } from "next-intl"
 import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
+import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
 import enHome from "@/messages/en/home.json"
 import uiStrings from "@/data/app-ui-strings.generated.json"
 
@@ -22,8 +23,12 @@ const labels = {
   openOrders: enHome.finance.fixture.openOrders,
   inboxReplay: enHome.hero.showcase.inboxReplay,
   inboxSummary: "Example Inbox summary",
+  calendarUnpaid: enHome.hero.showcase.calendarUnpaid,
 }
-const inboxVisit = { serviceName: "Dimensional Color / Balayage", clientName: "Ana" }
+const inboxVisits = [
+  { ...VISIT_PREPAYMENT_DEMO, serviceName: "Dimensional Color / Balayage", clientName: "Ana" },
+  { ...VISIT_WITHOUT_PREPAYMENT_DEMO, serviceName: "Consultation", clientName: "Mia" },
+]
 const inboxTab = uiStrings.locales.en["inbox.title"]
 
 describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () => {
@@ -32,7 +37,7 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
       createElement(NextIntlClientProvider, {
         locale: "en",
         messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels, inboxVisit }),
+        children: createElement(HeroShowcase, { dataset, labels, inboxVisits }),
       }),
     )
 
@@ -49,7 +54,11 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
     // All screens share one grid cell, so Calendar markup is present on first
     // paint and reserves the height (CLS 0), only hidden.
     expect(html).toContain(labels.paid)
-    expect(html).toContain(labels.pending)
+    expect(html).toContain(labels.calendarUnpaid)
+    // The Calendar demo settles the visit with the app's own "Paid" action
+    // (FC2/FC12: completing a visit is not paying for it).
+    expect(html).toContain(`${uiStrings.locales.en["visit_detail.mark_as_paid"]}</button>`)
+    expect(html).not.toMatch(/Complete visit/)
   })
 
   it("renders the Inbox demo first with manual, keyboard-accessible screen controls", () => {
@@ -57,7 +66,7 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
       createElement(NextIntlClientProvider, {
         locale: "en",
         messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels, inboxVisit }),
+        children: createElement(HeroShowcase, { dataset, labels, inboxVisits }),
       }),
     )
 

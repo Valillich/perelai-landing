@@ -1,10 +1,10 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { MockCalendarScreen } from "@/components/mock/MockCalendarScreen"
 import { MockFinanceScreen } from "@/components/mock/MockFinanceScreen"
-import { MockInboxSettleDemo } from "@/components/mock/MockInboxSettleDemo"
+import { MockInboxSettleDemo, type InboxDemoVisit } from "@/components/mock/MockInboxSettleDemo"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import { cn } from "@/lib/cn"
 import type { AppScreenDataset } from "@/lib/app-screen-mock"
@@ -24,15 +24,24 @@ interface HeroShowcaseProps {
     /** Hero Inbox demo (DC1). */
     inboxReplay: string
     inboxSummary: string
+    calendarUnpaid: string
   }
-  /** Localized service and client shown on the Inbox demo card. */
-  inboxVisit: { serviceName: string; clientName: string }
+  inboxVisits: readonly InboxDemoVisit[]
 }
 
 /** All screens share one grid cell so manual switching preserves the layout. */
-export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps) {
+export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps) {
   const [index, setIndex] = useState(0)
+  const [calendarCompleted, setCalendarCompleted] = useState(false)
+  const calendarControl = useRef<HTMLButtonElement>(null)
+  const shouldMoveCalendarFocus = useRef(false)
   const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (!shouldMoveCalendarFocus.current) return
+    shouldMoveCalendarFocus.current = false
+    calendarControl.current?.focus({ preventScroll: true })
+  }, [calendarCompleted])
 
   const screens = [
     { key: "inbox", tab: inboxSettleLabel(dataset.locale, "inbox.title") },
@@ -68,8 +77,7 @@ export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps)
                 {screen.key === "inbox" ? (
                   <MockInboxSettleDemo
                     locale={dataset.locale}
-                    serviceName={inboxVisit.serviceName}
-                    clientName={inboxVisit.clientName}
+                    visits={inboxVisits}
                     labels={{ replay: labels.inboxReplay, summary: labels.inboxSummary }}
                   />
                 ) : screen.key === "calendar" ? (
@@ -77,6 +85,17 @@ export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps)
                     dataset={dataset}
                     paidLabel={labels.paid}
                     pendingLabel={labels.pending}
+                    completionDemo={{
+                      completed: calendarCompleted,
+                      onToggle: (event) => {
+                        shouldMoveCalendarFocus.current = document.activeElement === event.currentTarget
+                        setCalendarCompleted((completed) => !completed)
+                      },
+                      buttonRef: calendarControl,
+                      payLabel: inboxSettleLabel(dataset.locale, "visit_detail.mark_as_paid"),
+                      unpaidLabel: labels.calendarUnpaid,
+                      replayLabel: labels.inboxReplay,
+                    }}
                   />
                 ) : (
                   <MockFinanceScreen

@@ -30,7 +30,8 @@
       "paid": "Quitado",
       "pending": "Pedido em aberto",
       "inboxReplay": "Ver de novo",
-      "inboxSummary": "Exemplo de caixa de entrada: um atendimento já realizado de {total}, adiantamento de {prepayment} recebido, saldo por pagar {balance}. O botão «{paid}» encerra o atendimento e a caixa de entrada fica vazia."
+      "calendarUnpaid": "Não pago",
+      "inboxSummary": "Exemplo de caixa de entrada: dois atendimentos aguardam pagamento. No atendimento de {total}, já foram pagos {prepayment} de adiantamento e faltam {balance}. Toque em «{paid}» nos dois atendimentos para esvaziar a caixa de entrada. Use «{bulkPaid}» para fechar os dois de uma vez."
     },
     "deviceMicro": "Funciona no navegador do celular e do computador. No iPhone, você pode adicioná-lo à tela de início.",
     "trialMicro": "21 dias sem cartão bancário."
@@ -117,12 +118,12 @@
     "visit": {
       "step1": {
         "title": "Agendamento",
-        "body": "Um cliente agenda online uma coloração de {total}.",
-        "badge": "Agendamento online · {total}"
+        "body": "Adicione o atendimento você mesmo ou deixe o cliente agendar pelo seu link. Neste exemplo, a coloração custa {total}.",
+        "badge": "Coloração · {total}"
       },
       "step2": {
         "title": "Adiantamento",
-        "body": "Sua regra de agendamento pede um adiantamento de {prepayment} pelo seu próprio link de pagamento. Você confirma o recebimento e o horário fica reservado.",
+        "body": "Para este atendimento, você pede um adiantamento de {prepayment}. O cliente paga pelo seu link, e você confirma o recebimento.",
         "badge": "Adiantamento {prepayment} · confirmado"
       },
       "step3": {
@@ -132,8 +133,8 @@
       },
       "step4": {
         "title": "Acerto",
-        "body": "Quando o cliente paga o restante, você toca em «{paid}». O atendimento é encerrado, sua caixa de entrada fica vazia e o resumo da semana e do mês mostra receita, custos e lucro calculado.",
-        "badge": "{paid} · {inbox} 0"
+        "body": "Ao receber o restante, toque em «{paid}». O atendimento sai da caixa de entrada. Os relatórios semanais e mensais mostram receita, despesas e lucro calculado.",
+        "badge": "{paid}"
       }
     },
     "footnote": "O adiantamento e o pagamento final são registrados nas suas contas nas datas em que o dinheiro chegou.",
@@ -142,8 +143,8 @@
     "step1Body": "Escolha um modelo adequado e edite a lista de serviços.",
     "step2Title": "Importe seus contatos.",
     "step2Body": "Traga os contatos do celular usando vCard.",
-    "step3Title": "Compartilhe seu link.",
-    "step3Body": "Os clientes escolhem o serviço e o horário na sua página de agendamento."
+    "step3Title": "Adicione o primeiro agendamento.",
+    "step3Body": "Coloque o próximo atendimento no calendário. Se quiser aceitar agendamentos online, compartilhe seu link com os clientes."
   },
   "not": {
     "title": "O que o Perelai NÃO é",

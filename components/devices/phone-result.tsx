@@ -93,6 +93,7 @@ export function PhoneResult({ dataset, paidLabel, pendingLabel, className }: Pho
             dataset={dataset}
             paidLabel={paidLabel}
             pendingLabel={pendingLabel}
+            compactCalendar
             className="h-full"
           />
         </DeviceFrame>

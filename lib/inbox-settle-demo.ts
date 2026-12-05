@@ -12,6 +12,7 @@ import type { AppLocale } from "@/i18n/locales"
 export const INBOX_SETTLE_UI_KEYS = [
   "inbox.title",
   "inbox.unpaid_follow_ups",
+  "inbox.mark_all_paid",
   "inbox.empty_caught_up",
   "visit_detail.mark_as_paid",
   "deposit.checkout_visit_cost",

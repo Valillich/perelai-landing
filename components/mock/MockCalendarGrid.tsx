@@ -3,6 +3,7 @@ import { formatDayTotal, type AppScreenDataset } from "@/lib/app-screen-mock"
 
 interface MockCalendarGridProps {
   dataset: AppScreenDataset
+  compact?: boolean
   className?: string
 }
 
@@ -16,10 +17,10 @@ const GRID_COLUMNS = "grid grid-cols-[repeat(7,minmax(0,1fr))]"
  * Shared by the hero showcase and the niche pages so there is one grid to keep
  * faithful to the app, not two that drift.
  */
-export function MockCalendarGrid({ dataset, className }: MockCalendarGridProps) {
+export function MockCalendarGrid({ dataset, compact = false, className }: MockCalendarGridProps) {
   return (
     <div className={cn("mock-glass-frame", className)} aria-hidden="true">
-      <div className="mock-card-elevated">
+      <div className={cn("mock-card-elevated", compact && "py-2!")}>
         {/* minmax(0,1fr), not grid-cols-7: `1fr` is `minmax(auto,1fr)`, so a
             wide day total would widen its own column and squeeze the rest —
             visible as truncated weekday names in narrow columns. */}
@@ -28,7 +29,8 @@ export function MockCalendarGrid({ dataset, className }: MockCalendarGridProps) 
             <div
               key={`${label}-${index}`}
               className={cn(
-                "truncate py-1 text-center text-[11px] font-medium",
+                "truncate py-1 text-center font-medium",
+                compact ? "text-[9px]" : "text-[11px]",
                 index >= 5 ? "text-muted-foreground/50" : "text-muted-foreground",
               )}
             >
@@ -42,13 +44,15 @@ export function MockCalendarGrid({ dataset, className }: MockCalendarGridProps) 
             <div
               key={cell.key}
               className={cn(
-                "relative flex h-[44px] flex-col items-center justify-center overflow-hidden rounded-xl",
+                "relative flex flex-col items-center justify-center overflow-hidden rounded-xl",
+                compact ? "h-[34px]" : "h-[44px]",
                 cell.isSelected && "border mock-selected-day",
               )}
             >
               <span
                 className={cn(
-                  "mock-money text-[13px] leading-none",
+                  "mock-money leading-none",
+                  compact ? "text-[11px]" : "text-[13px]",
                   cell.inCurrentMonth ? "text-foreground" : "text-muted-foreground/60",
                   cell.isToday ? "font-bold mock-today-text" : "font-normal",
                 )}
@@ -58,12 +62,18 @@ export function MockCalendarGrid({ dataset, className }: MockCalendarGridProps) 
 
               <span className="mt-1 flex h-[15px] w-full items-center justify-center">
                 {cell.total != null ? (
-                  <span className="mock-money text-[10.5px] font-semibold leading-none text-success">
+                  <span className={cn(
+                    "mock-money font-semibold leading-none text-success",
+                    compact ? "text-[8px]" : "text-[10.5px]",
+                  )}>
                     {formatDayTotal(cell.total)}
                   </span>
                 ) : cell.attentionCount != null ? (
                   <span className="relative flex items-center justify-center">
-                    <span className="mock-money mock-brand-tint flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none text-brand-600">
+                    <span className={cn(
+                      "mock-money mock-brand-tint flex items-center justify-center rounded-full px-1 font-bold leading-none text-brand-600",
+                      compact ? "h-[14px] min-w-[14px] text-[8px]" : "h-[17px] min-w-[17px] text-[10px]",
+                    )}>
                       {cell.attentionCount}
                     </span>
                     {cell.hasUnread ? (
