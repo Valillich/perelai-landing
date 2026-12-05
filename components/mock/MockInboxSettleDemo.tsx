@@ -31,8 +31,6 @@ interface MockInboxSettleDemoProps {
     /** Screen-reader description of the whole example. */
     summary: string
   }
-  /** Called on the first real interaction so the parent stops auto-rotating. */
-  onInteract?: () => void
   className?: string
 }
 
@@ -50,7 +48,6 @@ export function MockInboxSettleDemo({
   serviceName,
   clientName,
   labels,
-  onInteract,
   className,
 }: MockInboxSettleDemoProps) {
   const [state, setState] = useState<DemoState>("open")
@@ -75,7 +72,9 @@ export function MockInboxSettleDemo({
     if (state !== "settling") return
     const timer = window.setTimeout(
       () => {
-        focusAfterChange.current = "replay"
+        if (document.activeElement === payButtonRef.current) {
+          focusAfterChange.current = "replay"
+        }
         setState("done")
       },
       prefersReducedMotion ? 0 : SETTLE_MS,
@@ -157,7 +156,7 @@ export function MockInboxSettleDemo({
                 <div className="mt-0.5 flex min-w-0 items-center gap-1.5">
                   <p className="truncate text-[12px] text-muted-foreground">{clientName}</p>
                   {/* Replica of VisitDepositChip, kind="deposit". */}
-                  <span className="inline-flex h-[18px] shrink-0 items-center gap-1 rounded-[6px] bg-emerald-500/10 px-1.5 text-[10px] font-bold tabular-nums text-[#1B8A4A] dark:text-emerald-400">
+                  <span className="inline-flex h-[18px] shrink-0 items-center gap-1 rounded-[6px] bg-emerald-500/10 px-1.5 text-[10px] font-bold tabular-nums text-emerald-800 dark:text-emerald-400">
                     <Wallet className="h-[11px] w-[11px]" strokeWidth={2.25} aria-hidden="true" />
                     {formatDemoAmount(prepayment, locale)}
                   </span>
@@ -188,7 +187,7 @@ export function MockInboxSettleDemo({
                   <dd
                     className={cn(
                       "mock-money",
-                      index === 1 && "text-[#1B8A4A] dark:text-emerald-400",
+                      index === 1 && "text-emerald-800 dark:text-emerald-400",
                       index === rows.length - 1 && "text-[15px]",
                     )}
                   >
@@ -202,15 +201,15 @@ export function MockInboxSettleDemo({
               <button
                 ref={payButtonRef}
                 type="button"
-                disabled={state !== "open"}
+                aria-disabled={state !== "open"}
                 onClick={() => {
-                  onInteract?.()
+                  if (state !== "open") return
                   setState("settling")
                 }}
                 className={cn(
                   "inline-flex min-h-9 min-w-[96px] items-center justify-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-card",
                   state === "open"
-                    ? "bg-emerald-500/12 text-[#1B8A4A] hover:bg-emerald-500/20 dark:text-emerald-400"
+                    ? "bg-emerald-500/12 text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-400"
                     : "bg-emerald-600 text-white",
                 )}
               >
@@ -234,14 +233,13 @@ export function MockInboxSettleDemo({
           aria-hidden={!isDone}
         >
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10">
-            <Check className="h-7 w-7 text-[#1B8A4A] dark:text-emerald-400" aria-hidden="true" />
+            <Check className="h-7 w-7 text-emerald-800 dark:text-emerald-400" aria-hidden="true" />
           </div>
           <p className="text-[14px] font-medium text-muted-foreground">{emptyLabel}</p>
           <button
             ref={replayButtonRef}
             type="button"
             onClick={() => {
-              onInteract?.()
               focusAfterChange.current = "pay"
               setState("open")
             }}

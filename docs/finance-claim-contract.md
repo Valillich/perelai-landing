@@ -104,7 +104,7 @@ Every term in this table has been audited against product code and claim rows. C
 | **Profit Metric** | "See your calculated profit (revenue minus expenses) for any period." | "In-app profit calculation" | "Net profit", "accounting profit", "tax profit", "P&L", "tax-ready profit" | FC9 | Metric is simple subtraction (`revenue - totalExpenses`); must not imply formal accounting profit. |
 | **Refunds & Corrections** | *None* | *None* | "Refunds and corrections", "void and reverse", "audit trail" | FC10 | Public behavior and workflow not audited for public copy in this pass. |
 | **Visit Prepayment** | "Record a prepayment for a visit and see how much is left to pay." | "Visit cost $250 · prepayment $50 · balance due $200" | "We accept prepayments", "no-show protection guaranteed", "automatic refund", "prepayment counts as revenue" | FC11 | Deposit is a recorded `VISIT_DEPOSIT` allocation paid to the business's own account; balance due is derived per visit. Owner approved 2026-12-05. |
-| **Inbox Closing Scope** | "By the end of the day you can see which visits are paid and what is left to close." | "Your Inbox keeps a visit until it is paid." | "All your debts", "everything you're owed", "never miss a payment", daily revenue/profit totals | FC12 | Inbox groups `CANDIDATE` visits only; order/instalment debt stays under FC3. Owner approved 2026-12-05. |
+| **Inbox Closing Scope** | "By the end of the day you can see which visits are paid and what is left to close." | "See what is left to collect for this visit in your Inbox." | "All your debts", "everything you're owed", "never miss a payment", daily revenue/profit totals | FC12 | Inbox groups `CANDIDATE` visits only; order/instalment debt stays under FC3. Owner approved 2026-12-05. |
 
 ---
 

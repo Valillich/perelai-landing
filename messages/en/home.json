@@ -31,8 +31,6 @@
       "financeTab": "Finance",
       "paid": "Settled",
       "pending": "Open order",
-      "pauseAutoplay": "Pause automatic rotation",
-      "resumeAutoplay": "Resume automatic rotation",
       "inboxReplay": "Show again",
       "inboxSummary": "Example Inbox: a past visit priced at {total}, with a {prepayment} prepayment received and {balance} still to pay. The {paid} button closes the visit and the Inbox is clear."
     }
@@ -150,7 +148,7 @@
       },
       "step3": {
         "title": "Visit",
-        "body": "Once the appointment is over, Perelai keeps it in your Inbox until it's paid: {total} price, {prepayment} prepaid, {balance} to collect.",
+        "body": "This past visit is still in your Inbox. It costs {total}, with {prepayment} prepaid and {balance} left to collect.",
         "badge": "Balance due {balance}"
       },
       "step4": {

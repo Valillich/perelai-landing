@@ -29,8 +29,6 @@
       "financeTab": "Finanzas",
       "paid": "Liquidado",
       "pending": "Pedido abierto",
-      "pauseAutoplay": "Pausar rotación automática",
-      "resumeAutoplay": "Reanudar rotación automática",
       "inboxReplay": "Ver de nuevo",
       "inboxSummary": "Ejemplo de bandeja de entrada: una cita ya realizada de {total}, anticipo de {prepayment} recibido, saldo pendiente {balance}. El botón «{paid}» cierra la cita y la bandeja queda vacía."
     },
@@ -129,7 +127,7 @@
       },
       "step3": {
         "title": "Cita",
-        "body": "Cuando termina la cita, Perelai la mantiene en tu bandeja de entrada hasta que se pague: precio {total}, anticipo {prepayment}, saldo pendiente {balance}.",
+        "body": "Esta cita ya pasó y sigue en tu bandeja de entrada. El precio es de {total}, con {prepayment} de anticipo y {balance} pendientes de cobro.",
         "badge": "Saldo pendiente {balance}"
       },
       "step4": {

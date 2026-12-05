@@ -165,20 +165,6 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
     expect(summary).toContain("−5")
   })
 
-  test.each(PUBLISHED_LOCALES)("%s: hero showcase autoplay controls are localized", (locale) => {
-    const data = rawLocales[locale]
-    const pause = getPath(data, "hero.showcase.pauseAutoplay") as string
-    const resume = getPath(data, "hero.showcase.resumeAutoplay") as string
-    expect(pause).toBeDefined()
-    expect(resume).toBeDefined()
-    expect(pause.length).toBeGreaterThan(0)
-    expect(resume.length).toBeGreaterThan(0)
-    if (locale !== "en") {
-      expect(pause.includes("Pause")).toBe(false)
-      expect(resume.includes("Resume")).toBe(false)
-    }
-  })
-
   test("ru: hero strings match the DC1 owner-approved set (2026-12-05, supersedes POS2)", () => {
     const ru = rawLocales.ru
     expect(getPath(ru, "hero.title")).toBe("К концу дня видно,")

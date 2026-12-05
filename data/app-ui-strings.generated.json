@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "f0ed77442b7629039fced5286d604826fd312a64",
-  "generatedAt": "2026-12-05T19:08:41+07:00",
+  "sourceCommit": "be622ad1bfa392947182d6295cd4cc70babcae40",
+  "generatedAt": "2026-12-05T21:18:52+07:00",
   "allowlist": [
     "calendar.desktop_create_description",
     "calendar.desktop_create_title",
@@ -2122,7 +2122,7 @@
       "templates.yoga_instructor.expenses.ye1": "Tapetes e adereços",
       "templates.yoga_instructor.services.y1": "Aula em grupo",
       "templates.yoga_instructor.services.y2": "Sessão Privada",
-      "visit_detail.mark_as_paid": "Paid",
+      "visit_detail.mark_as_paid": "Pago",
       "week": "Semana",
       "year": "Ano"
     },
@@ -2358,7 +2358,7 @@
       "templates.yoga_instructor.expenses.ye1": "Paspaslar ve Aksesuarlar",
       "templates.yoga_instructor.services.y1": "Grup Sınıfı",
       "templates.yoga_instructor.services.y2": "Özel Oturum",
-      "visit_detail.mark_as_paid": "Paid",
+      "visit_detail.mark_as_paid": "Ödendi",
       "week": "Hafta",
       "year": "Yıl"
     }

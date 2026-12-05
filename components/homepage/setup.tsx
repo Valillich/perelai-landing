@@ -66,7 +66,7 @@ export function Setup({ locale }: { locale: PublishedLocale }) {
                     className={cn(
                       "mock-money mt-4 inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold",
                       isLast || step === 2
-                        ? "bg-emerald-500/10 text-[#1B8A4A] dark:text-emerald-400"
+                        ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                         : "bg-brand-600/10 text-brand-600",
                     )}
                   >

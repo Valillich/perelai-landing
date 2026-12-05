@@ -29,8 +29,6 @@
       "financeTab": "Finanzen",
       "paid": "Beglichen",
       "pending": "Offener Auftrag",
-      "pauseAutoplay": "Automatischen Wechsel anhalten",
-      "resumeAutoplay": "Automatischen Wechsel fortsetzen",
       "inboxReplay": "Erneut zeigen",
       "inboxSummary": "Beispiel-Posteingang: ein vergangener Termin für {total}, Anzahlung {prepayment} erhalten, offener Betrag {balance}. Die Schaltfläche „{paid}“ schließt den Termin ab, danach ist der Posteingang leer."
     },
@@ -129,7 +127,7 @@
       },
       "step3": {
         "title": "Termin",
-        "body": "Nach dem Termin bleibt er in Ihrem Posteingang, bis er bezahlt ist: Preis {total}, Anzahlung {prepayment}, offener Betrag {balance}.",
+        "body": "Dieser vergangene Termin steht noch im Posteingang. Preis: {total}, Anzahlung: {prepayment}, offen: {balance}.",
         "badge": "Offener Betrag {balance}"
       },
       "step4": {

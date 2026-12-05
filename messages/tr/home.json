@@ -29,8 +29,6 @@
       "financeTab": "Finans",
       "paid": "Kapatıldı",
       "pending": "Açık sipariş",
-      "pauseAutoplay": "Otomatik geçişi duraklat",
-      "resumeAutoplay": "Otomatik geçişi sürdür",
       "inboxReplay": "Yeniden göster",
       "inboxSummary": "Örnek gelen kutusu: {total} tutarında geçmiş bir randevu, {prepayment} kapora alındı, kalan ödeme {balance}. «{paid}» düğmesi randevuyu kapatır ve gelen kutusu boşalır."
     },
@@ -129,7 +127,7 @@
       },
       "step3": {
         "title": "Randevu",
-        "body": "Randevu bittikten sonra Perelai onu ödenene kadar gelen kutunuzda tutar: ücret {total}, kapora {prepayment}, kalan ödeme {balance}.",
+        "body": "Saati geçmiş bu randevu hâlâ gelen kutunuzda. Ücret {total}, kapora {prepayment}, kalan ödeme {balance}.",
         "badge": "Kalan ödeme {balance}"
       },
       "step4": {

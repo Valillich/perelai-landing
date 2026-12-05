@@ -29,8 +29,6 @@
       "financeTab": "Finanse",
       "paid": "Rozliczone",
       "pending": "Otwarte zamówienie",
-      "pauseAutoplay": "Wstrzymaj automatyczne przewijanie",
-      "resumeAutoplay": "Wznów automatyczne przewijanie",
       "inboxReplay": "Pokaż ponownie",
       "inboxSummary": "Przykładowa skrzynka: wizyta, która już się odbyła, cena {total}, otrzymana zaliczka {prepayment}, do dopłaty {balance}. Przycisk „{paid}” rozlicza wizytę i skrzynka jest pusta."
     },
@@ -129,7 +127,7 @@
       },
       "step3": {
         "title": "Wizyta",
-        "body": "Po wizycie Perelai trzyma ją w skrzynce, dopóki nie zostanie opłacona: cena {total}, zaliczka {prepayment}, do dopłaty {balance}.",
+        "body": "Termin tej wizyty już minął, a wizyta nadal jest w skrzynce. Kosztuje {total}, zaliczka wynosi {prepayment}, a do dopłaty pozostaje {balance}.",
         "badge": "Do dopłaty {balance}"
       },
       "step4": {

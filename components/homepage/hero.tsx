@@ -108,8 +108,6 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
                   categoryColor: t("finance.fixture.category.color"),
                   categoryStyling: t("finance.fixture.category.styling"),
                   openOrders: t("finance.fixture.openOrders"),
-                  pauseAutoplay: t("hero.showcase.pauseAutoplay"),
-                  resumeAutoplay: t("hero.showcase.resumeAutoplay"),
                   inboxReplay: t("hero.showcase.inboxReplay"),
                   inboxSummary: t("hero.showcase.inboxSummary", {
                     ...visitPrepaymentValues(locale),

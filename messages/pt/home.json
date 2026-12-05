@@ -29,8 +29,6 @@
       "financeTab": "Finanças",
       "paid": "Quitado",
       "pending": "Pedido em aberto",
-      "pauseAutoplay": "Pausar rotação automática",
-      "resumeAutoplay": "Retomar rotação automática",
       "inboxReplay": "Ver de novo",
       "inboxSummary": "Exemplo de caixa de entrada: um atendimento já realizado de {total}, adiantamento de {prepayment} recebido, saldo por pagar {balance}. O botão «{paid}» encerra o atendimento e a caixa de entrada fica vazia."
     },
@@ -129,7 +127,7 @@
       },
       "step3": {
         "title": "Atendimento",
-        "body": "Depois do atendimento, o Perelai o mantém na sua caixa de entrada até ser pago: preço {total}, adiantamento {prepayment}, saldo por pagar {balance}.",
+        "body": "Este atendimento já passou e ainda está na caixa de entrada. O valor é de {total}, com {prepayment} de adiantamento e {balance} por receber.",
         "badge": "Saldo por pagar {balance}"
       },
       "step4": {

@@ -29,8 +29,6 @@
       "financeTab": "Finances",
       "paid": "Régler",
       "pending": "Commande en cours",
-      "pauseAutoplay": "Mettre en pause la rotation automatique",
-      "resumeAutoplay": "Reprendre la rotation automatique",
       "inboxReplay": "Revoir",
       "inboxSummary": "Exemple de boîte de réception : un rendez-vous passé à {total}, acompte de {prepayment} reçu, reste à payer {balance}. Le bouton « {paid} » clôt le rendez-vous et la boîte de réception est vide."
     },
@@ -129,7 +127,7 @@
       },
       "step3": {
         "title": "Rendez-vous",
-        "body": "Une fois le rendez-vous passé, Perelai le garde dans votre boîte de réception jusqu’à son paiement : prix {total}, acompte {prepayment}, reste à payer {balance}.",
+        "body": "Ce rendez-vous passé figure encore dans votre boîte de réception. Sur les {total}, {prepayment} ont été versés et il reste {balance} à encaisser.",
         "badge": "Reste à payer {balance}"
       },
       "step4": {
