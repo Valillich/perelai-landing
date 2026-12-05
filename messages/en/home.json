@@ -16,14 +16,13 @@
   },
   "hero": {
     "eyebrow": "For independent professionals and small teams",
-    "title": "Order in your schedule.",
-    "accent": "Clarity in your payments.",
-    "body": "Schedule appointments, build client history and record payments.",
+    "title": "Finish your day knowing",
+    "accent": "what's paid and what still needs attention.",
+    "body": "Track appointments and prepayments, record payments, and review your revenue, expenses and calculated profit for any week or month.",
     "signup": "Try for free",
-    "how": "See how it works",
+    "how": "See one visit, start to finish",
     "trialMicro": "21 days, no card required.",
-    "micro": "You'll get a verification email to finish setting up.",
-    "deviceMicro": "Perelai runs in your browser. Installing it is optional.",
+    "deviceMicro": "Works in the browser on phone and computer. On iPhone, add it to your Home Screen.",
     "imageAlt": "Example Perelai appointment calendar and finance overview.",
     "imageCaption": "Example data",
     "showcase": {
@@ -34,8 +33,7 @@
       "pending": "Open order",
       "pauseAutoplay": "Pause automatic rotation",
       "resumeAutoplay": "Resume automatic rotation"
-    },
-    "billingMicro": "After your free trial, choose a subscription for each business in Perelai. Currency and taxes are shown before payment."
+    }
   },
   "finance": {
     "title": "Revenue, costs and profit for your chosen period.",
@@ -212,7 +210,8 @@
     "title": "Try Perelai in your next working week.",
     "body": "Start with your own schedule and clients.",
     "cta": "Try for free",
-    "micro": "21 days, no card required."
+    "micro": "21 days, no card required.",
+    "verifyMicro": "You'll get a verification email to finish setting up."
   },
   "packages": {
     "title": "Keep track of what's left in a package.",

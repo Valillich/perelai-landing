@@ -14,6 +14,8 @@ interface CtaCardProps {
   body: string
   buttonLabel: string
   microcopy: string
+  /** Optional second helper line under the button (e.g. the verification email note). */
+  secondaryMicrocopy?: string
   /** Only niche pages carry an acquisition slug. */
   niche?: string
   className?: string
@@ -32,6 +34,7 @@ export function CtaCard({
   body,
   buttonLabel,
   microcopy,
+  secondaryMicrocopy,
   niche,
   className,
 }: CtaCardProps) {
@@ -58,7 +61,12 @@ export function CtaCard({
               {buttonLabel}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
             </CtaButton>
-            <p className="text-[13px] text-subtle-text">{microcopy}</p>
+            <div className="space-y-1">
+              <p className="text-[13px] text-subtle-text">{microcopy}</p>
+              {secondaryMicrocopy ? (
+                <p className="text-[13px] text-subtle-text">{secondaryMicrocopy}</p>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

@@ -15,6 +15,7 @@ export function FinalCta({ locale }: { locale: PublishedLocale }) {
         body={t("body")}
         buttonLabel={t("cta")}
         microcopy={t("micro")}
+        secondaryMicrocopy={t("verifyMicro")}
       />
     </section>
   )

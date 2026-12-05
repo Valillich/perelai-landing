@@ -16,7 +16,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
   )
 
   return (
-    <section className="overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
+    <section className="overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Text */}
@@ -28,7 +28,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
             </Reveal>
 
             <Reveal delay={0.04}>
-              <h1 className="text-balance text-[40px] font-bold leading-[1.05] tracking-tight text-foreground sm:text-[56px]">
+              <h1 className="text-balance text-[34px] font-bold leading-[1.08] tracking-tight text-foreground sm:text-[56px]">
                 {t("hero.title")}{" "}
                 <span className="block text-brand-600">
                   {t("hero.accent")}
@@ -66,12 +66,6 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
             <Reveal delay={0.16}>
               <p className="mt-4 text-[13px] text-subtle-text">
                 {t("hero.trialMicro")}
-              </p>
-              <p className="mt-1 text-[13px] text-subtle-text">
-                {t("hero.billingMicro")}
-              </p>
-              <p className="mt-1 text-[13px] text-subtle-text">
-                {t("hero.micro")}
               </p>
               <p className="mt-1 text-[13px] text-subtle-text">
                 {t("hero.deviceMicro")}

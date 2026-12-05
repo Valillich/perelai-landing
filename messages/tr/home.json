@@ -16,12 +16,11 @@
   },
   "hero": {
     "eyebrow": "Bağımsız profesyoneller ve küçük ekipler için",
-    "title": "Randevularınızda düzen.",
-    "accent": "Ödemelerinizde netlik.",
-    "body": "Randevuları planlayın, müşteri geçmişini tutun ve ödemeleri kaydedin.",
+    "title": "Günü kapatırken görün:",
+    "accent": "hangi randevular ödendi, hangileri hâlâ bekliyor.",
+    "body": "Randevuları ve kaporaları takip edin, ödemeleri kaydedin. Perelai haftalık ve aylık ciroyu, girilen giderleri ve hesaplanan kârı gösterir.",
     "signup": "Ücretsiz deneyin",
-    "how": "Nasıl çalıştığını görün",
-    "micro": "Kurulumu tamamlamak için bir doğrulama e-postası alacaksınız.",
+    "how": "Bir randevu, baştan sona",
     "imageAlt": "Örnek Perelai: randevu takvimi ve finansal genel bakış.",
     "imageCaption": "Örnek veriler",
     "showcase": {
@@ -33,9 +32,8 @@
       "pauseAutoplay": "Otomatik geçişi duraklat",
       "resumeAutoplay": "Otomatik geçişi sürdür"
     },
-    "deviceMicro": "Perelai tarayıcınızda çalışır. Yüklemek isteğe bağlıdır.",
-    "trialMicro": "Banka kartı olmadan 21 gün.",
-    "billingMicro": "Ücretsiz denemeden sonra Perelai’deki her işletme için abonelik seçin. Para birimi ve vergiler ödemeden önce gösterilir."
+    "deviceMicro": "Telefonda ve bilgisayarda tarayıcıda çalışır. iPhone’da ana ekrana ekleyebilirsiniz.",
+    "trialMicro": "Banka kartı olmadan 21 gün."
   },
   "googleAccess": {
     "title": "Google ile giriş ve isteğe bağlı Takvim aktarımı",
@@ -191,7 +189,8 @@
     "title": "Perelai’yi bir sonraki çalışma haftanızda deneyin.",
     "body": "Kendi randevu takviminiz ve müşterilerinizle başlayın.",
     "cta": "Ücretsiz deneyin",
-    "micro": "Banka kartı olmadan 21 gün."
+    "micro": "Banka kartı olmadan 21 gün.",
+    "verifyMicro": "Kurulumu tamamlamak için bir doğrulama e-postası alacaksınız."
   },
   "footer": {
     "description": "Bağımsız profesyoneller ve küçük ekipler için randevular, müşteriler ve ödeme takibi.",

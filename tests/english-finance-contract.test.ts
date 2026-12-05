@@ -4,19 +4,23 @@ import { siteConfig } from "@/lib/site"
 
 describe("English Message Contract & Freeze Verification (POS2)", () => {
   test("matches POS2 English source set (editorial candidates)", () => {
-    // POS2 Hero with the owner-directed CTA update on 2026-10-03
+    // DC1 Hero candidates (supersede POS2, owner decision 2026-12-05; pending
+    // owner approval). Source: dopamine-control-2026-12/01 §3.
     expect(homeEn.hero.eyebrow).toBe("For independent professionals and small teams")
-    expect(homeEn.hero.title).toBe("Order in your schedule.")
-    expect(homeEn.hero.accent).toBe("Clarity in your payments.")
+    expect(homeEn.hero.title).toBe("Finish your day knowing")
+    expect(homeEn.hero.accent).toBe("what's paid and what still needs attention.")
     expect(homeEn.hero.body).toBe(
-      "Schedule appointments, build client history and record payments."
+      "Track appointments and prepayments, record payments, and review your revenue, expenses and calculated profit for any week or month."
     )
     expect(homeEn.hero.signup).toBe("Try for free")
-    expect(homeEn.hero.how).toBe("See how it works")
+    expect(homeEn.hero.how).toBe("See one visit, start to finish")
     expect(homeEn.hero.trialMicro).toBe(
       "21 days, no card required."
     )
-    expect(homeEn.hero.deviceMicro).toBe("Perelai runs in your browser. Installing it is optional.")
+    expect(homeEn.hero.deviceMicro).toBe(
+      "Works in the browser on phone and computer. On iPhone, add it to your Home Screen."
+    )
+    expect(homeEn.closing.verifyMicro).toBe("You'll get a verification email to finish setting up.")
     expect(homeEn.hero.imageAlt).toBe(
       "Example Perelai appointment calendar and finance overview."
     )
@@ -78,6 +82,8 @@ describe("English Message Contract & Freeze Verification (POS2)", () => {
 
       // 4. FC9 ban: accounting profit, net profit, tax profit, P&L, margin analysis
       expect(str).not.toMatch(/net profit|accounting profit|tax profit|\bP&L\b|margin analysis|tax-ready profit/i)
+      // DC1 (dopamine-control 01 §2): no "exactly what you earned" / "real profit" promise
+      expect(str).not.toMatch(/\bexactly\b|real profit/i)
 
       // 5. FC10 ban: refunds, void and reverse, audit trail as public claims
       expect(str).not.toMatch(/\brefunds?\b|void and reverse|audit trail/i)

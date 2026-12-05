@@ -21,8 +21,6 @@ const MANIFEST_KEYS = [
   "hero.signup",
   "hero.how",
   "hero.trialMicro",
-  "hero.billingMicro",
-  "hero.micro",
   "hero.deviceMicro",
   "hero.imageAlt",
   "hero.imageCaption",
@@ -92,6 +90,7 @@ const MANIFEST_KEYS = [
   "closing.body",
   "closing.cta",
   "closing.micro",
+  "closing.verifyMicro",
   "meta.title",
   "meta.description",
   "footer.description",
@@ -134,11 +133,13 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
     expect(rawFileContents[locale].includes("\\u2212"), `${locale} contains literal \\u2212 string`).toBe(false)
   })
 
-  test.each(PUBLISHED_LOCALES)("%s: hero title and accent end with a period", (locale) => {
+  // DC1: title + accent are one sentence split across two lines of a single H1,
+  // so only the accent (the end of the sentence) closes with a period.
+  test.each(PUBLISHED_LOCALES)("%s: hero H1 (title + accent) reads as one sentence ending with a period", (locale) => {
     const data = rawLocales[locale]
     const title = getPath(data, "hero.title") as string
     const accent = getPath(data, "hero.accent") as string
-    expect(title.endsWith("."), `hero.title should end with period in ${locale}: "${title}"`).toBe(true)
+    expect(title.endsWith("."), `hero.title should not close the sentence in ${locale}: "${title}"`).toBe(false)
     expect(accent.endsWith("."), `hero.accent should end with period in ${locale}: "${accent}"`).toBe(true)
   })
 
@@ -163,14 +164,22 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
     }
   })
 
-  test("ru: hero strings match the owner baseline with the 2026-10-03 CTA update", () => {
+  test("ru: hero strings match the DC1 candidates (supersede POS2, pending owner approval)", () => {
     const ru = rawLocales.ru
-    expect(getPath(ru, "hero.title")).toBe("Порядок в записях.")
-    expect(getPath(ru, "hero.accent")).toBe("Ясность в оплатах.")
-    expect(getPath(ru, "hero.body")).toBe("Планируйте визиты, ведите историю клиентов и отмечайте оплаты.")
+    expect(getPath(ru, "hero.title")).toBe("К концу дня видно,")
+    expect(getPath(ru, "hero.accent")).toBe("какие визиты оплачены и что осталось закрыть.")
+    expect(getPath(ru, "hero.body")).toBe(
+      "Ведите записи, учитывайте авансы и отмечайте оплаты. Perelai покажет выручку, внесённые расходы и расчётную прибыль за неделю и месяц.",
+    )
     expect(getPath(ru, "hero.signup")).toBe("Попробовать бесплатно")
-    expect(getPath(ru, "hero.how")).toBe("Посмотреть, как это работает")
+    expect(getPath(ru, "hero.how")).toBe("Как проходит один визит")
     expect(getPath(ru, "hero.trialMicro")).toBe("21 день без банковской карты.")
+  })
+
+  test.each(PUBLISHED_LOCALES)("%s: hero no longer carries the moved helper lines", (locale) => {
+    const data = rawLocales[locale]
+    expect(getPath(data, "hero.micro"), `${locale} hero.micro moved to closing.verifyMicro`).toBeUndefined()
+    expect(getPath(data, "hero.billingMicro"), `${locale} billing helper belongs on /pricing`).toBeUndefined()
   })
 
   const NON_ENGLISH = PUBLISHED_LOCALES.filter((l) => l !== "en")
@@ -181,6 +190,10 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
       "hero.eyebrow",
       "hero.body",
       "hero.trialMicro",
+      "hero.title",
+      "hero.accent",
+      "hero.how",
+      "hero.deviceMicro",
       "operations.title",
       "operations.body",
       "records.title",
@@ -211,6 +224,7 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
       "faq.a6",
       "closing.title",
       "closing.body",
+      "closing.verifyMicro",
       "meta.description",
       "footer.description",
     ]

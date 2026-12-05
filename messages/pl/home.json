@@ -16,12 +16,11 @@
   },
   "hero": {
     "eyebrow": "Dla niezależnych specjalistów i małych zespołów",
-    "title": "Porządek w terminarzu.",
-    "accent": "Jasny obraz płatności.",
-    "body": "Planuj wizyty, prowadź historię klientów i rejestruj płatności.",
+    "title": "Na koniec dnia wiesz,",
+    "accent": "które wizyty są opłacone, a co jeszcze czeka na rozliczenie.",
+    "body": "Prowadź terminarz, odnotowuj zaliczki i rejestruj płatności. Perelai pokaże przychód, wprowadzone koszty i obliczony zysk za tydzień i miesiąc.",
     "signup": "Wypróbuj bezpłatnie",
-    "how": "Zobacz, jak to działa",
-    "micro": "Otrzymasz e-mail weryfikacyjny, aby dokończyć konfigurację.",
+    "how": "Jak przebiega jedna wizyta",
     "imageAlt": "Przykład Perelai: terminarz wizyt i przegląd finansów.",
     "imageCaption": "Przykładowe dane",
     "showcase": {
@@ -33,9 +32,8 @@
       "pauseAutoplay": "Wstrzymaj automatyczne przewijanie",
       "resumeAutoplay": "Wznów automatyczne przewijanie"
     },
-    "deviceMicro": "Perelai działa w Twojej przeglądarce. Instalacja jest opcjonalna.",
-    "trialMicro": "21 dni bez karty płatniczej.",
-    "billingMicro": "Po bezpłatnym okresie próbnym wybierz subskrypcję dla każdej firmy w Perelai. Waluta i podatki są pokazane przed płatnością."
+    "deviceMicro": "Działa w przeglądarce na telefonie i komputerze. Na iPhonie możesz dodać Perelai do ekranu początkowego.",
+    "trialMicro": "21 dni bez karty płatniczej."
   },
   "googleAccess": {
     "title": "Logowanie przez Google i opcjonalny import z Kalendarza",
@@ -191,7 +189,8 @@
     "title": "Wypróbuj Perelai w swoim kolejnym tygodniu pracy.",
     "body": "Zacznij od własnego terminarza i klientów.",
     "cta": "Wypróbuj bezpłatnie",
-    "micro": "21 dni bez karty płatniczej."
+    "micro": "21 dni bez karty płatniczej.",
+    "verifyMicro": "Otrzymasz e-mail weryfikacyjny, aby dokończyć konfigurację."
   },
   "footer": {
     "description": "Wizyty, klienci i rejestracja płatności dla niezależnych specjalistów i małych zespołów.",

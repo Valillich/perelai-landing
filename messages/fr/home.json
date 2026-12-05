@@ -16,12 +16,11 @@
   },
   "hero": {
     "eyebrow": "Pour les professionnels indépendants et les petites équipes",
-    "title": "Des rendez-vous bien organisés.",
-    "accent": "Des paiements bien suivis.",
-    "body": "Planifiez vos rendez-vous, conservez l’historique de vos clients et enregistrez les paiements.",
+    "title": "En fin de journée, vous savez",
+    "accent": "ce qui est payé et ce qu’il reste à régler.",
+    "body": "Gérez vos rendez-vous et vos acomptes, enregistrez les paiements et suivez votre chiffre d’affaires, vos dépenses saisies et votre bénéfice calculé par semaine et par mois.",
     "signup": "Essayer gratuitement",
-    "how": "Voir comment ça fonctionne",
-    "micro": "Vous recevrez un e-mail de confirmation pour finaliser la configuration.",
+    "how": "Un rendez-vous, du début à la fin",
     "imageAlt": "Exemple Perelai : calendrier des rendez-vous et aperçu financier.",
     "imageCaption": "Données d’exemple",
     "showcase": {
@@ -33,9 +32,8 @@
       "pauseAutoplay": "Mettre en pause la rotation automatique",
       "resumeAutoplay": "Reprendre la rotation automatique"
     },
-    "deviceMicro": "Perelai fonctionne dans votre navigateur. L'installation est facultative.",
-    "trialMicro": "21 jours sans carte bancaire.",
-    "billingMicro": "Après l’essai gratuit, choisissez un abonnement pour chaque entreprise dans Perelai. La devise et les taxes sont indiquées avant le paiement."
+    "deviceMicro": "Fonctionne dans le navigateur, sur téléphone et ordinateur. Sur iPhone, vous pouvez l’ajouter à l’écran d’accueil.",
+    "trialMicro": "21 jours sans carte bancaire."
   },
   "googleAccess": {
     "title": "Connexion avec Google et import facultatif de Calendar",
@@ -191,7 +189,8 @@
     "title": "Essayez Perelai dès votre prochaine semaine de travail.",
     "body": "Commencez avec votre propre planning et vos clients.",
     "cta": "Essayer gratuitement",
-    "micro": "21 jours sans carte bancaire."
+    "micro": "21 jours sans carte bancaire.",
+    "verifyMicro": "Vous recevrez un e-mail de confirmation pour finaliser la configuration."
   },
   "footer": {
     "description": "Rendez-vous, clients et suivi des paiements pour professionnels indépendants et petites équipes.",

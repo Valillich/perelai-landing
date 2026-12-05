@@ -16,12 +16,11 @@
   },
   "hero": {
     "eyebrow": "Para profissionais independentes e pequenas equipes",
-    "title": "Sua agenda em ordem.",
-    "accent": "Clareza nos pagamentos.",
-    "body": "Agende atendimentos, mantenha o histórico dos clientes e registre pagamentos.",
+    "title": "No fim do dia, você sabe",
+    "accent": "o que está pago e o que ainda falta fechar.",
+    "body": "Gerencie agendamentos e adiantamentos, registre pagamentos e veja receita, custos lançados e lucro calculado por semana e por mês.",
     "signup": "Experimentar grátis",
-    "how": "Veja como funciona",
-    "micro": "Você receberá um e-mail de verificação para concluir a configuração.",
+    "how": "Um atendimento, do início ao fim",
     "imageAlt": "Exemplo do Perelai: calendário de agendamentos e visão financeira.",
     "imageCaption": "Dados de exemplo",
     "showcase": {
@@ -33,9 +32,8 @@
       "pauseAutoplay": "Pausar rotação automática",
       "resumeAutoplay": "Retomar rotação automática"
     },
-    "deviceMicro": "O Perelai funciona no seu navegador. A instalação é opcional.",
-    "trialMicro": "21 dias sem cartão bancário.",
-    "billingMicro": "Depois do teste grátis, escolha uma assinatura para cada negócio no Perelai. A moeda e os impostos são mostrados antes do pagamento."
+    "deviceMicro": "Funciona no navegador do celular e do computador. No iPhone, você pode adicioná-lo à tela de início.",
+    "trialMicro": "21 dias sem cartão bancário."
   },
   "googleAccess": {
     "title": "Login com Google e importação opcional do Agenda",
@@ -191,7 +189,8 @@
     "title": "Experimente o Perelai na sua próxima semana de trabalho.",
     "body": "Comece com seus próprios agendamentos e clientes.",
     "cta": "Experimentar grátis",
-    "micro": "21 dias sem cartão bancário."
+    "micro": "21 dias sem cartão bancário.",
+    "verifyMicro": "Você receberá um e-mail de verificação para concluir a configuração."
   },
   "footer": {
     "description": "Agendamentos, clientes e controle de pagamentos para profissionais independentes e pequenas equipes.",

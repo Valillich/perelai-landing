@@ -16,12 +16,11 @@
   },
   "hero": {
     "eyebrow": "Para profesionales independientes y equipos pequeños",
-    "title": "Tu agenda, en orden.",
-    "accent": "Tus pagos, claros.",
-    "body": "Planifica citas, guarda el historial de tus clientes y registra los pagos.",
+    "title": "Al final del día sabes",
+    "accent": "qué está pagado y qué queda por cerrar.",
+    "body": "Gestiona citas y anticipos, registra los pagos y consulta tus ingresos, costes registrados y beneficio calculado por semana y por mes.",
     "signup": "Probar gratis",
-    "how": "Ver cómo funciona",
-    "micro": "Recibirás un correo de verificación para completar la configuración.",
+    "how": "Una cita, de principio a fin",
     "imageAlt": "Ejemplo de Perelai: calendario de citas y balance financiero.",
     "imageCaption": "Datos de ejemplo",
     "showcase": {
@@ -33,9 +32,8 @@
       "pauseAutoplay": "Pausar rotación automática",
       "resumeAutoplay": "Reanudar rotación automática"
     },
-    "deviceMicro": "Perelai funciona en tu navegador. La instalación es opcional.",
-    "trialMicro": "21 días sin tarjeta bancaria.",
-    "billingMicro": "Después de la prueba gratuita, elige una suscripción para cada negocio en Perelai. La moneda y los impuestos se muestran antes de pagar."
+    "deviceMicro": "Funciona en el navegador del móvil y del ordenador. En iPhone, puedes añadirlo a la pantalla de inicio.",
+    "trialMicro": "21 días sin tarjeta bancaria."
   },
   "googleAccess": {
     "title": "Inicio de sesión con Google e importación opcional de Calendar",
@@ -191,7 +189,8 @@
     "title": "Prueba Perelai en tu próxima semana de trabajo.",
     "body": "Empieza con tu propia agenda y tus clientes.",
     "cta": "Probar gratis",
-    "micro": "21 días sin tarjeta bancaria."
+    "micro": "21 días sin tarjeta bancaria.",
+    "verifyMicro": "Recibirás un correo de verificación para completar la configuración."
   },
   "footer": {
     "description": "Citas, clientes y control de pagos para profesionales independientes y equipos pequeños.",

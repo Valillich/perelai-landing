@@ -31,20 +31,24 @@ function readSource(path: string): string {
 }
 
 describe("POS2 pinpoint checks", () => {
-  describe("RU hero strings (OWNER APPROVED)", () => {
+  // DC1 supersedes POS2 (owner decision 2026-12-05): the September RU freeze is
+  // lifted. These strings are the DC1 candidates from
+  // .cursor/plans/dopamine-control-2026-12/01-positioning-and-how-it-works.md §3,
+  // pinned so any edit is deliberate while they await owner approval.
+  describe("RU hero strings (DC1 candidates, pending owner approval)", () => {
     const ru = readJson("messages/ru/home.json") as Record<string, Record<string, string>>
 
     it("hero.title is verbatim", () => {
-      expect(ru.hero.title).toBe("Порядок в записях.")
+      expect(ru.hero.title).toBe("К концу дня видно,")
     })
 
     it("hero.accent is verbatim", () => {
-      expect(ru.hero.accent).toBe("Ясность в оплатах.")
+      expect(ru.hero.accent).toBe("какие визиты оплачены и что осталось закрыть.")
     })
 
     it("hero.body is verbatim", () => {
       expect(ru.hero.body).toBe(
-        "Планируйте визиты, ведите историю клиентов и отмечайте оплаты.",
+        "Ведите записи, учитывайте авансы и отмечайте оплаты. Perelai покажет выручку, внесённые расходы и расчётную прибыль за неделю и месяц.",
       )
     })
 
@@ -53,7 +57,13 @@ describe("POS2 pinpoint checks", () => {
     })
 
     it("hero.how is verbatim", () => {
-      expect(ru.hero.how).toBe("Посмотреть, как это работает")
+      expect(ru.hero.how).toBe("Как проходит один визит")
+    })
+
+    it("hero.deviceMicro is verbatim", () => {
+      expect(ru.hero.deviceMicro).toBe(
+        "Работает в браузере на телефоне и компьютере. На iPhone можно добавить на экран «Домой».",
+      )
     })
 
     it("hero.trialMicro is verbatim", () => {
@@ -71,9 +81,19 @@ describe("POS2 pinpoint checks", () => {
       expect(matches).toHaveLength(1)
     })
 
-    it("renders hero.trialMicro and hero.micro", () => {
+    it("renders exactly two helper lines under the CTA: trialMicro and deviceMicro", () => {
       expect(source).toContain('hero.trialMicro')
-      expect(source).toContain('hero.micro')
+      expect(source).toContain('hero.deviceMicro')
+      expect(source).not.toContain('hero.micro"')
+      expect(source).not.toContain('hero.billingMicro')
+    })
+  })
+
+  describe("FinalCta carries the verification-email line moved out of the hero", () => {
+    const source = readSource("components/homepage/final-cta.tsx")
+
+    it("renders closing.verifyMicro", () => {
+      expect(source).toContain('t("verifyMicro")')
     })
   })
 

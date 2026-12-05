@@ -1,22 +1,37 @@
 # Product Marketing Context
 
-**Document version:** v17
-**Last updated:** 2026-10-12
-**Scope:** POS2 corrective pass. The owner explicitly approved the six Russian hero strings on 2026-09-19: **RU SOURCE FROZEN**. General framing reflects the owner direction: independent professionals and small teams working by appointment, not beauty-only and not "any profession/CRM". New UK/EN headline/body adaptations follow this framing; other new copy remains candidate/review pending. This is not approval of every translation or evidence of a published release.
+**Document version:** v18
+**Last updated:** 2026-12-05
+**Scope:** DC1 (dopamine-control wave). **The POS2 RU SOURCE FREEZE of 2026-09-19 is lifted by the owner's decision of 2026-12-05** (plan pack `.cursor/plans/dopamine-control-2026-12/` README §2, D1). The new hero frames Perelai around closing the working day: which visits are paid and what is left to close. The new hero strings in all nine published locales and the finance-claim rows FC11–FC12 are **candidates pending owner approval** (two-approval rule); nothing here is evidence of a published release. General framing is unchanged: independent professionals and small teams working by appointment, not beauty-only and not "any profession/CRM".
 
 ## Product Overview
 
-**One-liner:** Perelai is a workspace for independent professionals and small teams to manage appointments, clients, payment records and prepaid service packages.
+**One-liner:** Perelai is a workspace for independent professionals and small teams to manage appointments, clients, visit prepayments, payment records and prepaid service packages.
 
 **Product category:** Appointment, client and payment-tracking software for independent professionals and small teams working by appointment. Financial overview is a supporting strength, not the entire category. Not accounting software, a marketplace or client payment processing.
 
 **What it does:** Plan an appointment, carry out the visit, then record the payment or apply a prepaid package. Client history keeps the context; financial views help review revenue, costs and calculated profit. Team access is available under the STUDIO launch policy, subject to commercial/security release checks. Cash reconciliation is implemented (DR0–DR6/UI) and its landing preview is included in POS2 at the owner's request. Public availability still needs reconciliation with the DR7 report, which currently records NO-GO; do not repeat implementation or invent acceptance.
 
-**Core story:** appointment → visit completed → payment recorded **or** package applied. Appointment/visit are scheduling and fulfilment of the same service event, not two newly invented entities. If a cash-drawer example is shown later, the drawer session opens **before** receiving cash.
+**Core story:** appointment → (optional prepayment recorded) → visit completed → balance due recorded as paid **or** package applied. DC1 example: a $250 visit, $50 prepayment, $200 left to pay; one «Оплачено» / "Paid" action settles it and the Inbox is clear. Without a prepayment the chain is the familiar appointment → visit completed → payment recorded **or** package applied. Appointment/visit are scheduling and fulfilment of the same service event, not two newly invented entities. If a cash-drawer example is shown later, the drawer session opens **before** receiving cash.
 
-**Message strategy:** Lead with a calm benefit—order in appointments, clarity about recorded payments—then explain the mechanism in one concrete sentence. Keep the audience in a short eyebrow and demonstrate the client/visit/payment/package connection below. The category remains appointment, client and payment tracking; the headline need not repeat that category verbatim. Do not claim the feature list is unique. No “finally”, “all in one”, “Apple/Stripe for beauty”, unsupported competitor comparisons or guaranteed results.
+**Internal design compass (never public wording): "closing the day" / "dopamine control".** The visitor sees an unfinished item, closes it and sees the result. Publicly this feeling is carried by the visible result of the action (Inbox goes to 0), not by the words. The daily slice belongs to the schedule and the Inbox; the revenue / expenses / calculated profit summary belongs to a selected week, month or period (`/finance` has no Day tab).
 
-**Approved Russian hero — owner, 2026-09-19:**
+**Message strategy (historical POS2 wording, superseded for the hero by DC1 below):** Lead with a calm benefit—order in appointments, clarity about recorded payments—then explain the mechanism in one concrete sentence. Keep the audience in a short eyebrow and demonstrate the client/visit/payment/package connection below. The category remains appointment, client and payment tracking; the headline need not repeat that category verbatim. Do not claim the feature list is unique. No “finally”, “all in one”, “Apple/Stripe for beauty”, unsupported competitor comparisons or guaranteed results.
+
+**DC1 hero — CANDIDATE, pending owner approval (2026-12-05).** Source: `.cursor/plans/dopamine-control-2026-12/01-positioning-and-how-it-works.md` §3. Claim rows: FC12 (Inbox scope) and FC11 (prepayment) in `docs/finance-claim-contract.md` §4.1, mirrored as F27/F28 in `messaging-and-claims.md` §2.6.
+
+| Key | RU | EN |
+|---|---|---|
+| `hero.title` | К концу дня видно, | Finish your day knowing |
+| `hero.accent` | какие визиты оплачены и что осталось закрыть. | what's paid and what still needs attention. |
+| `hero.body` | Ведите записи, учитывайте авансы и отмечайте оплаты. Perelai покажет выручку, внесённые расходы и расчётную прибыль за неделю и месяц. | Track appointments and prepayments, record payments, and review your revenue, expenses and calculated profit for any week or month. |
+| `hero.how` | Как проходит один визит | See one visit, start to finish |
+| `hero.trialMicro` | 21 день без банковской карты. *(unchanged)* | 21 days, no card required. *(unchanged)* |
+| `hero.deviceMicro` | Работает в браузере на телефоне и компьютере. На iPhone можно добавить на экран «Домой». | Works in the browser on phone and computer. On iPhone, add it to your Home Screen. |
+
+Under the CTA only two helper lines remain (`trialMicro`, `deviceMicro`). The verification-email line moved to the final CTA (`closing.verifyMicro`); the billing explanation lives on `/pricing` only. UK, PL, DE, FR, ES, PT and TR are adapted by meaning at the same time (no calque of "Finish your day knowing") and are candidates too. Banned in every locale: "earned", "exactly", "net/real profit", "brought in", refunds (FC1/FC5/FC9/FC10).
+
+**Superseded — approved Russian hero, owner, 2026-09-19 (POS2 freeze, lifted 2026-12-05):**
 
 - `hero.title`: «Порядок в записях.»
 - `hero.accent`: «Ясность в оплатах.»
@@ -27,7 +42,7 @@
 
 **Owner update, 2026-10-03:** The two CTA/helper strings above supersede their 2026-09-19 versions. Main Home and Pricing buttons say “Попробовать бесплатно”; the header keeps “Попробовать”. Pricing hero and final CTA say “Попробуйте Perelai бесплатно”. Keep the 21-day duration and cardless terms next to the offer, and explain STUDIO trial features below the hero. Do not describe the trial as unlimited or full access. The other four approved Russian hero strings remain current.
 
-Implement these six strings verbatim, with title/accent forming one H1. Do not add packages, team, income or another slogan to the body. Keep those capabilities in their product sections. “Отмечайте оплаты” means recording a payment, not processing it, automatic reconciliation or one-click operation. The two benefits are not a guarantee of error-free work or increased revenue.
+*Historical rule for the POS2 strings:* implement these six strings verbatim, with title/accent forming one H1. Do not add packages, team, income or another slogan to the body. Keep those capabilities in their product sections. “Отмечайте оплаты” means recording a payment, not processing it, automatic reconciliation or one-click operation. The two benefits are not a guarantee of error-free work or increased revenue.
 
 New UK/EN H1/body adaptations must follow this approved RU source in POS2; no exact UK/EN version is frozen yet. Existing translated CTA/helper candidates and the audience eyebrow have separate review status. Full source set, historical alternatives, claim mapping and approval scope: [launch copy checklist](../docs/launch-positioning-checklist.md). The August finance-first hero, previous MSG freezes and September descriptive H1 drafts are historical; do not restore them from old tests or ask the owner to choose again.
 
@@ -63,11 +78,12 @@ Current code includes Billing. “No card because there is no billing” and “
 
 This replaces the prior solo-colorist/US-only restriction for the general Home. RU/UK/EN are copy-review languages, not a decision about launch jurisdictions, ad targeting or willingness to pay. Colorist examples remain valid illustration datasets, not a product category restriction. The enabled music-teacher page remains in launch scope alongside the three enabled beauty pages. The additional bounded launch pages are barbers, nail artists and makeup artists (owner-approved wording; enabled locally in all nine available languages after localization, route, catalog and layout checks; deployment gates remain). Photography and career coaching are now also enabled locally in all nine languages after the owner’s explicit 2026-10-13 request. They cover ordinary appointment/client/payment work, not image storage, recruitment software or psychological care. Wellness remains on hold; language is not market eligibility. See the app’s `.cursor/plans/terminology/mvp/04-niche-scope-and-copy.md`.
 
-**Primary use case:** Carry a client's appointment through the working day, retain their history, and know whether payment was recorded or a package was used.
+**Primary use case:** Carry a client's appointment through the working day, retain their history, and by the end of the day know which visits are paid and what is left to close (including a balance due after a prepayment).
 
 **Jobs to be done** *(founder-led hypotheses, not customer quotations)*:
 
 - Keep the day's appointments and client context easy to find.
+- Take a prepayment for a visit and know how much is left to collect.
 - Record the outcome of a visit without confusing a new payment with a prepaid package.
 - Give a team member the appropriate access without making the solo workflow feel oversized.
 - Review period revenue, costs and calculated profit alongside the underlying records.
@@ -112,6 +128,7 @@ These are value themes, not claims that no other product offers them. Preserve t
 | Can an administrator help without seeing all reports? | Under STUDIO, scheduling and permitted client checkout without general financial reporting. Necessary checkout amounts and current OPEN drawer data may be visible; never “cannot see any financial data”. |
 | Is this a way to take card payments? | Perelai records client payments. This is not a promise of card acquiring; paying for Perelai is a separate subscription flow. |
 | Is a package a subscription? | No. A prepaid client package, recurring appointments and a Perelai subscription are three different things. |
+| Does Perelai take prepayments for me? | No. The client pays the prepayment to the business's own payment link or account; the owner or business manager records it in Perelai and sees how much is left to pay (FC11 candidate). No card acquiring, no guaranteed no-show protection, no refund promises. 24/48 h cancellation windows only with a supported-markets qualifier. |
 | Do I need a card? What happens later? | Approved launch policy: no card for 21-day STUDIO; explicitly purchase SOLO/STUDIO after expiry. Publish only with actual trial and conversion readiness. |
 | Will Revenue equal cash in the drawer or my bank? | No such promise. Package usage adds no new payment or revenue; cash counts and payment-account balances are separate from analytics. |
 | Can I import clients? | vCard import is the narrow current claim. No migration time guarantee, full competitor migration or two-way Google Calendar claim. |
@@ -157,6 +174,7 @@ Natural marketing prose may differ from an app control label; exact labels insid
 | Administrator | Reception scheduling and permitted checkout, without general Finance; narrow OPEN drawer scope when enabled |
 | Business manager | SUPERVISOR semantics; not Administrator or a limited mentor. Exact UI label from app source |
 | Prepaid package | Client's prepaid service units; RU «Пакет услуг», UK «Пакет послуг». «Абонемент» may explain the first RU/UK mention, not rename the entity. Creation and recorded sale are backed by existing template/sale sheets; no online store/acquiring claim. Not membership or Perelai subscription |
+| Visit prepayment / аванс за визит | Money a client pays in advance for **one visit**, to the business's own account or payment link, recorded in Perelai (`VISIT_DEPOSIT`). Balance due = visit cost − prepayment. RU «аванс», «к доплате»; EN "prepayment", "balance due". Not a prepaid package, not a client balance, not a Perelai subscription; not revenue until the visit is settled (FC2/FC11) |
 | Recurring appointments | Repetition in the calendar, not a recurring charge |
 | Record a payment | Record received client money, not process a card |
 | Revenue / Cost / Profit | Actual analytics metric names. Keep them; do not rename all finance labels “Money” |
@@ -200,12 +218,16 @@ The [launch checklist](../docs/launch-positioning-checklist.md) records exact so
 **Business goal:** Qualified trial starts and subsequent paid use by independent beauty professionals and small studios.
 **Conversion path:** CTA → registration → verification/setup → eligible STUDIO trial → first appointment/visit → first recorded payment/package use → return → explicit subscription purchase.
 **Current metrics:** No launch conversion baseline or willingness-to-pay study supplied. Do not claim the new wording has increased conversion.
-**Launch scope:** Home, Pricing and necessary shared factual corrections across existing languages/routes. No new niche programme, A/B platform, analytics system, UI export v2 or full redesign. One owner-approved Russian hero; adapt it for the other locales. Retired editorial alternatives are history, not launch variants.
+**Launch scope:** Home, Pricing and necessary shared factual corrections across existing languages/routes. No new niche programme, A/B platform, analytics system, UI export v2 or full redesign. DC1 replaces the POS2 hero in all nine published locales at once, so languages never carry different positioning. Retired editorial alternatives are history, not launch variants.
 **Not promised:** AI, marketing broadcasts, clinical tools, payroll, public intake modes beyond released APPOINTMENT, full migration, media attachments to notes, unrestricted retention/export, STUDIO+ capacity or automatic subscription conversion.
 
 ## Changelog
 
 *Newest first. One line per revision: what changed and why.*
+
+- v18 (2026-12-05) — **DC1 supersedes POS2 (owner decision 2026-12-05):** lifted the September RU SOURCE FREEZE; recorded the "closing the day" internal compass and the new hero candidates (RU/EN table above; seven other locales adapted at the same time); added visit prepayment to one-liner, core story, JTBD, objections and glossary (≠ package ≠ subscription); two helper lines under the hero CTA. FC11/FC12 added to the finance claim contract as candidates. All new strings await owner approval; no release evidence.
+
+- v17 (2026-10-12) — *(backfilled entry; the v17 header bump in `073504f` had no changelog line)* Launch niche scope: launch examples now colorists, lash artists, salon professionals and adult music teachers; barbers, nail and makeup pages queued, later enabled in all nine languages; photography and career coaching added after the owner's 2026-10-13 request; wellness on hold.
 
 - v16 (2026-10-04) — **Owner-directed shared feature list:** replace secondary setup/interface details with ten working capabilities, including cash reconciliation, client notes, time off and financial breakdowns. Apply the vocabulary to all nine Pricing locales and their machine-readable consumers; retain separate product release gates.
 

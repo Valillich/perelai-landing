@@ -16,12 +16,11 @@
   },
   "hero": {
     "eyebrow": "Für selbstständige Fachkräfte und kleine Teams",
-    "title": "Ordnung im Terminplan.",
-    "accent": "Klarheit über Ihre Zahlungen.",
-    "body": "Planen Sie Termine, führen Sie Kundenhistorien und erfassen Sie Zahlungen.",
+    "title": "Am Ende des Tages wissen Sie,",
+    "accent": "was bezahlt ist und was noch zu erledigen ist.",
+    "body": "Verwalten Sie Termine und Anzahlungen und erfassen Sie Zahlungen. Perelai zeigt Umsatz, erfasste Kosten und berechneten Gewinn pro Woche und Monat.",
     "signup": "Kostenlos testen",
-    "how": "So funktioniert es",
-    "micro": "Sie erhalten eine Bestätigungs-E-Mail, um die Einrichtung abzuschließen.",
+    "how": "Ein Termin von Anfang bis Ende",
     "imageAlt": "Beispiel Perelai: Terminkalender und Finanzübersicht.",
     "imageCaption": "Beispieldaten",
     "showcase": {
@@ -33,9 +32,8 @@
       "pauseAutoplay": "Automatischen Wechsel anhalten",
       "resumeAutoplay": "Automatischen Wechsel fortsetzen"
     },
-    "deviceMicro": "Perelai läuft in Ihrem Browser. Die Installation ist optional.",
-    "trialMicro": "21 Tage ohne Zahlungskarte.",
-    "billingMicro": "Wählen Sie nach der kostenlosen Testphase ein Abonnement für jedes Unternehmen in Perelai. Währung und Steuern werden vor der Zahlung angezeigt."
+    "deviceMicro": "Läuft im Browser auf Smartphone und Computer. Auf dem iPhone können Sie Perelai zum Home-Bildschirm hinzufügen.",
+    "trialMicro": "21 Tage ohne Zahlungskarte."
   },
   "googleAccess": {
     "title": "Google-Anmeldung und optionaler Kalenderimport",
@@ -191,7 +189,8 @@
     "title": "Testen Sie Perelai in Ihrer nächsten Arbeitswoche.",
     "body": "Starten Sie mit Ihrem eigenen Terminplan und Ihren Kunden.",
     "cta": "Kostenlos testen",
-    "micro": "21 Tage ohne Zahlungskarte."
+    "micro": "21 Tage ohne Zahlungskarte.",
+    "verifyMicro": "Sie erhalten eine Bestätigungs-E-Mail, um die Einrichtung abzuschließen."
   },
   "footer": {
     "description": "Termine, Kunden und Zahlungsübersicht für selbstständige Fachkräfte und kleine Teams.",

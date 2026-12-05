@@ -156,6 +156,17 @@ Exact phrase-to-evidence/role/plan/locale/revision register: [launch checklist](
 | G7 | SOLO USD19/STUDIO USD29 monthly per workspace; 1/5 active performers; STUDIO+ contact-only | Decisions 06.09, catalog, BILL7 display artifact + purchase/release gates |
 | G8 / F11 | Read Google Calendar events, only if released | Read-only scope and actual flow verified; omit by default |
 
+### 2.6 DC1 candidates: visit prepayment and day closing (2026-12-05) — PENDING OWNER APPROVAL
+
+Mirror of FC11–FC12 in [`docs/finance-claim-contract.md`](../../../docs/finance-claim-contract.md) §4.1. Both sides are **candidates**: publication needs the owner's approval of this table *and* of the contract rows. Source checked read-only against `beauty-finance` `main` @ `f0ed77442`.
+
+| # | Capability | Say | Never say | Source |
+|---|---|---|---|---|
+| F27 / FC11 | Visit prepayment and balance due | "Record a prepayment for a visit and see how much is left to pay." RU «Учитывайте аванс за визит и видите, сколько осталось доплатить.» Example shape: visit cost $250 · prepayment $50 · balance due $200. The client pays via the business's own payment link or account; the master confirms the money arrived. Optional footnote: "The prepayment and the final payment are recorded on your accounts on the dates the money arrived." | "We accept/take prepayments", "Perelai collects deposits", card acquiring, "no-show protection guaranteed", refunds/forfeits/retention (FC10), "prepayment is revenue", deposit as client balance, package or Perelai subscription. 24/48 h cancellation windows only with a supported-markets qualifier | `apps/api/src/transactions/visit-deposit-ledger.ts` (`VISIT_DEPOSIT`/`VISIT_CHECKOUT` allocations, `buildVisitDepositSummary` → `balanceDueMinor`, `ENABLE_VISIT_DEPOSIT_FEATURE`, Owner/Supervisor only); `apps/web/src/components/payments/QuickVisitPaymentSheet.tsx` (`visit-deposit-summary`); `beauty-finance/.cursor/plans/deposit-flow/` |
+| F28 / FC12 | What's paid and what is left to close (Inbox) | RU «К концу дня видно, какие визиты оплачены и что осталось закрыть.» EN "Finish your day knowing what's paid and what still needs attention." Scope: visits in the Inbox — past `CANDIDATE` visits waiting to be completed or paid; one action «Оплачено» / "Paid" settles a visit | "All your debts", "everything you're owed", "outstanding balances" without FC3 scope, "we chase payments", "never miss a payment", "nothing slips through", a daily revenue/profit total (finance summary is week/month/period) | `apps/web/src/utils/inboxGhostGrouping.ts` (`CANDIDATE` only, open deposit requests excluded), `apps/web/src/utils/visitConfirmability.ts` (`isPendingPaymentFollowUpCandidate`), `SwipeableGhostCard.tsx` (`visit_detail.mark_as_paid`) |
+
+**Glossary.** Prepayment / аванс за визит ≠ prepaid package (F8) ≠ Perelai subscription. It belongs to one visit and is recorded money (FC7), not revenue until the visit is settled (FC2).
+
 ---
 
 ## 3. Not part of the current launch promise
