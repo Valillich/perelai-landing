@@ -120,6 +120,13 @@
     "mailSubject": "Telefon için yardım",
     "mailBody": "Merhaba,\n\nPerelai’yi telefonuma eklemem için yardım edebilir misiniz?\n\nTelefon:\nNe iş yapıyorum:\nBana uygun zaman:\n"
   },
+  "pilotBonus": {
+    "title": "Pilot katılımcılarına bonus",
+    "offer": "Pilot katılımcılarına: {trialDays} günlük deneme süresinden sonraki ilk ücretli ayda {discount} indirim. İlk ay SOLO’da {soloFirstMonth}, STUDIO’da {studioFirstMonth}. Ardından abonelik, siz iptal edene kadar her ay sırasıyla {soloPrice} veya {studioPrice} standart fiyattan otomatik olarak yenilenir. Fiyatlar USD cinsindendir; geçerli vergi dahil toplamı Paddle Checkout ödemeden önce gösterir. Kod ilk {redemptionLimit} kullanım için geçerlidir.",
+    "code": "Kod: <mark>{code}</mark>",
+    "how": "Satın almayı onaylamadan önce kodu Paddle Checkout’ta girin. Abonelik başına bir kod, Perelai’de bir işletme için.",
+    "terms": "Promosyon kodu kuralları için <link>İade Politikası</link> sayfasına bakın."
+  },
   "limitations": {
     "title": "Ne beklemelisiniz",
     "installVaries": "Bir tarayıcının Perelai’yi kurmayı önerip önermemesi tarayıcıya ve cihaza bağlıdır. Bazıları hiç sunmaz ve Perelai buna ihtiyaç duymaz.",

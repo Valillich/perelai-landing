@@ -120,6 +120,13 @@
     "mailSubject": "Pomoc z telefonem",
     "mailBody": "Dzień dobry!\n\nProszę o pomoc w dodaniu Perelai do telefonu.\n\nTelefon:\nCzym się zajmuję:\nKiedy mi pasuje:\n"
   },
+  "pilotBonus": {
+    "title": "Bonus dla uczestników pilotażu",
+    "offer": "Dla uczestników pilotażu: {discount} zniżki na pierwszy płatny miesiąc po {trialDays}-dniowym okresie próbnym. Pierwszy miesiąc kosztuje {soloFirstMonth} w SOLO lub {studioFirstMonth} w STUDIO. Potem subskrypcja odnawia się automatycznie co miesiąc w standardowej cenie odpowiednio {soloPrice} lub {studioPrice}, dopóki jej nie anulujesz. Ceny w USD; kwotę z należnym podatkiem Paddle Checkout pokaże przed płatnością. Kod działa dla pierwszych {redemptionLimit} użyć.",
+    "code": "Kod: <mark>{code}</mark>",
+    "how": "Wpisz go w Paddle Checkout przed potwierdzeniem zakupu. Jeden kod na subskrypcję, dla jednej firmy w Perelai.",
+    "terms": "Zasady kodów promocyjnych znajdziesz w <link>Zasadach zwrotów</link>."
+  },
   "limitations": {
     "title": "Czego się spodziewać",
     "installVaries": "Czy przeglądarka proponuje instalację Perelai, zależy od przeglądarki i urządzenia. Niektóre w ogóle tego nie oferują, a Perelai tego nie potrzebuje.",

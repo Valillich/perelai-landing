@@ -120,6 +120,13 @@
     "mailSubject": "Aide pour mon téléphone",
     "mailBody": "Bonjour,\n\nPourriez-vous m’aider à ajouter Perelai sur mon téléphone ?\n\nTéléphone :\nMon activité :\nMoment qui me convient :\n"
   },
+  "pilotBonus": {
+    "title": "Bonus pour les participants au pilote",
+    "offer": "Pour les participants au pilote : {discount} de réduction sur votre premier mois payant après l’essai de {trialDays} jours. Le premier mois coûte {soloFirstMonth} en SOLO ou {studioFirstMonth} en STUDIO. Ensuite, l’abonnement se renouvelle automatiquement chaque mois au prix standard de {soloPrice} ou {studioPrice} respectivement, jusqu’à ce que vous l’annuliez. Prix en USD ; Paddle Checkout affiche le total avec les taxes applicables avant le paiement. Le code est valable pour les {redemptionLimit} premières utilisations.",
+    "code": "Code : <mark>{code}</mark>",
+    "how": "Saisissez-le dans Paddle Checkout avant de confirmer l’achat. Un code par abonnement, pour une entreprise dans Perelai.",
+    "terms": "Les règles des codes promotionnels figurent dans la <link>Politique de remboursement</link>."
+  },
   "limitations": {
     "title": "À quoi s’attendre",
     "installVaries": "Qu’un navigateur propose d’installer Perelai dépend du navigateur et de l’appareil. Certains ne le proposent pas du tout, et Perelai n’en a pas besoin.",
