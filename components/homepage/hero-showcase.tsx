@@ -141,35 +141,35 @@ export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps)
         </div>
 
         <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 rounded-full bg-secondary p-1">
-              {screens.map((screen, screenIndex) => (
-                <button
-                  key={screen.key}
-                  type="button"
-                  onClick={() => {
-                    setIndex(screenIndex)
-                    setUserPicked(true)
-                  }}
-                  aria-current={screenIndex === index}
-                  className={cn(
-                    "rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
-                    screenIndex === index
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {screen.tab}
-                </button>
-              ))}
-            </div>
+          <div className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-full bg-secondary p-1">
+            {screens.map((screen, screenIndex) => (
+              <button
+                key={screen.key}
+                type="button"
+                onClick={() => {
+                  setIndex(screenIndex)
+                  setUserPicked(true)
+                }}
+                aria-current={screenIndex === index}
+                className={cn(
+                  "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-semibold transition-colors sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
+                  screenIndex === index
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {screen.tab}
+              </button>
+            ))}
+          </div>
 
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={togglePause}
               aria-label={isPaused ? resumeLabel : pauseLabel}
               aria-pressed={isPaused}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
             >
               {isPaused ? (
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,9 +177,9 @@ export function HeroShowcase({ dataset, labels, inboxVisit }: HeroShowcaseProps)
                 <Pause className="h-3.5 w-3.5" aria-hidden="true" />
               )}
             </button>
-          </div>
 
-          <span className="text-[12px] font-medium text-subtle-text">{labels.caption}</span>
+            <span className="text-[12px] font-medium text-subtle-text">{labels.caption}</span>
+          </div>
         </figcaption>
       </figure>
     </div>
