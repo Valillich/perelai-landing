@@ -42,7 +42,8 @@ interface InstallHelpCardProps {
  */
 export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
   const t = useTranslations("devices.help")
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
+  const copied = copyStatus === "copied"
   const addressRef = useRef<HTMLSpanElement>(null)
 
   const mailto = `mailto:${email}?subject=${encodeURIComponent(t("mailSubject"))}&body=${encodeURIComponent(t("mailBody"))}`
@@ -54,12 +55,12 @@ export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
     })
     try {
       await navigator.clipboard.writeText(email)
-      setCopied(true)
+      setCopyStatus("copied")
       return
     } catch {
       // In-app browsers often deny the async clipboard; fall back to a selection.
     }
-    setCopied(copyBySelection(addressRef.current))
+    setCopyStatus(copyBySelection(addressRef.current) ? "copied" : "failed")
   }
 
   return (
@@ -108,8 +109,8 @@ export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
           {email}
         </span>
       </p>
-      <p aria-live="polite" className="sr-only">
-        {copied ? t("copied") : ""}
+      <p role="status" className={copyStatus === "failed" ? "mt-2 text-[13px] text-muted-foreground" : "sr-only"}>
+        {copied ? t("copied") : copyStatus === "failed" ? t("copyFailed") : ""}
       </p>
     </section>
   )

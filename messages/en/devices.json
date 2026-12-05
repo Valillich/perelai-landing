@@ -83,13 +83,13 @@
       "body": "Open {host} in Safari. Tap the menu icon on the left of the address bar (or “•••”) and choose “Share”.",
       "open": "Open {host}",
       "troubleTitle": "I don't see the “Share” button",
-      "troubleBody": "The “Share” button may already be on the bottom bar — tap the icon in the center."
+      "troubleBody": "The {share} button may already be in the toolbar at the top or bottom. Tap it there."
     },
     "step2": {
       "title": "Choose “Add to Home Screen”",
       "body": "Scroll the list down — it sits below the row of apps.",
       "troubleTitle": "I don't see that option",
-      "troubleBody": "The share sheet opens collapsed. Tap “View More” in the row of round buttons to reveal the full list."
+      "troubleBody": "If the list is collapsed, tap “{viewMore}”. If “{addToHome}” is still missing, scroll to the bottom and add it under “Edit Actions”."
     },
     "step3": {
       "title": "Leave “Open as Web App” on and tap “Add”",
@@ -115,6 +115,7 @@
     "button": "Ask for help",
     "copy": "Copy email address",
     "copied": "Address copied",
+    "copyFailed": "Couldn't copy automatically. Copy the email address above manually.",
     "mailSubject": "Help with my phone",
     "mailBody": "Hi,\n\nCould you help me add Perelai to my phone?\n\nPhone:\nWhat I do:\nA good time to talk:\n"
   },

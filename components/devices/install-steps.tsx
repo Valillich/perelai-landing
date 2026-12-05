@@ -139,7 +139,7 @@ export function InstallSteps({ locale, appHost }: InstallStepsProps) {
           }
         >
           <InstallTrouble step="share" label={t("step1.troubleTitle")}>
-            <p>{t("step1.troubleBody")}</p>
+            <p>{t("step1.troubleBody", { share: t("ios.share") })}</p>
             <div className="mx-auto w-full max-w-[360px]" aria-hidden="true">
               <BrowserShareBarArt placement="bottom" addressLabel={appHost} />
             </div>
@@ -159,7 +159,7 @@ export function InstallSteps({ locale, appHost }: InstallStepsProps) {
           }
         >
           <InstallTrouble step="add" label={t("step2.troubleTitle")}>
-            <p>{t("step2.troubleBody")}</p>
+            <p>{t("step2.troubleBody", { viewMore: t("ios.viewMore"), addToHome: t("ios.addToHome") })}</p>
             <div className="mx-auto w-full max-w-[360px]" aria-hidden="true">
               <ShareSheetCollapsedArt
                 copyLabel={t("ios.copy")}

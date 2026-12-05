@@ -83,13 +83,13 @@
       "body": "{host} adresini Safari’de açın. Adres çubuğunun solundaki menü simgesine (veya “•••”) dokunun ve “Paylaş”ı seçin.",
       "open": "{host} adresini aç",
       "troubleTitle": "“Paylaş” düğmesini göremiyorum",
-      "troubleBody": "“Paylaş” düğmesi doğrudan alt çubukta olabilir — ortadaki simgeye dokunun."
+      "troubleBody": "{share} düğmesi doğrudan üst veya alt araç çubuğunda görünebilir. Düğmeye orada dokunun."
     },
     "step2": {
       "title": "“Ana Ekrana Ekle”yi seçin",
       "body": "Listeyi aşağı kaydırın — uygulama sırasının altında.",
       "troubleTitle": "Bu seçeneği göremiyorum",
-      "troubleBody": "Menü kapalı açılır. Tam listeyi görmek için yuvarlak düğmeler sırasındaki “Daha Fazla”ya dokunun."
+      "troubleBody": "Liste daraltılmışsa “{viewMore}”ya dokunun. “{addToHome}” hâlâ görünmüyorsa en alta kaydırın ve “Eylemleri Düzenle”den ekleyin."
     },
     "step3": {
       "title": "“Web Uygulaması Olarak Aç”ı açık bırakın ve “Ekle”ye dokunun",
@@ -115,6 +115,7 @@
     "button": "Yardım iste",
     "copy": "E-posta adresini kopyala",
     "copied": "Adres kopyalandı",
+    "copyFailed": "Otomatik kopyalama başarısız oldu. Yukarıdaki e-posta adresini elle kopyalayın.",
     "mailSubject": "Telefon için yardım",
     "mailBody": "Merhaba,\n\nPerelai’yi telefonuma eklemem için yardım edebilir misiniz?\n\nTelefon:\nNe iş yapıyorum:\nBana uygun zaman:\n"
   },

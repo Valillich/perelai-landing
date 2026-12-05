@@ -83,13 +83,13 @@
       "body": "Otwórz {host} w Safari. Naciśnij ikonę menu po lewej stronie paska adresu (lub „•••”) i wybierz „Udostępnij”.",
       "open": "Otwórz {host}",
       "troubleTitle": "Nie widzę przycisku „Udostępnij”",
-      "troubleBody": "Przycisk „Udostępnij” może być od razu na dolnym pasku — naciśnij ikonę na środku."
+      "troubleBody": "Przycisk „{share}” może być od razu widoczny na górnym lub dolnym pasku narzędzi. Stuknij go tam."
     },
     "step2": {
       "title": "Wybierz „Do ekranu początkowego”",
       "body": "Przewiń listę w dół — pozycja jest pod rzędem aplikacji.",
       "troubleTitle": "Nie widzę tej pozycji",
-      "troubleBody": "Menu otwiera się zwinięte. Naciśnij „Więcej” w rzędzie okrągłych przycisków, aby rozwinąć pełną listę."
+      "troubleBody": "Jeśli lista jest zwinięta, stuknij „{viewMore}”. Jeśli nadal brakuje opcji „{addToHome}”, przewiń na dół i dodaj ją przez „Edytuj czynności”."
     },
     "step3": {
       "title": "Zostaw włączone „Otwórz jako aplikację internetową” i naciśnij „Dodaj”",
@@ -115,6 +115,7 @@
     "button": "Poproś o pomoc",
     "copy": "Skopiuj adres e-mail",
     "copied": "Adres skopiowany",
+    "copyFailed": "Nie udało się skopiować adresu automatycznie. Skopiuj ręcznie adres e-mail powyżej.",
     "mailSubject": "Pomoc z telefonem",
     "mailBody": "Dzień dobry!\n\nProszę o pomoc w dodaniu Perelai do telefonu.\n\nTelefon:\nCzym się zajmuję:\nKiedy mi pasuje:\n"
   },

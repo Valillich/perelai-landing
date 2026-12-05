@@ -9,6 +9,9 @@ import {
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
 
+const GUIDE_TABLIST_ID = "install-guide"
+const IPHONE_GUIDE_TAB_ID = `${GUIDE_TABLIST_ID}-tab-iphone`
+
 const GUIDE_IDS = ["iphone", "ipad", "android", "desktop", "embedded"] as const
 
 type GuideId = (typeof GUIDE_IDS)[number]
@@ -45,6 +48,7 @@ export function PlatformGuide({ iphoneSteps, className }: PlatformGuideProps) {
       </div>
 
       <DeviceEmphasisTabs
+        id={GUIDE_TABLIST_ID}
         label={t("tablistLabel")}
         defaultId="iphone"
         items={guides.map((guide) => ({ id: guide.id, label: guide.title }))}
@@ -76,5 +80,23 @@ export function PlatformGuide({ iphoneSteps, className }: PlatformGuideProps) {
         </div>
       </DeviceEmphasisTabs>
     </section>
+  )
+}
+
+
+export function IphoneGuideLink({ children }: { children: ReactNode }) {
+  return (
+    <a
+      href="#iphone"
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        const tab = document.getElementById(IPHONE_GUIDE_TAB_ID)
+        tab?.click()
+        tab?.focus({ preventScroll: true })
+      }}
+      className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
+    >
+      {children}
+    </a>
   )
 }

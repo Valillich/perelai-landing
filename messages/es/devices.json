@@ -83,13 +83,13 @@
       "body": "Abre {host} en Safari. Toca el icono de menú a la izquierda de la barra de direcciones (o «•••») y elige «Compartir».",
       "open": "Abrir {host}",
       "troubleTitle": "No veo el botón «Compartir»",
-      "troubleBody": "El botón «Compartir» puede estar directamente en la barra inferior: toca el icono del centro."
+      "troubleBody": "El botón «{share}» puede estar en la barra de herramientas superior o inferior. Tócalo ahí."
     },
     "step2": {
       "title": "Elige «Añadir a pantalla de inicio»",
       "body": "Desliza la lista hacia abajo — está debajo de la fila de apps.",
       "troubleTitle": "No veo esa opción",
-      "troubleBody": "El menú se abre plegado. Toca «Más» en la fila de botones redondos para ver la lista completa."
+      "troubleBody": "Si la lista está contraída, toca «{viewMore}». Si «{addToHome}» sigue sin aparecer, desplázate hasta el final y añádelo desde «Editar acciones»."
     },
     "step3": {
       "title": "Deja activado «Abrir como app web» y toca «Añadir»",
@@ -115,6 +115,7 @@
     "button": "Pedir ayuda",
     "copy": "Copiar dirección de correo",
     "copied": "Dirección copiada",
+    "copyFailed": "No se pudo copiar automáticamente. Copia manualmente la dirección de correo de arriba.",
     "mailSubject": "Ayuda con mi teléfono",
     "mailBody": "Hola:\n\n¿Me ayudas a añadir Perelai a mi teléfono?\n\nTeléfono:\nA qué me dedico:\nCuándo me viene bien:\n"
   },

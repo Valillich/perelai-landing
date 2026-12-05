@@ -83,13 +83,13 @@
       "body": "Öffnen Sie {host} in Safari. Tippen Sie links in der Adressleiste auf das Menüsymbol (oder „•••“) und wählen Sie „Teilen“.",
       "open": "{host} öffnen",
       "troubleTitle": "Ich sehe die Taste „Teilen“ nicht",
-      "troubleBody": "Die „Teilen“-Taste ist eventuell direkt in der unteren Leiste — tippen Sie auf das Symbol in der Mitte."
+      "troubleBody": "Die Taste „{share}“ kann direkt in der oberen oder unteren Symbolleiste stehen. Tippen Sie dort auf das Symbol."
     },
     "step2": {
       "title": "„Zum Home-Bildschirm“ wählen",
       "body": "Scrollen Sie die Liste nach unten — der Eintrag liegt unter der App-Reihe.",
       "troubleTitle": "Ich sehe diesen Eintrag nicht",
-      "troubleBody": "Das Menü öffnet sich eingeklappt. Tippen Sie in der Reihe der runden Tasten auf „Mehr“, um die vollständige Liste zu sehen."
+      "troubleBody": "Wenn die Liste eingeklappt ist, tippen Sie auf „{viewMore}“. Fehlt „{addToHome}“ auch danach, scrollen Sie nach unten und fügen Sie den Eintrag über „Aktionen bearbeiten“ hinzu."
     },
     "step3": {
       "title": "„Als Web-App öffnen“ eingeschaltet lassen und auf „Hinzufügen“ tippen",
@@ -115,6 +115,7 @@
     "button": "Um Hilfe bitten",
     "copy": "E-Mail-Adresse kopieren",
     "copied": "Adresse kopiert",
+    "copyFailed": "Automatisches Kopieren fehlgeschlagen. Kopieren Sie die E-Mail-Adresse oben manuell.",
     "mailSubject": "Hilfe mit dem Telefon",
     "mailBody": "Hallo,\n\nkönnen Sie mir helfen, Perelai auf mein Telefon zu bringen?\n\nTelefon:\nWas ich beruflich mache:\nWann es mir passt:\n"
   },

@@ -6,7 +6,7 @@ import { DeviceShowcase } from "@/components/devices/device-showcase"
 import { InstallHelpCard } from "@/components/devices/install-help-card"
 import { InstallSteps } from "@/components/devices/install-steps"
 import { PhoneResult } from "@/components/devices/phone-result"
-import { PlatformGuide } from "@/components/devices/platform-guide"
+import { IphoneGuideLink, PlatformGuide } from "@/components/devices/platform-guide"
 import { Reveal } from "@/components/landing/reveal"
 import { MockDesktopShell } from "@/components/mock/MockDesktopShell"
 import type { PublishedLocale } from "@/i18n/locales"
@@ -198,14 +198,7 @@ export function DevicePage({ locale }: DevicePageProps) {
             </h3>
             <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
               {t.rich("limitations.storeBody", {
-                steps: (chunks) => (
-                  <a
-                    href="#iphone"
-                    className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
-                  >
-                    {chunks}
-                  </a>
-                ),
+                steps: (chunks) => <IphoneGuideLink>{chunks}</IphoneGuideLink>,
                 help: (chunks) => (
                   <a
                     href="#help"
