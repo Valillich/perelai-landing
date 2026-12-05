@@ -1,9 +1,9 @@
 {
   "terms": {
-    "version": "2026-11-01.2",
-    "effectiveDate": "2026-11-01",
-    "sha256": "b38cb2cbc8cc3e01faff0bd8fcbe228b36e8d5fb0b50f088651c1db57ac23392",
-    "approvalRef": "owner-platform-legal-evidence-20261017"
+    "version": "2026-12-05.1",
+    "effectiveDate": "2026-12-05",
+    "sha256": "8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d",
+    "approvalRef": "owner-paddle-promo-codes-20261205"
   },
   "privacy": {
     "version": "2026-11-24.1",
@@ -36,9 +36,9 @@
     "approvalRef": "owner-platform-legal-evidence-20261017"
   },
   "billing": {
-    "version": "2026-11-17.1",
-    "effectiveDate": "2026-11-17",
-    "sha256": "2e3bf53844c399fac2c26c93cbbc1bdce7b8772330f43e51076568fbe52ed3b3",
-    "approvalRef": "owner-paddle-purchase-20261117"
+    "version": "2026-12-05.1",
+    "effectiveDate": "2026-12-05",
+    "sha256": "69badf5d04634e2e65193c77fbfc227863f5f9aa5d868ab25c936094a597d1af",
+    "approvalRef": "owner-paddle-promo-codes-20261205"
   }
 }

@@ -1,11 +1,11 @@
 ---
 document: terms
-version: "2026-11-01.2"
-effectiveDate: "2026-11-01"
-lastReviewedDate: "2026-10-17"
+version: "2026-12-05.1"
+effectiveDate: "2026-12-05"
+lastReviewedDate: "2026-12-05"
 status: approved
 sourceLocale: en
-approvedBy: "owner-platform-legal-evidence-20261017"
+approvedBy: "owner-paddle-promo-codes-20261205"
 ---
 
 # Perelai Terms of Service
@@ -353,9 +353,13 @@ or refunding one does not change another's price or grant access to its data. Th
 combined invoices.
 
 The monthly plans are SOLO at a USD base price of $19 for 1 active service performer and STUDIO at
-$29 for up to 5 active service performers. There is no annual plan, lifetime price lock or
-introductory discount. The currency, tax and recurring amount that apply to you are shown before you
-confirm a purchase and explained in the [Refund & Cancellation Policy](/legal/billing).
+$29 for up to 5 active service performers. There is no annual plan or lifetime price lock. Perelai
+may from time to time offer limited promotional discount codes subject to stated eligibility,
+duration, expiry and redemption limits; a code applies only when entered and accepted in Paddle
+Checkout before purchase for a single Company subscription, cannot be combined or applied
+retroactively, and does not reprice other Companies. The currency, any applied discount, tax, amount
+due now and recurring amount that apply to you are shown before you confirm a purchase and explained
+in the [Refund & Cancellation Policy](/legal/billing).
 
 Capacity includes a working owner, active performers without a login and a pending invitation that
 reserves a new performer place. The invitation counts once until accepted, expired or revoked;
@@ -407,12 +411,15 @@ A browser redirect or checkout-success screen is not proof that paid access is a
 after Perelai receives an authenticated confirmation from Paddle. While confirmation is pending, the
 app shows the pending status and a support route; do not pay again because a page has not refreshed.
 
-Subscriptions renew monthly after your affirmative purchase until cancelled. You may cancel renewal at
-any time; cancellation takes effect at the end of the paid period, with access until then. There is no
-voluntary prorated refund for unused time and no separate money-back guarantee. Mandatory rights and
-Paddle's applicable remedies remain, including for incorrect charges, defects or non-delivery. The
-[Refund & Cancellation Policy](/legal/billing) explains requests, confirmations and data and access
-consequences. Signup or a free trial is not a recurring-payment authorisation.
+Subscriptions renew monthly after your affirmative purchase until cancelled. Where a promotional
+discount applies for a limited number of billing periods, renewals after that promotional period ends
+are charged at the standard recurring plan amount shown in Paddle Checkout before purchase unless you
+cancel beforehand. You may cancel renewal at any time; cancellation takes effect at the end of the
+paid period, with access until then. There is no voluntary prorated refund for unused time and no
+separate money-back guarantee. Mandatory rights and Paddle's applicable remedies remain, including for
+incorrect charges, defects or non-delivery. The [Refund & Cancellation Policy](/legal/billing)
+explains promotional code rules, requests, confirmations and data and access consequences. Signup or a
+free trial is not a recurring-payment authorisation.
 
 If a renewal payment fails, Paddle may retry collection and notify you. While payment is outstanding,
 the workspace may be placed in restricted mode; the app shows the status and how to recover it.

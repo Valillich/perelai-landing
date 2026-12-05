@@ -1,11 +1,11 @@
 ---
 document: billing
-version: "2026-11-17.1"
-effectiveDate: "2026-11-17"
-lastReviewedDate: "2026-11-17"
+version: "2026-12-05.1"
+effectiveDate: "2026-12-05"
+lastReviewedDate: "2026-12-05"
 status: approved
 sourceLocale: en
-approvedBy: "owner-paddle-purchase-20261117"
+approvedBy: "owner-paddle-promo-codes-20261205"
 ---
 
 # Perelai Refund & Cancellation Policy
@@ -85,16 +85,22 @@ The plans are monthly subscriptions for a single workspace:
 | SOLO | $19 | 1 |
 | STUDIO | $29 | Up to 5 |
 
-There are no annual plans, introductory discounts or lifetime price locks. STUDIO+ is contact-only:
-asking about it does not purchase a subscription, reserve a price or capacity, or grant access.
+There are no annual plans or lifetime price locks. STUDIO+ is contact-only: asking about it does not
+purchase a subscription, reserve a price or capacity, or grant access.
+
+Perelai may from time to time offer limited promotional discount codes subject to stated eligibility,
+plan scope, duration, expiry and redemption limits. A promotional code applies only if you enter it
+and Paddle Checkout accepts it before you confirm purchase; unapplied codes are not applied
+retroactively to completed charges. Promotional codes have no cash value, cannot be combined (at most
+one code per subscription), and apply only to the single workspace subscription where redeemed.
 
 The purchase review in Perelai shows the selected workspace, plan, USD base price, monthly billing
 interval and cancellation terms. Prices are set in US dollars. Paddle may present a supported local
 currency and determines the tax that applies to your location; tax may be included in or added to the
-price. Before you pay, the order summary in Paddle Checkout shows the billing currency, applicable
-tax, amount due now, recurring amount and next billing date. If the summary is collapsed, select
-**Show order summary**. Your workspace's bookkeeping currency does not set your subscription price.
-Your bank may charge conversion or cross-border fees.
+price. Before you pay, the order summary in Paddle Checkout shows the billing currency, any applied
+discount, applicable tax, amount due now, recurring amount and next billing date. If the summary is
+collapsed, select **Show order summary**. Your workspace's bookkeeping currency does not set your
+subscription price. Your bank may charge conversion or cross-border fees.
 
 Choosing an offer on a landing page does not reserve eligibility or create a subscription. Before
 purchase you can review your details, read the Terms and this Policy, and explicitly agree to the
@@ -112,12 +118,18 @@ appropriate remedy, including a refund where access cannot be provided.
 ## 6. Monthly renewal and plan changes
 
 After purchase, the subscription renews automatically each month until you cancel. Before you pay,
-the order summary in Paddle Checkout shows the recurring amount and the next billing date. If we
-change the price or other material subscription terms, we will notify you by email at least 30 days
-before the change applies to your next renewal, and you can cancel before it applies.
+the order summary in Paddle Checkout shows the recurring amount and the next billing date. Where a
+promotional discount applies for a limited number of billing periods (for example, the first paid
+month), the subscription automatically renews at the standard recurring plan amount shown in Paddle
+Checkout once the promotional period ends, unless you cancel before that renewal date. Scheduled
+expiry of a time-limited promotional discount disclosed before purchase is part of the agreed offer,
+not a price change. If we change the standard plan price or other material subscription terms, we will
+notify you by email at least 30 days before the change applies to your next renewal, and you can
+cancel before it applies.
 
 Where plan changes are available in the app, they apply to the existing subscription for the selected
-workspace:
+workspace. Changing plans, or cancelling and purchasing again later, does not carry over or reinstate
+a promotional discount unless Paddle Checkout expressly shows that it continues to apply:
 
 - **STUDIO to SOLO:** prepare the workspace first. It must have at most one active performer,
   including any reserved new-performer place, no active non-owner members and no live team
@@ -154,7 +166,8 @@ This does not limit mandatory withdrawal or other statutory rights, remedies for
 charges, misdescription, defects or failure to supply, or refunds available under Paddle's terms.
 Requests are assessed on their facts; a request is not refused merely because the product is intended
 for businesses or because you used a trial. Any agreed or legally required refund of a Paddle
-transaction is processed through Paddle to the original payment method.
+transaction is processed through Paddle to the original payment method, never exceeds the discounted
+amount actually paid for that transaction, and does not reinstate a redeemed promotional code.
 
 ## 9. Statutory withdrawal and other rights
 
