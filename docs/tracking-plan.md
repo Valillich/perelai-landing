@@ -34,7 +34,7 @@ message text, phone model, user agent, URL query or free text.
 | Event | When | Properties |
 |---|---|---|
 | `landing_cta_clicked` (`cta_position: "install_steps_open_app"`) | "Open perelai.app" in iPhone step 1. It is a `CtaButton` to the app login, so the existing CTA event covers it instead of a separate `install_open_app_clicked` | `cta_position`, `cta_text: "log_in"`, `destination: "login"` |
-| `install_help_requested` | Founder help card on `/install` (`#help`): the `mailto:` button or "Copy email address" | `channel: "email" \| "copy_email"`, `source_page: "/install"` |
+| `install_help_requested` | Help card on `/install` (`#help`): the `mailto:` button or "Copy email address" | `channel: "email" \| "copy_email"`, `source_page: "/install"` |
 | `install_steps_help_opened` | An "I don't see it" `<details>` under iPhone step 1 or 2 is opened | `step: "share" \| "add"`, `source_page: "/install"` |
 | `pricing_phone_link_clicked` | "Want to work from your phone?" beside the `/pricing` CTA (to `/install#iphone`) | `source_page: "/pricing"` |
 

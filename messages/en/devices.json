@@ -110,8 +110,8 @@
   },
   "help": {
     "title": "Didn't work?",
-    "body": "I'll help you add Perelai to your phone and set up your first appointment.",
-    "details": "Tell me which phone you use, what you do and when suits you. Perelai's founder replies personally.",
+    "body": "We'll help you add Perelai to your phone and set up your first appointment.",
+    "details": "Tell us which phone you use, what you do and when suits you.",
     "button": "Write an email",
     "emailHint": "Opens a draft in your email app.",
     "copy": "Copy email address",
@@ -127,7 +127,7 @@
     "online": "Perelai needs an internet connection.",
     "browserDecides": "This page describes the general route. Your own browser decides which install option, if any, it offers you.",
     "storeTitle": "Looking for Perelai on the App Store?",
-    "storeBody": "There is no separate app in the stores. On iPhone you can add Perelai to your Home Screen — <steps>see the steps above</steps>. If it doesn't work, <help>I'll help you personally</help>."
+    "storeBody": "There is no separate app in the stores. On iPhone you can add Perelai to your Home Screen — <steps>see the steps above</steps>. If it doesn't work, <help>we'll help</help>."
   },
   "faq": {
     "title": "Questions",

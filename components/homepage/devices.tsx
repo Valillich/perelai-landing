@@ -10,8 +10,9 @@ import { ChapterEyebrow } from "./chapter-eyebrow"
 import { GoogleDataAccess } from "./google-data-access"
 
 /**
- * Chapter 6 · Devices, with the compact Google sign-in and Calendar
- * disclosure (`#google-calendar`) visible without expanding anything.
+ * Chapter 6 · Devices: the device showcase on a dark stage, then the compact
+ * Google sign-in and Calendar disclosure (`#google-calendar`), visible without
+ * expanding anything.
  */
 export function Devices({ locale }: { locale: PublishedLocale }) {
   const t = useTranslations("home")
@@ -41,7 +42,10 @@ export function Devices({ locale }: { locale: PublishedLocale }) {
           </Reveal>
         </div>
 
-        <Reveal delay={0.16} className="mt-12">
+        {/* Only the device showcase sits on a dark stage (like Financial
+            summary); the heading and the Google block stay light. `.dark`
+            renders the mocks with the app's own dark tokens. */}
+        <Reveal delay={0.16} className="dark devices-stage mt-12 rounded-[28px] p-3 text-foreground sm:rounded-[36px] sm:p-6 lg:p-8">
           <DeviceDensityLadder
             dataset={dataset}
             labels={{

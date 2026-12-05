@@ -110,15 +110,15 @@
   },
   "help": {
     "title": "Não deu certo?",
-    "body": "Eu ajudo você a adicionar o Perelai ao celular e configurar o primeiro agendamento.",
-    "details": "Conte qual celular você usa, com o que trabalha e qual horário é melhor. Quem responde é o fundador do Perelai.",
+    "body": "Ajudamos você a adicionar o Perelai ao celular e configurar o primeiro agendamento.",
+    "details": "Conte para nós qual celular você usa, com o que trabalha e qual horário é melhor.",
     "button": "Escrever por e-mail",
     "emailHint": "Um rascunho será aberto no seu aplicativo de e-mail.",
     "copy": "Copiar endereço de e-mail",
     "copied": "Endereço copiado",
     "copyFailed": "Não foi possível copiar automaticamente. Copie manualmente o endereço de e-mail acima.",
     "mailSubject": "Ajuda com o celular",
-    "mailBody": "Olá,\n\nVocê pode me ajudar a adicionar o Perelai ao meu celular?\n\nCelular:\nCom o que eu trabalho:\nMelhor horário:\n"
+    "mailBody": "Olá,\n\nVocês podem me ajudar a adicionar o Perelai ao meu celular?\n\nCelular:\nCom o que eu trabalho:\nMelhor horário:\n"
   },
   "limitations": {
     "title": "O que esperar",
@@ -127,7 +127,7 @@
     "online": "O Perelai precisa de uma ligação à internet.",
     "browserDecides": "Esta página descreve o caminho geral. O seu próprio navegador decide que opção de instalação, se alguma, lhe oferece.",
     "storeTitle": "Procurou o Perelai na App Store?",
-    "storeBody": "Não existe um app separado nas lojas. No iPhone, você pode adicionar o Perelai à tela de início — <steps>veja os passos acima</steps>. Se não der certo, <help>eu ajudo pessoalmente</help>."
+    "storeBody": "Não existe um app separado nas lojas. No iPhone, você pode adicionar o Perelai à tela de início — <steps>veja os passos acima</steps>. Se não der certo, <help>nós ajudamos</help>."
   },
   "faq": {
     "title": "Perguntas",

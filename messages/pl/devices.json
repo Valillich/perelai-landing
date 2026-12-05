@@ -110,8 +110,8 @@
   },
   "help": {
     "title": "Nie udało się?",
-    "body": "Pomogę dodać Perelai do telefonu i ustawić pierwszą wizytę.",
-    "details": "Napisz, jaki masz telefon, czym się zajmujesz i kiedy ci pasuje. Odpowiada założyciel Perelai.",
+    "body": "Pomożemy dodać Perelai do telefonu i ustawić pierwszą wizytę.",
+    "details": "Napisz, jaki masz telefon, czym się zajmujesz i kiedy ci pasuje.",
     "button": "Napisz e-mail",
     "emailHint": "W aplikacji pocztowej otworzy się szkic wiadomości.",
     "copy": "Skopiuj adres e-mail",
@@ -127,7 +127,7 @@
     "online": "Perelai wymaga połączenia z internetem.",
     "browserDecides": "Ta strona opisuje ogólną ścieżkę. To Twoja przeglądarka decyduje, jaką opcję instalacji — jeśli w ogóle — Ci pokazać.",
     "storeTitle": "Szukasz Perelai w App Store?",
-    "storeBody": "Osobnej aplikacji w sklepach nie ma. Na iPhonie możesz dodać Perelai do ekranu początkowego — <steps>kroki powyżej</steps>. Jeśli się nie uda, <help>pomogę osobiście</help>."
+    "storeBody": "Osobnej aplikacji w sklepach nie ma. Na iPhonie możesz dodać Perelai do ekranu początkowego — <steps>kroki powyżej</steps>. Jeśli się nie uda, <help>pomożemy</help>."
   },
   "faq": {
     "title": "Pytania",

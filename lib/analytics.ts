@@ -108,7 +108,7 @@ export interface InstallHelpClickedEvent {
   }
 }
 
-/** Founder help on `/install`: which channel was used, never the address or message. */
+/** Help card on `/install`: which channel was used, never the address or message. */
 export interface InstallHelpRequestedEvent {
   name: "install_help_requested"
   properties: {

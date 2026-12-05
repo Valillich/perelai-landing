@@ -107,6 +107,12 @@ function resolveFixtureName(locale: AppLocale, nameKey: string, base: MockDatase
   return value
 }
 
+/**
+ * The selected day's visit shown as unpaid in the Calendar mock (and settled by
+ * the Hero demo's "Paid" action). Kept out of the day's paid total until paid.
+ */
+export const UNPAID_DEMO_VISIT_INDEX = 1
+
 export function buildAppScreenDataset(
   templateId: string,
   locale: AppLocale,
@@ -128,9 +134,13 @@ export function buildAppScreenDataset(
   const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
   const rows = Math.ceil((leading + daysInMonth) / 7)
 
-  // The selected day's cell must add up to the visits rendered beneath it —
-  // a reader who checks will otherwise see a trio of visits under an empty day.
-  const selectedDayTotal = base.visits.reduce((sum, visit) => sum + visit.amount, 0)
+  // The selected day's cell shows what the app's cell shows: the day's paid
+  // amount (`paidAmount`), so it adds up to the paid visits rendered beneath it.
+  // The demo's unpaid visit joins the total only once it is marked paid.
+  const selectedDayTotal = base.visits.reduce(
+    (sum, visit, index) => (index === UNPAID_DEMO_VISIT_INDEX ? sum : sum + visit.amount),
+    0,
+  )
 
   const calendarCells: AppScreenCalendarCell[] = []
   for (let index = 0; index < rows * 7; index++) {

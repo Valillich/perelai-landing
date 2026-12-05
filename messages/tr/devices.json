@@ -110,8 +110,8 @@
   },
   "help": {
     "title": "Olmadı mı?",
-    "body": "Perelai’yi telefonunuza eklemenize ve ilk randevunuzu ayarlamanıza yardım edeyim.",
-    "details": "Hangi telefonu kullandığınızı, ne iş yaptığınızı ve size uygun zamanı yazın. Perelai’nin kurucusu yanıtlar.",
+    "body": "Perelai’yi telefonunuza eklemenize ve ilk randevunuzu ayarlamanıza yardımcı olalım.",
+    "details": "Hangi telefonu kullandığınızı, ne iş yaptığınızı ve size uygun zamanı bize yazın.",
     "button": "E-posta yaz",
     "emailHint": "E-posta uygulamanızda bir taslak açılır.",
     "copy": "E-posta adresini kopyala",
@@ -127,7 +127,7 @@
     "online": "Perelai internet bağlantısı gerektirir.",
     "browserDecides": "Bu sayfa genel yolu anlatır. Hangi kurulum seçeneğinin (varsa) sunulacağına kendi tarayıcınız karar verir.",
     "storeTitle": "Perelai’yi App Store’da mı aradınız?",
-    "storeBody": "Mağazalarda ayrı bir uygulama yok. iPhone’da Perelai’yi ana ekrana ekleyebilirsiniz — <steps>yukarıdaki adımlara bakın</steps>. Olmazsa <help>kişisel olarak yardım ederim</help>."
+    "storeBody": "Mağazalarda ayrı bir uygulama yok. iPhone’da Perelai’yi ana ekrana ekleyebilirsiniz — <steps>yukarıdaki adımlara bakın</steps>. Olmazsa <help>yardımcı oluruz</help>."
   },
   "faq": {
     "title": "Sorular",

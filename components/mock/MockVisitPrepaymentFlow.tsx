@@ -89,9 +89,9 @@ export function MockVisitPrepaymentFlow({
 
   const visitHeader = (
     <div className="flex items-stretch gap-3">
-      <div className="mock-brand-subtle flex min-h-[46px] w-[50px] shrink-0 flex-col items-center justify-center rounded-xl border border-border">
+      <div className="mock-brand-subtle flex min-h-[46px] min-w-[50px] shrink-0 flex-col px-1.5 items-center justify-center rounded-xl border border-border">
         <Clock className="mb-1 size-3.5 text-brand-600" aria-hidden="true" />
-        <span className="mock-money text-[12px] font-semibold leading-none text-foreground">{timeLabel}</span>
+        <span className="mock-money whitespace-nowrap text-[12px] font-semibold leading-none text-foreground">{timeLabel}</span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center">
         <p className="truncate text-[13.5px] font-medium text-foreground">{serviceName}</p>

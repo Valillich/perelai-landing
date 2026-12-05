@@ -464,10 +464,15 @@ html.legal-from-app .legal-marketing-chrome {
   box-shadow: 0 6px 20px rgba(var(--mock-shadow-rgb), 0.3);
 }
 
-/* The stage carries `.dark`, so everything inside resolves the dark tokens
-   and the app mocks look native. On the light site it is the one contrasting
-   block on the page. */
-.finance-stage {
+/* Dark stages: the Financial summary chapter and the Devices showcase. Each
+   stage carries `.dark`, so everything inside resolves the dark tokens and the
+   app mocks look native. On the light site they are the two contrasting blocks
+   (chapters 04 and 06), with the light Team chapter between them. */
+.finance-stage,
+.devices-stage {
+  /* Native scrollbars (the tablet frame scrolls sideways on narrow screens)
+     follow the dark stage instead of drawing a white track across it. */
+  color-scheme: dark;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -489,7 +494,8 @@ html.legal-from-app .legal-marketing-chrome {
 /* On the dark site a dark block would merge with the page, so it becomes a
    raised surface instead: a brand-tinted wash, a visible brand edge and cards
    lifted one step so they still separate from the stage. */
-.dark .finance-stage {
+.dark .finance-stage,
+.dark .devices-stage {
   --card: #182139;
   --border: #2a3550;
   background-color: #111a2e;

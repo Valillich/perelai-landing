@@ -33,7 +33,7 @@ interface InstallHelpCardProps {
 }
 
 /**
- * The founder's personal offer of help, under the iPhone steps (`#help`).
+ * The offer of help with setup, under the iPhone steps (`#help`).
  *
  * `mailto:` is the primary action. In-app browsers (Instagram, Telegram)
  * often swallow `mailto:`, so the address is also visible as text and has

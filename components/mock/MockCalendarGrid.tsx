@@ -4,6 +4,8 @@ import { formatDayTotal, type AppScreenDataset } from "@/lib/app-screen-mock"
 interface MockCalendarGridProps {
   dataset: AppScreenDataset
   compact?: boolean
+  /** Added to the selected day's paid total, e.g. once the Hero demo visit is paid. */
+  selectedDayExtra?: number
   className?: string
 }
 
@@ -17,7 +19,7 @@ const GRID_COLUMNS = "grid grid-cols-[repeat(7,minmax(0,1fr))]"
  * Shared by the hero showcase and the niche pages so there is one grid to keep
  * faithful to the app, not two that drift.
  */
-export function MockCalendarGrid({ dataset, compact = false, className }: MockCalendarGridProps) {
+export function MockCalendarGrid({ dataset, compact = false, selectedDayExtra = 0, className }: MockCalendarGridProps) {
   return (
     <div className={cn("mock-glass-frame", className)} aria-hidden="true">
       <div className={cn("mock-card-elevated", compact && "py-2!")}>
@@ -66,7 +68,7 @@ export function MockCalendarGrid({ dataset, compact = false, className }: MockCa
                     "mock-money font-semibold leading-none text-success",
                     compact ? "text-[8px]" : "text-[10.5px]",
                   )}>
-                    {formatDayTotal(cell.total)}
+                    {formatDayTotal(cell.isSelected ? cell.total + selectedDayExtra : cell.total)}
                   </span>
                 ) : cell.attentionCount != null ? (
                   <span className="relative flex items-center justify-center">

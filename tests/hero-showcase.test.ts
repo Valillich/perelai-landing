@@ -79,3 +79,35 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
     expect(html).toContain('focus-visible:ring-2')
   })
 })
+
+describe("Calendar demo day total follows the app's paid amount", () => {
+  it("shows only paid visits in the selected day, and grows once the demo visit is paid", async () => {
+    const { MockCalendarScreen } = await import("@/components/mock/MockCalendarScreen")
+    const { formatDayTotal, UNPAID_DEMO_VISIT_INDEX } = await import("@/lib/app-screen-mock")
+    const visits = dataset.base.visits
+    const unpaid = visits[UNPAID_DEMO_VISIT_INDEX].amount
+    const paidTotal = visits.reduce((sum, visit) => sum + visit.amount, 0) - unpaid
+    const selected = dataset.calendarCells.find((cell) => cell.isSelected)
+    expect(selected?.total).toBe(paidTotal)
+
+    const render = (completed: boolean) =>
+      renderToStaticMarkup(
+        createElement(MockCalendarScreen, {
+          dataset,
+          paidLabel: labels.paid,
+          pendingLabel: labels.pending,
+          completionDemo: {
+            completed,
+            onToggle: () => {},
+            buttonRef: { current: null },
+            payLabel: "Paid",
+            unpaidLabel: labels.calendarUnpaid,
+            replayLabel: labels.inboxReplay,
+          },
+        }),
+      )
+
+    expect(render(false)).toContain(`>${formatDayTotal(paidTotal)}<`)
+    expect(render(true)).toContain(`>${formatDayTotal(paidTotal + unpaid)}<`)
+  })
+})

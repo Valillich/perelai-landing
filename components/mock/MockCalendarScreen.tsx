@@ -3,7 +3,7 @@ import type { MouseEvent, Ref } from "react"
 import { MockCalendarGrid } from "@/components/mock/MockCalendarGrid"
 import { RegionCurrency } from "@/components/mock/region-currency"
 import { cn } from "@/lib/cn"
-import type { AppScreenDataset } from "@/lib/app-screen-mock"
+import { UNPAID_DEMO_VISIT_INDEX, type AppScreenDataset } from "@/lib/app-screen-mock"
 
 interface MockCalendarScreenProps {
   dataset: AppScreenDataset
@@ -33,6 +33,10 @@ export function MockCalendarScreen({
   className,
 }: MockCalendarScreenProps) {
   const visits = dataset.base.visits
+  // The app's day cell shows the paid amount, so paying the demo visit adds it.
+  const selectedDayExtra = completionDemo?.completed
+    ? (visits[UNPAID_DEMO_VISIT_INDEX]?.amount ?? 0)
+    : 0
 
   return (
     <div className={cn("mx-auto w-full max-w-[360px]", completionDemo?.completed && "pb-11")}>
@@ -58,7 +62,7 @@ export function MockCalendarScreen({
             ))}
           </div>
         </div>
-        <MockCalendarGrid dataset={dataset} compact={compact} />
+        <MockCalendarGrid dataset={dataset} compact={compact} selectedDayExtra={selectedDayExtra} />
       </div>
 
       <div className={cn(
@@ -92,9 +96,9 @@ export function MockCalendarScreen({
 
       <div className="mt-2 space-y-2">
         {visits.map((visit, index) => {
-          const demo = index === 1 ? completionDemo : undefined
+          const demo = index === UNPAID_DEMO_VISIT_INDEX ? completionDemo : undefined
           const isGhost = demo && !demo.completed
-          const isUnpaid = index === 1 && !demo?.completed
+          const isUnpaid = index === UNPAID_DEMO_VISIT_INDEX && !demo?.completed
           const paymentLabel = isUnpaid ? (demo?.unpaidLabel ?? pendingLabel) : paidLabel
 
           return (
@@ -110,10 +114,10 @@ export function MockCalendarScreen({
               <div className={cn("flex items-stretch", compact ? "gap-2" : "gap-3")}>
                 <div className={cn(
                   "mock-brand-subtle flex shrink-0 flex-col items-center justify-center rounded-xl border border-border",
-                  compact ? "min-h-8 w-9" : "min-h-[46px] w-[50px]",
+                  compact ? "min-h-8 min-w-9 px-1" : "min-h-[46px] min-w-[50px] px-1.5",
                 )}>
                   <Clock className={cn("mb-1 text-brand-600", compact ? "size-3" : "size-3.5")} aria-hidden="true" />
-                  <span className={cn("mock-money font-semibold leading-none text-foreground", compact ? "text-[10px]" : "text-[13px]")}>
+                  <span className={cn("mock-money whitespace-nowrap font-semibold leading-none text-foreground", compact ? "text-[10px]" : "text-[13px]")}>
                     {visit.timeLabel}
                   </span>
                 </div>

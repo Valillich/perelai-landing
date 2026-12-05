@@ -157,7 +157,7 @@ export function DevicePage({ locale }: DevicePageProps) {
         </div>
       </section>
 
-      {/* 3. Installation guidance — iPhone steps open by default, then founder help */}
+      {/* 3. Installation guidance — iPhone steps open by default, then the help card */}
       <section
         id="iphone"
         className="scroll-mt-20 border-t border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28"
