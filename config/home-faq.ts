@@ -8,6 +8,7 @@ export const HOME_FAQ_ITEMS = [
   { id: "trial_end", qKey: "faq.q3", aKey: "faq.a3" },
   { id: "team", qKey: "faq.q4", aKey: "faq.a4" },
   { id: "packages", qKey: "faq.q5", aKey: "faq.a5" },
+  { id: "prepayments", qKey: "faq.q9", aKey: "faq.a9" },
   { id: "accounting_payments", qKey: "faq.q6", aKey: "faq.a6" },
 ] as const
 

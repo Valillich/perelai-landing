@@ -36,6 +36,7 @@ export function buildLlmsTxt(): string {
       homeEn.money.detail,
       homeEn.inbox.detail,
       homeEn.booking.detail,
+      `${homeEn.prepayments.body} ${homeEn.prepayments.point3}`,
     ]),
     "",
     "## Platform & app stores",
@@ -143,5 +144,6 @@ export function buildPricingMarkdown(): string {
     `- ${pricingEn.faq.q6} ${pricingEn.faq.a6}`,
     `- ${pricingEn.faq.q7} ${pricingEn.faq.a7}`,
     `- ${pricingEn.faq.q8} ${pricingEn.faq.a8}`,
+    `- ${pricingEn.faq.q9} ${pricingEn.faq.a9}`,
   ].join("\n")
 }

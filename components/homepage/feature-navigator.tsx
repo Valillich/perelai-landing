@@ -140,7 +140,7 @@ export function FeatureNavigator() {
                 </span>
                 <ChevronUp aria-hidden="true" className={cn("h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none", topicsOpen && "rotate-180")} />
               </span>
-              <span aria-hidden="true" className="grid h-5 w-full grid-cols-8">
+              <span aria-hidden="true" className="grid h-5 w-full grid-cols-6">
                 {FEATURE_TOPICS.map((topic, index) => (
                   <span key={topic.id} className="flex min-w-0 items-center justify-center">
                     <span className={cn(dotClass(index), "h-1.5 w-1.5")} />

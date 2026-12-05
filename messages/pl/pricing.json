@@ -43,6 +43,7 @@
     "booking": "Twój link do rezerwacji — klienci wybierają usługę i termin",
     "clients": "Historia klientów, przypięte notatki i notatki z wizyt",
     "payments": "Rejestrowanie płatności powiązanych z wizytami i zamówieniami",
+    "prepayments": "Zaliczki za wizyty — przedpłaty, reguły rezerwacji online i kwota do dopłaty",
     "packages": "Przedpłacone pakiety usług — sprzedaż, wykorzystanie i pozostałe sesje",
     "cashDrawer": "Sesje kasowe — ewidencja i sprawdzanie gotówki przy zamknięciu",
     "orders": "Zamówienia — harmonogramy płatności, terminy i niezapłacone kwoty",
@@ -75,7 +76,9 @@
     "q7": "Jak opłacać kilka firm?",
     "a7": "Każda firma utworzona osobno w Perelai wymaga własnej subskrypcji.",
     "q8": "Czy jest aplikacja w App Store lub Google Play?",
-    "a8": "Osobnej aplikacji w sklepach nie ma. Perelai działa w obsługiwanej przeglądarce. Na iPhonie możesz dodać go do ekranu początkowego, a przy włączonej opcji „Otwórz jako aplikację internetową” otwiera się z własnej ikony. Jeśli się nie uda, pomożemy osobiście."
+    "a8": "Osobnej aplikacji w sklepach nie ma. Perelai działa w obsługiwanej przeglądarce. Na iPhonie możesz dodać go do ekranu początkowego, a przy włączonej opcji „Otwórz jako aplikację internetową” otwiera się z własnej ikony. Jeśli się nie uda, pomożemy osobiście.",
+    "q9": "Czy Perelai przyjmuje przedpłaty z kart moich klientów?",
+    "a9": "Nie. Pieniądze trafiają bezpośrednio na Twoje konta lub przez Twój link do płatności. Perelai pokazuje klientowi warunki zaliczki, pomaga odnotować wpłatę i odejmuje zaliczkę przy rozliczeniu wizyty."
   },
   "cta": {
     "button": "Wypróbuj bezpłatnie",

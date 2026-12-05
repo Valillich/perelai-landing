@@ -43,6 +43,7 @@
     "booking": "Randevu bağlantınız — müşteriler hizmeti ve zamanı seçer",
     "clients": "Müşteri geçmişi, sabitlenmiş notlar ve randevu notları",
     "payments": "Randevu ve siparişlerle bağlantılı ödeme kayıtları",
+    "prepayments": "Randevu kaporaları — çevrimiçi randevu kuralları ve tahsil edilecek kalan tutar",
     "packages": "Ön ödemeli hizmet paketleri — satış kayıtları, kullanım ve kalan seanslar",
     "cashDrawer": "Kasa oturumları — nakit takibi ve kapanışta sayım kontrolü",
     "orders": "Siparişler — ödeme planları, son ödeme tarihleri ve ödenmemiş tutarlar",
@@ -75,7 +76,9 @@
     "q7": "Birden fazla işletme için nasıl ödeme yaparım?",
     "a7": "Perelai’de ayrı olarak oluşturulan her işletme için ayrı bir abonelik gerekir.",
     "q8": "App Store veya Google Play’de bir uygulama var mı?",
-    "a8": "Mağazalarda ayrı bir uygulama yok. Perelai desteklenen bir tarayıcıda çalışır. iPhone’da onu ana ekrana ekleyebilirsiniz; “Web Uygulaması Olarak Aç” açıkken kendi simgesinden açılır. Olmazsa kişisel olarak yardım ederiz."
+    "a8": "Mağazalarda ayrı bir uygulama yok. Perelai desteklenen bir tarayıcıda çalışır. iPhone’da onu ana ekrana ekleyebilirsiniz; “Web Uygulaması Olarak Aç” açıkken kendi simgesinden açılır. Olmazsa kişisel olarak yardım ederiz.",
+    "q9": "Perelai müşterilerimin kartından kapora alıyor mu?",
+    "a9": "Hayır. Para doğrudan hesaplarınıza ya da kendi ödeme bağlantınız üzerinden gelir. Perelai müşteriye kapora koşullarınızı gösterir, ödemenin geldiğini kaydetmenize yardımcı olur ve randevuyu kapatırken kaporayı düşer."
   },
   "cta": {
     "button": "Ücretsiz deneyin",

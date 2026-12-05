@@ -4,39 +4,32 @@ import { MockCashDrawerSummary } from "@/components/mock/MockCashDrawerSummary"
 import type { AppLocale } from "@/i18n/locales"
 
 /**
- * Cash reconciliation homepage section (POS2 §3C).
- * G4 implementation READY. Public release verified separately in POS4.
+ * Cash drawer tile of the Financial summary chapter (POS2 §3C); keeps the old
+ * `#cash-reconciliation` anchor. Shown as an example-data preview only: public
+ * availability is still NO-GO under DR7, so nothing here promises it.
  */
 export function CashReconciliation() {
   const t = useTranslations("home")
   const locale = useLocale() as AppLocale
 
   return (
-    <section id="cash-reconciliation" className="border-t border-border bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div className="space-y-6">
-            <Reveal>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t("drawer.title")}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="text-lg text-muted-foreground">{t("drawer.body")}</p>
-            </Reveal>
-          </div>
+    <div id="cash-reconciliation" className="flex flex-col">
+      <Reveal>
+        <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+          {t("drawer.title")}
+        </h3>
+        <p className="mt-3 max-w-[54ch] text-[16px] leading-relaxed text-muted-foreground">{t("drawer.body")}</p>
+      </Reveal>
 
-          <Reveal delay={0.1}>
-            <MockCashDrawerSummary
-              locale={locale}
-              labels={{
-                summary: t("drawer.summary"),
-                caption: t("drawer.caption"),
-              }}
-            />
-          </Reveal>
-        </div>
-      </div>
-    </section>
+      <Reveal delay={0.08} className="mt-6 flex-1">
+        <MockCashDrawerSummary
+          locale={locale}
+          labels={{
+            summary: t("drawer.summary"),
+            caption: t("drawer.caption"),
+          }}
+        />
+      </Reveal>
+    </div>
   )
 }

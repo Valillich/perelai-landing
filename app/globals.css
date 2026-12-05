@@ -7,7 +7,8 @@
 @custom-variant feature-side (@media (min-width: 96rem) and (min-height: 36rem));
 
 :root {
-  --background: #ffffff;
+  /* DC4: a cool canvas so white cards and raised bands read as surfaces. */
+  --background: #f7f8fc;
   --foreground: #0f1724;
   --primary: #6a4cff;
   --primary-foreground: #ffffff;
@@ -15,7 +16,7 @@
   --secondary-foreground: #0f1724;
   --muted: #f1f3f5;
   --muted-foreground: #4b5563;
-  --border: #f1f3f5;
+  --border: #e4e8f2;
 
   --brand-500: #7d5bff;
   --brand-600: #6a4cff;
@@ -29,6 +30,8 @@
   --card: #ffffff;
   --card-foreground: #0f1724;
   --card-subtle: #fbfcfe;
+  /* Raised full-width bands (#how, prepayments, team) sit one step above the canvas. */
+  --band: #ffffff;
   --subtle-text: #9ca3af;
   --success: #1b8a4a;
   --badge-danger-bg: #fee2e2;
@@ -66,6 +69,7 @@
   --card: #131b2e;
   --card-foreground: #f3f4f6;
   --card-subtle: #0f1728;
+  --band: #0f1524;
   --subtle-text: #6b7280;
   --success: #34d399;
   --badge-danger-bg: #371b1e;
@@ -100,6 +104,7 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-card-subtle: var(--card-subtle);
+  --color-band: var(--band);
   --color-subtle-text: var(--subtle-text);
   --color-success: var(--success);
   --color-badge-danger-bg: var(--badge-danger-bg);
@@ -394,10 +399,6 @@ html {
   box-shadow: 0 4px 12px rgba(var(--mock-shadow-rgb), 0.04);
 }
 
-.mock-surface-elevated-shadow {
-  box-shadow: 0 6px 20px rgba(var(--mock-shadow-rgb), 0.06);
-}
-
 .mock-brand-tint {
   background-color: rgba(var(--brand-600-rgb), 0.1);
 }
@@ -442,3 +443,73 @@ html.legal-from-app .legal-marketing-chrome {
   display: none !important;
 }
 
+
+/* ── DC4 homepage surfaces ──────────────────────────────────────────────────
+   Canvas (`--background`) ↔ raised bands (`--band`) ↔ one dark stage for the
+   Financial summary chapter. Flat colours and gradients only: no blur layers.
+   ──────────────────────────────────────────────────────────────────────── */
+
+.home-band-raised {
+  background-color: var(--band);
+}
+
+/* Cards pick up a faint brand-tinted shadow on the light canvas instead of a
+   grey one; the dark theme keeps its own deeper shadows. */
+.mock-surface-elevated-shadow {
+  box-shadow: 0 1px 2px rgba(var(--brand-600-rgb), 0.04),
+    0 10px 28px -12px rgba(var(--brand-600-rgb), 0.16);
+}
+
+.dark .mock-surface-elevated-shadow {
+  box-shadow: 0 6px 20px rgba(var(--mock-shadow-rgb), 0.3);
+}
+
+/* The stage carries `.dark`, so everything inside resolves the dark tokens
+   and the app mocks look native. On the light site it is the one contrasting
+   block on the page. */
+.finance-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #0b0f17;
+  background-image: radial-gradient(
+      ellipse 70% 60% at 85% 0%,
+      rgba(var(--brand-600-rgb), 0.2) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 0% 100%,
+      rgba(var(--brand-700-rgb), 0.12) 0%,
+      transparent 60%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 36, 0.45);
+}
+
+/* On the dark site a dark block would merge with the page, so it becomes a
+   raised surface instead: a brand-tinted wash, a visible brand edge and cards
+   lifted one step so they still separate from the stage. */
+.dark .finance-stage {
+  --card: #182139;
+  --border: #2a3550;
+  background-color: #111a2e;
+  background-image: linear-gradient(
+      180deg,
+      rgba(var(--brand-600-rgb), 0.1) 0%,
+      rgba(var(--brand-600-rgb), 0.03) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 85% 0%,
+      rgba(var(--brand-600-rgb), 0.14) 0%,
+      transparent 60%
+    );
+  border-color: rgba(var(--brand-600-rgb), 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Below the feature zone only, so FeatureNavigator's anchor measurements are
+   never taken from an unrendered placeholder. */
+.home-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

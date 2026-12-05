@@ -24,26 +24,21 @@ const REQUIRED_COLLABORATION_KEYS = [
 ] as const
 
 describe("Homepage section order contract", () => {
-  it("places Collaboration exactly after CashReconciliation and before FinanceOverview", () => {
+  it("places Collaboration (chapter 5) after the Financial summary and before Devices", () => {
     const source = readFileSync(HOMEPAGE_PATH, "utf8")
-    const cashIndex = source.indexOf("<CashReconciliation")
-    const collabIndex = source.indexOf("<Collaboration")
-    const financeIndex = source.indexOf("<FinanceOverview")
     const operationsIndex = source.indexOf("<Operations")
+    const financeIndex = source.indexOf("<FinanceOverview")
+    const collabIndex = source.indexOf("<Collaboration")
+    const devicesIndex = source.indexOf("<Devices")
 
     expect(operationsIndex).toBeGreaterThan(-1)
-    expect(cashIndex).toBeGreaterThan(operationsIndex)
-    expect(collabIndex).toBeGreaterThan(cashIndex)
-    expect(financeIndex).toBeGreaterThan(collabIndex)
+    expect(financeIndex).toBeGreaterThan(operationsIndex)
+    expect(collabIndex).toBeGreaterThan(financeIndex)
+    expect(devicesIndex).toBeGreaterThan(collabIndex)
 
-    // Verify CashReconciliation immediately precedes Collaboration and Collaboration immediately precedes FinanceOverview
-    const renderSection = source.slice(cashIndex, financeIndex)
-    expect(renderSection).toContain("<CashReconciliation")
-    expect(renderSection).toContain("<Collaboration")
-    expect(renderSection).not.toContain("<Problem")
-    expect(renderSection).not.toContain("<Inbox")
-    expect(renderSection).not.toContain("<Booking")
-    expect(renderSection).not.toContain("<Money")
+    // Nothing else sits between the finance chapter, Team and Devices.
+    const renderSection = source.slice(financeIndex, devicesIndex)
+    expect(renderSection.match(/<[A-Z]\w+/g)).toEqual(["<FinanceOverview", "<Collaboration"])
   })
 })
 

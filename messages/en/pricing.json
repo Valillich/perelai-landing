@@ -43,6 +43,7 @@
     "booking": "Your booking link — clients choose a service and time",
     "clients": "Client history, pinned notes and visit notes",
     "payments": "Payment records linked to client visits and orders",
+    "prepayments": "Visit prepayments — deposits, booking rules and the balance left to collect",
     "packages": "Prepaid service packages — sales records, usage and remaining sessions",
     "cashDrawer": "Cash drawer sessions — track cash and reconcile it at closing",
     "orders": "Orders — payment schedules, due dates and unpaid amounts",
@@ -75,7 +76,9 @@
     "q7": "How do I pay for several businesses?",
     "a7": "Each business created separately in Perelai needs its own subscription.",
     "q8": "Is there an app on the App Store or Google Play?",
-    "a8": "There is no separate app in the stores. Perelai runs in a supported browser. On iPhone you can add it to your Home Screen, and with “Open as Web App” left on it opens from its own icon. If it doesn't work, we'll help you personally."
+    "a8": "There is no separate app in the stores. Perelai runs in a supported browser. On iPhone you can add it to your Home Screen, and with “Open as Web App” left on it opens from its own icon. If it doesn't work, we'll help you personally.",
+    "q9": "Does Perelai take card prepayments from my clients?",
+    "a9": "No. The money goes straight to your accounts or through your own payment link. Perelai shows the client your prepayment terms, helps you record that it arrived and takes it off the total when you settle the visit."
   },
   "cta": {
     "button": "Try for free",

@@ -4,7 +4,19 @@ import { MockFinanceKpis } from "@/components/mock/MockFinanceKpis"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { localePrimaryMarket } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
+import { CashReconciliation } from "./cash-reconciliation"
+import { ChapterEyebrow } from "./chapter-eyebrow"
+import { Drivers } from "./drivers"
+import { FinancialStates } from "./financial-states"
 
+/**
+ * Chapter 4 · Financial summary (DC3 + DC4): the one dark block on the page.
+ * Brings together the period overview (revenue, recorded costs, calculated
+ * profit by week and month), the separate-states thesis, the breakdown
+ * (`#finance-breakdown`) and the cash drawer preview (`#cash-reconciliation`,
+ * example data only — DR7). The stage carries `.dark`, so the mocks inside
+ * render with the app's own dark tokens in either site theme.
+ */
 export function FinanceOverview({ locale }: { locale: PublishedLocale }) {
   const t = useTranslations("home")
   const dataset = buildAppScreenDataset(
@@ -14,10 +26,21 @@ export function FinanceOverview({ locale }: { locale: PublishedLocale }) {
   )
 
   return (
-    <section id="finance-overview" className="bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <Reveal fade={false}>
+    <section id="finance-overview" className="px-3 py-12 sm:px-4 sm:py-16 lg:px-6">
+      <div className="dark finance-stage mx-auto max-w-7xl rounded-[28px] px-4 py-14 text-foreground sm:rounded-[36px] sm:px-8 sm:py-20 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Reveal fade={false}>
+              <ChapterEyebrow id="finance-overview" />
+              <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                {t("finance.title")}
+              </h2>
+              <p className="mt-6 max-w-[54ch] text-lg text-muted-foreground">{t("finance.body")}</p>
+            </Reveal>
+            <FinancialStates />
+          </div>
+
+          <Reveal delay={0.1}>
             <MockFinanceKpis
               dataset={dataset}
               categoryLabels={{
@@ -28,18 +51,11 @@ export function FinanceOverview({ locale }: { locale: PublishedLocale }) {
               summary={t("finance.summary")}
             />
           </Reveal>
+        </div>
 
-          <div className="space-y-6">
-            <Reveal>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t("finance.title")}
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <p className="text-lg text-muted-foreground">{t("finance.body")}</p>
-            </Reveal>
-          </div>
+        <div className="mt-16 grid grid-cols-1 gap-12 sm:mt-20 lg:grid-cols-2 lg:gap-10">
+          <Drivers locale={locale} />
+          <CashReconciliation />
         </div>
       </div>
     </section>

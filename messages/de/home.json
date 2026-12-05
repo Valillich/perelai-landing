@@ -48,6 +48,22 @@
     "title": "Vom Termin bis zum abgeschlossenen Besuch.",
     "body": "Planen Sie den Kunden ein, führen Sie den Termin durch und erfassen Sie anschließend die Zahlung oder lösen Sie ein Paket ein. Aufgaben, die eine Entscheidung erfordern, bleiben im Posteingang."
   },
+  "prepayments": {
+    "title": "Anzahlung vor dem Termin, der Rest beim Termin",
+    "body": "Legen Sie eine Anzahlungsregel für Online-Buchungen fest: einen festen Betrag oder einen Prozentsatz, für alle Kunden oder nur für Neukunden. Der Kunde zahlt auf Ihr Konto oder über Ihren eigenen Zahlungslink, und Sie bestätigen den Eingang. Beim Termin ist die Anzahlung bereits vom Preis abgezogen.",
+    "point1": "Befreien Sie Stammkunden von der Anzahlung oder bestätigen Sie eine Buchung ohne sie.",
+    "point2": "Anzahlung im Chat erhalten? Tragen Sie sie selbst beim Termin ein.",
+    "point3": "Das Geld geht direkt an Sie. Perelai wickelt keine Kartenzahlungen Ihrer Kunden ab.",
+    "summary": "Beispiel für eine Anzahlung: eine Online-Buchung für eine Coloration für $250 mit einer 20-%-Regel, die Anzahlung von $50 ist eingegangen und die Buchung bestätigt. Beim Termin werden die $50 Anzahlung von $250 abgezogen, offen sind $200.",
+    "mock": {
+      "tablist": "Beispiel Anzahlung",
+      "tabBefore": "Vor dem Termin",
+      "tabAt": "Beim Termin",
+      "onlineBooking": "Online-Buchung",
+      "status": "Anzahlung {amount} erhalten · Buchung bestätigt",
+      "waiveHint": "Für Stammkunden"
+    }
+  },
   "records": {
     "title": "Erkennen Sie sofort, wofür jede Zahlung bestimmt war.",
     "body": "Zahlungseinträge bleiben mit den zugehörigen Kundenterminen oder Aufträgen verknüpft. Paketnutzungen werden getrennt von neuen Geldeingängen ausgewiesen."
@@ -207,7 +223,9 @@
     "q_bank": {
       "question": "Stimmt die Zahl mit meiner Bank überein?",
       "answer": "Nicht immer. PAID bedeutet, dass ein Termin beglichen ist, nicht dass Geld eingegangen ist. Ein Paketverkauf wird einmal erfasst; seine Einlösung erzeugt keine neue Zahlung oder keinen neuen Umsatz. Erfasste Zahlungen und Salden der Zahlungskonten zeigen Geldbewegungen separat."
-    }
+    },
+    "q9": "Nimmt Perelai Anzahlungen per Karte von meinen Kunden entgegen?",
+    "a9": "Nein. Das Geld geht direkt auf Ihre Konten oder über Ihren eigenen Zahlungslink. Perelai zeigt dem Kunden Ihre Anzahlungsbedingungen, hilft Ihnen, den Eingang zu erfassen, und zieht die Anzahlung bei der Abrechnung des Termins ab."
   },
   "closing": {
     "title": "Testen Sie Perelai in Ihrer nächsten Arbeitswoche.",
@@ -274,23 +292,19 @@
     "previous": "Vorherige Funktion",
     "next": "Nächste Funktion",
     "topics": {
-      "booking": "Buchungen und Termine",
-      "google": "Google Kalender",
+      "booking": "Buchungen und Posteingang",
+      "prepayments": "Anzahlungen für Termine",
       "payments": "Zahlungen und Pakete",
-      "cash": "Kassenabgleich",
+      "finance": "Finanzübersicht",
       "team": "Team und Zugriffsrechte",
-      "finance": "Umsatz, Ausgaben und Gewinn",
-      "breakdown": "Umsatzanalyse",
       "devices": "Auf jedem Gerät"
     },
     "shortTopics": {
       "booking": "Buchungen",
-      "google": "Google",
+      "prepayments": "Anzahlungen",
       "payments": "Zahlungen",
-      "cash": "Kasse",
-      "team": "Team",
       "finance": "Finanzen",
-      "breakdown": "Analyse",
+      "team": "Team",
       "devices": "Geräte"
     }
   }

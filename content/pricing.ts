@@ -5,6 +5,7 @@ export const PRICING_CAPABILITY_KEYS = [
   "booking",
   "clients",
   "payments",
+  "prepayments",
   "packages",
   "cashDrawer",
   "orders",

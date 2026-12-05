@@ -176,7 +176,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
           <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{t("faq.title")}</h2>
             <dl className="mt-8 space-y-8">
-              {(["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"] as const).map((key) => (
+              {(["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9"] as const).map((key) => (
                 <div key={key}>
                   <dt className="font-medium">{t(`faq.${key}`)}</dt>
                   <dd className="mt-2 text-[15px] leading-relaxed text-muted-foreground">

@@ -48,6 +48,22 @@
     "title": "Randevudan tamamlanan ziyarete.",
     "body": "Müşteriyi kaydedin, ziyareti gerçekleştirin, ardından ödemeyi işleyin veya paket kullanın. Karar bekleyen işlemler Gelen Kutunuzda kalır."
   },
+  "prepayments": {
+    "title": "Randevudan önce kapora, kalanı randevuda",
+    "body": "Çevrimiçi randevular için bir kapora kuralı belirleyin: sabit bir tutar ya da yüzde, tüm müşteriler veya yalnızca yeni müşteriler için. Müşteri hesabınıza ya da kendi ödeme bağlantınız üzerinden öder, siz de ödemenin geldiğini onaylarsınız. Randevuda kapora ücretten zaten düşülmüş olur.",
+    "point1": "Düzenli müşterileri kaporadan muaf tutun ya da randevuyu kaporasız onaylayın.",
+    "point2": "Kapora mesajla mı geldi? Randevuya kendiniz kaydedin.",
+    "point3": "Para doğrudan size gelir. Perelai müşterilerinizin kart ödemelerini işlemez.",
+    "summary": "Örnek kapora: %20 kuralıyla $250 tutarındaki bir boya randevusu için çevrimiçi talep; $50 kapora alındı ve randevu onaylandı. Randevuda $250 tutardan $50 kapora düşülür, kalan ödeme $200.",
+    "mock": {
+      "tablist": "Kapora örneği",
+      "tabBefore": "Randevudan önce",
+      "tabAt": "Randevuda",
+      "onlineBooking": "Çevrimiçi randevu",
+      "status": "{amount} kapora alındı · randevu onaylandı",
+      "waiveHint": "Düzenli müşteriler için"
+    }
+  },
   "records": {
     "title": "Hangi ödemenin ne için yapıldığını görün.",
     "body": "Ödeme kayıtları ilgili müşteri ziyaretleri veya siparişleriyle bağlantılı kalır. Paket kullanımı yeni nakit girişlerinden ayrı olarak gösterilir."
@@ -207,7 +223,9 @@
     "q_bank": {
       "question": "Bu rakam bankamla eşleşir mi?",
       "answer": "Her zaman değil. PAID, bir randevunun kapatıldığı anlamına gelir; para alındığının kanıtı değildir. Paket satışı bir kez kaydedilir; kredi kullanımı yeni ödeme veya gelir eklemez. Kaydedilen ödemeler ve ödeme hesabı bakiyeleri para hareketini ayrı olarak gösterir."
-    }
+    },
+    "q9": "Perelai müşterilerimin kartından kapora alıyor mu?",
+    "a9": "Hayır. Para doğrudan hesaplarınıza ya da kendi ödeme bağlantınız üzerinden gelir. Perelai müşteriye kapora koşullarınızı gösterir, ödemenin geldiğini kaydetmenize yardımcı olur ve randevuyu kapatırken kaporayı düşer."
   },
   "closing": {
     "title": "Perelai’yi bir sonraki çalışma haftanızda deneyin.",
@@ -274,23 +292,19 @@
     "previous": "Önceki özellik",
     "next": "Sonraki özellik",
     "topics": {
-      "booking": "Rezervasyonlar ve randevular",
-      "google": "Google Takvim",
+      "booking": "Randevular ve gelen kutusu",
+      "prepayments": "Randevu kaporaları",
       "payments": "Ödemeler ve paketler",
-      "cash": "Kasa mutabakatı",
+      "finance": "Finansal özet",
       "team": "Ekip ve erişim",
-      "finance": "Gelir, gider ve kâr",
-      "breakdown": "Gelir analizi",
       "devices": "Her cihazda"
     },
     "shortTopics": {
       "booking": "Randevular",
-      "google": "Google",
+      "prepayments": "Kapora",
       "payments": "Ödemeler",
-      "cash": "Kasa",
-      "team": "Ekip",
       "finance": "Finans",
-      "breakdown": "Analiz",
+      "team": "Ekip",
       "devices": "Cihazlar"
     }
   }

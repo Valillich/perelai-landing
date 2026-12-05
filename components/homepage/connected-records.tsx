@@ -7,6 +7,7 @@ import { FINANCE_CONNECTED_RECORDS } from "@/lib/finance-fixture"
 import { APP_SCREEN_REFERENCE } from "@/lib/app-screen-mock"
 import { clientDisplayName } from "@/lib/mock-data"
 import type { PublishedLocale } from "@/i18n/locales"
+import { ChapterEyebrow } from "./chapter-eyebrow"
 
 function resolveProductName(locale: PublishedLocale, nameKey: string): string {
   const table = uiStrings.locales[locale] as Record<string, string> | undefined
@@ -57,11 +58,12 @@ export function ConnectedRecords({ locale }: { locale: PublishedLocale }) {
   })
 
   return (
-    <section id="payments-packages" className="border-t border-border bg-background py-20 sm:py-28">
+    <section id="payments-packages" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div className="space-y-6">
             <Reveal>
+              <ChapterEyebrow id="payments-packages" />
               <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 {t("records.title")}
               </h2>

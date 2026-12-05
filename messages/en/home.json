@@ -80,6 +80,22 @@
     "title": "From appointment to completed visit.",
     "body": "Schedule the client, complete the visit, then record a payment or apply a package. Items needing a decision stay in your Inbox."
   },
+  "prepayments": {
+    "title": "Prepayment before the visit, the rest at the visit",
+    "body": "Set a prepayment rule for online booking: a fixed amount or a percentage, for all clients or only new ones. The client pays into your account or through your own payment link, and you confirm it arrived. At the visit, the prepayment is already taken off the total.",
+    "point1": "Let regular clients skip the prepayment, or confirm a booking without one.",
+    "point2": "Got a prepayment in a chat? Record it on the visit yourself.",
+    "point3": "The money goes straight to you. Perelai doesn't process your clients' card payments.",
+    "summary": "Example visit prepayment: an online booking for a $250 color appointment under a 20% booking rule, with the $50 prepayment received and the booking confirmed. At the visit, the $50 prepayment is taken off $250, leaving $200 balance due.",
+    "mock": {
+      "tablist": "Prepayment example",
+      "tabBefore": "Before the visit",
+      "tabAt": "At the visit",
+      "onlineBooking": "Online booking",
+      "status": "Prepayment {amount} received · booking confirmed",
+      "waiveHint": "For regular clients"
+    }
+  },
   "problem": {
     "title": "You already know this day",
     "pain1Title": "Bookings in your DMs",
@@ -228,7 +244,9 @@
     "q7": "Does Perelai have an iPhone or Android app?",
     "a7": "Perelai is a web app. All you need is a browser and an internet connection. There is no App Store or Google Play listing. Some browsers offer an 'Add to Home Screen' or standalone window option that gives an experience close to a native app.",
     "q8": "Can I use Perelai on my laptop or iPad?",
-    "a8": "Open perelai.app in any supported browser on your laptop or iPad and log in with the same account. One login, one workspace. An internet connection is required."
+    "a8": "Open perelai.app in any supported browser on your laptop or iPad and log in with the same account. One login, one workspace. An internet connection is required.",
+    "q9": "Does Perelai take card prepayments from my clients?",
+    "a9": "No. The money goes straight to your accounts or through your own payment link. Perelai shows the client your prepayment terms, helps you record that it arrived and takes it off the total when you settle the visit."
   },
   "closing": {
     "title": "Try Perelai in your next working week.",
@@ -274,23 +292,19 @@
     "previous": "Previous feature",
     "next": "Next feature",
     "topics": {
-      "booking": "Booking & visits",
-      "google": "Google Calendar",
+      "booking": "Booking & Inbox",
+      "prepayments": "Visit prepayments",
       "payments": "Payments & packages",
-      "cash": "Cash reconciliation",
+      "finance": "Financial summary",
       "team": "Team & access",
-      "finance": "Revenue, expenses & profit",
-      "breakdown": "Revenue breakdown",
       "devices": "On any device"
     },
     "shortTopics": {
       "booking": "Booking",
-      "google": "Google",
+      "prepayments": "Prepayments",
       "payments": "Payments",
-      "cash": "Cash",
-      "team": "Team",
       "finance": "Finances",
-      "breakdown": "Breakdown",
+      "team": "Team",
       "devices": "Devices"
     }
   }
