@@ -79,11 +79,11 @@ export function LandingFooter({
                 </InstallHelpLink>
               </li>
               <li>
-                <a href={`mailto:${contactEmail}`} className="text-[14px] text-muted-foreground transition-colors hover:text-foreground">
-                  {t("contact")}
-                </a>
+                {/* A label, not a link: only the visible address opens the email app. */}
+                <p className="text-[14px] text-muted-foreground">{t("contact")}</p>
                 <CopyEmailLine
                   email={contactEmail}
+                  linked
                   labels={{ copy: tHelp("copy"), copied: tHelp("copied"), copyFailed: tHelp("copyFailed") }}
                   className="mt-1"
                 />

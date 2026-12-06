@@ -40,13 +40,15 @@ const escapeHtml = (text: string) =>
 describe("contact address you can read and copy", () => {
   const email = getPricingContactEmail()
 
-  it.each(PUBLISHED_LOCALES)("footer keeps the mailto link and shows the address with a copy button (%s)", (locale) => {
+  it.each(PUBLISHED_LOCALES)("footer: Contact us is a label, the visible address is the only mailto link, with a copy button (%s)", (locale) => {
     const html = render(locale, createElement(LandingFooter, { locale }))
     const help = messagesByLocale[locale].devices.help
+    const contact = escapeHtml(messagesByLocale[locale].home.footer.contact)
+    expect(html).toContain(`<p class="text-[14px] text-muted-foreground">${contact}</p>`)
+    expect(html.match(/href="mailto:/g)).toHaveLength(1)
     const link = html.indexOf(`href="mailto:${email}"`)
-    expect(link).toBeGreaterThan(-1)
-    const address = html.indexOf(`>${email}</span>`, link)
-    expect(address, "visible address after the link").toBeGreaterThan(link)
+    const address = html.indexOf(`>${email}</span></a>`, link)
+    expect(address, "the link text is the address itself").toBeGreaterThan(link)
     expect(html.slice(address)).toContain(`aria-label="${escapeHtml(help.copy)}"`)
     expect(html).toContain('role="status"')
   })
