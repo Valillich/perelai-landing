@@ -3,12 +3,13 @@ import { join } from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { createTranslator, NextIntlClientProvider } from "next-intl"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { InstallPilotBonus } from "@/components/devices/install-pilot-bonus"
 import {
   getPilotBonusValues,
   isPilotBonusLive,
   isRequestWindowOpen,
+  pilotRequestFrom,
   utcDay,
   PILOT_BONUS,
 } from "@/content/pilot-bonus"
@@ -22,6 +23,11 @@ vi.mock("@/i18n/navigation", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) =>
     createElement("a", props, children),
 }))
+
+/** An example launch day; the real one is set in the launch build. */
+const LAUNCH_DAY = "2027-01-15"
+
+beforeEach(() => vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM", LAUNCH_DAY))
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -213,8 +219,8 @@ describe("CF-15 numbers come from one source", () => {
     expect(PILOT_BONUS.trialDays).toBe(21)
     expect(PILOT_BONUS.issuedCodeLimit).toBe(20)
     expect(PILOT_BONUS.usageLimitPerCode).toBe(1)
+    // The first request day is the launch day, never a constant.
     expect(PILOT_BONUS.window).toEqual({
-      requestFrom: "2026-12-05",
       requestUntil: "2027-03-31",
       applyUntil: "2027-04-30",
     })
@@ -244,12 +250,12 @@ describe("CF-15 numbers come from one source", () => {
     expect(getPilotBonusValues("en")).toEqual({
       discount: "25%",
       trialDays: 21,
-      requestFrom: "December 5, 2026",
+      requestFrom: "January 15, 2027",
       requestUntil: "March 31, 2027",
       applyUntil: "April 30, 2027",
     })
     expect(getPilotBonusValues("uk")).toMatchObject({
-      requestFrom: "5 грудня 2026 р.",
+      requestFrom: "15 січня 2027 р.",
       requestUntil: "31 березня 2027 р.",
       applyUntil: "30 квітня 2027 р.",
     })
@@ -301,7 +307,7 @@ describe("CF-15 disclosures in every published locale", () => {
 
   it("keeps the approved uk title", () => {
     expect(translator("uk")("title", getPilotBonusValues("uk"))).toBe("25% знижки на перший платний місяць Perelai")
-    expect(offerParagraph("uk")).toContain("з 5 грудня 2026 р. до 31 березня 2027 р. включно")
+    expect(offerParagraph("uk")).toContain("з 15 січня 2027 р. до 31 березня 2027 р. включно")
     expect(offerParagraph("uk")).toContain("до 30 квітня 2027 р. включно")
   })
 
@@ -385,8 +391,8 @@ describe("CF-15 publication gate", () => {
   })
 
   it.each([
-    ["2026-12-04T23:59:59Z", false],
-    ["2026-12-05T00:00:00Z", true], // requests open
+    ["2027-01-14T23:59:59Z", false], // the day before launch
+    ["2027-01-15T00:00:00Z", true], // requests open on the launch day
     ["2027-03-31T23:59:59Z", true],
     ["2027-04-01T00:00:00Z", false], // requests close
     ["2027-04-30T23:59:59Z", false], // codes still work, requests are closed
@@ -396,6 +402,31 @@ describe("CF-15 publication gate", () => {
     expect(isRequestWindowOpen()).toBe(open)
     expect(isPilotBonusLive()).toBe(open)
     expect(renderBonus("uk") === "").toBe(!open)
+  })
+
+  it.each([
+    ["", "missing"],
+    ["15.01.2027", "not ISO"],
+    ["2027-02-30", "not a real day"],
+    ["2027-04-01", "after the request window"],
+  ])("stays off without a valid launch day (%s: %s)", (value) => {
+    goLive()
+    vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM", value)
+    expect(pilotRequestFrom()).toBeNull()
+    expect(isPilotBonusLive()).toBe(false)
+    expect(renderBonus("en")).toBe("")
+    expect(() => getPilotBonusValues("en")).toThrow(/NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM/)
+  })
+
+  it("shows the launch day as the first request day in every locale", () => {
+    goLive()
+    vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM", "2027-02-01")
+    for (const locale of PUBLISHED_LOCALES) {
+      const first = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+        new Date("2027-02-01T00:00:00Z"),
+      )
+      expect(renderBonus(locale), locale).toContain(first)
+    }
   })
 
   it("hides the request link once the codes run out, inside the window", () => {
@@ -484,7 +515,9 @@ describe("commercial policy records CF-15", () => {
     expect(row).toContain("**business's country**")
     expect(row).toContain("**One form in every locale (owner decision 2026-12-06):**")
     expect(row).toContain("**no money amounts**")
-    expect(row).toContain("**5 December 2026 – 31 March 2027 inclusive**")
+    expect(row).toContain("**from the launch day to 31 March 2027 inclusive**")
+    expect(row).toContain("NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM")
+    expect(row).not.toMatch(/5 December 2026|5 Dec 2026/)
     expect(row).toContain("**until 30 April 2027 inclusive**")
     expect(row).toContain(`\`expires_at\` = **\`${PILOT_BONUS.paddleExpiresAt}\`**`)
     expect(row).toContain("**Closing requests never deactivates issued codes:**")

@@ -33,8 +33,9 @@ export const PILOT_BONUS = {
    * the same clock Paddle uses for `expires_at` (owner decision 2026-12-06).
    */
   window: {
-    /** First day the request link shows. */
-    requestFrom: "2026-12-05",
+    // The first request day is the launch day, set at build time: see
+    // `pilotRequestFrom()` (owner decision 2026-12-06: never a date before
+    // requests were actually possible).
     /** Last day the request link shows (or earlier, once the codes run out). */
     requestUntil: "2027-03-31",
     /** Last day an issued code works in Paddle Checkout. */
@@ -42,9 +43,8 @@ export const PILOT_BONUS = {
   },
   /**
    * Paddle `expires_at` for every issued code: 00:00 UTC on the day after
-   * `applyUntil`. Closing
-   * requests never touches it, so codes already issued keep working to the end
-   * of `applyUntil`.
+   * `applyUntil`. Closing requests never touches it, so codes already issued
+   * keep working to the end of `applyUntil`.
    */
   paddleExpiresAt: "2027-05-01T00:00:00Z",
 } as const
@@ -54,10 +54,27 @@ export function utcDay(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10)
 }
 
-/** True from `requestFrom` to `requestUntil` inclusive, UTC calendar days. */
+/**
+ * The first day of the request window: the UTC day the block first goes live,
+ * from `NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM` (`YYYY-MM-DD`). Set it once in
+ * the launch build to that build's UTC day and keep it on later rebuilds; never
+ * set a day before requests were really possible. Missing, malformed or after
+ * `requestUntil` → `null`, and the block stays off.
+ */
+export function pilotRequestFrom(): string | null {
+  const value = process.env.NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM?.trim() ?? ""
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
+  const parsed = new Date(`${value}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || utcDay(parsed) !== value) return null
+  return value <= PILOT_BONUS.window.requestUntil ? value : null
+}
+
+/** True from the launch day to `requestUntil` inclusive, UTC calendar days. */
 export function isRequestWindowOpen(now: Date = new Date()): boolean {
+  const requestFrom = pilotRequestFrom()
+  if (!requestFrom) return false
   const today = utcDay(now)
-  return PILOT_BONUS.window.requestFrom <= today && today <= PILOT_BONUS.window.requestUntil
+  return requestFrom <= today && today <= PILOT_BONUS.window.requestUntil
 }
 
 /**
@@ -65,9 +82,10 @@ export function isRequestWindowOpen(now: Date = new Date()): boolean {
  * enter a code in Paddle Checkout, so it never shows while paid checkout is
  * off. It also shows only inside the request window and while codes remain:
  * set `NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED=true` once the issue log
- * reaches the cap. The page is static, so it opens and closes on rebuild —
- * the block appears with the first build on or after `requestFrom`; schedule a
- * rebuild at 00:00 UTC on the day after `requestUntil`. Hiding the block does not touch codes already issued.
+ * reaches the cap. The page is static, so it opens and closes on rebuild — the
+ * launch build sets `NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM` to its own UTC day;
+ * schedule a rebuild at 00:00 UTC on the day after `requestUntil`. Hiding the
+ * block does not touch codes already issued.
  *
  * Turn on only after legal 2026-12-05.1 is live everywhere and the Sandbox
  * purchase with a test code has passed.
@@ -87,12 +105,14 @@ export function isPilotBonusLive(now: Date = new Date()): boolean {
  * 2026-12-06); the standard prices stay on `/pricing`.
  */
 export function getPilotBonusValues(locale: string) {
+  const requestFrom = pilotRequestFrom()
+  if (!requestFrom) throw new Error("NEXT_PUBLIC_PILOT_BONUS_REQUESTS_FROM must be the launch day (YYYY-MM-DD)")
   return {
     discount: new Intl.NumberFormat(locale, { style: "percent" }).format(
       PILOT_BONUS.discountPercent / 100,
     ),
     trialDays: PILOT_BONUS.trialDays,
-    requestFrom: formatWindowDate(PILOT_BONUS.window.requestFrom, locale),
+    requestFrom: formatWindowDate(requestFrom, locale),
     requestUntil: formatWindowDate(PILOT_BONUS.window.requestUntil, locale),
     applyUntil: formatWindowDate(PILOT_BONUS.window.applyUntil, locale),
   }
