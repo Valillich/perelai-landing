@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl"
 import { CtaButton } from "@/components/cta-button"
 import { DeviceFrame } from "@/components/devices/device-frame"
 import { DeviceShowcase } from "@/components/devices/device-showcase"
+import { FaqAccordion } from "@/components/faq-accordion"
 import { InstallHelpCard } from "@/components/devices/install-help-card"
 import { InstallPilotBonus } from "@/components/devices/install-pilot-bonus"
 import { InstallSteps } from "@/components/devices/install-steps"
@@ -11,6 +12,7 @@ import { IphoneGuideLink, PlatformGuide } from "@/components/devices/platform-gu
 import { Reveal } from "@/components/landing/reveal"
 import { MockDesktopShell } from "@/components/mock/MockDesktopShell"
 import { FixedMarket } from "@/components/mock/region-currency"
+import { ScrollEdges } from "@/components/scroll-edges"
 import type { PublishedLocale } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
@@ -123,14 +125,16 @@ function DevicePageContent({ locale }: DevicePageProps) {
           <Reveal className="mt-12 hidden lg:block" delay={0.08}>
             <figure>
               <p className="sr-only">{t("hero.summary")}</p>
-              <div className="overflow-x-auto rounded-[24px] border border-border bg-card/40 p-3 sm:p-4">
-                <DeviceFrame size="desktop" className="min-w-[64rem]">
-                  <MockDesktopShell
-                    dataset={dataset}
-                    paidLabel={paidLabel}
-                    pendingLabel={pendingLabel}
-                  />
-                </DeviceFrame>
+              <div className="rounded-[24px] border border-border bg-card/40 p-3 sm:p-4">
+                <ScrollEdges className="overflow-x-auto">
+                  <DeviceFrame size="desktop" className="min-w-[64rem]">
+                    <MockDesktopShell
+                      dataset={dataset}
+                      paidLabel={paidLabel}
+                      pendingLabel={pendingLabel}
+                    />
+                  </DeviceFrame>
+                </ScrollEdges>
                 <figcaption className="mt-3 text-center text-[12px] font-medium text-subtle-text">
                   {t("hero.caption")}
                 </figcaption>
@@ -232,26 +236,10 @@ function DevicePageContent({ locale }: DevicePageProps) {
           <h2 className="text-center text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[36px]">
             {t("faq.title")}
           </h2>
-          <div className="mt-10 space-y-4">
-            {faqs.map((faq, index) => (
-              <details
-                key={faq.q}
-                className="group overflow-hidden rounded-lg border border-border bg-card [&_summary::-webkit-details-marker]:hidden"
-                open={index === 0}
-              >
-                <summary className="flex cursor-pointer items-center justify-between p-6 font-medium text-foreground transition-colors hover:bg-secondary/50">
-                  {faq.q}
-                  <span className="relative ml-4 h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    <span className="absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 bg-muted-foreground" />
-                    <span className="absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 bg-muted-foreground" />
-                  </span>
-                </summary>
-                <div className="p-6 pt-0 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  <p>{faq.a}</p>
-                </div>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion
+            className="mt-10"
+            items={faqs.map((faq) => ({ key: faq.q, question: faq.q, answer: faq.a }))}
+          />
         </div>
       </section>
 

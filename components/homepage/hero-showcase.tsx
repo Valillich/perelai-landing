@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { MockCalendarScreen } from "@/components/mock/MockCalendarScreen"
 import { MockFinanceScreen } from "@/components/mock/MockFinanceScreen"
 import { MockInboxSettleDemo, type InboxDemoVisit } from "@/components/mock/MockInboxSettleDemo"
+import { ScrollEdges } from "@/components/scroll-edges"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import { cn } from "@/lib/cn"
 import type { AppScreenDataset } from "@/lib/app-screen-mock"
@@ -119,23 +120,25 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
         </div>
 
         <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-full bg-secondary p-1">
-            {screens.map((screen, screenIndex) => (
-              <button
-                key={screen.key}
-                type="button"
-                onClick={() => setIndex(screenIndex)}
-                aria-current={screenIndex === index}
-                className={cn(
-                  "shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-[12px] font-semibold transition-colors sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
-                  screenIndex === index
-                    ? "bg-card text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {screen.tab}
-              </button>
-            ))}
+          <div className="flex min-w-0 max-w-full rounded-full bg-secondary p-1">
+            <ScrollEdges className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full">
+              {screens.map((screen, screenIndex) => (
+                <button
+                  key={screen.key}
+                  type="button"
+                  onClick={() => setIndex(screenIndex)}
+                  aria-current={screenIndex === index}
+                  className={cn(
+                    "shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-[12px] font-semibold transition-colors sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
+                    screenIndex === index
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {screen.tab}
+                </button>
+              ))}
+            </ScrollEdges>
           </div>
 
           <span className="text-[12px] font-medium text-subtle-text">{labels.caption}</span>

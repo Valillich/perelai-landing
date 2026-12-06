@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react"
 import { ChevronDown, Menu, X } from "lucide-react"
+import { IconSwap } from "@/components/icon-swap"
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
 import { useDetailsDismiss } from "@/lib/use-details-dismiss"
@@ -65,11 +66,14 @@ export function MobileNav({
         aria-label={triggerLabel}
         className="relative flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-border bg-card/70 text-foreground shadow-[0_4px_12px_rgba(16,24,40,0.04)] backdrop-blur-xl transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 after:absolute after:-inset-[5px] after:content-[''] [&::-webkit-details-marker]:hidden"
       >
-        <Menu className="h-4 w-4 group-open:hidden" strokeWidth={2.5} aria-hidden="true" />
-        <X className="hidden h-4 w-4 group-open:block" strokeWidth={2.5} aria-hidden="true" />
+        <IconSwap
+          swapOn="open"
+          first={<Menu className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />}
+          second={<X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />}
+        />
       </summary>
 
-      <div className="absolute right-0 z-50 mt-2 max-h-[calc(100dvh-6rem)] w-[min(19rem,calc(100vw-3rem))] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card p-1.5">
+      <div className="popover-panel absolute right-0 z-50 mt-2 origin-top-right max-h-[calc(100dvh-6rem)] w-[min(19rem,calc(100vw-3rem))] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card p-1.5">
         <nav aria-label={navLabel} className="flex flex-col">
           {group && group.items.length > 0 && (
             <details className="group/topics mb-1 border-b border-border pb-1">

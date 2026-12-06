@@ -12,6 +12,7 @@ import { localePrimaryMarket } from "@/lib/market"
 import { DeviceConfidence } from "@/components/devices/device-confidence"
 import { DeviceSectionTracker } from "@/components/analytics/device-section-tracker"
 import { PageViewTracker } from "@/components/analytics/page-view-tracker"
+import { ScrollEdges } from "@/components/scroll-edges"
 import { NicheFaq } from "./niche-faq"
 import { NicheMockSuite } from "./niche-mock-suite"
 
@@ -139,25 +140,27 @@ export function NichePage({ locale, page, content }: NichePageProps) {
           <h2 className="max-w-2xl text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
             {content.labels.terminologyTitle}
           </h2>
-          <div className="mt-10 overflow-x-auto rounded-[20px] border border-border bg-card">
-            <table className="w-full min-w-[680px] text-left">
-              <thead className="bg-card-subtle text-[13px] font-semibold text-muted-foreground">
-                <tr>
-                  <th className="px-5 py-4">{content.labels.inYourChair}</th>
-                  <th className="px-5 py-4">{content.labels.inPerelai}</th>
-                  <th className="px-5 py-4">{content.labels.whyItMatters}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {content.terminology.map((row) => (
-                  <tr key={row.theirWord} className="border-t border-border align-top">
-                    <td className="px-5 py-4 text-[15px] leading-relaxed text-foreground">{row.theirWord}</td>
-                    <td className="px-5 py-4 text-[15px] font-semibold leading-relaxed text-brand-600">{row.perelaiWord}</td>
-                    <td className="px-5 py-4 text-[15px] leading-relaxed text-muted-foreground">{row.why}</td>
+          <div className="mt-10 overflow-hidden rounded-[20px] border border-border bg-card">
+            <ScrollEdges className="overflow-x-auto">
+              <table className="w-full min-w-[680px] text-left">
+                <thead className="bg-card-subtle text-[13px] font-semibold text-muted-foreground">
+                  <tr>
+                    <th className="px-5 py-4">{content.labels.inYourChair}</th>
+                    <th className="px-5 py-4">{content.labels.inPerelai}</th>
+                    <th className="px-5 py-4">{content.labels.whyItMatters}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {content.terminology.map((row) => (
+                    <tr key={row.theirWord} className="border-t border-border align-top">
+                      <td className="px-5 py-4 text-[15px] leading-relaxed text-foreground">{row.theirWord}</td>
+                      <td className="px-5 py-4 text-[15px] font-semibold leading-relaxed text-brand-600">{row.perelaiWord}</td>
+                      <td className="px-5 py-4 text-[15px] leading-relaxed text-muted-foreground">{row.why}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollEdges>
           </div>
         </div>
       </section>

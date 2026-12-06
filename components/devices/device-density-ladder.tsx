@@ -1,6 +1,7 @@
 import { DeviceFrame } from "@/components/devices/device-frame"
 import { MockDesktopShell } from "@/components/mock/MockDesktopShell"
 import { MockMobileShell } from "@/components/mock/MockMobileShell"
+import { ScrollEdges } from "@/components/scroll-edges"
 import { cn } from "@/lib/cn"
 import type { AppScreenDataset } from "@/lib/app-screen-mock"
 
@@ -74,7 +75,7 @@ export function DeviceDensityLadder({
             </DeviceFrame>
           </div>
 
-          <div className="overflow-x-auto @[64rem]:overflow-visible">
+          <ScrollEdges className="overflow-x-auto @[64rem]:overflow-visible">
             <DeviceFrame
               size="tablet"
               className="min-w-[64rem] @[64rem]:w-full @[64rem]:min-w-0"
@@ -86,7 +87,7 @@ export function DeviceDensityLadder({
                 contextualPane={true}
               />
             </DeviceFrame>
-          </div>
+          </ScrollEdges>
         </div>
 
         {/* One object, one caption — inside the frame, not floating near it. */}

@@ -188,6 +188,125 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* ── Wave 3 motion polish ────────────────────────────────────────────────────
+   Small, interaction-only motion. Every rule here has a reduced-motion
+   counterpart that makes the change instant.
+   ──────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  /*
+   * Paired icons (Sun/Moon, Menu/X, Copy/Check) share one grid slot and
+   * crossfade instead of popping. Only for small 14–20px glyphs: blur on large
+   * glass surfaces lags on iOS Safari. The first child shows by default; the
+   * second shows when the wrapper has `data-swapped`, or, for `data-swap="open"`,
+   * while its `<details>` is open (CSS only, works without JavaScript).
+   */
+  .icon-swap {
+    display: inline-grid;
+    flex-shrink: 0;
+  }
+  .icon-swap > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      filter 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .icon-swap > :last-child,
+  .icon-swap[data-swapped] > :first-child,
+  details[open] > summary .icon-swap[data-swap="open"] > :first-child {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(2px);
+  }
+  .icon-swap[data-swapped] > :last-child,
+  details[open] > summary .icon-swap[data-swap="open"] > :last-child {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .icon-swap[data-instant] > * {
+    transition: none;
+  }
+
+  /*
+   * Sideways scrollers fade only the edge that hides content. The attributes
+   * come from `useScrollEdges` and exist only while the box overflows, so a
+   * box that fits, or a page without JavaScript, is never masked.
+   */
+  .scroll-edges {
+    --scroll-fade-start: 0px;
+    --scroll-fade-end: 0px;
+  }
+  .scroll-edges[data-scroll-start] {
+    --scroll-fade-start: var(--scroll-fade, 24px);
+  }
+  .scroll-edges[data-scroll-end] {
+    --scroll-fade-end: var(--scroll-fade, 24px);
+  }
+  .scroll-edges[data-scroll-start],
+  .scroll-edges[data-scroll-end] {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--scroll-fade-start),
+      #000 calc(100% - var(--scroll-fade-end)),
+      transparent 100%
+    );
+  }
+
+  /*
+   * Header and footer `<details>` menus: a short entrance from the trigger's
+   * side (set per menu with an `origin-*` utility). `scale`, not `transform`,
+   * so it never fights a panel's own `translate`. No JavaScript involved.
+   * A keyframe, not a starting style: Chrome keeps a closed `<details>`'s
+   * content styled (hidden by `content-visibility`), so a starting style never
+   * applies there, while an animation restarts on every open.
+   */
+  @keyframes popover-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  details[open] > .popover-panel {
+    animation: popover-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /*
+   * FAQ answers grow to their height where the browser can animate to `auto`;
+   * elsewhere, and with reduced motion, they open instantly as before. A
+   * browser without `::details-content` drops those rules on its own. (Don't
+   * add `selector(::details-content)` to the condition: Turbopack then drops
+   * this whole layer.)
+   */
+  @supports (interpolate-size: allow-keywords) {
+    .faq-accordion {
+      interpolate-size: allow-keywords;
+    }
+    .faq-accordion details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 200ms cubic-bezier(0.23, 1, 0.32, 1),
+        content-visibility 200ms allow-discrete;
+    }
+    .faq-accordion details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-swap > *,
+    .faq-accordion details::details-content {
+      transition: none;
+    }
+    details[open] > .popover-panel {
+      animation: none;
+    }
+  }
+}
+
 /* ── App screen mock ────────────────────────────────────────────────────────
    Ports the in-app v2 design system surfaces (calendar-glass-frame,
    card-elevated, card-flat, calendar-title) onto landing tokens so the hero

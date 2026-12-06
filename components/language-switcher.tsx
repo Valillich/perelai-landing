@@ -125,8 +125,8 @@ export function LanguageSwitcher({
       </summary>
       <div
         className={cn(
-          "absolute right-0 z-50 rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_30px_rgba(16,24,40,0.14)]",
-          direction === "up" ? "bottom-full mb-2" : "top-full mt-2",
+          "popover-panel absolute right-0 z-50 rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_30px_rgba(16,24,40,0.14)]",
+          direction === "up" ? "bottom-full mb-2 origin-bottom-right" : "top-full mt-2 origin-top-right",
           PUBLISHED_LOCALES.length > 5
             ? "grid min-w-72 grid-cols-2 gap-0.5"
             : "min-w-36",

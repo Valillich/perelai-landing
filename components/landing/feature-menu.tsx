@@ -15,7 +15,7 @@ export function FeatureMenu({ label, items }: { label: string; items: MobileNavI
         {label}
         <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-open/features:rotate-180 motion-reduce:transition-none" />
       </summary>
-      <div className="absolute left-0 top-full z-50 max-h-[calc(100dvh-7rem)] w-72 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card p-2">
+      <div className="popover-panel absolute left-0 top-full z-50 origin-top-left max-h-[calc(100dvh-7rem)] w-72 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card p-2">
         {items.map(item => (
           <a key={item.href} href={item.href} onClick={() => {
             if (ref.current) ref.current.open = false

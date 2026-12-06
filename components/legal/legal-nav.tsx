@@ -2,6 +2,7 @@
 
 import { Link } from "@/i18n/navigation"
 import { useSearchParams } from "next/navigation"
+import { ScrollEdges } from "@/components/scroll-edges"
 import { LEGAL_NAV_ITEMS } from "@/lib/legal/nav"
 import { legalReturnQuery } from "@/lib/legal/return"
 import type { LegalDocumentSlug } from "@/lib/legal/types"
@@ -20,7 +21,7 @@ function LegalNavContent({
       aria-label="Legal documents"
       className="my-6 border-b border-border print:hidden"
     >
-      <div className="flex gap-1 overflow-x-auto pb-2 sm:flex-wrap">
+      <ScrollEdges className="flex gap-1 overflow-x-auto pb-2 sm:flex-wrap">
         {LEGAL_NAV_ITEMS.map((item) => {
           const isActive = item.slug === currentSlug
           const isRefundPolicy = item.slug === "billing"
@@ -41,7 +42,7 @@ function LegalNavContent({
             </Link>
           )
         })}
-      </div>
+      </ScrollEdges>
     </nav>
   )
 }

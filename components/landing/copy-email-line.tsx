@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Check, Copy } from "lucide-react"
 import { copyVisibleText } from "@/components/devices/copy-visible-text"
-import { cn } from "@/lib/cn"
+import { IconSwap } from "@/components/icon-swap"
 
 interface CopyEmailLineProps {
   email: string
@@ -28,7 +28,6 @@ export function CopyEmailLine({ email, labels, className }: CopyEmailLineProps) 
   const addressRef = useRef<HTMLSpanElement>(null)
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
   const copied = status === "copied"
-  const Icon = copied ? Check : Copy
 
   useEffect(() => {
     if (!copied) return
@@ -60,7 +59,11 @@ export function CopyEmailLine({ email, labels, className }: CopyEmailLineProps) 
         <span ref={addressRef} className="select-text [overflow-wrap:anywhere]">
           {email}
         </span>
-        <Icon aria-hidden="true" className={cn("size-3.5 shrink-0", copied && "text-brand-600")} />
+        <IconSwap
+          swapped={copied}
+          first={<Copy aria-hidden="true" className="size-3.5" />}
+          second={<Check aria-hidden="true" className="size-3.5 text-brand-600" />}
+        />
       </button>
       <p
         role="status"

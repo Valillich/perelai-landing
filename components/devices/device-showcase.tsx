@@ -1,6 +1,7 @@
 import { Monitor, Smartphone, Tablet } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { DeviceFrame } from "@/components/devices/device-frame"
+import { ScrollEdges } from "@/components/scroll-edges"
 import {
   DeviceEmphasisPanel,
   DeviceEmphasisTabs,
@@ -77,12 +78,16 @@ export function DeviceShowcase({
       visual: (
         <div className="overflow-x-auto">
           <DeviceFrame size="desktop">
-            <MockDesktopShell
-              dataset={dataset}
-              paidLabel={paidLabel}
-              pendingLabel={pendingLabel}
-              className="min-h-[520px] min-w-[85rem]"
-            />
+            {/* The wide shell scrolls inside the screen (scrollbar hidden), so
+                the fade on the hidden side is the only sign there is more. */}
+            <ScrollEdges className="flex min-w-0 flex-1 overflow-x-auto scrollbar-hide">
+              <MockDesktopShell
+                dataset={dataset}
+                paidLabel={paidLabel}
+                pendingLabel={pendingLabel}
+                className="min-h-[520px] min-w-[85rem]"
+              />
+            </ScrollEdges>
           </DeviceFrame>
         </div>
       ),

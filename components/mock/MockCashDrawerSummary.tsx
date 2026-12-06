@@ -81,14 +81,22 @@ export function MockCashDrawerSummary({ locale, labels, className }: MockCashDra
       <p className="sr-only">{labels.summary}</p>
       <div aria-hidden="true">
         {/* Manual tabs: Open session vs Close preview (no autoplay) */}
-        <div className="flex rounded-xl bg-secondary/50 p-1 text-[12px] font-medium">
+        <div className="relative grid grid-cols-2 rounded-xl bg-secondary/50 p-1 text-[12px] font-medium">
+          {/* One sliding pill under both tabs, as in MockVisitPrepaymentFlow. */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-card shadow-sm transition-transform duration-200 ease-out motion-reduce:transition-none",
+              activeTab === "close" && "translate-x-full",
+            )}
+          />
           <button
             type="button"
             onClick={() => setActiveTab("open")}
             className={cn(
-              "flex-1 rounded-lg py-1.5 text-center transition-all",
+              "relative z-10 rounded-lg py-1.5 text-center transition-colors",
               activeTab === "open"
-                ? "bg-card font-semibold text-foreground shadow-sm"
+                ? "font-semibold text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -98,9 +106,9 @@ export function MockCashDrawerSummary({ locale, labels, className }: MockCashDra
             type="button"
             onClick={() => setActiveTab("close")}
             className={cn(
-              "flex-1 rounded-lg py-1.5 text-center transition-all",
+              "relative z-10 rounded-lg py-1.5 text-center transition-colors",
               activeTab === "close"
-                ? "bg-card font-semibold text-foreground shadow-sm"
+                ? "font-semibold text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

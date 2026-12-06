@@ -53,7 +53,7 @@ export function NicheMenu({
         />
       </summary>
 
-      <div className="absolute left-1/2 z-50 mt-3 w-[min(22rem,calc(100vw-3rem))] -translate-x-1/2 rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_30px_rgba(16,24,40,0.14)]">
+      <div className="popover-panel absolute left-1/2 z-50 mt-3 origin-top w-[min(22rem,calc(100vw-3rem))] -translate-x-1/2 rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_30px_rgba(16,24,40,0.14)]">
         {items.map((item) => (
           <a
             key={item.href}

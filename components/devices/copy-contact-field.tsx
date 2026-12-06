@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { Check, Copy } from "lucide-react"
+import { IconSwap } from "@/components/icon-swap"
 import { copyVisibleText } from "./copy-visible-text"
 
 interface CopyContactFieldProps {
@@ -13,7 +14,6 @@ interface CopyContactFieldProps {
 export function CopyContactField({ label, value, labels }: CopyContactFieldProps) {
   const textRef = useRef<HTMLSpanElement>(null)
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
-  const Icon = status === "copied" ? Check : Copy
   const action = `${labels.copy}: ${label}`
 
   async function copy() {
@@ -30,7 +30,11 @@ export function CopyContactField({ label, value, labels }: CopyContactFieldProps
         </span>
         <button type="button" onClick={copy} aria-label={action} title={action}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-brand-600 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2">
-          <Icon aria-hidden="true" className="size-4" />
+          <IconSwap
+            swapped={status === "copied"}
+            first={<Copy aria-hidden="true" className="size-4" />}
+            second={<Check aria-hidden="true" className="size-4" />}
+          />
         </button>
       </div>
       <span role="status" className={status === "failed" ? "text-sm text-muted-foreground" : "sr-only"}>

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react"
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { IconSwap } from "@/components/icon-swap"
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
 
@@ -82,11 +83,11 @@ export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
             aria-describedby="install-help-email-address"
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-background px-5 py-3 text-center text-[15px] font-semibold text-foreground transition-colors hover:bg-secondary"
           >
-            {copied ? (
-              <Check aria-hidden="true" className="size-4 shrink-0 text-brand-600" />
-            ) : (
-              <Copy aria-hidden="true" className="size-4 shrink-0" />
-            )}
+            <IconSwap
+              swapped={copied}
+              first={<Copy aria-hidden="true" className="size-4" />}
+              second={<Check aria-hidden="true" className="size-4 text-brand-600" />}
+            />
             {copied ? t("copied") : t("copy")}
           </button>
           <p id="install-help-email-address" className="mt-1.5 break-all text-center text-[13px]">
