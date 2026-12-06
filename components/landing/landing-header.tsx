@@ -92,7 +92,9 @@ export function LandingHeader({
                   className={cn(
                     navLinkClass,
                     item.current ? activeNavLinkClass : inactiveNavLinkClass,
-                    isInstallLink && "inline-flex items-center",
+                    // 20px icon: the inset gives a 44px hit area without moving it
+                    // (`after:` is the active underline, so this uses `before:`).
+                    isInstallLink && "inline-flex items-center before:absolute before:-inset-3 before:content-['']",
                   )}
                 >
                   {isInstallLink ? (

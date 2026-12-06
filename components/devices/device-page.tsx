@@ -10,9 +10,11 @@ import { PhoneResult } from "@/components/devices/phone-result"
 import { IphoneGuideLink, PlatformGuide } from "@/components/devices/platform-guide"
 import { Reveal } from "@/components/landing/reveal"
 import { MockDesktopShell } from "@/components/mock/MockDesktopShell"
+import { FixedMarket } from "@/components/mock/region-currency"
 import type { PublishedLocale } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
-import { localePrimaryMarket } from "@/lib/market"
+import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
 import { siteConfig } from "@/lib/site"
 
@@ -32,15 +34,24 @@ interface DevicePageProps {
  * this module does not register navigation, metadata, or analytics page views.
  */
 export function DevicePage({ locale }: DevicePageProps) {
+  // One example currency for every mock on the page (see `EXAMPLE_MARKET`).
+  return (
+    <FixedMarket market={EXAMPLE_MARKET}>
+      <DevicePageContent locale={locale} />
+    </FixedMarket>
+  )
+}
+
+function DevicePageContent({ locale }: DevicePageProps) {
   const t = useTranslations("devices")
   const tShowcase = useTranslations("home.hero.showcase")
   const dataset = buildAppScreenDataset(
     TEMPLATE,
     locale,
-    localePrimaryMarket(locale),
+    EXAMPLE_MARKET,
     REFERENCE_INSTANT,
   )
-  const paidLabel = tShowcase("paid")
+  const paidLabel = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
   const pendingLabel = tShowcase("pending")
   const supportEmail = getPricingContactEmail()
 

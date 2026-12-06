@@ -54,6 +54,13 @@ const LOCALE_PRIMARY_MARKETS: Record<string, SupportedMarket> = {
   ru: "US",
 }
 
+/**
+ * The one example currency for the homepage and `/install` mocks. They are
+ * pinned (with `FixedMarket`) so server HTML and client agree and `$` never
+ * flips to `£` after load; the niche pages still follow the visitor's region.
+ */
+export const EXAMPLE_MARKET: SupportedMarket = "US"
+
 /** Returns the deterministic market used for a locale's static render. */
 export function localePrimaryMarket(locale?: string): SupportedMarket {
   if (!locale) return "US"

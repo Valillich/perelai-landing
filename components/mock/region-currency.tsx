@@ -21,10 +21,15 @@ const FixedMarketContext = createContext<SupportedMarket | null>(null)
 /**
  * Pins every `RegionCurrency` inside to one market, skipping browser
  * detection. Used where several mocks must show one example currency side by
- * side (the Financial summary chapter, next to the fixed-USD cash drawer).
+ * side: the homepage story (next to the fixed-USD cash drawer) and `/install`.
  */
 export function FixedMarket({ market, children }: { market: SupportedMarket; children: ReactNode }) {
   return <FixedMarketContext.Provider value={market}>{children}</FixedMarketContext.Provider>
+}
+
+/** The market pinned by an enclosing `FixedMarket`, or `null`. */
+export function useFixedMarket(): SupportedMarket | null {
+  return useContext(FixedMarketContext)
 }
 
 /**

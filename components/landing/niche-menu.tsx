@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/cn"
+import { useDetailsDismiss } from "@/lib/use-details-dismiss"
 
 export interface NicheMenuItem {
   href: string
@@ -18,7 +19,8 @@ export interface NicheMenuItem {
  * link.
  *
  * `<details>` so it works with no JavaScript; the client boundary exists only
- * to close the panel on Escape and after a choice.
+ * for light-dismiss (outside tap, outside focus, Escape) and to close the
+ * panel after a choice.
  */
 export function NicheMenu({
   triggerLabel,
@@ -28,23 +30,14 @@ export function NicheMenu({
   items: NicheMenuItem[]
 }) {
   const detailsRef = useRef<HTMLDetailsElement>(null)
+  useDetailsDismiss(detailsRef)
 
   const close = () => {
     if (detailsRef.current) detailsRef.current.open = false
   }
 
   return (
-    <details
-      ref={detailsRef}
-      className="group relative"
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || !detailsRef.current?.open) return
-
-        event.preventDefault()
-        close()
-        detailsRef.current.querySelector("summary")?.focus()
-      }}
-    >
+    <details ref={detailsRef} className="group relative">
       <summary
         className={cn(
           "flex cursor-pointer list-none items-center gap-1 text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground",

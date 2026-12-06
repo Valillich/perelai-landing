@@ -3,7 +3,7 @@ import { Reveal } from "@/components/landing/reveal"
 import { MockFinanceKpis } from "@/components/mock/MockFinanceKpis"
 import { FixedMarket } from "@/components/mock/region-currency"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
-import type { SupportedMarket } from "@/lib/market"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
 import { CashReconciliation } from "./cash-reconciliation"
 import { ChapterEyebrow } from "./chapter-eyebrow"
@@ -23,8 +23,9 @@ export function FinanceOverview({ locale }: { locale: PublishedLocale }) {
   const t = useTranslations("home")
   // One example currency for the whole chapter: the cash drawer example
   // (`DRAWER_DEMO`) is fixed USD, so the overview and breakdown are pinned to
-  // the US market too instead of following the visitor's region.
-  const market: SupportedMarket = "US"
+  // the US market too instead of following the visitor's region. The whole
+  // homepage story is pinned the same way (`Homepage`).
+  const market = EXAMPLE_MARKET
   const dataset = buildAppScreenDataset("independent_colorist", locale, market)
 
   return (

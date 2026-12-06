@@ -122,6 +122,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Tailwind v4 preflight leaves buttons on the default cursor. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
   ::selection {
     background: rgba(var(--brand-600-rgb), 0.18);
   }

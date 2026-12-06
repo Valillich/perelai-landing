@@ -15,7 +15,6 @@ const labels = {
   ariaLabel: enHome.hero.showcase.ariaLabel,
   calendarTab: enHome.hero.showcase.calendarTab,
   financeTab: enHome.hero.showcase.financeTab,
-  paid: enHome.hero.showcase.paid,
   pending: enHome.hero.showcase.pending,
   caption: enHome.hero.imageCaption,
   categoryColor: enHome.finance.fixture.category.color,
@@ -53,7 +52,9 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
 
     // All screens share one grid cell, so Calendar markup is present on first
     // paint and reserves the height (CLS 0), only hidden.
-    expect(html).toContain(labels.paid)
+    // The status badge uses the same app word as the button (FC2/FC12).
+    expect(html).toContain(`>${uiStrings.locales.en["visit_detail.mark_as_paid"]}<`)
+    expect(html).not.toContain("Settled")
     expect(html).toContain(labels.calendarUnpaid)
     // The Calendar demo settles the visit with the app's own "Paid" action
     // (FC2/FC12: completing a visit is not paying for it).
@@ -94,7 +95,7 @@ describe("Calendar demo day total follows the app's paid amount", () => {
       renderToStaticMarkup(
         createElement(MockCalendarScreen, {
           dataset,
-          paidLabel: labels.paid,
+          paidLabel: uiStrings.locales.en["visit_detail.mark_as_paid"],
           pendingLabel: labels.pending,
           completionDemo: {
             completed,

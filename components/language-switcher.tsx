@@ -1,12 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ChevronDown, Globe2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { analytics } from "@/lib/analytics"
 import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { localizePath } from "@/i18n/paths"
 import { cn } from "@/lib/cn"
+import { useDetailsDismiss } from "@/lib/use-details-dismiss"
 import { getNichePageByPath, isNichePagePublishedIn } from "@/config/niche-pages"
 
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365
@@ -21,17 +22,22 @@ function unprefixedPath(pathname: string): string {
 /**
  * `dropdown` is the desktop pill; `select` uses the browser's picker inside
  * scrollable mobile menus. `inline` is a flat row for open disclosures.
+ * `direction="up"` opens the dropdown above the pill, for the page footer.
  */
 export function LanguageSwitcher({
   locale,
   canonicalPath,
   variant = "dropdown",
+  direction = "down",
 }: {
   locale: PublishedLocale
   canonicalPath: string
   variant?: "dropdown" | "inline" | "select"
+  direction?: "down" | "up"
 }) {
   const t = useTranslations("common")
+  const detailsRef = useRef<HTMLDetailsElement>(null)
+  useDetailsDismiss(detailsRef)
   const [current, setCurrent] = useState({ pathname: canonicalPath, search: "" })
 
   useEffect(() => {
@@ -109,7 +115,7 @@ export function LanguageSwitcher({
   }
 
   return (
-    <details className="group relative">
+    <details ref={detailsRef} className="group relative">
       <summary
         aria-label={t("languageLabel")}
         className="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1.5 text-foreground shadow-[0_4px_12px_rgba(16,24,40,0.04)] backdrop-blur-xl transition-colors hover:bg-card [&::-webkit-details-marker]:hidden"
@@ -119,7 +125,8 @@ export function LanguageSwitcher({
       </summary>
       <div
         className={cn(
-          "absolute right-0 mt-2 rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_30px_rgba(16,24,40,0.14)]",
+          "absolute right-0 z-50 rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_30px_rgba(16,24,40,0.14)]",
+          direction === "up" ? "bottom-full mb-2" : "top-full mt-2",
           PUBLISHED_LOCALES.length > 5
             ? "grid min-w-72 grid-cols-2 gap-0.5"
             : "min-w-36",

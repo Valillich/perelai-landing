@@ -1,29 +1,16 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 import { ChevronDown } from "lucide-react"
+import { useDetailsDismiss } from "@/lib/use-details-dismiss"
 import type { MobileNavItem } from "./mobile-nav"
 
 export function FeatureMenu({ label, items }: { label: string; items: MobileNavItem[] }) {
   const ref = useRef<HTMLDetailsElement>(null)
-
-  useEffect(() => {
-    const closeOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !ref.current?.contains(event.target) && ref.current) {
-        ref.current.open = false
-      }
-    }
-    document.addEventListener("pointerdown", closeOutside)
-    return () => document.removeEventListener("pointerdown", closeOutside)
-  }, [])
+  useDetailsDismiss(ref)
 
   return (
-    <details ref={ref} className="group/features relative" onKeyDown={event => {
-      if (event.key === "Escape" && ref.current?.open) {
-        ref.current.open = false
-        ref.current.querySelector("summary")?.focus()
-      }
-    }}>
+    <details ref={ref} className="group/features relative">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[14px] font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
         {label}
         <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-open/features:rotate-180 motion-reduce:transition-none" />
