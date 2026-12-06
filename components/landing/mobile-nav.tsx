@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react"
 import { ChevronDown, Menu, X } from "lucide-react"
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
+import { useDetailsDismiss } from "@/lib/use-details-dismiss"
 
 export interface MobileNavItem {
   /** A fully resolved path or same-page anchor, built once by the header. */
@@ -20,10 +21,11 @@ export interface MobileNavGroup {
 
 /**
  * The below-`lg` disclosure for the header nav. `<details>` keeps it usable
- * with no JavaScript; the client boundary exists only so the panel can close
- * when a same-page anchor is chosen — a cross-page link resets it by
- * navigating, but `#features` on this page would otherwise leave it hanging
- * open over the content it just scrolled to.
+ * with no JavaScript; the client boundary adds light-dismiss (outside tap,
+ * outside focus, Escape) and closes the panel when a same-page anchor is
+ * chosen — a cross-page link resets it by navigating, but `#features` on this
+ * page would otherwise leave it hanging open over the content it just
+ * scrolled to.
  */
 export function MobileNav({
   triggerLabel,
@@ -40,6 +42,7 @@ export function MobileNav({
   children?: ReactNode
 }) {
   const detailsRef = useRef<HTMLDetailsElement>(null)
+  useDetailsDismiss(detailsRef)
 
   const close = () => {
     if (detailsRef.current) detailsRef.current.open = false
@@ -56,20 +59,11 @@ export function MobileNav({
   }
 
   return (
-    <details
-      ref={detailsRef}
-      className="group relative shrink-0 lg:hidden"
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || !detailsRef.current?.open) return
-
-        event.preventDefault()
-        close()
-        detailsRef.current.querySelector("summary")?.focus()
-      }}
-    >
+    <details ref={detailsRef} className="group relative shrink-0 lg:hidden">
+      {/* 36px to the eye; the `::after` inset (5px past the 1px border) makes a 44px hit area. */}
       <summary
         aria-label={triggerLabel}
-        className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-border bg-card/70 text-foreground shadow-[0_4px_12px_rgba(16,24,40,0.04)] backdrop-blur-xl transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 [&::-webkit-details-marker]:hidden"
+        className="relative flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-border bg-card/70 text-foreground shadow-[0_4px_12px_rgba(16,24,40,0.04)] backdrop-blur-xl transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 after:absolute after:-inset-[5px] after:content-[''] [&::-webkit-details-marker]:hidden"
       >
         <Menu className="h-4 w-4 group-open:hidden" strokeWidth={2.5} aria-hidden="true" />
         <X className="hidden h-4 w-4 group-open:block" strokeWidth={2.5} aria-hidden="true" />

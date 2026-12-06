@@ -1,6 +1,7 @@
 "use client"
 
 import { MockVisitCard } from "@/components/mock/MockVisitCard"
+import { useFixedMarket } from "@/components/mock/region-currency"
 import { useMarket } from "@/lib/region"
 import { cn } from "@/lib/cn"
 import {
@@ -19,13 +20,18 @@ interface MockInboxTriageProps {
   className?: string
 }
 
-/** Operational Inbox preview with amounts in the detected market currency. */
+/**
+ * Operational Inbox preview with amounts in the detected market currency, or
+ * the one pinned by an enclosing `FixedMarket`.
+ */
 export function MockInboxTriage({
   dataset,
   showCaption = true,
   className,
 }: MockInboxTriageProps) {
-  const { market } = useMarket(dataset.locale)
+  const fixedMarket = useFixedMarket()
+  const { market: detectedMarket } = useMarket(dataset.locale)
+  const market = fixedMarket ?? detectedMarket
   const trustAmountFormatted = formatTrustAmount(dataset.trustTotal, market)
 
   return (

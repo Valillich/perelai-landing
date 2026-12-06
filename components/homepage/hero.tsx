@@ -6,7 +6,7 @@ import { Reveal } from "@/components/landing/reveal"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO, visitPrepaymentValues } from "@/lib/launch-demo-fixture"
-import { localePrimaryMarket } from "@/lib/market"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
 
 export function Hero({ locale }: { locale: PublishedLocale }) {
@@ -14,7 +14,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
   const dataset = buildAppScreenDataset(
     "independent_colorist",
     locale,
-    localePrimaryMarket(locale),
+    EXAMPLE_MARKET,
   )
   // Use the same localized fixture as the calendar for names and services.
   const inboxVisits = [
@@ -108,7 +108,6 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
                   ariaLabel: t("hero.showcase.ariaLabel"),
                   calendarTab: t("hero.showcase.calendarTab"),
                   financeTab: t("hero.showcase.financeTab"),
-                  paid: t("hero.showcase.paid"),
                   pending: t("hero.showcase.pending"),
                   caption: t("hero.imageCaption"),
                   categoryColor: t("finance.fixture.category.color"),

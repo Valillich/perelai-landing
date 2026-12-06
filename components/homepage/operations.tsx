@@ -4,7 +4,7 @@ import { ChapterEyebrow } from "./chapter-eyebrow"
 import { MockInboxTriage } from "@/components/mock/MockInboxTriage"
 import { APP_SCREEN_REFERENCE } from "@/lib/app-screen-mock"
 import { buildMockDataset } from "@/lib/mock-data"
-import { localePrimaryMarket } from "@/lib/market"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
 
 /**
@@ -16,7 +16,7 @@ export function Operations({ locale }: { locale: PublishedLocale }) {
   const dataset = buildMockDataset(
     "independent_colorist",
     locale,
-    localePrimaryMarket(locale),
+    EXAMPLE_MARKET,
     APP_SCREEN_REFERENCE,
   )
 

@@ -100,7 +100,14 @@ export function LandingFooter({
             <Link href="/legal/cookies" className="text-[13px] text-subtle-text transition-colors hover:text-foreground">
               {t("cookies")}
             </Link>
-            <LanguageSwitcher locale={locale} canonicalPath={canonicalPath} />
+            {/* Below `sm` the browser's own picker, as in the header menu: a
+                dropdown at the page bottom would open off-screen. */}
+            <div className="sm:hidden">
+              <LanguageSwitcher locale={locale} canonicalPath={canonicalPath} variant="select" />
+            </div>
+            <div className="hidden sm:block">
+              <LanguageSwitcher locale={locale} canonicalPath={canonicalPath} direction="up" />
+            </div>
           </div>
         </div>
       </div>

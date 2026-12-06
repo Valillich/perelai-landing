@@ -28,13 +28,14 @@ export function ThemeToggle() {
   const isDark = theme === "dark"
   const label = isDark ? "Switch to light theme" : "Switch to dark theme"
 
+  // 36px to the eye; the `::after` inset (5px past the 1px border) makes a 44px hit area.
   return (
     <button
       type="button"
       onClick={toggleTheme}
       aria-label={label}
       aria-pressed={isDark}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary after:absolute after:-inset-[5px] after:content-['']"
     >
       {mounted && isDark ? (
         <Sun className="h-4 w-4 text-brand-500" aria-hidden="true" />

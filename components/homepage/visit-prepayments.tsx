@@ -4,7 +4,7 @@ import { Reveal } from "@/components/landing/reveal"
 import { MockVisitPrepaymentFlow } from "@/components/mock/MockVisitPrepaymentFlow"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { VISIT_PREPAYMENT_DEMO, formatVisitPrepaymentAmount } from "@/lib/launch-demo-fixture"
-import { localePrimaryMarket } from "@/lib/market"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
 import { ChapterEyebrow } from "./chapter-eyebrow"
 
@@ -25,7 +25,7 @@ export function VisitPrepayments({ locale }: { locale: PublishedLocale }) {
   const dataset = buildAppScreenDataset(
     "independent_colorist",
     locale,
-    localePrimaryMarket(locale),
+    EXAMPLE_MARKET,
   )
   // Same service and client as the hero Inbox card for this visit.
   const serviceName = dataset.base.services.find((service) => service.nameKey.endsWith(".ic3"))?.name

@@ -15,7 +15,6 @@ interface HeroShowcaseProps {
     ariaLabel: string
     calendarTab: string
     financeTab: string
-    paid: string
     pending: string
     caption: string
     categoryColor: string
@@ -36,6 +35,8 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
   const calendarControl = useRef<HTMLButtonElement>(null)
   const shouldMoveCalendarFocus = useRef(false)
   const prefersReducedMotion = useReducedMotion()
+  // The badge and the button use the app's own word (FC2/FC12: Paid = settled).
+  const paidLabel = inboxSettleLabel(dataset.locale, "visit_detail.mark_as_paid")
 
   useEffect(() => {
     if (!shouldMoveCalendarFocus.current) return
@@ -70,7 +71,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                   // Slide only — fading glass mocks flashes the shell underlay on iOS.
                   x: prefersReducedMotion || isActive ? 0 : screenIndex < index ? -28 : 28,
                 }}
-                transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
+                transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
                 inert={!isActive}
                 aria-hidden={!isActive}
               >
@@ -83,7 +84,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                 ) : screen.key === "calendar" ? (
                   <MockCalendarScreen
                     dataset={dataset}
-                    paidLabel={labels.paid}
+                    paidLabel={paidLabel}
                     pendingLabel={labels.pending}
                     completionDemo={{
                       completed: calendarCompleted,
@@ -92,7 +93,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                         setCalendarCompleted((completed) => !completed)
                       },
                       buttonRef: calendarControl,
-                      payLabel: inboxSettleLabel(dataset.locale, "visit_detail.mark_as_paid"),
+                      payLabel: paidLabel,
                       unpaidLabel: labels.calendarUnpaid,
                       replayLabel: labels.inboxReplay,
                     }}

@@ -3,7 +3,8 @@ import { DeviceDensityLadder } from "@/components/devices/device-density-ladder"
 import { InstallHelpLink } from "@/components/devices/install-help-link"
 import { Reveal } from "@/components/landing/reveal"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
-import { localePrimaryMarket } from "@/lib/market"
+import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import { DeviceSectionTracker } from "@/components/analytics/device-section-tracker"
 import type { PublishedLocale } from "@/i18n/locales"
 import { ChapterEyebrow } from "./chapter-eyebrow"
@@ -19,7 +20,7 @@ export function Devices({ locale }: { locale: PublishedLocale }) {
   const dataset = buildAppScreenDataset(
     "independent_colorist",
     locale,
-    localePrimaryMarket(locale),
+    EXAMPLE_MARKET,
   )
 
   return (
@@ -50,7 +51,7 @@ export function Devices({ locale }: { locale: PublishedLocale }) {
             dataset={dataset}
             labels={{
               summary: t("devices.summary"),
-              paid: t("hero.showcase.paid"),
+              paid: inboxSettleLabel(locale, "visit_detail.mark_as_paid"),
               pending: t("hero.showcase.pending"),
               caption: t("devices.caption"),
             }}
