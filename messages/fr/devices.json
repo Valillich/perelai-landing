@@ -121,11 +121,15 @@
     "mailBody": "Bonjour,\n\nPourriez-vous m’aider à ajouter Perelai sur mon téléphone ?\n\nTéléphone :\nMon activité :\nMoment qui me convient :\n"
   },
   "pilotBonus": {
-    "title": "Bonus pour les participants au pilote",
-    "offer": "Pour les participants au pilote : {discount} de réduction sur votre premier mois payant après l’essai de {trialDays} jours. Le premier mois coûte {soloFirstMonth} en SOLO ou {studioFirstMonth} en STUDIO. Ensuite, l’abonnement se renouvelle automatiquement chaque mois au prix standard de {soloPrice} ou {studioPrice} respectivement, jusqu’à ce que vous l’annuliez. Prix en USD ; Paddle Checkout affiche le total avec les taxes applicables avant le paiement. Le code est valable pour les {redemptionLimit} premières utilisations.",
-    "code": "Code : <mark>{code}</mark>",
-    "how": "Saisissez-le dans Paddle Checkout avant de confirmer l’achat. Un code par abonnement, pour une entreprise dans Perelai.",
-    "terms": "Les règles des codes promotionnels figurent dans la <link>Politique de remboursement</link>."
+    "title": "Code pilote pour votre premier mois payant",
+    "offer": "Une nouvelle entreprise dans Perelai peut nous demander un code pilote avant le premier paiement de l’abonnement, dans les pays où l’abonnement peut être acheté, sauf l’Ukraine. Le code donne {discount} de réduction uniquement sur le premier mois payant après l’essai de {trialDays} jours : le prix de base de ce mois est de {soloFirstMonth} en SOLO ou {studioFirstMonth} en STUDIO. Ensuite, l’abonnement se renouvelle automatiquement chaque mois au prix standard de {soloPrice} ou {studioPrice} USD respectivement, plus les taxes applicables affichées par Paddle Checkout, jusqu’à ce que vous l’annuliez. Chaque code est individuel et vaut pour un abonnement d’une entreprise dans Perelai : saisissez-le dans Paddle Checkout avant de confirmer l’achat ; il ne s’applique pas rétroactivement. Pendant le pilote, nous délivrerons jusqu’à {issuedCodeLimit} codes individuels.",
+    "button": "Demander un code pilote",
+    "optional": "Un e-mail avec cet objet suffit. Nous dire ce que vous faites et depuis quel téléphone vous travaillez est facultatif ; aucun appel n’est nécessaire.",
+    "privacy": "Nous utilisons votre adresse e-mail uniquement pour vous répondre une fois avec le code ; ce n’est pas un consentement à recevoir des e-mails marketing.",
+    "fallback": "Si votre messagerie ne s’est pas ouverte (cela arrive dans les navigateurs intégrés aux applications), copiez l’adresse dans la <help>carte d’aide ci-dessus</help> et indiquez l’objet « {subject} ».",
+    "terms": "Les règles des codes promotionnels figurent dans la <link>Politique de remboursement</link>.",
+    "mailSubject": "Demande de code pilote",
+    "mailBody": "Bonjour,\n\nPourriez-vous m’envoyer un code pilote pour une nouvelle entreprise dans Perelai ? Nous n’avons pas encore payé d’abonnement.\n\nFacultatif :\nMon activité :\nLe téléphone avec lequel je travaille :\n"
   },
   "limitations": {
     "title": "À quoi s’attendre",

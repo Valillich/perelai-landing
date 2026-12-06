@@ -166,7 +166,7 @@ export function DevicePage({ locale }: DevicePageProps) {
         <div className="mx-auto max-w-6xl">
           <PlatformGuide iphoneSteps={<InstallSteps locale={locale} appHost={APP_HOST} />} />
           <InstallHelpCard email={supportEmail} className="mx-auto mt-10 max-w-3xl" />
-          <InstallPilotBonus locale={locale} className="mx-auto mt-6 max-w-3xl" />
+          <InstallPilotBonus locale={locale} email={supportEmail} className="mx-auto mt-6 max-w-3xl" />
         </div>
       </section>
 

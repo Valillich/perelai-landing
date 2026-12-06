@@ -121,11 +121,15 @@
     "mailBody": "Hola:\n\n¿Me pueden ayudar a añadir Perelai a mi teléfono?\n\nTeléfono:\nA qué me dedico:\nCuándo me viene bien:\n"
   },
   "pilotBonus": {
-    "title": "Bono para participantes del piloto",
-    "offer": "Para participantes del piloto: {discount} de descuento en tu primer mes de pago después de la prueba de {trialDays} días. El primer mes cuesta {soloFirstMonth} en SOLO o {studioFirstMonth} en STUDIO. Después, la suscripción se renueva automáticamente cada mes al precio estándar de {soloPrice} o {studioPrice}, respectivamente, hasta que la canceles. Precios en USD; Paddle Checkout muestra el total con los impuestos aplicables antes de pagar. El código está disponible para los primeros {redemptionLimit} canjes.",
-    "code": "Código: <mark>{code}</mark>",
-    "how": "Introdúcelo en Paddle Checkout antes de confirmar la compra. Un código por suscripción, para un negocio en Perelai.",
-    "terms": "Las reglas de los códigos promocionales están en la <link>Política de reembolsos</link>."
+    "title": "Código piloto para tu primer mes de pago",
+    "offer": "Un negocio nuevo en Perelai puede pedirnos un código piloto antes del primer pago de la suscripción, en los países donde se puede comprar la suscripción, excepto Ucrania. El código da {discount} de descuento solo en el primer mes de pago después de la prueba de {trialDays} días: el precio base de ese mes es {soloFirstMonth} en SOLO o {studioFirstMonth} en STUDIO. Después, la suscripción se renueva automáticamente cada mes al precio estándar de {soloPrice} o {studioPrice} USD, respectivamente, más los impuestos aplicables que muestra Paddle Checkout, hasta que la canceles. Cada código es individual y vale para una suscripción de un negocio en Perelai: introdúcelo en Paddle Checkout antes de confirmar la compra; no se aplica con efecto retroactivo. Durante el piloto entregaremos hasta {issuedCodeLimit} códigos individuales.",
+    "button": "Pedir un código piloto",
+    "optional": "Basta con un correo con este asunto. Si quieres, cuéntanos a qué te dedicas y desde qué teléfono trabajas; no hace falta ninguna llamada.",
+    "privacy": "Usamos tu correo solo para responder una vez con el código; no es un consentimiento para recibir correos de marketing.",
+    "fallback": "Si tu correo no se abrió (pasa en los navegadores integrados en otras apps), copia la dirección en la <help>tarjeta de ayuda de arriba</help> y usa el asunto «{subject}».",
+    "terms": "Las reglas de los códigos promocionales están en la <link>Política de reembolsos</link>.",
+    "mailSubject": "Solicitud de código piloto",
+    "mailBody": "Hola:\n\n¿Me pueden enviar un código piloto para un negocio nuevo en Perelai? Todavía no hemos pagado la suscripción.\n\nOpcional:\nA qué me dedico:\nDesde qué teléfono trabajo:\n"
   },
   "limitations": {
     "title": "Qué esperar",
