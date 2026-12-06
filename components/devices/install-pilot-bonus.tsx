@@ -20,7 +20,7 @@ interface InstallPilotBonusProps {
  * locales (owner decision 2026-12-06) — who can ask, the discount as a percent
  * of the first paid month, automatic renewal at the regular price, that Paddle
  * Checkout shows the amounts and taxes before payment, the request and use
- * dates in Kyiv time, the online place and that codes are limited. No money
+ * dates in UTC, the online place and that codes are limited. No money
  * amounts, no crossed-out prices, no counter.
  *
  * Shows only inside the request window and while codes remain

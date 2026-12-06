@@ -29,7 +29,8 @@ export const PILOT_BONUS = {
   /**
    * The one request and use window, shown in every locale (owner decision
    * 2026-12-06): a business sees the same terms whatever the page language.
-   * Inclusive ISO dates, Europe/Kyiv calendar days.
+   * Inclusive ISO dates, UTC calendar days: one boundary for every country,
+   * the same clock Paddle uses for `expires_at` (owner decision 2026-12-06).
    */
   window: {
     /** First day the request link shows. */
@@ -40,27 +41,22 @@ export const PILOT_BONUS = {
     applyUntil: "2027-04-30",
   },
   /**
-   * Paddle `expires_at` for every issued code: the start of the day after
-   * `applyUntil` in Kyiv (00:00 EEST = UTC+3), written in UTC. Closing
+   * Paddle `expires_at` for every issued code: 00:00 UTC on the day after
+   * `applyUntil`. Closing
    * requests never touches it, so codes already issued keep working to the end
    * of `applyUntil`.
    */
-  paddleExpiresAt: "2027-04-30T21:00:00Z",
+  paddleExpiresAt: "2027-05-01T00:00:00Z",
 } as const
 
-/** Calendar day in Kyiv as `YYYY-MM-DD`, whatever the build machine's time zone. */
-export function kyivDay(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Kyiv",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now)
+/** UTC calendar day as `YYYY-MM-DD`, whatever the build machine's time zone. */
+export function utcDay(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10)
 }
 
-/** True from `requestFrom` to `requestUntil` inclusive, Kyiv calendar days. */
+/** True from `requestFrom` to `requestUntil` inclusive, UTC calendar days. */
 export function isRequestWindowOpen(now: Date = new Date()): boolean {
-  const today = kyivDay(now)
+  const today = utcDay(now)
   return PILOT_BONUS.window.requestFrom <= today && today <= PILOT_BONUS.window.requestUntil
 }
 
@@ -71,7 +67,7 @@ export function isRequestWindowOpen(now: Date = new Date()): boolean {
  * set `NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED=true` once the issue log
  * reaches the cap. The page is static, so it opens and closes on rebuild —
  * the block appears with the first build on or after `requestFrom`; schedule a
- * rebuild at 00:00 Kyiv on the day after `requestUntil`. Hiding the block does not touch codes already issued.
+ * rebuild at 00:00 UTC on the day after `requestUntil`. Hiding the block does not touch codes already issued.
  *
  * Turn on only after legal 2026-12-05.1 is live everywhere and the Sandbox
  * purchase with a test code has passed.

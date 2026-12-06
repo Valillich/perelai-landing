@@ -9,7 +9,7 @@ import {
   getPilotBonusValues,
   isPilotBonusLive,
   isRequestWindowOpen,
-  kyivDay,
+  utcDay,
   PILOT_BONUS,
 } from "@/content/pilot-bonus"
 import { PRICING_PLANS } from "@/content/pricing"
@@ -37,7 +37,7 @@ const DEVICE_PAGE = source("components/devices/device-page.tsx")
 const LAYOUT = source("app/[locale]/layout.tsx")
 const EMAIL = "support@example.test"
 
-/** A moment inside the request window (1 Feb 2027, Kyiv). */
+/** A moment inside the request window (1 Feb 2027, UTC). */
 const IN_WINDOW = new Date("2027-02-01T10:00:00Z")
 
 function at(moment: Date | string) {
@@ -88,7 +88,7 @@ const TERMS: Record<
     online: string
     untilRunOut: string
     limited: string
-    kyiv: string
+    utc: string
     notMarketing: string
   }
 > = {
@@ -101,7 +101,7 @@ const TERMS: Record<
     online: "online on this page",
     untilRunOut: "until the codes run out",
     limited: "The number of codes is limited.",
-    kyiv: "All dates are Kyiv time.",
+    utc: "All dates are in UTC.",
     notMarketing: "not consent to marketing emails",
   },
   ru: {
@@ -113,7 +113,7 @@ const TERMS: Record<
     online: "онлайн на этой странице",
     untilRunOut: "до исчерпания кодов",
     limited: "Количество кодов ограничено.",
-    kyiv: "по киевскому времени",
+    utc: "Все сроки указаны в UTC.",
     notMarketing: "не является согласием на рекламную рассылку",
   },
   uk: {
@@ -125,7 +125,7 @@ const TERMS: Record<
     online: "онлайн на цій сторінці",
     untilRunOut: "до вичерпання кодів",
     limited: "Кількість кодів обмежена.",
-    kyiv: "за київським часом",
+    utc: "Усі строки зазначено в UTC.",
     notMarketing: "не є згодою на рекламну розсилку",
   },
   pl: {
@@ -137,7 +137,7 @@ const TERMS: Record<
     online: "online na tej stronie",
     untilRunOut: "do wyczerpania kodów",
     limited: "Liczba kodów jest ograniczona.",
-    kyiv: "według czasu kijowskiego",
+    utc: "Wszystkie terminy podano w UTC.",
     notMarketing: "nie jest to zgoda na wysyłkę marketingową",
   },
   es: {
@@ -149,7 +149,7 @@ const TERMS: Record<
     online: "en línea en esta página",
     untilRunOut: "hasta que se agoten los códigos",
     limited: "La cantidad de códigos es limitada.",
-    kyiv: "en hora de Kiev",
+    utc: "Todos los plazos se indican en UTC.",
     notMarketing: "no es un consentimiento para recibir correos de marketing",
   },
   fr: {
@@ -161,7 +161,7 @@ const TERMS: Record<
     online: "en ligne sur cette page",
     untilRunOut: "jusqu’à épuisement des codes",
     limited: "Le nombre de codes est limité.",
-    kyiv: "à l’heure de Kyiv",
+    utc: "Tous les délais sont indiqués en UTC.",
     notMarketing: "pas un consentement à recevoir des e-mails marketing",
   },
   de: {
@@ -173,7 +173,7 @@ const TERMS: Record<
     online: "online auf dieser Seite",
     untilRunOut: "bis die Codes vergeben sind",
     limited: "Die Anzahl der Codes ist begrenzt.",
-    kyiv: "nach Kyjiwer Zeit",
+    utc: "Alle Fristen gelten in UTC.",
     notMarketing: "keine Einwilligung in Marketing-E-Mails",
   },
   pt: {
@@ -185,7 +185,7 @@ const TERMS: Record<
     online: "on-line nesta página",
     untilRunOut: "até os códigos acabarem",
     limited: "A quantidade de códigos é limitada.",
-    kyiv: "horário de Kiev",
+    utc: "Todos os prazos estão em UTC.",
     notMarketing: "não é consentimento para receber e-mails de marketing",
   },
   tr: {
@@ -197,7 +197,7 @@ const TERMS: Record<
     online: "bu sayfadan çevrimiçi",
     untilRunOut: "kodlar daha önce biterse",
     limited: "Kod sayısı sınırlıdır.",
-    kyiv: "Kiev saatine göredir",
+    utc: "Tüm süreler UTC’ye göredir.",
     notMarketing: "pazarlama e-postalarına onay anlamına gelmez",
   },
 }
@@ -225,16 +225,14 @@ describe("CF-15 numbers come from one source", () => {
     expect(source("content/pilot-bonus.ts")).not.toMatch(/PILOT25|\bcode:\s*"[A-Z0-9]+"/)
   })
 
-  it("sets Paddle expires_at to the start of the day after applyUntil in Kyiv, in UTC", () => {
+  it("sets Paddle expires_at to 00:00 UTC on the day after applyUntil", () => {
     const expires = new Date(PILOT_BONUS.paddleExpiresAt)
-    expect(PILOT_BONUS.paddleExpiresAt).toBe("2027-04-30T21:00:00Z")
-    // 00:00 on 1 May in Kyiv (EEST, UTC+3) …
-    expect(kyivDay(expires)).toBe("2027-05-01")
-    expect(
-      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Kyiv", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(expires),
-    ).toBe("00:00")
-    // … so the whole of 30 April, Kyiv time, is still inside the code's life.
-    expect(kyivDay(new Date(expires.getTime() - 1))).toBe(PILOT_BONUS.window.applyUntil)
+    expect(PILOT_BONUS.paddleExpiresAt).toBe("2027-05-01T00:00:00Z")
+    expect(utcDay(expires)).toBe("2027-05-01")
+    expect(expires.getUTCHours() + expires.getUTCMinutes() + expires.getUTCSeconds()).toBe(0)
+    // The whole of 30 April UTC is still inside the code's life.
+    expect(utcDay(new Date(expires.getTime() - 1))).toBe(PILOT_BONUS.window.applyUntil)
+    expect(source("content/pilot-bonus.ts")).not.toMatch(/Europe\/Kyiv|T21:00/)
   })
 
   it("gives the copy a percent and dates only, never money", () => {
@@ -387,13 +385,12 @@ describe("CF-15 publication gate", () => {
   })
 
   it.each([
-    ["2026-12-04T21:59:59Z", false], // 4 Dec 23:59:59 Kyiv (EET, UTC+2)
-    ["2026-12-04T22:00:00Z", true], // 5 Dec 00:00 Kyiv
-    ["2026-12-31T22:00:00Z", true], // 1 Jan 00:00 Kyiv
-    ["2027-03-31T20:59:59Z", true], // 31 Mar 23:59:59 Kyiv (EEST, UTC+3)
-    ["2027-03-31T21:00:00Z", false], // 1 Apr 00:00 Kyiv
-    ["2027-04-30T12:00:00Z", false], // codes still work, requests are closed
-  ])("opens the request link by Kyiv calendar day only (%s → %s)", (moment, open) => {
+    ["2026-12-04T23:59:59Z", false],
+    ["2026-12-05T00:00:00Z", true], // requests open
+    ["2027-03-31T23:59:59Z", true],
+    ["2027-04-01T00:00:00Z", false], // requests close
+    ["2027-04-30T23:59:59Z", false], // codes still work, requests are closed
+  ])("opens the request link by UTC calendar day only (%s → %s)", (moment, open) => {
     goLive()
     at(moment)
     expect(isRequestWindowOpen()).toBe(open)
@@ -412,7 +409,7 @@ describe("CF-15 publication gate", () => {
   it("closing requests leaves issued codes their own Paddle expiry", () => {
     // The gate reads no expiry and the code lifetime outlasts the request window.
     expect(PILOT_BONUS.window.applyUntil > PILOT_BONUS.window.requestUntil).toBe(true)
-    expect(Date.parse(PILOT_BONUS.paddleExpiresAt)).toBeGreaterThan(Date.parse("2027-03-31T21:00:00Z"))
+    expect(Date.parse(PILOT_BONUS.paddleExpiresAt)).toBeGreaterThan(Date.parse("2027-04-01T00:00:00Z"))
     expect(source("content/pilot-bonus.ts")).toMatch(/does not touch codes already issued/)
   })
 
@@ -492,12 +489,16 @@ describe("commercial policy records CF-15", () => {
     expect(row).toContain(`\`expires_at\` = **\`${PILOT_BONUS.paddleExpiresAt}\`**`)
     expect(row).toContain("**Closing requests never deactivates issued codes:**")
     expect(row).toContain("NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED")
-    expect(row).toContain("scheduled rebuild at 00:00 Kyiv on 1 April 2027")
+    expect(row).toContain("scheduled rebuild at `2027-04-01T00:00:00Z`")
+    expect(row).toContain("Requests close at `2027-04-01T00:00:00Z`")
+    expect(row).not.toMatch(/dates are Kyiv time|00:00 Kyiv|T21:00|Kyiv calendar/)
     expect(row).not.toMatch(/USD 14\.25|USD 21\.75|only in the `uk` block|ukraineWindow|Dates are provisional/)
     expect(row).not.toContain("never renders on `uk`")
     expect(row).not.toContain("(not Ukraine)")
     expect(row).toContain("No public code")
-    expect(row).toContain("effectiveDate")
+    expect(row).toContain("effective date `2026-12-05`")
+    expect(row).toContain("need no new legal version")
+    expect(row).not.toContain("move `effectiveDate`")
     expect(row).toContain("paddle-promo-codes-legal-spec-2026-12-05.md")
     expect(row).toContain("parameters provisional")
     expect(row).not.toMatch(/redemptions|PILOT25/)
@@ -507,9 +508,9 @@ describe("commercial policy records CF-15", () => {
   it("keeps 1:1 reply templates in the same percent-only form, every disclosure in the code paragraph", () => {
     const paragraph = (doc: string, marker: string) => doc.split("\n").find((line) => line.includes(marker)) ?? ""
     const forms = [
-      ["ru", "Ваш индивидуальный код пилота: **{CODE}**", ["до 30 апреля 2027 года включительно", "по киевскому времени", "Количество кодов ограничено."]],
-      ["en", "Your individual pilot code is **{CODE}**", ["until 30 April 2027 inclusive", "Kyiv time", "The number of codes is limited."]],
-      ["uk", "Ваш індивідуальний код пілоту: **{CODE}**", ["до 30 квітня 2027 року включно", "за київським часом", "Кількість кодів обмежена."]],
+      ["ru", "Ваш индивидуальный код пилота: **{CODE}**", ["до 30 апреля 2027 года включительно (UTC)", "Количество кодов ограничено."]],
+      ["en", "Your individual pilot code is **{CODE}**", ["until 30 April 2027 inclusive (UTC)", "The number of codes is limited."]],
+      ["uk", "Ваш індивідуальний код пілоту: **{CODE}**", ["до 30 квітня 2027 року включно (UTC)", "Кількість кодів обмежена."]],
     ] as const
     for (const doc of [POLICY, PLAN]) {
       for (const [name, marker, extra] of forms) {
