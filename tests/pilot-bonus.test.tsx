@@ -6,10 +6,10 @@ import { createTranslator, NextIntlClientProvider } from "next-intl"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { InstallPilotBonus } from "@/components/devices/install-pilot-bonus"
 import {
-  discountedMinor,
-  formatUsd,
   getPilotBonusValues,
   isPilotBonusLive,
+  isRequestWindowOpen,
+  kyivDay,
   PILOT_BONUS,
 } from "@/content/pilot-bonus"
 import { PRICING_PLANS } from "@/content/pricing"
@@ -23,7 +23,10 @@ vi.mock("@/i18n/navigation", () => ({
     createElement("a", props, children),
 }))
 
-afterEach(() => vi.unstubAllEnvs())
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.useRealTimers()
+})
 
 const ROOT = process.cwd()
 const source = (path: string) => readFileSync(join(ROOT, path), "utf8")
@@ -34,12 +37,19 @@ const DEVICE_PAGE = source("components/devices/device-page.tsx")
 const LAYOUT = source("app/[locale]/layout.tsx")
 const EMAIL = "support@example.test"
 
-/** Locales with the USD form of the block; `uk` is the Ukrainian-market form (percent, dates). */
-const USD_LOCALES = PUBLISHED_LOCALES.filter((locale) => locale !== "uk")
+/** A moment inside the request window (1 Feb 2027, Kyiv). */
+const IN_WINDOW = new Date("2027-02-01T10:00:00Z")
+
+function at(moment: Date | string) {
+  vi.useFakeTimers({ toFake: ["Date"] })
+  vi.setSystemTime(new Date(moment))
+}
 
 function goLive() {
   vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_LIVE", "true")
   vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "true")
+  vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED", "")
+  at(IN_WINDOW)
 }
 
 function renderBonus(locale: PublishedLocale) {
@@ -72,95 +82,128 @@ const TERMS: Record<
   {
     who: string
     beforeFirstPayment: string
-    onlyFirstMonth: string
+    regularFirstMonth: string
     renews: string
-    tax: string
+    checkoutShows: string
+    online: string
+    untilRunOut: string
     limited: string
+    kyiv: string
     notMarketing: string
   }
 > = {
   en: {
-    who: "new business in Perelai",
+    who: "A new business",
     beforeFirstPayment: "before its first subscription payment",
-    onlyFirstMonth: "only the first paid month",
-    renews: "renews automatically every month",
-    tax: "plus applicable tax shown in Paddle Checkout",
-    limited: "The number of pilot codes is limited.",
+    regularFirstMonth: "of the regular price of the first paid month",
+    renews: "renews automatically at the regular price",
+    checkoutShows: "applicable taxes in Paddle Checkout before you pay",
+    online: "online on this page",
+    untilRunOut: "until the codes run out",
+    limited: "The number of codes is limited.",
+    kyiv: "All dates are Kyiv time.",
     notMarketing: "not consent to marketing emails",
   },
   ru: {
-    who: "новый бизнес в Perelai",
+    who: "Новый бизнес",
     beforeFirstPayment: "до первой оплаты подписки",
-    onlyFirstMonth: "только на первый платный месяц",
-    renews: "автоматически продлевается каждый месяц",
-    tax: "применимый налог, который покажет Paddle Checkout",
-    limited: "Количество кодов для пилота ограничено.",
+    regularFirstMonth: "от обычной цены первого платного месяца",
+    renews: "автоматически продлевается по обычной цене",
+    checkoutShows: "применимые налоги вы увидите в Paddle Checkout до оплаты",
+    online: "онлайн на этой странице",
+    untilRunOut: "до исчерпания кодов",
+    limited: "Количество кодов ограничено.",
+    kyiv: "по киевскому времени",
     notMarketing: "не является согласием на рекламную рассылку",
   },
   uk: {
     who: "Новий бізнес",
     beforeFirstPayment: "до першої оплати підписки",
-    onlyFirstMonth: "від звичайної ціни першого платного місяця",
+    regularFirstMonth: "від звичайної ціни першого платного місяця",
     renews: "автоматично поновлюється за звичайною ціною",
-    tax: "застосовні податки ви побачите в Paddle Checkout до оплати",
-    limited: "кількість кодів для пілоту обмежена",
+    checkoutShows: "застосовні податки ви побачите в Paddle Checkout до оплати",
+    online: "онлайн на цій сторінці",
+    untilRunOut: "до вичерпання кодів",
+    limited: "Кількість кодів обмежена.",
+    kyiv: "за київським часом",
     notMarketing: "не є згодою на рекламну розсилку",
   },
   pl: {
-    who: "nowa firma w Perelai",
+    who: "Nowa firma",
     beforeFirstPayment: "przed pierwszą płatnością za subskrypcję",
-    onlyFirstMonth: "tylko na pierwszy płatny miesiąc",
-    renews: "odnawia się automatycznie co miesiąc",
-    tax: "należny podatek, który pokaże Paddle Checkout",
-    limited: "Liczba kodów pilotażowych jest ograniczona.",
+    regularFirstMonth: "zwykłej ceny pierwszego płatnego miesiąca",
+    renews: "odnawia się automatycznie po zwykłej cenie",
+    checkoutShows: "należne podatki zobaczysz w Paddle Checkout przed zapłatą",
+    online: "online na tej stronie",
+    untilRunOut: "do wyczerpania kodów",
+    limited: "Liczba kodów jest ograniczona.",
+    kyiv: "według czasu kijowskiego",
     notMarketing: "nie jest to zgoda na wysyłkę marketingową",
   },
   es: {
-    who: "negocio nuevo en Perelai",
+    who: "Un negocio nuevo",
     beforeFirstPayment: "antes del primer pago de la suscripción",
-    onlyFirstMonth: "solo en el primer mes de pago",
-    renews: "se renueva automáticamente cada mes",
-    tax: "impuestos aplicables que muestra Paddle Checkout",
-    limited: "La cantidad de códigos del piloto es limitada.",
+    regularFirstMonth: "sobre el precio habitual del primer mes de pago",
+    renews: "se renueva automáticamente al precio habitual",
+    checkoutShows: "los impuestos aplicables en Paddle Checkout antes de pagar",
+    online: "en línea en esta página",
+    untilRunOut: "hasta que se agoten los códigos",
+    limited: "La cantidad de códigos es limitada.",
+    kyiv: "en hora de Kiev",
     notMarketing: "no es un consentimiento para recibir correos de marketing",
   },
   fr: {
-    who: "nouvelle entreprise dans Perelai",
+    who: "Une nouvelle entreprise",
     beforeFirstPayment: "avant le premier paiement de l’abonnement",
-    onlyFirstMonth: "uniquement sur le premier mois payant",
-    renews: "se renouvelle automatiquement chaque mois",
-    tax: "taxes applicables affichées par Paddle Checkout",
-    limited: "Le nombre de codes pilotes est limité.",
+    regularFirstMonth: "sur le prix habituel du premier mois payant",
+    renews: "se renouvelle automatiquement au prix habituel",
+    checkoutShows: "les taxes applicables dans Paddle Checkout avant de payer",
+    online: "en ligne sur cette page",
+    untilRunOut: "jusqu’à épuisement des codes",
+    limited: "Le nombre de codes est limité.",
+    kyiv: "à l’heure de Kyiv",
     notMarketing: "pas un consentement à recevoir des e-mails marketing",
   },
   de: {
-    who: "neues Unternehmen in Perelai",
+    who: "Ein neues Unternehmen",
     beforeFirstPayment: "vor der ersten Zahlung für das Abonnement",
-    onlyFirstMonth: "nur auf den ersten bezahlten Monat",
-    renews: "verlängert sich das Abonnement automatisch jeden Monat",
-    tax: "anfallenden Steuer, die Paddle Checkout anzeigt",
-    limited: "Die Anzahl der Pilot-Codes ist begrenzt.",
+    regularFirstMonth: "des regulären Preises für den ersten bezahlten Monat",
+    renews: "verlängert sich das Abonnement automatisch zum regulären Preis",
+    checkoutShows: "anfallende Steuern sehen Sie vor der Zahlung in Paddle Checkout",
+    online: "online auf dieser Seite",
+    untilRunOut: "bis die Codes vergeben sind",
+    limited: "Die Anzahl der Codes ist begrenzt.",
+    kyiv: "nach Kyjiwer Zeit",
     notMarketing: "keine Einwilligung in Marketing-E-Mails",
   },
   pt: {
-    who: "negócio novo no Perelai",
+    who: "Um negócio novo",
     beforeFirstPayment: "antes do primeiro pagamento da assinatura",
-    onlyFirstMonth: "apenas no primeiro mês pago",
-    renews: "renovada automaticamente todo mês",
-    tax: "impostos aplicáveis mostrados no Paddle Checkout",
-    limited: "A quantidade de códigos do piloto é limitada.",
+    regularFirstMonth: "sobre o preço normal do primeiro mês pago",
+    renews: "renovada automaticamente pelo preço normal",
+    checkoutShows: "os impostos aplicáveis no Paddle Checkout antes de pagar",
+    online: "on-line nesta página",
+    untilRunOut: "até os códigos acabarem",
+    limited: "A quantidade de códigos é limitada.",
+    kyiv: "horário de Kiev",
     notMarketing: "não é consentimento para receber e-mails de marketing",
   },
   tr: {
-    who: "Perelai’de yeni bir işletme",
+    who: "Yeni bir işletme",
     beforeFirstPayment: "ilk ödemeyi yapmadan önce",
-    onlyFirstMonth: "yalnızca",
-    renews: "otomatik olarak yenilenir",
-    tax: "Paddle Checkout’ta gösterilen geçerli vergi",
-    limited: "Pilot kodlarının sayısı sınırlıdır.",
+    regularFirstMonth: "ilk ücretli SOLO veya STUDIO ayının normal fiyatı",
+    renews: "normal fiyatıyla otomatik olarak yenilenir",
+    checkoutShows: "geçerli vergileri ödemeden önce Paddle Checkout’ta görürsünüz",
+    online: "bu sayfadan çevrimiçi",
+    untilRunOut: "kodlar daha önce biterse",
+    limited: "Kod sayısı sınırlıdır.",
+    kyiv: "Kiev saatine göredir",
     notMarketing: "pazarlama e-postalarına onay anlamına gelmez",
   },
 }
+
+/** Money amounts or currencies the block must never show in any locale. */
+const NO_MONEY = /\$|USD|EUR|€|14[.,]25|21[.,]75|\b19\b|\b29\b|грн|₴/
 
 describe("CF-15 numbers come from one source", () => {
   it("keeps the owner parameters in one constant, with no public code", () => {
@@ -170,33 +213,38 @@ describe("CF-15 numbers come from one source", () => {
     expect(PILOT_BONUS.trialDays).toBe(21)
     expect(PILOT_BONUS.issuedCodeLimit).toBe(20)
     expect(PILOT_BONUS.usageLimitPerCode).toBe(1)
-    expect(PILOT_BONUS.ukraineWindow).toEqual({
+    expect(PILOT_BONUS.window).toEqual({
       requestFrom: "2027-01-01",
       requestUntil: "2027-03-31",
       applyUntil: "2027-04-30",
     })
+    expect(PILOT_BONUS).not.toHaveProperty("ukraineWindow")
     expect(PILOT_BONUS).not.toHaveProperty("excludedLocales")
     expect(PILOT_BONUS).not.toHaveProperty("code")
     expect(PILOT_BONUS).not.toHaveProperty("redemptionLimit")
     expect(source("content/pilot-bonus.ts")).not.toMatch(/PILOT25|\bcode:\s*"[A-Z0-9]+"/)
   })
 
-  it("derives the first-month price from the unchanged catalog", () => {
+  it("sets Paddle expires_at to the start of the day after applyUntil in Kyiv, in UTC", () => {
+    const expires = new Date(PILOT_BONUS.paddleExpiresAt)
+    expect(PILOT_BONUS.paddleExpiresAt).toBe("2027-04-30T21:00:00Z")
+    // 00:00 on 1 May in Kyiv (EEST, UTC+3) …
+    expect(kyivDay(expires)).toBe("2027-05-01")
+    expect(
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Kyiv", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(expires),
+    ).toBe("00:00")
+    // … so the whole of 30 April, Kyiv time, is still inside the code's life.
+    expect(kyivDay(new Date(expires.getTime() - 1))).toBe(PILOT_BONUS.window.applyUntil)
+  })
+
+  it("gives the copy a percent and dates only, never money", () => {
+    // The catalog is unchanged: the standard prices stay on /pricing.
     expect(PRICING_PLANS.map((plan) => [plan.name, plan.monthlyUsd])).toEqual([
       ["SOLO", 19],
       ["STUDIO", 29],
     ])
-    expect(discountedMinor(1900)).toBe(1425)
-    expect(discountedMinor(2900)).toBe(2175)
-    expect(formatUsd(1425)).toBe("$14.25")
-    expect(formatUsd(2175)).toBe("$21.75")
-    expect(formatUsd(1900)).toBe("$19")
     expect(getPilotBonusValues("en")).toEqual({
       discount: "25%",
-      soloFirstMonth: "$14.25",
-      studioFirstMonth: "$21.75",
-      soloPrice: "$19",
-      studioPrice: "$29",
       trialDays: 21,
       requestFrom: "January 1, 2027",
       requestUntil: "March 31, 2027",
@@ -222,43 +270,41 @@ describe("CF-15 numbers come from one source", () => {
 })
 
 describe("CF-15 disclosures in every published locale", () => {
-  it.each(USD_LOCALES)("keeps who, discount, one month, both prices, renewal, tax and the limit in one paragraph (%s)", (locale) => {
+  it.each(PUBLISHED_LOCALES)("carries the same percent-only terms with the common window in one paragraph (%s)", (locale) => {
     const offer = offerParagraph(locale)
+    const values = getPilotBonusValues(locale)
     const terms = TERMS[locale]
     const percent = new Intl.NumberFormat(locale, { style: "percent" }).format(0.25)
-    expect(getPilotBonusValues(locale).discount).toBe(percent)
-    for (const fact of [percent, "21", "$14.25", "$21.75", "$19", "$29", "USD", "SOLO", "STUDIO", "Paddle Checkout"]) {
+    expect(values.discount).toBe(percent)
+    for (const fact of [percent, "21", "SOLO", "STUDIO", "Paddle Checkout", values.requestFrom, values.requestUntil, values.applyUntil]) {
       expect(offer, `${locale} → ${fact}`).toContain(fact)
     }
     for (const [name, phrase] of Object.entries(terms)) {
       if (name === "notMarketing") continue
       expect(offer, `${locale} → ${name}`).toContain(phrase)
     }
-    // Who may ask comes first, before any price.
-    expect(offer.indexOf(terms.who)).toBeLessThan(offer.indexOf("$14.25"))
-    // Each first-month price sits before the standard renewal price it leads to.
-    expect(offer.indexOf("$14.25")).toBeLessThan(offer.indexOf("$19"))
-    expect(offer.indexOf("$21.75")).toBeLessThan(offer.indexOf("$29"))
-    // Ukraine is in the pilot; no deadline outside the Ukrainian form; no exact cap.
-    expect(offer).not.toMatch(/Ukrain|Украин|Україн|Ucrani|Ucrân|Ukrayn|2027|\b20\b/)
+    // Who may ask comes first; the request window comes before the use deadline.
+    expect(offer.indexOf(terms.who)).toBe(0)
+    expect(offer.indexOf(values.requestFrom)).toBeLessThan(offer.indexOf(values.requestUntil))
+    expect(offer.indexOf(values.requestUntil)).toBeLessThan(offer.indexOf(values.applyUntil))
+    // No money amounts or currency in any language: Paddle Checkout shows them before payment.
+    expect(offer).not.toMatch(NO_MONEY)
+    // Ukraine is in the pilot without being singled out; no exact cap.
+    expect(offer).not.toMatch(/Ukrain|Украин|Україн|Ucrani|Ucrân|Ukrayn|\b20\b/)
     expect(offer).not.toMatch(/\n/)
   })
 
-  it("gives uk the Ukrainian-market form: percent, no money amounts, dates and an online place", () => {
-    const offer = offerParagraph("uk")
-    const title = translator("uk")("title", getPilotBonusValues("uk"))
-    expect(title).toBe("25% знижки на перший платний місяць Perelai")
-    for (const [name, phrase] of Object.entries(TERMS.uk)) {
-      if (name === "notMarketing") continue
-      expect(offer, `uk → ${name}`).toContain(phrase)
-    }
-    for (const fact of ["25%", "21-денного", "SOLO", "STUDIO", "Paddle Checkout", "онлайн на цій сторінці",
-      "з 1 січня 2027 р. до 31 березня 2027 р. включно", "до вичерпання кодів", "до 30 квітня 2027 р. включно"]) {
-      expect(offer, `uk → ${fact}`).toContain(fact)
-    }
-    // No money amounts or currency: Paddle Checkout shows them before payment.
-    expect(offer).not.toMatch(/\$|USD|14\.25|21\.75|\b19\b|\b29\b|грн|₴/)
-    expect(offer).not.toMatch(/\n/)
+  it.each(PUBLISHED_LOCALES)("titles the block with the percent and no money (%s)", (locale) => {
+    const title = translator(locale)("title", getPilotBonusValues(locale))
+    expect(title).toContain(getPilotBonusValues(locale).discount)
+    expect(title).toContain("Perelai")
+    expect(title).not.toMatch(NO_MONEY)
+  })
+
+  it("keeps the approved uk title", () => {
+    expect(translator("uk")("title", getPilotBonusValues("uk"))).toBe("25% знижки на перший платний місяць Perelai")
+    expect(offerParagraph("uk")).toContain("з 1 січня 2027 р. до 31 березня 2027 р. включно")
+    expect(offerParagraph("uk")).toContain("до 30 квітня 2027 р. включно")
   })
 
   it.each(PUBLISHED_LOCALES)("says the address is for a one-off reply, not marketing (%s)", (locale) => {
@@ -297,12 +343,13 @@ describe("CF-15 disclosures in every published locale", () => {
     expect(messagesByLocale[locale].devices.pilotBonus.fallback).toMatch(/<help>.+<\/help>.*\{subject\}/)
   })
 
-  it.each(PUBLISHED_LOCALES)("has no crossed-out price or places counter, and dates only in uk (%s)", (locale) => {
+  it.each(PUBLISHED_LOCALES)("has no crossed-out price or places counter, and the same dates as every locale (%s)", (locale) => {
     const text = Object.values(messagesByLocale[locale].devices.pilotBonus).join(" ")
     expect(text).not.toMatch(
       /\{(remaining|left|seats|places|deadline|date)\}|\bleft\b|осталось|залишилось|zostało|quedan|restant|übrig|restam|kaldı/i,
     )
-    if (locale !== "uk") expect(text).not.toMatch(/\{(requestFrom|requestUntil|applyUntil)\}/)
+    for (const key of ["{requestFrom}", "{requestUntil}", "{applyUntil}"]) expect(text, `${locale} → ${key}`).toContain(key)
+    expect(text).not.toMatch(/\{(soloFirstMonth|studioFirstMonth|soloPrice|studioPrice)\}/)
     goLive()
     expect(renderBonus(locale)).not.toMatch(/line-through|<s>|<del>|<strike>/)
   })
@@ -318,6 +365,7 @@ describe("CF-15 disclosures in every published locale", () => {
 
 describe("CF-15 publication gate", () => {
   it("is off by default and renders nothing", () => {
+    at(IN_WINDOW)
     vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_LIVE", "")
     vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "")
     expect(isPilotBonusLive()).toBe(false)
@@ -325,16 +373,46 @@ describe("CF-15 publication gate", () => {
   })
 
   it("stays off while paid checkout is off", () => {
+    at(IN_WINDOW)
     vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_LIVE", "true")
     vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "false")
     expect(isPilotBonusLive()).toBe(false)
     expect(renderBonus("en")).toBe("")
   })
 
-  it("turns on only with both flags, in every locale including uk", () => {
+  it("turns on only with both flags inside the window, in every locale", () => {
     goLive()
     expect(isPilotBonusLive()).toBe(true)
     for (const locale of PUBLISHED_LOCALES) expect(renderBonus(locale), locale).toContain('id="pilot-bonus"')
+  })
+
+  it.each([
+    ["2026-12-31T21:59:59Z", false], // 31 Dec 23:59:59 Kyiv (EET, UTC+2)
+    ["2026-12-31T22:00:00Z", true], // 1 Jan 00:00 Kyiv
+    ["2027-03-31T20:59:59Z", true], // 31 Mar 23:59:59 Kyiv (EEST, UTC+3)
+    ["2027-03-31T21:00:00Z", false], // 1 Apr 00:00 Kyiv
+    ["2027-04-30T12:00:00Z", false], // codes still work, requests are closed
+  ])("opens the request link by Kyiv calendar day only (%s → %s)", (moment, open) => {
+    goLive()
+    at(moment)
+    expect(isRequestWindowOpen()).toBe(open)
+    expect(isPilotBonusLive()).toBe(open)
+    expect(renderBonus("uk") === "").toBe(!open)
+  })
+
+  it("hides the request link once the codes run out, inside the window", () => {
+    goLive()
+    vi.stubEnv("NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED", "true")
+    expect(isRequestWindowOpen()).toBe(true)
+    expect(isPilotBonusLive()).toBe(false)
+    for (const locale of PUBLISHED_LOCALES) expect(renderBonus(locale), locale).toBe("")
+  })
+
+  it("closing requests leaves issued codes their own Paddle expiry", () => {
+    // The gate reads no expiry and the code lifetime outlasts the request window.
+    expect(PILOT_BONUS.window.applyUntil > PILOT_BONUS.window.requestUntil).toBe(true)
+    expect(Date.parse(PILOT_BONUS.paddleExpiresAt)).toBeGreaterThan(Date.parse("2027-03-31T21:00:00Z"))
+    expect(source("content/pilot-bonus.ts")).toMatch(/does not touch codes already issued/)
   })
 
   it("keeps the same keys in every locale", () => {
@@ -398,17 +476,23 @@ describe("commercial policy records CF-15", () => {
   it("matches the constant and the manual-issue rules", () => {
     expect(row).toContain(`${PILOT_BONUS.discountPercent}% off **one** billing period`)
     expect(row).toContain(`${PILOT_BONUS.trialDays}-day trial`)
-    expect(row).toContain("USD 14.25")
-    expect(row).toContain("USD 21.75")
     expect(row).toContain(`**at most ${PILOT_BONUS.issuedCodeLimit} individual codes**`)
-    expect(row).toContain("**the number of pilot codes is limited**")
+    expect(row).toContain("**the number of codes is limited**")
+    expect(row).toContain("“Количество кодов ограничено”")
     expect(row).toContain(`\`usage_limit = ${PILOT_BONUS.usageLimitPerCode}\``)
     expect(row).toContain("requests a code before its first subscription payment")
     expect(row).toContain("not consent to marketing emails")
     expect(row).toContain("Ukraine included")
     expect(row).toContain("**business's country**")
+    expect(row).toContain("**One form in every locale (owner decision 2026-12-06):**")
+    expect(row).toContain("**no money amounts**")
     expect(row).toContain("**1 January – 31 March 2027 inclusive**")
     expect(row).toContain("**until 30 April 2027 inclusive**")
+    expect(row).toContain(`\`expires_at\` = **\`${PILOT_BONUS.paddleExpiresAt}\`**`)
+    expect(row).toContain("**Closing requests never deactivates issued codes:**")
+    expect(row).toContain("NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED")
+    expect(row).toContain("00:00 Kyiv on 1 January and 1 April 2027")
+    expect(row).not.toMatch(/USD 14\.25|USD 21\.75|only in the `uk` block|ukraineWindow|Dates are provisional/)
     expect(row).not.toContain("never renders on `uk`")
     expect(row).not.toContain("(not Ukraine)")
     expect(row).toContain("No public code")
@@ -419,28 +503,28 @@ describe("commercial policy records CF-15", () => {
     expect(row).not.toContain("| APPROVED POLICY |")
   })
 
-  it("keeps 1:1 reply templates with every disclosure in the code paragraph", () => {
+  it("keeps 1:1 reply templates in the same percent-only form, every disclosure in the code paragraph", () => {
+    const paragraph = (doc: string, marker: string) => doc.split("\n").find((line) => line.includes(marker)) ?? ""
+    const forms = [
+      ["ru", "Ваш индивидуальный код пилота: **{CODE}**", ["до 30 апреля 2027 года включительно", "по киевскому времени", "Количество кодов ограничено."]],
+      ["en", "Your individual pilot code is **{CODE}**", ["until 30 April 2027 inclusive", "Kyiv time", "The number of codes is limited."]],
+      ["uk", "Ваш індивідуальний код пілоту: **{CODE}**", ["до 30 квітня 2027 року включно", "за київським часом", "Кількість кодів обмежена."]],
+    ] as const
     for (const doc of [POLICY, PLAN]) {
-      const ru = doc.split("\n").find((line) => line.includes("Ваш индивидуальный код пилота: **{CODE}**")) ?? ""
-      const en = doc.split("\n").find((line) => line.includes("Your individual pilot code is **{CODE}**")) ?? ""
-      for (const [name, paragraph] of [["ru", ru], ["en", en]] as const) {
-        for (const fact of ["25%", "21", "$14.25", "$21.75", "$19", "$29", "USD", "Paddle Checkout", "SOLO", "STUDIO"]) {
-          expect(paragraph, `${name} → ${fact}`).toContain(fact)
+      for (const [name, marker, extra] of forms) {
+        const text = paragraph(doc, marker)
+        if (doc === PLAN && name === "uk") continue // the plan quotes RU and EN; UK lives in CF-15
+        for (const fact of ["25%", "21", "SOLO", "STUDIO", "Paddle Checkout", ...extra]) {
+          expect(text, `${name} → ${fact}`).toContain(fact)
         }
-        expect(paragraph.indexOf("$14.25")).toBeLessThan(paragraph.indexOf("$19"))
-        expect(paragraph).not.toMatch(/Украин|Ukraine|\b20\b/)
+        expect(text, name).not.toMatch(NO_MONEY)
+        expect(text, name).not.toMatch(/Украин|Ukraine|\b20\b/)
       }
-      expect(ru).toContain("Количество кодов для пилота ограничено.")
-      expect(en).toContain("The number of pilot codes is limited.")
       expect(doc).toContain("не согласие на рекламную рассылку")
       expect(doc).toContain("not consent to marketing emails")
     }
-    const ua = POLICY.split("\n").find((line) => line.includes("Ваш індивідуальний код пілоту: **{CODE}**")) ?? ""
-    for (const fact of ["25%", "21-денного", "SOLO", "STUDIO", "Paddle Checkout", "до 30 квітня 2027 року включно", "Кількість кодів для пілоту обмежена."]) {
-      expect(ua, `ua → ${fact}`).toContain(fact)
-    }
-    expect(ua).not.toMatch(/\$|USD|14\.25|21\.75/)
     expect(POLICY).toContain("не згода на рекламну розсилку")
+    expect(POLICY).toContain("after 31 March 2027 or after the codes have run out, reply without a code")
   })
 
   it("keeps the other price bans", () => {

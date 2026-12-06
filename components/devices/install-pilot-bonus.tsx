@@ -16,14 +16,15 @@ interface InstallPilotBonusProps {
  * CF-15 pilot bonus, under the help card on `/install`.
  *
  * Codes are issued by hand on request, so there is no code on the page: the
- * one paragraph above the request link carries every term (who can ask,
- * discount, single billing period, both first-month prices, standard renewal
- * with tax, that codes are limited — promo-code legal spec §4). Standard
- * prices are never crossed out; there is no counter.
+ * one paragraph above the request link carries every term in one form for all
+ * locales (owner decision 2026-12-06) — who can ask, the discount as a percent
+ * of the first paid month, automatic renewal at the regular price, that Paddle
+ * Checkout shows the amounts and taxes before payment, the request and use
+ * dates in Kyiv time, the online place and that codes are limited. No money
+ * amounts, no crossed-out prices, no counter.
  *
- * `uk` is the Ukrainian-market form: the discount as a percent with no money
- * amounts (the amounts are shown in Paddle Checkout), plus the request and
- * use dates and where the offer runs (CF-15).
+ * Shows only inside the request window and while codes remain
+ * (`isPilotBonusLive`); closing it does not affect codes already issued.
  *
  * Server-only and script-free: the `mailto:` link sends no analytics, and
  * the copy (`devices.pilotBonus`) is kept out of client messages. Renders

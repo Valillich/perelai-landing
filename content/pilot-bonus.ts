@@ -1,4 +1,3 @@
-import { PRICING_PLANS } from "@/content/pricing"
 import { isPaidSubscriptionsLive } from "@/lib/pricing-release"
 
 /**
@@ -28,61 +27,78 @@ export const PILOT_BONUS = {
   /** Paddle `usage_limit` on each individual code: one subscription. */
   usageLimitPerCode: 1,
   /**
-   * Request and use window, shown only in the Ukrainian block (`uk`), where
-   * public discount advertising must name start and end dates. Provisional
-   * until the owner confirms them; Paddle `expires_at` on each code must
-   * match `applyUntil`. Inclusive ISO dates (Europe/Kyiv calendar days).
+   * The one request and use window, shown in every locale (owner decision
+   * 2026-12-06): a business sees the same terms whatever the page language.
+   * Inclusive ISO dates, Europe/Kyiv calendar days.
    */
-  ukraineWindow: {
+  window: {
+    /** First day the request link shows. */
     requestFrom: "2027-01-01",
+    /** Last day the request link shows (or earlier, once the codes run out). */
     requestUntil: "2027-03-31",
+    /** Last day an issued code works in Paddle Checkout. */
     applyUntil: "2027-04-30",
   },
+  /**
+   * Paddle `expires_at` for every issued code: the start of the day after
+   * `applyUntil` in Kyiv (00:00 EEST = UTC+3), written in UTC. Closing
+   * requests never touches it, so codes already issued keep working to the end
+   * of `applyUntil`.
+   */
+  paddleExpiresAt: "2027-04-30T21:00:00Z",
 } as const
 
+/** Calendar day in Kyiv as `YYYY-MM-DD`, whatever the build machine's time zone. */
+export function kyivDay(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Kyiv",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now)
+}
+
+/** True from `requestFrom` to `requestUntil` inclusive, Kyiv calendar days. */
+export function isRequestWindowOpen(now: Date = new Date()): boolean {
+  const today = kyivDay(now)
+  return PILOT_BONUS.window.requestFrom <= today && today <= PILOT_BONUS.window.requestUntil
+}
+
 /**
- * Build-time publication flag. The offer tells people to enter a code in
- * Paddle Checkout, so it never shows while paid checkout itself is off.
+ * Build-time publication gate for the request block. The offer tells people to
+ * enter a code in Paddle Checkout, so it never shows while paid checkout is
+ * off. It also shows only inside the request window and while codes remain:
+ * set `NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED=true` once the issue log
+ * reaches the cap. The page is static, so it opens and closes on rebuild —
+ * schedule one at 00:00 Kyiv on `requestFrom` and on the day after
+ * `requestUntil`. Hiding the block does not touch codes already issued.
+ *
  * Turn on only after legal 2026-12-05.1 is live everywhere and the Sandbox
- * purchase with a test code has passed; static pages pick it up on rebuild.
+ * purchase with a test code has passed.
  */
-export function isPilotBonusLive(): boolean {
-  return process.env.NEXT_PUBLIC_PILOT_BONUS_LIVE === "true" && isPaidSubscriptionsLive()
+export function isPilotBonusLive(now: Date = new Date()): boolean {
+  return (
+    process.env.NEXT_PUBLIC_PILOT_BONUS_LIVE === "true" &&
+    isPaidSubscriptionsLive() &&
+    process.env.NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED !== "true" &&
+    isRequestWindowOpen(now)
+  )
 }
 
-/** Discounted first-month amount in USD cents, rounded to the cent. */
-export function discountedMinor(standardMinor: number): number {
-  return Math.round((standardMinor * (100 - PILOT_BONUS.discountPercent)) / 100)
-}
-
-/** Same notation as `/pricing` (`$19`), with cents only when there are any. */
-export function formatUsd(minor: number): string {
-  const whole = minor % 100 === 0
-  return `$${whole ? minor / 100 : (minor / 100).toFixed(2)}`
-}
-
-function planMinor(code: "solo" | "studio"): number {
-  const plan = PRICING_PLANS.find((candidate) => candidate.code === code)
-  if (!plan) throw new Error(`Missing ${code} plan in the commercial catalog`)
-  return Math.round(plan.monthlyUsd * 100)
-}
-
-/** ICU values for `devices.pilotBonus.*`, derived from the catalog and CF-15. */
+/**
+ * ICU values for `devices.pilotBonus.*`. Percent and dates only: no locale shows
+ * money amounts, Paddle Checkout shows them before payment (owner decision
+ * 2026-12-06); the standard prices stay on `/pricing`.
+ */
 export function getPilotBonusValues(locale: string) {
-  const solo = planMinor("solo")
-  const studio = planMinor("studio")
   return {
     discount: new Intl.NumberFormat(locale, { style: "percent" }).format(
       PILOT_BONUS.discountPercent / 100,
     ),
     trialDays: PILOT_BONUS.trialDays,
-    soloFirstMonth: formatUsd(discountedMinor(solo)),
-    studioFirstMonth: formatUsd(discountedMinor(studio)),
-    soloPrice: formatUsd(solo),
-    studioPrice: formatUsd(studio),
-    requestFrom: formatWindowDate(PILOT_BONUS.ukraineWindow.requestFrom, locale),
-    requestUntil: formatWindowDate(PILOT_BONUS.ukraineWindow.requestUntil, locale),
-    applyUntil: formatWindowDate(PILOT_BONUS.ukraineWindow.applyUntil, locale),
+    requestFrom: formatWindowDate(PILOT_BONUS.window.requestFrom, locale),
+    requestUntil: formatWindowDate(PILOT_BONUS.window.requestUntil, locale),
+    applyUntil: formatWindowDate(PILOT_BONUS.window.applyUntil, locale),
   }
 }
 
