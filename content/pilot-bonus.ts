@@ -33,7 +33,7 @@ export const PILOT_BONUS = {
    */
   window: {
     /** First day the request link shows. */
-    requestFrom: "2027-01-01",
+    requestFrom: "2026-12-05",
     /** Last day the request link shows (or earlier, once the codes run out). */
     requestUntil: "2027-03-31",
     /** Last day an issued code works in Paddle Checkout. */
@@ -70,8 +70,8 @@ export function isRequestWindowOpen(now: Date = new Date()): boolean {
  * off. It also shows only inside the request window and while codes remain:
  * set `NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED=true` once the issue log
  * reaches the cap. The page is static, so it opens and closes on rebuild —
- * schedule one at 00:00 Kyiv on `requestFrom` and on the day after
- * `requestUntil`. Hiding the block does not touch codes already issued.
+ * the block appears with the first build on or after `requestFrom`; schedule a
+ * rebuild at 00:00 Kyiv on the day after `requestUntil`. Hiding the block does not touch codes already issued.
  *
  * Turn on only after legal 2026-12-05.1 is live everywhere and the Sandbox
  * purchase with a test code has passed.

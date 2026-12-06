@@ -214,7 +214,7 @@ describe("CF-15 numbers come from one source", () => {
     expect(PILOT_BONUS.issuedCodeLimit).toBe(20)
     expect(PILOT_BONUS.usageLimitPerCode).toBe(1)
     expect(PILOT_BONUS.window).toEqual({
-      requestFrom: "2027-01-01",
+      requestFrom: "2026-12-05",
       requestUntil: "2027-03-31",
       applyUntil: "2027-04-30",
     })
@@ -246,12 +246,12 @@ describe("CF-15 numbers come from one source", () => {
     expect(getPilotBonusValues("en")).toEqual({
       discount: "25%",
       trialDays: 21,
-      requestFrom: "January 1, 2027",
+      requestFrom: "December 5, 2026",
       requestUntil: "March 31, 2027",
       applyUntil: "April 30, 2027",
     })
     expect(getPilotBonusValues("uk")).toMatchObject({
-      requestFrom: "1 січня 2027 р.",
+      requestFrom: "5 грудня 2026 р.",
       requestUntil: "31 березня 2027 р.",
       applyUntil: "30 квітня 2027 р.",
     })
@@ -303,7 +303,7 @@ describe("CF-15 disclosures in every published locale", () => {
 
   it("keeps the approved uk title", () => {
     expect(translator("uk")("title", getPilotBonusValues("uk"))).toBe("25% знижки на перший платний місяць Perelai")
-    expect(offerParagraph("uk")).toContain("з 1 січня 2027 р. до 31 березня 2027 р. включно")
+    expect(offerParagraph("uk")).toContain("з 5 грудня 2026 р. до 31 березня 2027 р. включно")
     expect(offerParagraph("uk")).toContain("до 30 квітня 2027 р. включно")
   })
 
@@ -387,7 +387,8 @@ describe("CF-15 publication gate", () => {
   })
 
   it.each([
-    ["2026-12-31T21:59:59Z", false], // 31 Dec 23:59:59 Kyiv (EET, UTC+2)
+    ["2026-12-04T21:59:59Z", false], // 4 Dec 23:59:59 Kyiv (EET, UTC+2)
+    ["2026-12-04T22:00:00Z", true], // 5 Dec 00:00 Kyiv
     ["2026-12-31T22:00:00Z", true], // 1 Jan 00:00 Kyiv
     ["2027-03-31T20:59:59Z", true], // 31 Mar 23:59:59 Kyiv (EEST, UTC+3)
     ["2027-03-31T21:00:00Z", false], // 1 Apr 00:00 Kyiv
@@ -486,12 +487,12 @@ describe("commercial policy records CF-15", () => {
     expect(row).toContain("**business's country**")
     expect(row).toContain("**One form in every locale (owner decision 2026-12-06):**")
     expect(row).toContain("**no money amounts**")
-    expect(row).toContain("**1 January – 31 March 2027 inclusive**")
+    expect(row).toContain("**5 December 2026 – 31 March 2027 inclusive**")
     expect(row).toContain("**until 30 April 2027 inclusive**")
     expect(row).toContain(`\`expires_at\` = **\`${PILOT_BONUS.paddleExpiresAt}\`**`)
     expect(row).toContain("**Closing requests never deactivates issued codes:**")
     expect(row).toContain("NEXT_PUBLIC_PILOT_BONUS_CODES_EXHAUSTED")
-    expect(row).toContain("00:00 Kyiv on 1 January and 1 April 2027")
+    expect(row).toContain("scheduled rebuild at 00:00 Kyiv on 1 April 2027")
     expect(row).not.toMatch(/USD 14\.25|USD 21\.75|only in the `uk` block|ukraineWindow|Dates are provisional/)
     expect(row).not.toContain("never renders on `uk`")
     expect(row).not.toContain("(not Ukraine)")
