@@ -123,13 +123,15 @@
   "pilotBonus": {
     "title": "{discount} de desconto no seu primeiro mês pago do Perelai",
     "offer": "Um negócio novo pode pedir um código individual antes do primeiro pagamento da assinatura. O desconto é de {discount} sobre o preço normal do primeiro mês pago do SOLO ou do STUDIO após o teste de {trialDays} dias. A partir do segundo mês pago, a assinatura é renovada automaticamente pelo preço normal do plano escolhido até você cancelar. Você verá o valor do primeiro pagamento, o valor da renovação e os impostos aplicáveis no Paddle Checkout antes de pagar. Você pode pedir um código on-line nesta página de {requestFrom} a {requestUntil}, inclusive, ou até os códigos acabarem, se isso acontecer antes. A quantidade de códigos é limitada. O código recebido pode ser usado no Paddle Checkout ao assinar o Perelai até {applyUntil}, inclusive. Todos os prazos estão em UTC. Cada código é individual e vale para uma assinatura de um negócio no Perelai; ele não é aplicado retroativamente.",
-    "button": "Pedir um código piloto",
     "optional": "Basta um e-mail com este assunto. Contar com o que você trabalha e qual celular usa é opcional; não é preciso ligação.",
     "privacy": "Usamos o seu e-mail apenas para responder uma vez com o código; isso não é consentimento para receber e-mails de marketing.",
-    "fallback": "Se o seu e-mail não abriu (isso acontece em navegadores dentro de apps), copie o endereço no <help>cartão de ajuda acima</help> e use o assunto “{subject}”.",
     "terms": "As regras dos códigos promocionais estão na <link>Política de Reembolso</link>.",
-    "mailSubject": "Pedido de código piloto",
-    "mailBody": "Olá,\n\nVocês podem me enviar um código piloto para um negócio novo no Perelai? Ainda não pagamos a assinatura.\n\nOpcional:\nCom o que eu trabalho:\nCelular que uso:\n"
+    "mailSubject": "Pedido de código de desconto para a assinatura do Perelai",
+    "recipient": "Para",
+    "subjectLabel": "Assunto",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Selecione o texto e copie manualmente."
   },
   "limitations": {
     "title": "O que esperar",

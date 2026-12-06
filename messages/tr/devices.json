@@ -123,13 +123,15 @@
   "pilotBonus": {
     "title": "Perelai’de ilk ücretli ayınıza {discount} indirim",
     "offer": "Yeni bir işletme, abonelik için ilk ödemeyi yapmadan önce bireysel bir kod isteyebilir. İndirim, {trialDays} günlük deneme süresinden sonraki ilk ücretli SOLO veya STUDIO ayının normal fiyatı üzerinden {discount} oranındadır. İkinci ücretli aydan itibaren abonelik, siz iptal edene kadar seçilen planın normal fiyatıyla otomatik olarak yenilenir. İlk ödeme tutarını, yenileme tutarını ve geçerli vergileri ödemeden önce Paddle Checkout’ta görürsünüz. Kodu bu sayfadan çevrimiçi olarak {requestFrom} ile {requestUntil} tarihleri arasında (bu tarihler dahil) veya kodlar daha önce biterse bitene kadar isteyebilirsiniz. Kod sayısı sınırlıdır. Aldığınız kodu, Perelai aboneliğini başlatırken Paddle Checkout’ta {applyUntil} tarihine kadar (bu tarih dahil) kullanabilirsiniz. Tüm süreler UTC’ye göredir. Her kod bireyseldir ve Perelai’deki bir işletmenin tek bir aboneliği için geçerlidir; geriye dönük uygulanmaz.",
-    "button": "Pilot kodu iste",
     "optional": "Bu konu başlığıyla bir e-posta yeterli. Ne iş yaptığınızı ve hangi telefonla çalıştığınızı yazmak isteğe bağlıdır; arama gerekmez.",
     "privacy": "E-posta adresinizi yalnızca kodla bir kez yanıt vermek için kullanırız; bu, pazarlama e-postalarına onay anlamına gelmez.",
-    "fallback": "E-posta uygulamanız açılmadıysa (uygulama içi tarayıcılarda olur), adresi <help>yukarıdaki yardım kartından</help> kopyalayın ve “{subject}” konu başlığını kullanın.",
     "terms": "Promosyon kodu kuralları için <link>İade Politikası</link> sayfasına bakın.",
-    "mailSubject": "Pilot kodu talebi",
-    "mailBody": "Merhaba,\n\nPerelai’deki yeni bir işletme için pilot kodu gönderebilir misiniz? Aboneliği henüz ödemedik.\n\nİsteğe bağlı:\nNe iş yapıyorum:\nHangi telefonla çalışıyorum:\n"
+    "mailSubject": "Perelai aboneliği için indirim kodu talebi",
+    "recipient": "Kime",
+    "subjectLabel": "Konu",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Metni seçip elle kopyalayın."
   },
   "limitations": {
     "title": "Ne beklemelisiniz",

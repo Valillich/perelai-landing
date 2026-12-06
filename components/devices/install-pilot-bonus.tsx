@@ -1,6 +1,7 @@
-import { ArrowUpRight, Mail, TicketPercent } from "lucide-react"
+import { TicketPercent } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { getPilotBonusValues, isPilotBonusLive } from "@/content/pilot-bonus"
+import { CopyContactField } from "./copy-contact-field"
 import { Link } from "@/i18n/navigation"
 import type { PublishedLocale } from "@/i18n/locales"
 import { cn } from "@/lib/cn"
@@ -16,7 +17,7 @@ interface InstallPilotBonusProps {
  * CF-15 pilot bonus, under the help card on `/install`.
  *
  * Codes are issued by hand on request, so there is no code on the page: the
- * one paragraph above the request link carries every term in one form for all
+ * one paragraph above the contact fields carries every term in one form for all
  * locales (owner decision 2026-12-06) — who can ask, the discount as a percent
  * of the first paid month, automatic renewal at the regular price, that Paddle
  * Checkout shows the amounts and taxes before payment, the request and use
@@ -26,17 +27,14 @@ interface InstallPilotBonusProps {
  * Shows only inside the request window and while codes remain
  * (`isPilotBonusLive`); closing it does not affect codes already issued.
  *
- * Server-only and script-free: the `mailto:` link sends no analytics, and
- * the copy (`devices.pilotBonus`) is kept out of client messages. Renders
- * nothing until the build enables it.
+ * Only the copy controls need client interaction.
  */
 export function InstallPilotBonus({ locale, email, className }: InstallPilotBonusProps) {
   const t = useTranslations("devices.pilotBonus")
   if (!isPilotBonusLive()) return null
 
   const values = getPilotBonusValues(locale)
-  const subject = t("mailSubject")
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(t("mailBody"))}`
+  const copyLabels = { copy: t("copy"), copied: t("copied"), failed: t("copyFailed") }
   const noteLink = "font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
 
   return (
@@ -61,28 +59,13 @@ export function InstallPilotBonus({ locale, email, className }: InstallPilotBonu
       >
         {t("offer", values)}
       </p>
-      <a
-        href={mailto}
-        aria-describedby="install-pilot-bonus-terms install-pilot-bonus-privacy"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-600/40 bg-card px-5 py-3 text-center text-[15px] font-semibold text-brand-700 transition-colors hover:border-brand-600 hover:bg-secondary sm:w-auto dark:text-brand-500"
-      >
-        <Mail aria-hidden="true" className="size-4 shrink-0" />
-        {t("button")}
-        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-      </a>
+      <div className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        <CopyContactField label={t("recipient")} value={email} labels={copyLabels} />
+        <CopyContactField label={t("subjectLabel")} value={t("mailSubject")} labels={copyLabels} />
+      </div>
       <div className="mt-4 space-y-1.5 text-[13px] leading-relaxed text-muted-foreground">
         <p>{t("optional")}</p>
         <p id="install-pilot-bonus-privacy">{t("privacy")}</p>
-        <p>
-          {t.rich("fallback", {
-            subject,
-            help: (chunks) => (
-              <a href="#help" className={noteLink}>
-                {chunks}
-              </a>
-            ),
-          })}
-        </p>
         <p>
           {t.rich("terms", {
             link: (chunks) => (

@@ -123,13 +123,15 @@
   "pilotBonus": {
     "title": "{discount} de descuento en tu primer mes de pago de Perelai",
     "offer": "Un negocio nuevo puede pedir un código individual antes del primer pago de la suscripción. El descuento es del {discount} sobre el precio habitual del primer mes de pago de SOLO o STUDIO después de la prueba de {trialDays} días. A partir del segundo mes de pago, la suscripción se renueva automáticamente al precio habitual del plan elegido hasta que la canceles. Verás el importe del primer pago, el de la renovación y los impuestos aplicables en Paddle Checkout antes de pagar. Puedes pedir un código en línea en esta página del {requestFrom} al {requestUntil}, ambos incluidos, o hasta que se agoten los códigos, si ocurre antes. La cantidad de códigos es limitada. El código recibido se puede usar en Paddle Checkout al contratar la suscripción de Perelai hasta el {applyUntil} incluido. Todos los plazos se indican en UTC. Cada código es individual y vale para una suscripción de un negocio en Perelai; no se aplica con efecto retroactivo.",
-    "button": "Pedir un código piloto",
     "optional": "Basta con un correo con este asunto. Si quieres, cuéntanos a qué te dedicas y desde qué teléfono trabajas; no hace falta ninguna llamada.",
     "privacy": "Usamos tu correo solo para responder una vez con el código; no es un consentimiento para recibir correos de marketing.",
-    "fallback": "Si tu correo no se abrió (pasa en los navegadores integrados en otras apps), copia la dirección en la <help>tarjeta de ayuda de arriba</help> y usa el asunto «{subject}».",
     "terms": "Las reglas de los códigos promocionales están en la <link>Política de reembolsos</link>.",
-    "mailSubject": "Solicitud de código piloto",
-    "mailBody": "Hola:\n\n¿Me pueden enviar un código piloto para un negocio nuevo en Perelai? Todavía no hemos pagado la suscripción.\n\nOpcional:\nA qué me dedico:\nDesde qué teléfono trabajo:\n"
+    "mailSubject": "Solicitud de código de descuento para la suscripción a Perelai",
+    "recipient": "Para",
+    "subjectLabel": "Asunto",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Selecciona el texto y cópialo manualmente."
   },
   "limitations": {
     "title": "Qué esperar",

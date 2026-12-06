@@ -123,13 +123,15 @@
   "pilotBonus": {
     "title": "{discount} Rabatt auf Ihren ersten bezahlten Perelai-Monat",
     "offer": "Ein neues Unternehmen kann vor der ersten Zahlung für das Abonnement einen individuellen Code anfragen. Der Rabatt beträgt {discount} des regulären Preises für den ersten bezahlten Monat von SOLO oder STUDIO nach der {trialDays}-tägigen Testphase. Ab dem zweiten bezahlten Monat verlängert sich das Abonnement automatisch zum regulären Preis des gewählten Tarifs, bis Sie es kündigen. Den Betrag der ersten Zahlung, den Verlängerungsbetrag und anfallende Steuern sehen Sie vor der Zahlung in Paddle Checkout. Einen Code können Sie online auf dieser Seite vom {requestFrom} bis einschließlich {requestUntil} anfragen oder bis die Codes vergeben sind, falls das früher eintritt. Die Anzahl der Codes ist begrenzt. Einen erhaltenen Code können Sie bis einschließlich {applyUntil} in Paddle Checkout beim Abschluss des Perelai-Abonnements verwenden. Alle Fristen gelten in UTC. Jeder Code ist individuell und gilt für ein Abonnement eines Unternehmens in Perelai; rückwirkend wird er nicht angewendet.",
-    "button": "Pilot-Code anfragen",
     "optional": "Eine E-Mail mit diesem Betreff genügt. Was Sie beruflich machen und mit welchem Telefon Sie arbeiten, können Sie freiwillig ergänzen; ein Anruf ist nicht nötig.",
     "privacy": "Ihre E-Mail-Adresse nutzen wir nur für eine einmalige Antwort mit dem Code; das ist keine Einwilligung in Marketing-E-Mails.",
-    "fallback": "Wenn sich Ihr E-Mail-Programm nicht geöffnet hat (das passiert in In-App-Browsern), kopieren Sie die Adresse in der <help>Hilfekarte oben</help> und verwenden Sie den Betreff „{subject}“.",
     "terms": "Die Regeln für Aktionscodes stehen in der <link>Rückerstattungsrichtlinie</link>.",
-    "mailSubject": "Anfrage Pilot-Code",
-    "mailBody": "Hallo,\n\nbitte senden Sie mir einen Pilot-Code für ein neues Unternehmen in Perelai. Das Abonnement ist noch nicht bezahlt.\n\nFreiwillig:\nWas ich beruflich mache:\nMein Telefon:\n"
+    "mailSubject": "Rabattcode für das Perelai-Abo",
+    "recipient": "An",
+    "subjectLabel": "Betreff",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Bitte den Text markieren und manuell kopieren."
   },
   "limitations": {
     "title": "Was Sie erwarten können",

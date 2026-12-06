@@ -6,25 +6,7 @@ import { useTranslations } from "next-intl"
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
 
-/**
- * Selects the visible address and asks the browser to copy the selection.
- * If the browser refuses, the address stays selected, so the person can use
- * the system "Copy" menu instead.
- */
-function copyBySelection(node: HTMLElement | null): boolean {
-  if (!node) return false
-  const selection = window.getSelection()
-  if (!selection) return false
-  const range = document.createRange()
-  range.selectNodeContents(node)
-  selection.removeAllRanges()
-  selection.addRange(range)
-  try {
-    return document.execCommand("copy")
-  } catch {
-    return false
-  }
-}
+import { copyVisibleText } from "./copy-visible-text"
 
 interface InstallHelpCardProps {
   /** From `getPricingContactEmail()`, resolved on the server. */
@@ -53,14 +35,8 @@ export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
       name: "install_help_requested",
       properties: { channel: "copy_email", source_page: "/install" },
     })
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopyStatus("copied")
-      return
-    } catch {
-      // In-app browsers often deny the async clipboard; fall back to a selection.
-    }
-    setCopyStatus(copyBySelection(addressRef.current) ? "copied" : "failed")
+    const success = await copyVisibleText(email, addressRef.current)
+    setCopyStatus(success ? "copied" : "failed")
   }
 
   return (

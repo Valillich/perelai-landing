@@ -123,13 +123,15 @@
   "pilotBonus": {
     "title": "{discount} zniżki na pierwszy płatny miesiąc Perelai",
     "offer": "Nowa firma może poprosić o indywidualny kod przed pierwszą płatnością za subskrypcję. Zniżka wynosi {discount} zwykłej ceny pierwszego płatnego miesiąca SOLO lub STUDIO po {trialDays}-dniowym okresie próbnym. Od drugiego płatnego miesiąca subskrypcja odnawia się automatycznie po zwykłej cenie wybranego planu, dopóki jej nie anulujesz. Kwotę pierwszej płatności, kwotę odnowienia i należne podatki zobaczysz w Paddle Checkout przed zapłatą. O kod można poprosić online na tej stronie od {requestFrom} do {requestUntil} włącznie lub do wyczerpania kodów, jeśli nastąpi to wcześniej. Liczba kodów jest ograniczona. Otrzymany kod można wykorzystać w Paddle Checkout przy zakupie subskrypcji Perelai do {applyUntil} włącznie. Wszystkie terminy podano w UTC. Każdy kod jest indywidualny i dotyczy jednej subskrypcji jednej firmy w Perelai; nie działa wstecz.",
-    "button": "Poproś o kod pilotażowy",
     "optional": "Wystarczy e-mail z tym tematem. Jeśli chcesz, napisz, czym się zajmujesz i na jakim telefonie pracujesz; rozmowa telefoniczna nie jest potrzebna.",
     "privacy": "Adresu e-mail użyjemy tylko do jednej odpowiedzi z kodem; nie jest to zgoda na wysyłkę marketingową.",
-    "fallback": "Jeśli poczta się nie otworzyła (tak bywa we wbudowanych przeglądarkach), skopiuj adres z <help>karty pomocy powyżej</help> i wpisz temat „{subject}”.",
     "terms": "Zasady kodów promocyjnych znajdziesz w <link>Zasadach zwrotów</link>.",
-    "mailSubject": "Prośba o kod pilotażowy",
-    "mailBody": "Dzień dobry!\n\nProszę o kod pilotażowy dla nowej firmy w Perelai. Subskrypcja nie jest jeszcze opłacona.\n\nOpcjonalnie:\nCzym się zajmuję:\nNa jakim telefonie pracuję:\n"
+    "mailSubject": "Prośba o kod rabatowy na subskrypcję Perelai",
+    "recipient": "Do",
+    "subjectLabel": "Temat",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "copyFailed": "Zaznacz tekst i skopiuj go ręcznie."
   },
   "limitations": {
     "title": "Czego się spodziewać",

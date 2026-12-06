@@ -315,36 +315,21 @@ describe("CF-15 disclosures in every published locale", () => {
     expect(translator(locale)("privacy")).toContain(TERMS[locale].notMarketing)
   })
 
-  it.each(PUBLISHED_LOCALES)("renders a request link under the terms instead of a code (%s)", (locale) => {
+  it.each(PUBLISHED_LOCALES)("shows a copyable recipient and discount subject under the terms (%s)", (locale) => {
     goLive()
     const html = renderBonus(locale)
     const t = translator(locale)
-    expect(html).toContain('id="pilot-bonus"')
-    expect(html).not.toMatch(/<code|<mark|select-all|PILOT25/)
-
-    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t("mailSubject"))}&body=${encodeURIComponent(t("mailBody"))}`
-    const link = html.indexOf(`href="${mailto.replaceAll("&", "&amp;")}"`)
-    expect(link, "mailto with subject and body").toBeGreaterThan(-1)
-    expect(html.slice(link)).toContain(t("button"))
-
-    // Terms paragraph → request link → notes, in this order.
+    expect(html).not.toMatch(/mailto:|href="#help"|PILOT25/)
     const terms = html.indexOf('id="install-pilot-bonus-terms"')
+    const address = html.indexOf(EMAIL)
+    const subject = html.indexOf(t("mailSubject"))
     expect(terms).toBeGreaterThan(-1)
-    expect(terms).toBeLessThan(link)
-    const privacy = html.indexOf('id="install-pilot-bonus-privacy"')
-    expect(privacy).toBeGreaterThan(link)
-    expect(html.indexOf('href="#help"')).toBeGreaterThan(link)
-    expect(html.indexOf('href="/legal/billing"')).toBeGreaterThan(link)
-    expect(html).toContain('aria-describedby="install-pilot-bonus-terms install-pilot-bonus-privacy"')
-    expect(html).not.toMatch(/\{[a-zA-Z]+\}|<\/?(help|link)>/)
-  })
-
-  it.each(PUBLISHED_LOCALES)("keeps the mail template short and the fallback pointing to the help card (%s)", (locale) => {
-    const t = translator(locale)
-    const body = t("mailBody")
-    expect(body.length).toBeLessThan(240)
-    expect(body).toContain("Perelai")
-    expect(messagesByLocale[locale].devices.pilotBonus.fallback).toMatch(/<help>.+<\/help>.*\{subject\}/)
+    expect(address).toBeGreaterThan(terms)
+    expect(subject).toBeGreaterThan(address)
+    expect(html).toContain(`aria-label="${t("copy")}: ${t("recipient")}"`)
+    expect(html).toContain(`aria-label="${t("copy")}: ${t("subjectLabel")}"`)
+    expect(html.indexOf('id="install-pilot-bonus-privacy"')).toBeGreaterThan(subject)
+    expect(html.indexOf('href="/legal/billing"')).toBeGreaterThan(subject)
   })
 
   it.each(PUBLISHED_LOCALES)("has no crossed-out price or places counter, and the same dates as every locale (%s)", (locale) => {
@@ -358,11 +343,11 @@ describe("CF-15 disclosures in every published locale", () => {
     expect(renderBonus(locale)).not.toMatch(/line-through|<s>|<del>|<strike>/)
   })
 
-  it("stays a script-free server component with no analytics", () => {
+  it("keeps the legal copy on the server and adds no pilot tracking", () => {
     expect(COMPONENT).not.toMatch(/line-through|<s>|<del>/)
     expect(COMPONENT).not.toMatch(/"use client"|onClick|@\/lib\/analytics|analytics\.track|Date\.now\(|localStorage|userAgent/)
     expect(DEVICE_PAGE).toContain("<InstallPilotBonus locale={locale} email={supportEmail}")
-    // Under the help card, so the "#help" fallback points up.
+    // Under the help card, so its existing setup action stays separate.
     expect(DEVICE_PAGE.indexOf("<InstallHelpCard")).toBeLessThan(DEVICE_PAGE.indexOf("<InstallPilotBonus"))
   })
 })
@@ -461,7 +446,7 @@ describe("the offer copy never reaches the browser payload", () => {
     expect(devices).toHaveProperty("help")
     expect(client).toHaveProperty("pricing")
     const payload = JSON.stringify(client)
-    for (const value of Object.values(all.devices.pilotBonus)) {
+    for (const value of [all.devices.pilotBonus.offer, all.devices.pilotBonus.mailSubject]) {
       expect(payload).not.toContain(JSON.stringify(value).slice(1, -1))
     }
     // The source tree is untouched.

@@ -41,9 +41,7 @@ message text, phone model, user agent, URL query or free text.
 The plan's `install_help_requested` `location: "pricing"` value is not used: `/pricing` links to the
 steps and the help card rather than opening email itself, so that click is `pricing_phone_link_clicked`.
 
-The CF-15 pilot-code request on `/install` (`#pilot-bonus`, “Request a pilot code”) is a plain
-server-rendered `mailto:` link and sends **no** event: requests are counted by hand in the code issue
-log, never from the requester's address or message.
+The CF-15 pilot block on `/install` shows a copyable email address and subject. Neither copy action sends an analytics event. Issued codes are counted in the issue log.
 
 ## Release verification
 
