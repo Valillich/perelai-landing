@@ -32,6 +32,8 @@ interface HeroShowcaseProps {
 export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps) {
   const [index, setIndex] = useState(0)
   const [calendarCompleted, setCalendarCompleted] = useState(false)
+  // The Calendar press hint stops for good after the first press.
+  const [calendarPressed, setCalendarPressed] = useState(false)
   const calendarControl = useRef<HTMLButtonElement>(null)
   const shouldMoveCalendarFocus = useRef(false)
   const prefersReducedMotion = useReducedMotion()
@@ -77,6 +79,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
               >
                 {screen.key === "inbox" ? (
                   <MockInboxSettleDemo
+                    cue={isActive}
                     locale={dataset.locale}
                     visits={inboxVisits}
                     labels={{ replay: labels.inboxReplay, summary: labels.inboxSummary }}
@@ -90,12 +93,14 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                       completed: calendarCompleted,
                       onToggle: (event) => {
                         shouldMoveCalendarFocus.current = document.activeElement === event.currentTarget
+                        setCalendarPressed(true)
                         setCalendarCompleted((completed) => !completed)
                       },
                       buttonRef: calendarControl,
                       payLabel: paidLabel,
                       unpaidLabel: labels.calendarUnpaid,
                       replayLabel: labels.inboxReplay,
+                      cue: isActive && !calendarPressed,
                     }}
                   />
                 ) : (

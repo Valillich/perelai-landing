@@ -5,6 +5,7 @@ import { LandingFooter } from "@/components/landing/landing-footer"
 import { Reveal } from "@/components/landing/reveal"
 import { CtaButton } from "@/components/cta-button"
 import { PricingPhoneLink } from "@/components/pricing/pricing-phone-link"
+import { CopyEmailLine } from "@/components/landing/copy-email-line"
 import { PRICING_CAPABILITY_KEYS, PRICING_PLANS } from "@/content/pricing"
 import { Link } from "@/i18n/navigation"
 import { isPaidSubscriptionsLive } from "@/lib/pricing-release"
@@ -18,6 +19,7 @@ import type { PublishedLocale } from "@/i18n/locales"
 
 export function PricingPage({ locale }: { locale: PublishedLocale }) {
   const t = useTranslations("pricing")
+  const tHelp = useTranslations("devices.help")
   const showPendingBillingNotice = !isPaidSubscriptionsLive()
   const supportEmail = getPricingContactEmail()
 
@@ -120,13 +122,20 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                   <p className="mt-1 text-[15px] leading-relaxed">{t("largerTeams.body")}</p>
                   <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("largerTeams.note")}</p>
                 </div>
-                <a
-                  href={`mailto:${supportEmail}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 self-start font-medium text-brand-600 hover:underline sm:self-auto"
-                >
-                  {t("largerTeams.contact")}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </a>
+                <div className="shrink-0 self-start sm:self-auto">
+                  <a
+                    href={`mailto:${supportEmail}`}
+                    className="inline-flex items-center gap-1.5 font-medium text-brand-600 hover:underline"
+                  >
+                    {t("largerTeams.contact")}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                  <CopyEmailLine
+                    email={supportEmail}
+                    labels={{ copy: tHelp("copy"), copied: tHelp("copied"), copyFailed: tHelp("copyFailed") }}
+                    className="mt-1"
+                  />
+                </div>
               </aside>
             </Reveal>
           </div>

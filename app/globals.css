@@ -133,6 +133,41 @@
     background: rgba(var(--brand-600-rgb), 0.18);
   }
 
+  /*
+   * One idle hint that a demo button can be pressed: a soft ring that grows
+   * and fades, on a single button, until the first press. Transform and
+   * opacity only; off when the visitor prefers reduced motion.
+   */
+  .demo-cue {
+    position: relative;
+  }
+  .demo-cue::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px var(--demo-cue-color, currentColor);
+    opacity: 0;
+    pointer-events: none;
+    animation: demo-cue 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s infinite;
+  }
+  @keyframes demo-cue {
+    0% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(1.14);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-cue::after {
+      animation: none;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);

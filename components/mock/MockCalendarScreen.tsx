@@ -19,6 +19,8 @@ interface MockCalendarScreenProps {
     payLabel: string
     unpaidLabel: string
     replayLabel: string
+    /** The one idle press hint on the Paid button, until the first press. */
+    cue?: boolean
   }
   className?: string
 }
@@ -156,7 +158,10 @@ export function MockCalendarScreen({
                     ref={demo.buttonRef}
                     type="button"
                     onClick={demo.onToggle}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-3 text-[12px] font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-background dark:hover:bg-brand-500"
+                    className={cn(
+                      "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-3 text-[12px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out [--demo-cue-color:rgba(var(--brand-600-rgb),0.7)] hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 active:scale-[0.97] motion-reduce:active:scale-100 dark:text-background dark:hover:bg-brand-500",
+                      demo.cue && "demo-cue",
+                    )}
                   >
                     <Banknote className="size-3.5" aria-hidden="true" />
                     {demo.payLabel}

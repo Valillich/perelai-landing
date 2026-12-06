@@ -20,6 +20,8 @@ interface MockInboxSettleDemoProps {
   locale: AppLocale
   visits: readonly InboxDemoVisit[]
   labels: { replay: string; summary: string }
+  /** Show the one idle press hint on the first Paid button (the Hero only). */
+  cue?: boolean
   className?: string
 }
 
@@ -28,11 +30,13 @@ function InboxVisitCard({
   locale,
   payButtonRef,
   onPay,
+  cue = false,
 }: {
   visit: InboxDemoVisit
   locale: AppLocale
   payButtonRef: (button: HTMLButtonElement | null) => void
   onPay: (event: MouseEvent<HTMLButtonElement>) => void
+  cue?: boolean
 }) {
   const isPresent = useIsPresent()
   const timeLabel = new Intl.DateTimeFormat(locale, {
@@ -102,7 +106,12 @@ function InboxVisitCard({
           ref={payButtonRef}
           type="button"
           onClick={onPay}
-          className="inline-flex min-h-9 min-w-[96px] items-center justify-center gap-1.5 rounded-full bg-emerald-500/12 px-4 text-[13px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-emerald-400"
+          className={cn(
+            // A border, a hairline shadow and a press response set the live
+            // button apart from the flat status pills elsewhere on the page.
+            "inline-flex min-h-9 min-w-[96px] items-center justify-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/12 px-4 text-[13px] font-semibold text-emerald-800 shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-[color,background-color,transform] duration-150 ease-out hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 active:scale-[0.97] motion-reduce:active:scale-100 dark:text-emerald-400",
+            cue && "demo-cue",
+          )}
         >
           <Banknote className="size-4 shrink-0" aria-hidden="true" />
           <span>{inboxSettleLabel(locale, "visit_detail.mark_as_paid")}</span>
@@ -114,8 +123,10 @@ function InboxVisitCard({
 }
 
 /** Visits can be marked paid one at a time or together. */
-export function MockInboxSettleDemo({ locale, visits, labels, className }: MockInboxSettleDemoProps) {
+export function MockInboxSettleDemo({ locale, visits, labels, cue = false, className }: MockInboxSettleDemoProps) {
   const [paidHours, setPaidHours] = useState<number[]>([])
+  // The hint stops for good after the first press, replay included.
+  const [pressed, setPressed] = useState(false)
   const prefersReducedMotion = useReducedMotion()
   const payButtons = useRef(new Map<number, HTMLButtonElement>())
   const replayButton = useRef<HTMLButtonElement>(null)
@@ -164,9 +175,10 @@ export function MockInboxSettleDemo({ locale, visits, labels, className }: MockI
             type="button"
             onClick={(event) => {
               shouldMoveFocus.current = document.activeElement === event.currentTarget
+              setPressed(true)
               setPaidHours(visits.map((visit) => visit.hourUtc))
             }}
-            className="ml-auto inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full bg-brand-600/10 px-3 py-1.5 text-start text-[12px] font-semibold leading-tight text-brand-700 transition-colors hover:bg-brand-600/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-accent-purple-text"
+            className="ml-auto inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-brand-600/20 bg-brand-600/10 px-3 py-1.5 text-start text-[12px] font-semibold leading-tight text-brand-700 transition-[color,background-color,transform] duration-150 ease-out hover:bg-brand-600/15 active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-accent-purple-text"
           >
             <CheckCheck className="size-3.5 shrink-0" aria-hidden="true" />
             {bulkPaidLabel}
@@ -176,7 +188,7 @@ export function MockInboxSettleDemo({ locale, visits, labels, className }: MockI
 
       <div className="relative flex flex-col gap-2">
         <AnimatePresence initial={false} mode="popLayout">
-          {remaining.map((visit) => (
+          {remaining.map((visit, index) => (
             <motion.div
               key={visit.hourUtc}
               layout={prefersReducedMotion ? false : "position"}
@@ -190,8 +202,10 @@ export function MockInboxSettleDemo({ locale, visits, labels, className }: MockI
                   if (button) payButtons.current.set(visit.hourUtc, button)
                   else payButtons.current.delete(visit.hourUtc)
                 }}
+                cue={cue && !pressed && index === 0}
                 onPay={(event) => {
                   shouldMoveFocus.current = document.activeElement === event.currentTarget
+                  setPressed(true)
                   setPaidHours((paid) => paid.includes(visit.hourUtc) ? paid : [...paid, visit.hourUtc])
                 }}
               />

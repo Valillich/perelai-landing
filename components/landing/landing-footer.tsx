@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl"
 import { InstallHelpLink } from "@/components/devices/install-help-link"
 import { BrandMark } from "@/components/landing/brand-mark"
+import { CopyEmailLine } from "@/components/landing/copy-email-line"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { Link } from "@/i18n/navigation"
 import type { PublishedLocale } from "@/i18n/locales"
@@ -18,6 +19,7 @@ export function LandingFooter({
   const t = useTranslations("home.footer")
   // Same reviewed label the header uses, so the two entry points match.
   const tDevices = useTranslations("devices.nav")
+  const tHelp = useTranslations("devices.help")
   const tNiches = useTranslations("home")
   const tFaq = useTranslations("home.faq")
   const nichePages = labelledNichePages(getEnabledNichePagesForLocale(locale))
@@ -80,6 +82,11 @@ export function LandingFooter({
                 <a href={`mailto:${contactEmail}`} className="text-[14px] text-muted-foreground transition-colors hover:text-foreground">
                   {t("contact")}
                 </a>
+                <CopyEmailLine
+                  email={contactEmail}
+                  labels={{ copy: tHelp("copy"), copied: tHelp("copied"), copyFailed: tHelp("copyFailed") }}
+                  className="mt-1"
+                />
               </li>
             </ul>
           </div>
