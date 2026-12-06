@@ -40,16 +40,15 @@ const escapeHtml = (text: string) =>
 describe("contact address you can read and copy", () => {
   const email = getPricingContactEmail()
 
-  it.each(PUBLISHED_LOCALES)("footer: Contact us is a label, the visible address is the only mailto link, with a copy button (%s)", (locale) => {
+  it.each(PUBLISHED_LOCALES)("footer: Contact us is a label and pressing the address copies it, no mailto (%s)", (locale) => {
     const html = render(locale, createElement(LandingFooter, { locale }))
     const help = messagesByLocale[locale].devices.help
     const contact = escapeHtml(messagesByLocale[locale].home.footer.contact)
     expect(html).toContain(`<p class="text-[14px] text-muted-foreground">${contact}</p>`)
-    expect(html.match(/href="mailto:/g)).toHaveLength(1)
-    const link = html.indexOf(`href="mailto:${email}"`)
-    const address = html.indexOf(`>${email}</span></a>`, link)
-    expect(address, "the link text is the address itself").toBeGreaterThan(link)
-    expect(html.slice(address)).toContain(`aria-label="${escapeHtml(help.copy)}"`)
+    expect(html).not.toContain("mailto:")
+    const button = html.indexOf(`aria-label="${escapeHtml(`${help.copy}: ${email}`)}"`)
+    expect(button, "the address is a copy button").toBeGreaterThan(-1)
+    expect(html.indexOf(`>${email}</span>`, button)).toBeGreaterThan(button)
     expect(html).toContain('role="status"')
   })
 
@@ -59,11 +58,12 @@ describe("contact address you can read and copy", () => {
     const link = html.indexOf(contact)
     expect(link).toBeGreaterThan(-1)
     expect(html.indexOf(`>${email}</span>`, link)).toBeGreaterThan(link)
+    expect(html.match(/href="mailto:/g), "only the Email us link opens mail").toHaveLength(1)
   })
 
   it("copies only on click and tracks nothing", () => {
     expect(COPY_LINE).toContain("onClick={copy}")
-    expect(COPY_LINE).not.toMatch(/analytics|useEffect/)
+    expect(COPY_LINE).not.toMatch(/analytics|href=/)
   })
 })
 
