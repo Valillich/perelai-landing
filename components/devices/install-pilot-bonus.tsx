@@ -18,16 +18,20 @@ interface InstallPilotBonusProps {
  * Codes are issued by hand on request, so there is no code on the page: the
  * one paragraph above the request link carries every term (who can ask,
  * discount, single billing period, both first-month prices, standard renewal
- * with tax, issued-code limit — promo-code legal spec §4). Standard prices
- * are never crossed out; there is no counter or deadline.
+ * with tax, that codes are limited — promo-code legal spec §4). Standard
+ * prices are never crossed out; there is no counter.
+ *
+ * `uk` is the Ukrainian-market form: the discount as a percent with no money
+ * amounts (the amounts are shown in Paddle Checkout), plus the request and
+ * use dates and where the offer runs (CF-15).
  *
  * Server-only and script-free: the `mailto:` link sends no analytics, and
  * the copy (`devices.pilotBonus`) is kept out of client messages. Renders
- * nothing until the build enables it, and never on excluded locales (`uk`).
+ * nothing until the build enables it.
  */
 export function InstallPilotBonus({ locale, email, className }: InstallPilotBonusProps) {
   const t = useTranslations("devices.pilotBonus")
-  if (!isPilotBonusLive(locale)) return null
+  if (!isPilotBonusLive()) return null
 
   const values = getPilotBonusValues(locale)
   const subject = t("mailSubject")
@@ -48,7 +52,7 @@ export function InstallPilotBonus({ locale, email, className }: InstallPilotBonu
         className="flex items-center gap-2.5 text-[18px] font-semibold tracking-tight text-foreground sm:text-[20px]"
       >
         <TicketPercent aria-hidden="true" className="size-5 shrink-0 text-brand-600" />
-        {t("title")}
+        {t("title", values)}
       </h2>
       <p
         id="install-pilot-bonus-terms"

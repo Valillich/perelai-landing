@@ -28,23 +28,25 @@ export const PILOT_BONUS = {
   /** Paddle `usage_limit` on each individual code: one subscription. */
   usageLimitPerCode: 1,
   /**
-   * Locales where the block never renders, whatever the flags say. `uk`:
-   * Ukrainian rules for public discount advertising (prices in hryvnia,
-   * start and end dates) are not met by this offer, so `/uk/install` keeps
-   * only the help card. Other locales say the offer does not cover Ukraine.
+   * Request and use window, shown only in the Ukrainian block (`uk`), where
+   * public discount advertising must name start and end dates. Provisional
+   * until the owner confirms them; Paddle `expires_at` on each code must
+   * match `applyUntil`. Inclusive ISO dates (Europe/Kyiv calendar days).
    */
-  excludedLocales: ["uk"] as readonly string[],
+  ukraineWindow: {
+    requestFrom: "2027-01-01",
+    requestUntil: "2027-03-31",
+    applyUntil: "2027-04-30",
+  },
 } as const
 
 /**
- * Build-time publication flag plus the locale exclusion. The offer tells
- * people to enter a code in Paddle Checkout, so it never shows while paid
- * checkout itself is off. Turn on only after legal 2026-12-05.1 is live
- * everywhere and the Sandbox purchase with a test code has passed; static
- * pages pick it up on rebuild.
+ * Build-time publication flag. The offer tells people to enter a code in
+ * Paddle Checkout, so it never shows while paid checkout itself is off.
+ * Turn on only after legal 2026-12-05.1 is live everywhere and the Sandbox
+ * purchase with a test code has passed; static pages pick it up on rebuild.
  */
-export function isPilotBonusLive(locale: string): boolean {
-  if (PILOT_BONUS.excludedLocales.includes(locale)) return false
+export function isPilotBonusLive(): boolean {
   return process.env.NEXT_PUBLIC_PILOT_BONUS_LIVE === "true" && isPaidSubscriptionsLive()
 }
 
@@ -78,6 +80,18 @@ export function getPilotBonusValues(locale: string) {
     studioFirstMonth: formatUsd(discountedMinor(studio)),
     soloPrice: formatUsd(solo),
     studioPrice: formatUsd(studio),
-    issuedCodeLimit: PILOT_BONUS.issuedCodeLimit,
+    requestFrom: formatWindowDate(PILOT_BONUS.ukraineWindow.requestFrom, locale),
+    requestUntil: formatWindowDate(PILOT_BONUS.ukraineWindow.requestUntil, locale),
+    applyUntil: formatWindowDate(PILOT_BONUS.ukraineWindow.applyUntil, locale),
   }
+}
+
+/** "1 січня 2027 року" style: a calendar day, independent of the server's time zone. */
+function formatWindowDate(isoDay: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDay}T00:00:00Z`))
 }
