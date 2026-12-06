@@ -5,9 +5,13 @@ import { isPaidSubscriptionsLive } from "@/lib/pricing-release"
  * CF-15 pilot bonus (docs/commercial-policy.md) — the single source for every
  * number the `/install` block shows. Locales carry placeholders only.
  *
+ * Codes are issued by hand on request: each one is created in Paddle with
+ * `usage_limit = 1` and sent in a one-off reply (template in CF-15). There is
+ * no public code anywhere on the site.
+ *
  * Owner parameters 2026-12-05 are provisional until the Paddle Sandbox test:
- * re-check percent, billing periods, redemption cap and the code itself
- * against the real Paddle discount before turning the flag on.
+ * re-check percent, billing periods and the issued-code limit against a real
+ * Paddle discount before turning the flag on.
  */
 export const PILOT_BONUS = {
   /** Percent off the standard monthly base price. */
@@ -16,22 +20,31 @@ export const PILOT_BONUS = {
   discountedMonths: 1,
   /** The cardless STUDIO trial that comes before the first paid month (CF-05). */
   trialDays: 21,
-  /** Paddle `usage_limit`: redemptions, not participants or places. */
-  redemptionLimit: 20,
   /**
-   * PLACEHOLDER — the Paddle discount code is not created yet. Replace with
-   * the code verified in the Sandbox purchase before publication.
+   * How many individual codes we issue during the pilot, counted by us in the
+   * issue log — the cap we actually control. Not participants or places.
    */
-  code: "PILOT25",
+  issuedCodeLimit: 20,
+  /** Paddle `usage_limit` on each individual code: one subscription. */
+  usageLimitPerCode: 1,
+  /**
+   * Locales where the block never renders, whatever the flags say. `uk`:
+   * Ukrainian rules for public discount advertising (prices in hryvnia,
+   * start and end dates) are not met by this offer, so `/uk/install` keeps
+   * only the help card. Other locales say the offer does not cover Ukraine.
+   */
+  excludedLocales: ["uk"] as readonly string[],
 } as const
 
 /**
- * Build-time publication flag. The offer tells people to enter the code in
- * Paddle Checkout, so it never shows while paid checkout itself is off.
- * Turn on only after legal 2026-12-05.1 is live everywhere and the Sandbox
- * purchase with the code has passed; static pages pick it up on rebuild.
+ * Build-time publication flag plus the locale exclusion. The offer tells
+ * people to enter a code in Paddle Checkout, so it never shows while paid
+ * checkout itself is off. Turn on only after legal 2026-12-05.1 is live
+ * everywhere and the Sandbox purchase with a test code has passed; static
+ * pages pick it up on rebuild.
  */
-export function isPilotBonusLive(): boolean {
+export function isPilotBonusLive(locale: string): boolean {
+  if (PILOT_BONUS.excludedLocales.includes(locale)) return false
   return process.env.NEXT_PUBLIC_PILOT_BONUS_LIVE === "true" && isPaidSubscriptionsLive()
 }
 
@@ -65,7 +78,6 @@ export function getPilotBonusValues(locale: string) {
     studioFirstMonth: formatUsd(discountedMinor(studio)),
     soloPrice: formatUsd(solo),
     studioPrice: formatUsd(studio),
-    redemptionLimit: PILOT_BONUS.redemptionLimit,
-    code: PILOT_BONUS.code,
+    issuedCodeLimit: PILOT_BONUS.issuedCodeLimit,
   }
 }

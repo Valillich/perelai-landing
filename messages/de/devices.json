@@ -121,11 +121,15 @@
     "mailBody": "Hallo,\n\nkönnen Sie mir helfen, Perelai auf mein Telefon zu bringen?\n\nTelefon:\nWas ich beruflich mache:\nWann es mir passt:\n"
   },
   "pilotBonus": {
-    "title": "Bonus für Teilnehmende am Pilotprogramm",
-    "offer": "Für Teilnehmende am Pilotprogramm: {discount} Rabatt auf Ihren ersten bezahlten Monat nach der {trialDays}-tägigen Testphase. Der erste Monat kostet {soloFirstMonth} bei SOLO oder {studioFirstMonth} bei STUDIO. Danach verlängert sich das Abonnement automatisch jeden Monat zum Standardpreis von {soloPrice} bzw. {studioPrice}, bis Sie es kündigen. Preise in USD; Paddle Checkout zeigt den Gesamtbetrag mit anfallender Steuer vor der Zahlung. Der Code gilt für die ersten {redemptionLimit} Einlösungen.",
-    "code": "Code: <mark>{code}</mark>",
-    "how": "Geben Sie ihn in Paddle Checkout ein, bevor Sie den Kauf bestätigen. Ein Code pro Abonnement, für ein Unternehmen in Perelai.",
-    "terms": "Die Regeln für Aktionscodes stehen in der <link>Rückerstattungsrichtlinie</link>."
+    "title": "Pilot-Code für Ihren ersten bezahlten Monat",
+    "offer": "Ein neues Unternehmen in Perelai kann vor der ersten Zahlung für das Abonnement einen Pilot-Code bei uns anfragen – in Ländern, in denen das Abonnement gekauft werden kann, ausgenommen die Ukraine. Der Code gibt {discount} Rabatt nur auf den ersten bezahlten Monat nach der {trialDays}-tägigen Testphase: Der Grundpreis dieses Monats beträgt {soloFirstMonth} bei SOLO oder {studioFirstMonth} bei STUDIO. Danach verlängert sich das Abonnement automatisch jeden Monat zum Standardpreis von {soloPrice} bzw. {studioPrice} USD zuzüglich der anfallenden Steuer, die Paddle Checkout anzeigt, bis Sie es kündigen. Jeder Code ist individuell und gilt für ein Abonnement eines Unternehmens in Perelai: Geben Sie ihn in Paddle Checkout ein, bevor Sie den Kauf bestätigen; rückwirkend wird er nicht angewendet. Während des Pilotprogramms vergeben wir bis zu {issuedCodeLimit} individuelle Codes.",
+    "button": "Pilot-Code anfragen",
+    "optional": "Eine E-Mail mit diesem Betreff genügt. Was Sie beruflich machen und mit welchem Telefon Sie arbeiten, können Sie freiwillig ergänzen; ein Anruf ist nicht nötig.",
+    "privacy": "Ihre E-Mail-Adresse nutzen wir nur für eine einmalige Antwort mit dem Code; das ist keine Einwilligung in Marketing-E-Mails.",
+    "fallback": "Wenn sich Ihr E-Mail-Programm nicht geöffnet hat (das passiert in In-App-Browsern), kopieren Sie die Adresse in der <help>Hilfekarte oben</help> und verwenden Sie den Betreff „{subject}“.",
+    "terms": "Die Regeln für Aktionscodes stehen in der <link>Rückerstattungsrichtlinie</link>.",
+    "mailSubject": "Anfrage Pilot-Code",
+    "mailBody": "Hallo,\n\nbitte senden Sie mir einen Pilot-Code für ein neues Unternehmen in Perelai. Das Abonnement ist noch nicht bezahlt.\n\nFreiwillig:\nWas ich beruflich mache:\nMein Telefon:\n"
   },
   "limitations": {
     "title": "Was Sie erwarten können",
