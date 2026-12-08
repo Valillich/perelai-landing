@@ -175,8 +175,13 @@ describe("/install first screen: try one task before signing up or installing", 
     expect(button?.[1]).toBe(escapeHtml(installPhoneLabel(locale, "calendar.open_inbox")))
     expect(section).toContain("data-unread-dot")
     expect(section).not.toContain('role="dialog"')
-    // The Clients tab lists the example clients under the app's own heading.
-    expect(section).toContain(`>${escapeHtml(railLabel(locale, "clients"))}</span></h3>`)
+    // The Clients tab opens straight on the app's KPI tiles: the bottom bar
+    // already names the screen, so it carries no heading of its own.
+    const clientsStart = section.indexOf('data-phone-screen="clients"')
+    expect(clientsStart).toBeGreaterThan(-1)
+    const clients = section.slice(clientsStart, section.indexOf('data-phone-screen="', clientsStart + 1))
+    expect(clients).not.toContain(`>${escapeHtml(railLabel(locale, "clients"))}</span></h3>`)
+    expect(clients).toContain(escapeHtml(installPhoneLabel(locale, "clients_page.kpi_total")))
   })
 
   it.each(PUBLISHED_LOCALES)("starts the day total with the $50 prepayment only (%s)", (locale) => {

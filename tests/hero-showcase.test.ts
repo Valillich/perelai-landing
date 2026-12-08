@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { NextIntlClientProvider } from "next-intl"
-import { HeroShowcase } from "@/components/homepage/hero-showcase"
+import { HeroShowcase, ROTATE_MS } from "@/components/homepage/hero-showcase"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
 import enHome from "@/messages/en/home.json"
@@ -110,5 +112,39 @@ describe("Calendar demo day total follows the app's paid amount", () => {
 
     expect(render(false)).toContain(`>${formatDayTotal(paidTotal)}<`)
     expect(render(true)).toContain(`>${formatDayTotal(paidTotal + unpaid)}<`)
+  })
+})
+
+describe("HeroShowcase advances on its own until the visitor takes over", () => {
+  const source = readFileSync(join(process.cwd(), "components/homepage/hero-showcase.tsx"), "utf8")
+
+  it("moves Inbox → Calendar → Finance on a timer and wraps around", () => {
+    expect(ROTATE_MS).toBeGreaterThanOrEqual(5000)
+    expect(source).toMatch(/window\.setInterval\(\(\) => setIndex\(\(current\) => \(current \+ 1\) % screens\.length\), ROTATE_MS\)/)
+    expect(source).toContain("window.clearInterval(timer)")
+  })
+
+  it("stops for good on a tab pick or any press on a control inside a mock", () => {
+    expect(source).toMatch(/onClick=\{\(\) => \{\s*setIndex\(screenIndex\)\s*setStopped\(true\)/)
+    expect(source).toMatch(/onClickCapture=\{\(event\) => \{\s*if \(\(event\.target as Element\)\.closest\("button"\)\) setStopped\(true\)/)
+    // Nothing ever sets it back.
+    expect(source).not.toContain("setStopped(false)")
+  })
+
+  it("pauses on mouse hover and keyboard focus, and never runs with reduced motion", () => {
+    expect(source).toContain("const rotating = !stopped && !hovered && !focused && !prefersReducedMotion")
+    expect(source).toMatch(/onPointerEnter=\{\(event\) => event\.pointerType === "mouse" && setHovered\(true\)\}/)
+    expect(source).toMatch(/event\.currentTarget\.contains\(event\.relatedTarget/)
+  })
+
+  it("starts on the Inbox screen", () => {
+    const html = renderToStaticMarkup(
+      createElement(NextIntlClientProvider, {
+        locale: "en",
+        messages: { home: enHome },
+        children: createElement(HeroShowcase, { dataset, labels, inboxVisits }),
+      }),
+    )
+    expect(html).toMatch(new RegExp(`aria-current="true"[^>]*>${inboxTab}</button>`))
   })
 })

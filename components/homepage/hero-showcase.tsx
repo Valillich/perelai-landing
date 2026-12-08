@@ -29,9 +29,21 @@ interface HeroShowcaseProps {
   inboxVisits: readonly InboxDemoVisit[]
 }
 
-/** All screens share one grid cell so manual switching preserves the layout. */
+/** How long each screen stays before the preview moves on. */
+export const ROTATE_MS = 7000
+
+/**
+ * The Hero product preview: Inbox, Calendar and Finance in one grid cell, so
+ * switching never shifts layout. The screens advance on their own until the
+ * visitor takes over: picking a tab or pressing any control inside a mock
+ * (Paid, Show again, mark all) stops it for good. Mouse hover and keyboard
+ * focus inside pause it, and reduced motion never starts it (WCAG 2.2.2).
+ */
 export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps) {
   const [index, setIndex] = useState(0)
+  const [stopped, setStopped] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [calendarCompleted, setCalendarCompleted] = useState(false)
   // The Calendar press hint stops for good after the first press.
   const [calendarPressed, setCalendarPressed] = useState(false)
@@ -53,13 +65,37 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
     { key: "finance", tab: labels.financeTab },
   ] as const
 
+  const rotating = !stopped && !hovered && !focused && !prefersReducedMotion
+  useEffect(() => {
+    if (!rotating) return
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % screens.length), ROTATE_MS)
+    return () => window.clearInterval(timer)
+  }, [rotating, screens.length])
+
   return (
-    <div role="group" aria-roledescription="carousel" aria-label={labels.ariaLabel}>
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={labels.ariaLabel}
+      // Mouse only: on touch a tap would leave the preview "hovered" for good.
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
+      }}
+    >
       <figure className="overflow-hidden rounded-[24px] border border-border bg-card/40 p-3 shadow-[0_24px_60px_-20px_rgba(var(--brand-600-rgb),0.3)] sm:p-4">
         <p className="sr-only">
           {labels.ariaLabel}: {screens.map((screen) => screen.tab).join(", ")} — {labels.caption}
         </p>
-        <div className="grid grid-cols-1">
+        {/* Any press on a control inside a mock means the visitor is trying it: stop advancing. */}
+        <div
+          className="grid grid-cols-1"
+          onClickCapture={(event) => {
+            if ((event.target as Element).closest("button")) setStopped(true)
+          }}
+        >
           {screens.map((screen, screenIndex) => {
             const isActive = screenIndex === index
 
@@ -126,7 +162,10 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                 <button
                   key={screen.key}
                   type="button"
-                  onClick={() => setIndex(screenIndex)}
+                  onClick={() => {
+                    setIndex(screenIndex)
+                    setStopped(true)
+                  }}
                   aria-current={screenIndex === index}
                   className={cn(
                     "shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-[12px] font-semibold transition-colors sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
