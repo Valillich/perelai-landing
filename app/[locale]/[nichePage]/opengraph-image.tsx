@@ -8,6 +8,7 @@ import {
 } from "@/lib/og-image"
 import { formatCurrency, localePrimaryMarket } from "@/lib/market"
 import { buildMockDataset } from "@/lib/mock-data"
+import { MOCK_REFERENCE } from "@/lib/mock-reference"
 
 type Props = { params: Promise<{ locale: string; nichePage: string }> }
 
@@ -39,7 +40,7 @@ export default async function OpenGraphImage({ params }: Props) {
     page.templateId,
     locale,
     localePrimaryMarket(locale),
-    "2026-07-15T12:00:00.000Z",
+    MOCK_REFERENCE,
   )
 
   const primaryVisit = dataset.visits[0]

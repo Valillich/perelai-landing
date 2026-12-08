@@ -39,7 +39,7 @@ import { EXAMPLE_MARKET, SUPPORTED_MARKETS, formatCurrency } from "@/lib/market"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
-const REFERENCE = "2026-07-15T12:00:00.000Z"
+const REFERENCE = "2026-12-15T12:00:00.000Z"
 
 const escapeHtml = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -115,11 +115,11 @@ describe("/install demo money: $250 visit, $50 prepayment, $200 balance", () => 
     expect(payment).toEqual({
       day: 15,
       title: visit.serviceName,
-      dateLabel: formatFeedDateLabel("en", 2026, 6, 15, "16:00"),
+      dateLabel: formatFeedDateLabel("en", 2026, 11, 15, "16:00"),
       amount: 200,
       direction: "income",
     })
-    expect(payment.dateLabel).toBe("Jul 15 · 16:00")
+    expect(payment.dateLabel).toBe("Dec 15 · 16:00")
 
     const recorded = withRecordedPayment(day, payment)
     expect(recorded.kpis).toEqual({
@@ -140,7 +140,7 @@ describe("/install demo money: $250 visit, $50 prepayment, $200 balance", () => 
     )
     expect(html).toContain(">$735</span>")
     expect(html).toContain(">$495</span>")
-    expect(html.indexOf("Jul 15 · 16:00")).toBeLessThan(html.indexOf(day.feed[0].dateLabel))
+    expect(html.indexOf("Dec 15 · 16:00")).toBeLessThan(html.indexOf(day.feed[0].dateLabel))
   })
 
   it.each(PUBLISHED_LOCALES)("prints the demo amounts in one currency on the calendar, Inbox and hint (%s)", (locale) => {
@@ -315,7 +315,7 @@ describe("the /install Settings tab and its services path", () => {
 })
 
 describe("the Finance chart follows the payment", () => {
-  it("adds $200 to cumulative profit from Jul 15 on, and only there", () => {
+  it("adds $200 to cumulative profit from Dec 15 on, and only there", () => {
     const { visit, day } = setup()
     const recorded = withRecordedPayment(day, buildDemoPaymentFeedItem(day, visit))
     expect(recorded.trend.map((point) => point.label)).toEqual(day.trend.map((point) => point.label))
@@ -355,7 +355,7 @@ describe("Finance on /install is readable; elsewhere it stays a picture", () => 
     const before = (needle: string) => html.slice(0, html.indexOf(needle))
     // No hidden ancestor above the KPI tiles or the feed.
     const kpi = ">Revenue</p>"
-    const row = ">Jul 15 · 16:00</p>"
+    const row = ">Dec 15 · 16:00</p>"
     expect(html).toContain(kpi)
     expect(html).toContain(row)
     for (const needle of [kpi, row]) {

@@ -9,6 +9,7 @@ import {
   getFinanceTrendProfit,
 } from "@/lib/finance-fixture"
 import { localePrimaryMarket, type SupportedMarket } from "@/lib/market"
+import { MOCK_REFERENCE } from "@/lib/mock-reference"
 
 /**
  * Mock data for the app-screen replicas (hero showcase, niche calendar).
@@ -16,12 +17,13 @@ import { localePrimaryMarket, type SupportedMarket } from "@/lib/market"
  * MOCK_UI_KEYS — nothing here needs generated app strings.
  *
  * KPI / trend / feed figures come from lib/finance-fixture.ts (FM3 §6 / FM4B).
- * Everything is derived from a fixed reference instant, never the current clock, so
- * the statically generated HTML stays byte-identical between builds.
+ * Everything is derived from one reference instant fixed per build (the 15th of
+ * the build month, `lib/mock-reference.ts`), never the visitor's clock, so the
+ * statically generated HTML stays byte-identical between builds in a month.
  */
 
 /** Same instant the niche mocks pin to. */
-export const APP_SCREEN_REFERENCE = "2026-07-15T12:00:00.000Z"
+export const APP_SCREEN_REFERENCE = MOCK_REFERENCE
 
 export interface AppScreenCalendarCell {
   /** ISO date key — also the React key. */

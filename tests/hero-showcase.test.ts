@@ -10,7 +10,7 @@ import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/laun
 import enHome from "@/messages/en/home.json"
 import uiStrings from "@/data/app-ui-strings.generated.json"
 
-const REFERENCE = "2026-07-15T12:00:00.000Z"
+const REFERENCE = "2026-12-15T12:00:00.000Z"
 
 const dataset = buildAppScreenDataset("independent_colorist", "en", "US", REFERENCE)
 const labels = {

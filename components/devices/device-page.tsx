@@ -23,11 +23,12 @@ import {
 } from "@/lib/install-demo"
 import { formatDemoVisitTime, visitPrepaymentValues } from "@/lib/launch-demo-fixture"
 import { EXAMPLE_MARKET } from "@/lib/market"
+import { MOCK_REFERENCE } from "@/lib/mock-reference"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
 import { siteConfig } from "@/lib/site"
 
-/** Fixed reference instant — SSG output must stay byte-identical across builds. */
-const REFERENCE_INSTANT = "2026-07-15T12:00:00.000Z"
+/** The build's reference instant — SSG output stays byte-identical between builds in a month. */
+const REFERENCE_INSTANT = MOCK_REFERENCE
 const TEMPLATE = "independent_colorist"
 const LANDING_PATH = "/install"
 /** The app's public host for step text and art, e.g. `perelai.app`. */

@@ -1,7 +1,17 @@
 import createNextIntlPlugin from "next-intl/plugin"
 
 /** @type {import('next').NextConfig} */
+/**
+ * One reference instant per build for every product mock: noon UTC on the
+ * 15th of the build month (`lib/mock-reference.ts`). Inlined into server and
+ * client bundles so hydration matches; set PERELAI_MOCK_REFERENCE to pin it.
+ */
+const now = process.env.PERELAI_MOCK_REFERENCE ? new Date(process.env.PERELAI_MOCK_REFERENCE) : new Date()
+if (Number.isNaN(now.getTime())) throw new Error(`Invalid PERELAI_MOCK_REFERENCE: ${process.env.PERELAI_MOCK_REFERENCE}`)
+const mockReference = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 15, 12)).toISOString()
+
 const nextConfig = {
+  env: { PERELAI_MOCK_REFERENCE: mockReference },
   output: "standalone",
   trailingSlash: false,
   // Static routes must not gain a random Next build identifier: DVC7 compares

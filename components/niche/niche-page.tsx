@@ -15,6 +15,7 @@ import { PageViewTracker } from "@/components/analytics/page-view-tracker"
 import { ScrollEdges } from "@/components/scroll-edges"
 import { NicheFaq } from "./niche-faq"
 import { NicheMockSuite } from "./niche-mock-suite"
+import { MOCK_REFERENCE } from "@/lib/mock-reference"
 
 interface NichePageProps {
   locale: PublishedLocale
@@ -25,7 +26,7 @@ interface NichePageProps {
 export function NichePage({ locale, page, content }: NichePageProps) {
   const canonicalPath = page.path
   const market = localePrimaryMarket(locale)
-  const dataset = buildMockDataset(page.templateId, locale, market, "2026-07-15T12:00:00.000Z")
+  const dataset = buildMockDataset(page.templateId, locale, market, MOCK_REFERENCE)
   // The calendar mock renders the real app grid, which needs a full month
   // rather than the two-week strip the shared niche dataset carries.
   const screenDataset = buildAppScreenDataset(page.templateId, locale, market)

@@ -139,7 +139,7 @@ describe("/install first screen: try one task before signing up or installing", 
     const finance = screen("finance")
     expect(finance).not.toContain('class="flex flex-col" aria-hidden="true"')
     expect(finance).not.toContain('class="mt-4" aria-hidden="true"')
-    const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-07-15T12:00:00.000Z")
+    const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-12-15T12:00:00.000Z")
     expect(finance).toContain(`>${escapeHtml(dataset.base.labels["chart_labels.revenue"])}</p>`)
     expect(finance).toContain(`>${escapeHtml(dataset.feed[0].dateLabel)}</p>`)
     const clients = section.slice(section.indexOf('data-phone-screen="clients"'), section.indexOf('data-phone-screen="finance"'))
@@ -186,7 +186,7 @@ describe("/install first screen: try one task before signing up or installing", 
 
   it.each(PUBLISHED_LOCALES)("starts the day total with the $50 prepayment only (%s)", (locale) => {
     const html = render(locale, createElement(DevicePage, { locale }))
-    const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-07-15T12:00:00.000Z")
+    const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-12-15T12:00:00.000Z")
     const [visit] = buildInboxDemoVisits(dataset)
     const day = buildInstallDemoDataset(dataset, visit)
     const total = day.calendarCells.find((cell) => cell.isSelected)!.total!

@@ -53,7 +53,7 @@ export interface FinanceOpenOrder {
   instalments: FinanceOrderInstalment[]
 }
 
-/** Source ledger — July 2026, template independent_colorist (FM3 §6.2). */
+/** Source ledger — days 1–15 of the build month (`lib/mock-reference.ts`), template independent_colorist (FM3 §6.2). */
 export const FINANCE_VISIT_ROWS: readonly FinanceVisitRow[] = [
   {
     id: "v1",

@@ -26,7 +26,7 @@ import { PUBLISHED_LOCALES } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 
 const TEMPLATE = "independent_colorist"
-const REFERENCE = "2026-07-15T12:00:00.000Z"
+const REFERENCE = "2026-12-15T12:00:00.000Z"
 const ROOT = process.cwd()
 
 const datasetFor = (locale: (typeof PUBLISHED_LOCALES)[number]) =>

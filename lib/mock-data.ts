@@ -7,6 +7,7 @@ import {
   localePrimaryMarket,
   type SupportedMarket,
 } from "@/lib/market"
+import { MOCK_REFERENCE } from "@/lib/mock-reference"
 
 /** Keys the mock kit reads from app-ui-strings.generated.json (verify:niches scans this). */
 export const MOCK_UI_KEYS = [
@@ -104,7 +105,7 @@ const EXAMPLE_CAPTIONS: Record<AppLocale, string> = {
   tr: "Örnek veriler",
 }
 
-const DEFAULT_REFERENCE = "2026-07-15T12:00:00.000Z"
+const DEFAULT_REFERENCE = MOCK_REFERENCE
 
 function hashSeed(input: string): number {
   let h = 2166136261
