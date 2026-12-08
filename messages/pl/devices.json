@@ -8,14 +8,20 @@
     "label": "Jak otworzyć Perelai?"
   },
   "hero": {
-    "eyebrow": "Jak otworzyć Perelai",
-    "title": "Otwórz Perelai w przeglądarce, którą już masz.",
-    "body": "Zaloguj się na <url>perelai.app</url> i zacznij pracę. Instalacja Perelai jest opcjonalna i zależy od przeglądarki. Nie ma wpisu w App Store ani Google Play.",
-    "signup": "Utwórz przestrzeń pracy",
-    "login": "Zaloguj się",
-    "micro": "Otrzymasz e-mail weryfikacyjny, aby dokończyć konfigurację.",
-    "caption": "Przykładowe dane",
-    "summary": "Przestrzeń pracy Perelai na komputerze z szyną nawigacji, skrzynką i kalendarzem — przykładowe dane."
+    "title": "Otwórz Perelai na telefonie",
+    "body": "Prowadź wizyty i zaznaczaj płatności prosto w przeglądarce. Wypróbuj na przykładzie — bez instalacji i rejestracji.",
+    "demo": "Wypróbuj na przykładzie",
+    "signup": "Rozpocznij bezpłatny okres",
+    "trialMicro": "21 dni bez karty.",
+    "loginPrompt": "Już korzystasz z Perelai? <login>Zaloguj się</login>",
+    "iphoneLink": "Jak dodać ikonę na iPhonie",
+    "caption": "Przykładowe dane"
+  },
+  "demo": {
+    "title": "Klient dopłacił za wizytę. Zaznacz płatność.",
+    "body": "Wizyta kosztuje {total}. Zaliczka {prepayment} jest już uwzględniona, a pozostałe {balance} klient właśnie zapłacił. Naciśnij „{paid}”.",
+    "doneTitle": "Płatność zaznaczona.",
+    "doneBody": "Za wizytę zapisano {total}: {prepayment} zaliczki i {balance} dopłaty."
   },
   "showcase": {
     "title": "Jedna przestrzeń pracy. Widok zmienia się z ekranem.",
@@ -109,16 +115,20 @@
     }
   },
   "help": {
-    "title": "Nie udało się?",
-    "body": "Pomożemy dodać Perelai do telefonu i ustawić pierwszą wizytę.",
-    "details": "Napisz, jaki masz telefon, czym się zajmujesz i kiedy ci pasuje.",
+    "title": "Pomożemy dodać Twoje usługi",
+    "body": "Wyślij link do cennika albo po prostu nazwy, ceny i czas trwania kilku usług. Pomożemy dodać je do Perelai i pokażemy, jak zapisać pierwszego klienta.",
     "button": "Napisz e-mail",
     "emailHint": "W aplikacji pocztowej otworzy się szkic wiadomości.",
+    "recipient": "Do",
+    "subjectLabel": "Temat",
+    "copyField": "Kopiuj",
+    "copiedField": "Skopiowano",
+    "copyFieldFailed": "Zaznacz tekst i skopiuj go ręcznie.",
     "copy": "Skopiuj adres e-mail",
     "copied": "Adres skopiowany",
     "copyFailed": "Nie udało się skopiować adresu automatycznie. Skopiuj ręcznie adres e-mail powyżej.",
-    "mailSubject": "Pomoc z telefonem",
-    "mailBody": "Dzień dobry!\n\nProszę o pomoc w dodaniu Perelai do telefonu.\n\nTelefon:\nCzym się zajmuję:\nKiedy mi pasuje:\n"
+    "mailSubject": "Pomoc w konfiguracji usług",
+    "mailBody": "Dzień dobry!\n\nProszę o pomoc w dodaniu moich usług do Perelai.\n\nLink do cennika lub usługi (nazwa, cena, czas trwania):\n"
   },
   "pilotBonus": {
     "title": "{discount} zniżki na pierwszy płatny miesiąc Perelai",
@@ -140,7 +150,8 @@
     "online": "Perelai wymaga połączenia z internetem.",
     "browserDecides": "Ta strona opisuje ogólną ścieżkę. To Twoja przeglądarka decyduje, jaką opcję instalacji — jeśli w ogóle — Ci pokazać.",
     "storeTitle": "Szukasz Perelai w App Store?",
-    "storeBody": "Osobnej aplikacji w sklepach nie ma. Na iPhonie możesz dodać Perelai do ekranu początkowego — <steps>kroki powyżej</steps>. Jeśli się nie uda, <help>pomożemy</help>."
+    "storeBody": "Osobnej aplikacji w sklepach nie ma. Na iPhonie możesz dodać Perelai do ekranu początkowego — <steps>kroki powyżej</steps>. Jeśli się nie uda, napisz do nas — pomożemy.",
+    "supportSubject": "Nie mogę dodać Perelai na iPhonie"
   },
   "faq": {
     "title": "Pytania",
@@ -160,7 +171,7 @@
   "cta": {
     "title": "Utwórz swoją przestrzeń pracy",
     "body": "Zacznij w przeglądarce ze swoim zawodem, usługami i klientami.",
-    "signup": "Utwórz przestrzeń pracy",
+    "signup": "Rozpocznij bezpłatny okres",
     "login": "Zaloguj się",
     "micro": "Otrzymasz e-mail weryfikacyjny, aby dokończyć konfigurację."
   },

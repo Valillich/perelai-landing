@@ -1,13 +1,11 @@
 "use client"
 
-import { useRef, useState } from "react"
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react"
+import { ArrowUpRight, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { IconSwap } from "@/components/icon-swap"
 import { analytics } from "@/lib/analytics"
 import { cn } from "@/lib/cn"
 
-import { copyVisibleText } from "./copy-visible-text"
+import { CopyContactField } from "./copy-contact-field"
 
 interface InstallHelpCardProps {
   /** From `getPricingContactEmail()`, resolved on the server. */
@@ -16,29 +14,20 @@ interface InstallHelpCardProps {
 }
 
 /**
- * The offer of help with setup, under the iPhone steps (`#help`).
+ * The offer to add a visitor's services for them (`#help`): a price list or a
+ * few services by email, and we help set them up.
  *
  * `mailto:` is the primary action. In-app browsers (Instagram, Telegram)
- * often swallow `mailto:`, so the address is also visible as text and has
- * its own copy button. The clipboard is touched only inside the click
- * handler, never during render, and analytics carry no address or text.
+ * often swallow `mailto:`, so the address and the subject are also visible
+ * and copyable, as in the pilot block. The clipboard is touched only inside
+ * the click handler, never during render, and analytics carry no address or
+ * text.
  */
 export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
   const t = useTranslations("devices.help")
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
-  const copied = copyStatus === "copied"
-  const addressRef = useRef<HTMLSpanElement>(null)
+  const copyLabels = { copy: t("copyField"), copied: t("copiedField"), failed: t("copyFieldFailed") }
 
   const mailto = `mailto:${email}?subject=${encodeURIComponent(t("mailSubject"))}&body=${encodeURIComponent(t("mailBody"))}`
-
-  const copyEmail = async () => {
-    analytics.track({
-      name: "install_help_requested",
-      properties: { channel: "copy_email", source_page: "/install" },
-    })
-    const success = await copyVisibleText(email, addressRef.current)
-    setCopyStatus(success ? "copied" : "failed")
-  }
 
   return (
     <section
@@ -53,52 +42,39 @@ export function InstallHelpCard({ email, className }: InstallHelpCardProps) {
         {t("title")}
       </h2>
       <p className="mt-2 text-pretty text-[16px] leading-relaxed text-foreground sm:text-[17px]">{t("body")}</p>
-      <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{t("details")}</p>
-      <div className="mt-6 grid items-start gap-5 sm:grid-cols-2">
-        <div>
-          <a
-            href={mailto}
-            aria-describedby="install-help-email-hint"
-            onClick={() =>
-              analytics.track({
-                name: "install_help_requested",
-                properties: { channel: "email", source_page: "/install" },
-              })
-            }
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-center text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500"
-          >
-            <Mail aria-hidden="true" className="size-4 shrink-0" />
-            {t("button")}
-            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-          </a>
-          <p id="install-help-email-hint" className="mt-1.5 text-center text-[13px] text-muted-foreground">
-            {t("emailHint")}
-          </p>
-        </div>
-
-        <div>
-          <button
-            type="button"
-            onClick={copyEmail}
-            aria-describedby="install-help-email-address"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-background px-5 py-3 text-center text-[15px] font-semibold text-foreground transition-colors hover:bg-secondary"
-          >
-            <IconSwap
-              swapped={copied}
-              first={<Copy aria-hidden="true" className="size-4" />}
-              second={<Check aria-hidden="true" className="size-4 text-brand-600" />}
-            />
-            {copied ? t("copied") : t("copy")}
-          </button>
-          <p id="install-help-email-address" className="mt-1.5 break-all text-center text-[13px]">
-            <span ref={addressRef} className="select-all font-medium text-muted-foreground">
-              {email}
-            </span>
-          </p>
-          <p role="status" className={copyStatus === "failed" ? "mt-2 text-center text-[13px] text-muted-foreground" : "sr-only"}>
-            {copied ? t("copied") : copyStatus === "failed" ? t("copyFailed") : ""}
-          </p>
-        </div>
+      <div className="mt-6">
+        <a
+          href={mailto}
+          aria-describedby="install-help-email-hint"
+          onClick={() =>
+            analytics.track({
+              name: "install_help_requested",
+              properties: { channel: "email", source_page: "/install" },
+            })
+          }
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-center text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-brand-700 sm:w-auto dark:text-background dark:hover:bg-brand-500"
+        >
+          <Mail aria-hidden="true" className="size-4 shrink-0" />
+          {t("button")}
+          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+        </a>
+        <p id="install-help-email-hint" className="mt-1.5 text-center text-[13px] text-muted-foreground sm:text-start">
+          {t("emailHint")}
+        </p>
+      </div>
+      <div className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        <CopyContactField
+          label={t("recipient")}
+          value={email}
+          labels={copyLabels}
+          onCopy={() =>
+            analytics.track({
+              name: "install_help_requested",
+              properties: { channel: "copy_email", source_page: "/install" },
+            })
+          }
+        />
+        <CopyContactField label={t("subjectLabel")} value={t("mailSubject")} labels={copyLabels} />
       </div>
     </section>
   )

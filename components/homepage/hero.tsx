@@ -5,7 +5,8 @@ import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { Reveal } from "@/components/landing/reveal"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
-import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO, visitPrepaymentValues } from "@/lib/launch-demo-fixture"
+import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
+import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
 import { EXAMPLE_MARKET } from "@/lib/market"
 import type { PublishedLocale } from "@/i18n/locales"
 
@@ -16,20 +17,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
     locale,
     EXAMPLE_MARKET,
   )
-  // Use the same localized fixture as the calendar for names and services.
-  const inboxVisits = [
-    {
-      ...VISIT_PREPAYMENT_DEMO,
-      serviceName: dataset.base.services.find((service) => service.nameKey.endsWith(".ic3"))?.name
-        ?? dataset.base.services[0].name,
-      clientName: dataset.base.clients[2] ?? dataset.base.clients[0],
-    },
-    {
-      ...VISIT_WITHOUT_PREPAYMENT_DEMO,
-      serviceName: dataset.base.services[0].name,
-      clientName: dataset.base.clients[0],
-    },
-  ]
+  const inboxVisits = buildInboxDemoVisits(dataset)
 
   return (
     <section className="overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-24">

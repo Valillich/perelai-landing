@@ -8,14 +8,20 @@
     "label": "Como abrir o Perelai?"
   },
   "hero": {
-    "eyebrow": "Como abrir o Perelai",
-    "title": "Abra o Perelai no navegador que já tem.",
-    "body": "Inicie sessão em <url>perelai.app</url> e comece a trabalhar. Instalar o Perelai é opcional e depende do seu navegador. Não há listagem na App Store nem no Google Play.",
-    "signup": "Criar espaço de trabalho",
-    "login": "Entrar",
-    "micro": "Você receberá um e-mail de verificação para concluir a configuração.",
-    "caption": "Dados de exemplo",
-    "summary": "Espaço de trabalho Perelai no computador com rail de navegação, caixa de entrada e calendário — dados de exemplo."
+    "title": "Abra o Perelai no seu celular",
+    "body": "Gerencie agendamentos e registre pagamentos direto no navegador. Experimente o exemplo sem instalar nada nem se cadastrar.",
+    "demo": "Experimentar o exemplo",
+    "signup": "Começar o teste grátis",
+    "trialMicro": "21 dias sem cartão.",
+    "loginPrompt": "Já usa o Perelai? <login>Entrar</login>",
+    "iphoneLink": "Como adicionar o ícone no iPhone",
+    "caption": "Dados de exemplo"
+  },
+  "demo": {
+    "title": "O cliente pagou o restante. Marque o pagamento.",
+    "body": "A visita custa {total}. O adiantamento de {prepayment} já foi descontado, e o cliente acabou de pagar os {balance} restantes. Toque em “{paid}”.",
+    "doneTitle": "Pagamento registrado.",
+    "doneBody": "{total} registrados pela visita: {prepayment} de adiantamento e {balance} do saldo."
   },
   "showcase": {
     "title": "Um espaço de trabalho. A vista muda com o ecrã.",
@@ -109,16 +115,20 @@
     }
   },
   "help": {
-    "title": "Não deu certo?",
-    "body": "Ajudamos você a adicionar o Perelai ao celular e configurar o primeiro agendamento.",
-    "details": "Conte para nós qual celular você usa, com o que trabalha e qual horário é melhor.",
+    "title": "Ajudamos a adicionar seus serviços",
+    "body": "Envie o link da sua tabela de preços ou apenas o nome, o preço e a duração de alguns serviços. Ajudamos a cadastrá-los no Perelai e mostramos como agendar seu primeiro cliente.",
     "button": "Escrever por e-mail",
     "emailHint": "Um rascunho será aberto no seu aplicativo de e-mail.",
+    "recipient": "Para",
+    "subjectLabel": "Assunto",
+    "copyField": "Copiar",
+    "copiedField": "Copiado",
+    "copyFieldFailed": "Selecione o texto e copie manualmente.",
     "copy": "Copiar endereço de e-mail",
     "copied": "Endereço copiado",
     "copyFailed": "Não foi possível copiar automaticamente. Copie manualmente o endereço de e-mail acima.",
-    "mailSubject": "Ajuda com o celular",
-    "mailBody": "Olá,\n\nVocês podem me ajudar a adicionar o Perelai ao meu celular?\n\nCelular:\nCom o que eu trabalho:\nMelhor horário:\n"
+    "mailSubject": "Ajuda para configurar meus serviços",
+    "mailBody": "Olá,\n\nVocês podem me ajudar a adicionar meus serviços ao Perelai?\n\nLink da tabela de preços ou serviços (nome, preço, duração):\n"
   },
   "pilotBonus": {
     "title": "{discount} de desconto no seu primeiro mês pago do Perelai",
@@ -140,7 +150,8 @@
     "online": "O Perelai precisa de uma ligação à internet.",
     "browserDecides": "Esta página descreve o caminho geral. O seu próprio navegador decide que opção de instalação, se alguma, lhe oferece.",
     "storeTitle": "Procurou o Perelai na App Store?",
-    "storeBody": "Não existe um app separado nas lojas. No iPhone, você pode adicionar o Perelai à tela de início — <steps>veja os passos acima</steps>. Se não der certo, <help>nós ajudamos</help>."
+    "storeBody": "Não existe um app separado nas lojas. No iPhone, você pode adicionar o Perelai à tela de início — <steps>veja os passos acima</steps>. Se não der certo, escreva para nós que ajudamos.",
+    "supportSubject": "Não consigo adicionar o Perelai ao iPhone"
   },
   "faq": {
     "title": "Perguntas",
@@ -160,7 +171,7 @@
   "cta": {
     "title": "Crie o seu espaço de trabalho",
     "body": "Comece no navegador com o seu ofício, os seus serviços e os seus clientes.",
-    "signup": "Criar espaço de trabalho",
+    "signup": "Começar o teste grátis",
     "login": "Entrar",
     "micro": "Você receberá um e-mail de verificação para concluir a configuração."
   },

@@ -8,14 +8,20 @@
     "label": "Perelai’yi nasıl açarsınız"
   },
   "hero": {
-    "eyebrow": "Perelai’ye nasıl ulaşılır",
-    "title": "Perelai’yi zaten sahip olduğunuz tarayıcıda açın.",
-    "body": "<url>perelai.app</url> adresinde oturum açın ve çalışmaya başlayın. Perelai’yi kurmak isteğe bağlıdır ve tarayıcınıza bağlıdır. App Store veya Google Play kaydı yoktur.",
-    "signup": "Çalışma alanı oluştur",
-    "login": "Giriş yap",
-    "micro": "Kurulumu tamamlamak için bir doğrulama e-postası alacaksınız.",
-    "caption": "Örnek veriler",
-    "summary": "Gezinme rayı, gelen kutusu ve takvim ile bilgisayarda Perelai çalışma alanı — örnek veriler."
+    "title": "Perelai’yi telefonunuzda açın",
+    "body": "Randevularınızı yönetin ve ödemeleri doğrudan tarayıcıda işaretleyin. Örneği kurulum ve kayıt olmadan deneyin.",
+    "demo": "Örnekte deneyin",
+    "signup": "Ücretsiz denemeyi başlatın",
+    "trialMicro": "Kart olmadan 21 gün.",
+    "loginPrompt": "Perelai’yi zaten kullanıyor musunuz? <login>Giriş yapın</login>",
+    "iphoneLink": "iPhone’a simge nasıl eklenir",
+    "caption": "Örnek veriler"
+  },
+  "demo": {
+    "title": "Müşteri kalan tutarı ödedi. Ödemeyi işaretleyin.",
+    "body": "Randevu ücreti {total}. {prepayment} ön ödeme zaten düşüldü, kalan {balance} tutarını müşteri az önce ödedi. “{paid}” düğmesine basın.",
+    "doneTitle": "Ödeme işaretlendi.",
+    "doneBody": "Randevu için {total} kaydedildi: {prepayment} ön ödeme ve {balance} kalan ödeme."
   },
   "showcase": {
     "title": "Tek çalışma alanı. Görünüm ekranla birlikte değişir.",
@@ -109,16 +115,20 @@
     }
   },
   "help": {
-    "title": "Olmadı mı?",
-    "body": "Perelai’yi telefonunuza eklemenize ve ilk randevunuzu ayarlamanıza yardımcı olalım.",
-    "details": "Hangi telefonu kullandığınızı, ne iş yaptığınızı ve size uygun zamanı bize yazın.",
+    "title": "Hizmetlerinizi eklemenize yardım edelim",
+    "body": "Fiyat listenizin bağlantısını ya da birkaç hizmetin adını, fiyatını ve süresini gönderin. Bunları Perelai’ye eklemenize yardım eder, ilk müşterinizi nasıl kaydedeceğinizi gösteririz.",
     "button": "E-posta yaz",
     "emailHint": "E-posta uygulamanızda bir taslak açılır.",
+    "recipient": "Kime",
+    "subjectLabel": "Konu",
+    "copyField": "Kopyala",
+    "copiedField": "Kopyalandı",
+    "copyFieldFailed": "Metni seçip elle kopyalayın.",
     "copy": "E-posta adresini kopyala",
     "copied": "Adres kopyalandı",
     "copyFailed": "Otomatik kopyalama başarısız oldu. Yukarıdaki e-posta adresini elle kopyalayın.",
-    "mailSubject": "Telefon için yardım",
-    "mailBody": "Merhaba,\n\nPerelai’yi telefonuma eklemem için yardım edebilir misiniz?\n\nTelefon:\nNe iş yapıyorum:\nBana uygun zaman:\n"
+    "mailSubject": "Hizmet kurulumu için yardım",
+    "mailBody": "Merhaba,\n\nHizmetlerimi Perelai’ye eklememe yardım edebilir misiniz?\n\nFiyat listesi bağlantısı veya hizmetler (ad, fiyat, süre):\n"
   },
   "pilotBonus": {
     "title": "Perelai’de ilk ücretli ayınıza {discount} indirim",
@@ -140,7 +150,8 @@
     "online": "Perelai internet bağlantısı gerektirir.",
     "browserDecides": "Bu sayfa genel yolu anlatır. Hangi kurulum seçeneğinin (varsa) sunulacağına kendi tarayıcınız karar verir.",
     "storeTitle": "Perelai’yi App Store’da mı aradınız?",
-    "storeBody": "Mağazalarda ayrı bir uygulama yok. iPhone’da Perelai’yi ana ekrana ekleyebilirsiniz — <steps>yukarıdaki adımlara bakın</steps>. Olmazsa <help>yardımcı oluruz</help>."
+    "storeBody": "Mağazalarda ayrı bir uygulama yok. iPhone’da Perelai’yi ana ekrana ekleyebilirsiniz — <steps>yukarıdaki adımlara bakın</steps>. Olmazsa bize yazın, yardımcı olalım.",
+    "supportSubject": "Perelai’yi iPhone’a ekleyemiyorum"
   },
   "faq": {
     "title": "Sorular",
@@ -160,7 +171,7 @@
   "cta": {
     "title": "Çalışma alanınızı oluşturun",
     "body": "Tarayıcıda mesleğiniz, hizmetleriniz ve müşterilerinizle başlayın.",
-    "signup": "Çalışma alanı oluştur",
+    "signup": "Ücretsiz denemeyi başlatın",
     "login": "Giriş yap",
     "micro": "Kurulumu tamamlamak için bir doğrulama e-postası alacaksınız."
   },

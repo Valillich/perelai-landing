@@ -19,9 +19,12 @@ export interface InboxDemoVisit {
 interface MockInboxSettleDemoProps {
   locale: AppLocale
   visits: readonly InboxDemoVisit[]
-  labels: { replay: string; summary: string }
-  /** Show the one idle press hint on the first Paid button (the Hero only). */
+  /** `summary` is a screen-reader description; omit it when visible text already explains the demo. */
+  labels: { replay: string; summary?: string }
+  /** Show the one idle press hint on the first Paid button. */
   cue?: boolean
+  /** Told whether every visit is now paid (and again after "Show again"). */
+  onSettledChange?: (settled: boolean) => void
   className?: string
 }
 
@@ -123,7 +126,7 @@ function InboxVisitCard({
 }
 
 /** Visits can be marked paid one at a time or together. */
-export function MockInboxSettleDemo({ locale, visits, labels, cue = false, className }: MockInboxSettleDemoProps) {
+export function MockInboxSettleDemo({ locale, visits, labels, cue = false, onSettledChange, className }: MockInboxSettleDemoProps) {
   const [paidHours, setPaidHours] = useState<number[]>([])
   // The hint stops for good after the first press, replay included.
   const [pressed, setPressed] = useState(false)
@@ -140,6 +143,11 @@ export function MockInboxSettleDemo({ locale, visits, labels, cue = false, class
   const bulkPaidLabel = inboxSettleLabel(locale, "inbox.mark_all_paid")
   const transition = { duration: prefersReducedMotion ? 0 : 0.22 }
 
+  const settled = remaining.length === 0
+  useEffect(() => {
+    onSettledChange?.(settled)
+  }, [settled, onSettledChange])
+
   useEffect(() => {
     if (!shouldMoveFocus.current) return
     shouldMoveFocus.current = false
@@ -150,7 +158,7 @@ export function MockInboxSettleDemo({ locale, visits, labels, cue = false, class
 
   return (
     <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", className)}>
-      <p className="sr-only">{labels.summary}</p>
+      {labels.summary && <p className="sr-only">{labels.summary}</p>}
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="mock-calendar-title">
           <span className="mock-calendar-month">{title}</span>
@@ -170,7 +178,8 @@ export function MockInboxSettleDemo({ locale, visits, labels, cue = false, class
         <p role="status" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
           {remaining.length ? sectionLabel : emptyLabel}
         </p>
-        {remaining.length > 0 && (
+        {/* One visit has nothing to close together. */}
+        {visits.length > 1 && remaining.length > 0 && (
           <button
             type="button"
             onClick={(event) => {

@@ -8,14 +8,20 @@
     "label": "Comment ouvrir Perelai?"
   },
   "hero": {
-    "eyebrow": "Comment ouvrir Perelai",
-    "title": "Ouvrez Perelai dans le navigateur que vous avez déjà.",
-    "body": "Connectez-vous sur <url>perelai.app</url> et commencez à travailler. Installer Perelai est facultatif et dépend de votre navigateur. Il n’y a pas de fiche App Store ni Google Play.",
-    "signup": "Créer un espace de travail",
-    "login": "Se connecter",
-    "micro": "Vous recevrez un e-mail de confirmation pour finaliser la configuration.",
-    "caption": "Données d'exemple",
-    "summary": "Espace de travail Perelai sur ordinateur avec rail de navigation, boîte de réception et calendrier — données d’exemple."
+    "title": "Ouvrez Perelai sur votre téléphone",
+    "body": "Gérez vos rendez-vous et vos paiements directement dans le navigateur. Essayez l’exemple sans rien installer ni créer de compte.",
+    "demo": "Essayer l’exemple",
+    "signup": "Commencer l’essai gratuit",
+    "trialMicro": "21 jours sans carte.",
+    "loginPrompt": "Vous utilisez déjà Perelai ? <login>Se connecter</login>",
+    "iphoneLink": "Comment ajouter l’icône sur l’iPhone",
+    "caption": "Données d'exemple"
+  },
+  "demo": {
+    "title": "Le client a réglé le reste. Marquez le paiement.",
+    "body": "La visite coûte {total}. L’acompte de {prepayment} est déjà déduit, et le client vient de régler les {balance} restants. Appuyez sur « {paid} ».",
+    "doneTitle": "Paiement enregistré.",
+    "doneBody": "{total} enregistrés pour la visite : {prepayment} d’acompte et {balance} de solde."
   },
   "showcase": {
     "title": "Un seul espace de travail. La vue change avec l’écran.",
@@ -109,16 +115,20 @@
     }
   },
   "help": {
-    "title": "Ça n’a pas marché ?",
-    "body": "Nous vous aidons à ajouter Perelai sur votre téléphone et à configurer votre premier rendez-vous.",
-    "details": "Indiquez-nous votre téléphone, votre activité et le moment qui vous convient.",
+    "title": "Nous vous aidons à ajouter vos services",
+    "body": "Envoyez le lien vers votre grille tarifaire, ou simplement le nom, le prix et la durée de quelques services. Nous vous aidons à les ajouter dans Perelai et vous montrons comment enregistrer votre premier client.",
     "button": "Écrire un e-mail",
     "emailHint": "Un brouillon s’ouvrira dans votre messagerie.",
+    "recipient": "Destinataire",
+    "subjectLabel": "Objet",
+    "copyField": "Copier",
+    "copiedField": "Copié",
+    "copyFieldFailed": "Sélectionnez le texte et copiez-le manuellement.",
     "copy": "Copier l’adresse e-mail",
     "copied": "Adresse copiée",
     "copyFailed": "La copie automatique a échoué. Copiez manuellement l’adresse e-mail ci-dessus.",
-    "mailSubject": "Aide pour mon téléphone",
-    "mailBody": "Bonjour,\n\nPourriez-vous m’aider à ajouter Perelai sur mon téléphone ?\n\nTéléphone :\nMon activité :\nMoment qui me convient :\n"
+    "mailSubject": "Aide pour configurer mes services",
+    "mailBody": "Bonjour,\n\nPourriez-vous m’aider à ajouter mes services dans Perelai ?\n\nLien vers ma grille tarifaire ou services (nom, prix, durée) :\n"
   },
   "pilotBonus": {
     "title": "{discount} de réduction sur votre premier mois payant de Perelai",
@@ -140,7 +150,8 @@
     "online": "Perelai a besoin d’une connexion internet.",
     "browserDecides": "Cette page décrit le parcours général. C’est votre navigateur qui décide quelle option d’installation, le cas échéant, vous est proposée.",
     "storeTitle": "Vous cherchiez Perelai sur l’App Store ?",
-    "storeBody": "Il n’y a pas d’app séparée dans les stores. Sur iPhone, vous pouvez ajouter Perelai à l’écran d’accueil — <steps>voir les étapes ci-dessus</steps>. Si ça ne marche pas, <help>nous vous aidons</help>."
+    "storeBody": "Il n’y a pas d’app séparée dans les stores. Sur iPhone, vous pouvez ajouter Perelai à l’écran d’accueil — <steps>voir les étapes ci-dessus</steps>. Si ça ne marche pas, écrivez-nous : nous vous aidons.",
+    "supportSubject": "Je n’arrive pas à ajouter Perelai sur l’iPhone"
   },
   "faq": {
     "title": "Questions",
@@ -160,7 +171,7 @@
   "cta": {
     "title": "Créez votre espace de travail",
     "body": "Commencez dans le navigateur avec votre métier, vos services et vos clients.",
-    "signup": "Créer un espace de travail",
+    "signup": "Commencer l’essai gratuit",
     "login": "Se connecter",
     "micro": "Vous recevrez un e-mail de confirmation pour finaliser la configuration."
   },

@@ -8,14 +8,20 @@
     "label": "How to open Perelai?"
   },
   "hero": {
-    "eyebrow": "Getting to Perelai",
-    "title": "Open Perelai in the browser you already have.",
-    "body": "Sign in at <url>perelai.app</url> and start working. Installing Perelai is optional and depends on your browser. There is no App Store or Google Play listing.",
-    "signup": "Create workspace",
-    "login": "Log in",
-    "micro": "You'll get a verification email to finish setting up.",
-    "caption": "Example data",
-    "summary": "Perelai desktop workspace with navigation rail, inbox and calendar — example data."
+    "title": "Open Perelai on your phone",
+    "body": "Manage appointments and track payments in your browser. Try the demo without installing anything or signing up.",
+    "demo": "Try the demo",
+    "signup": "Start free trial",
+    "trialMicro": "21 days. No card required.",
+    "loginPrompt": "Already use Perelai? <login>Log in</login>",
+    "iphoneLink": "How to add Perelai to your iPhone Home Screen",
+    "caption": "Example data"
+  },
+  "demo": {
+    "title": "The client paid the rest. Mark the visit as paid.",
+    "body": "The visit costs {total}. The {prepayment} deposit is already counted, and the client just paid the remaining {balance}. Press “{paid}”.",
+    "doneTitle": "Payment recorded.",
+    "doneBody": "{total} recorded for the visit: {prepayment} deposit and {balance} balance."
   },
   "showcase": {
     "title": "One workspace. The view changes with the screen.",
@@ -109,16 +115,20 @@
     }
   },
   "help": {
-    "title": "Didn't work?",
-    "body": "We'll help you add Perelai to your phone and set up your first appointment.",
-    "details": "Tell us which phone you use, what you do and when suits you.",
+    "title": "We'll help add your services",
+    "body": "Send a link to your price list, or just the names, prices and durations of a few services. We'll help add them to Perelai and show you how to book your first client.",
     "button": "Write an email",
     "emailHint": "Opens a draft in your email app.",
+    "recipient": "To",
+    "subjectLabel": "Subject",
+    "copyField": "Copy",
+    "copiedField": "Copied",
+    "copyFieldFailed": "Select the text and copy it manually.",
     "copy": "Copy email address",
     "copied": "Address copied",
     "copyFailed": "Couldn't copy automatically. Copy the email address above manually.",
-    "mailSubject": "Help with my phone",
-    "mailBody": "Hi,\n\nCould you help me add Perelai to my phone?\n\nPhone:\nWhat I do:\nA good time to talk:\n"
+    "mailSubject": "Help setting up my services",
+    "mailBody": "Hi,\n\nCould you help me add my services to Perelai?\n\nPrice list link, or services (name, price, duration):\n"
   },
   "pilotBonus": {
     "title": "{discount} off your first paid month of Perelai",
@@ -140,7 +150,8 @@
     "online": "Perelai needs an internet connection.",
     "browserDecides": "This page describes the general route. Your own browser decides which install option, if any, it offers you.",
     "storeTitle": "Looking for Perelai on the App Store?",
-    "storeBody": "There is no separate app in the stores. On iPhone you can add Perelai to your Home Screen — <steps>see the steps above</steps>. If it doesn't work, <help>we'll help</help>."
+    "storeBody": "There is no separate app in the stores. On iPhone you can add Perelai to your Home Screen — <steps>see the steps above</steps>. If it doesn't work, write to us and we'll help.",
+    "supportSubject": "I can't add Perelai to my iPhone"
   },
   "faq": {
     "title": "Questions",
@@ -160,7 +171,7 @@
   "cta": {
     "title": "Create your workspace",
     "body": "Start in your browser with your trade, your services and your clients.",
-    "signup": "Create workspace",
+    "signup": "Start free trial",
     "login": "Log in",
     "micro": "You'll get a verification email to finish setting up."
   },

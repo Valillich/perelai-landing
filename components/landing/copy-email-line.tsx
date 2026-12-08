@@ -7,7 +7,7 @@ import { IconSwap } from "@/components/icon-swap"
 
 interface CopyEmailLineProps {
   email: string
-  /** `devices.help.*`: the same reviewed strings as the `/install` help card. */
+  /** `devices.help.copy`, `copied`, `copyFailed`: the footer and `/pricing` address line. */
   labels: { copy: string; copied: string; copyFailed: string }
   className?: string
 }

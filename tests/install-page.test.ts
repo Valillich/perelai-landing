@@ -156,16 +156,15 @@ describe("the /install cross-origin handoff", () => {
     expect(buildAppLoginUrl()).toBe("https://app.perelai.com/login")
   })
 
-  test("tells the visitor the handoff ends in a verification email", () => {
+  test("names the trial beside the first signup and the verification email at the last", () => {
     for (const locale of PUBLISHED_LOCALES) {
       const devices = devicesFor(locale)
-      // Both CTA clusters carry the expectation, so a visitor who scrolls
-      // straight to the footer CTA is not surprised by the inbox step.
-      expect(devices.hero.micro.trim().length, locale).toBeGreaterThan(0)
+      // The first screen asks only for a try: the trial terms sit under its
+      // signup button. The closing CTA still tells a visitor who goes straight
+      // to signup that setup ends in a verification email.
+      expect(devices.hero.trialMicro.trim().length, locale).toBeGreaterThan(0)
+      expect(devices.hero.trialMicro, locale).toMatch(/21/)
       expect(devices.cta.micro.trim().length, locale).toBeGreaterThan(0)
-      expect(devices.cta.micro, locale).toBe(devices.hero.micro)
-      // The destination domain is named beside the primary action.
-      expect(devices.hero.body, locale).toContain("perelai.app")
     }
   })
 

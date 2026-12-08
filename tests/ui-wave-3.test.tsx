@@ -106,7 +106,6 @@ describe("wave 3: paired icons crossfade in one slot", () => {
     for (const path of [
       "components/theme-toggle.tsx",
       "components/landing/mobile-nav.tsx",
-      "components/devices/install-help-card.tsx",
       "components/devices/copy-contact-field.tsx",
       "components/landing/copy-email-line.tsx",
     ]) {
@@ -144,7 +143,6 @@ describe("wave 3: scroll-edge masks only while a box overflows", () => {
   it("is used on each sideways scroller", () => {
     for (const path of [
       "components/devices/device-showcase.tsx",
-      "components/devices/device-page.tsx",
       "components/devices/device-density-ladder.tsx",
       "components/niche/niche-page.tsx",
       "components/legal/legal-nav.tsx",

@@ -1,21 +1,21 @@
 import { ArrowRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { CtaButton } from "@/components/cta-button"
-import { DeviceFrame } from "@/components/devices/device-frame"
+import { CopyContactField } from "@/components/devices/copy-contact-field"
 import { DeviceShowcase } from "@/components/devices/device-showcase"
 import { FaqAccordion } from "@/components/faq-accordion"
+import { InstallDemo } from "@/components/devices/install-demo"
 import { InstallHelpCard } from "@/components/devices/install-help-card"
 import { InstallPilotBonus } from "@/components/devices/install-pilot-bonus"
 import { InstallSteps } from "@/components/devices/install-steps"
 import { PhoneResult } from "@/components/devices/phone-result"
 import { IphoneGuideLink, PlatformGuide } from "@/components/devices/platform-guide"
-import { Reveal } from "@/components/landing/reveal"
-import { MockDesktopShell } from "@/components/mock/MockDesktopShell"
 import { FixedMarket } from "@/components/mock/region-currency"
-import { ScrollEdges } from "@/components/scroll-edges"
 import type { PublishedLocale } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
+import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
 import { EXAMPLE_MARKET } from "@/lib/market"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
 import { siteConfig } from "@/lib/site"
@@ -56,6 +56,9 @@ function DevicePageContent({ locale }: DevicePageProps) {
   const paidLabel = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
   const pendingLabel = tShowcase("pending")
   const supportEmail = getPricingContactEmail()
+  const [demoVisit] = buildInboxDemoVisits(dataset)
+  const demoValues = visitPrepaymentValues(locale)
+  const copyLabels = { copy: t("help.copyField"), copied: t("help.copiedField"), failed: t("help.copyFieldFailed") }
 
   const faqs = [
     { q: t("faq.q1"), a: t("faq.a1") },
@@ -68,80 +71,81 @@ function DevicePageContent({ locale }: DevicePageProps) {
 
   return (
     <div className="bg-background text-foreground">
-      {/* 1. Hero — answer the category question; desktop shell is the least-assumed layout */}
+      {/* 1. Hero — one action to try before any signup or install; the
+          signup and the iPhone steps stay one press away. */}
       <section className="px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[13px] font-semibold text-brand-600">
-              {t("hero.eyebrow")}
-            </p>
-            <h1 className="mt-4 text-balance text-[36px] font-bold leading-[1.05] tracking-tight text-foreground sm:text-[48px]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <h1 className="text-balance text-[36px] font-bold leading-[1.05] tracking-tight text-foreground sm:text-[48px]">
               {t("hero.title")}
             </h1>
-            <p className="mt-5 text-pretty text-[17px] leading-relaxed text-muted-foreground sm:text-[18px]">
-              {t.rich("hero.body", {
-                url: (chunks) => (
-                  <a
-                    href={siteConfig.links.app}
-                    className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+            <p className="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted-foreground sm:text-[18px]">
+              {t("hero.body")}
+            </p>
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-start">
+              {/* Below `lg` the demo sits under this text; from `lg` it is beside it. */}
+              <a
+                href="#demo"
+                className="inline-flex w-full items-center justify-center rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-primary-foreground mock-cta-brand-shadow transition-colors hover:bg-brand-700 sm:w-auto lg:hidden dark:text-background dark:hover:bg-brand-500"
+              >
+                {t("hero.demo")}
+              </a>
+              <div className="flex flex-col items-center sm:items-start">
+                <CtaButton
+                  destination="signup"
+                  landingPath={LANDING_PATH}
+                  locale={locale}
+                  location="install_hero_signup"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-6 py-3.5 text-[15px] font-semibold text-foreground backdrop-blur-xl transition-colors hover:bg-card sm:w-auto lg:border-transparent lg:bg-brand-600 lg:text-primary-foreground lg:shadow-[0_8px_24px_rgba(var(--brand-600-rgb),0.28)] lg:backdrop-blur-none lg:hover:bg-brand-700 lg:dark:text-background lg:dark:hover:bg-brand-500"
+                >
+                  {t("hero.signup")}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </CtaButton>
+                <p className="mt-2 text-[13px] text-subtle-text">{t("hero.trialMicro")}</p>
+              </div>
+            </div>
+            <p className="mt-6 text-[15px] text-muted-foreground">
+              {t.rich("hero.loginPrompt", {
+                login: (chunks) => (
+                  <CtaButton
+                    destination="login"
+                    landingPath={LANDING_PATH}
+                    locale={locale}
+                    location="install_login"
+                    className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
                   >
                     {chunks}
-                  </a>
+                  </CtaButton>
                 ),
               })}
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <CtaButton
-                destination="signup"
-                landingPath={LANDING_PATH}
-                locale={locale}
-                location="install_hero_signup"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-primary-foreground mock-cta-brand-shadow transition-colors hover:bg-brand-700 sm:w-auto"
-              >
-                {t("hero.signup")}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </CtaButton>
-              <CtaButton
-                destination="login"
-                landingPath={LANDING_PATH}
-                locale={locale}
-                location="install_login"
-                className="inline-flex w-full items-center justify-center rounded-full border border-border bg-card/70 px-6 py-3.5 text-[15px] font-semibold text-foreground mock-device-frame-shadow backdrop-blur-xl transition-colors hover:bg-card sm:w-auto"
-              >
-                {t("hero.login")}
-              </CtaButton>
-            </div>
-            <p className="mt-4 text-[13px] text-subtle-text">{t("hero.micro")}</p>
+            <p className="mt-2 text-[15px] text-muted-foreground">
+              <IphoneGuideLink>{t("hero.iphoneLink")}</IphoneGuideLink>
+            </p>
           </div>
 
-          {/* Phones first below `lg`: the Home Screen result, not a desktop to scroll sideways. */}
-          <PhoneResult
-            className="mt-10 lg:hidden"
-            dataset={dataset}
-            paidLabel={paidLabel}
-            pendingLabel={pendingLabel}
-          />
-
-          <Reveal className="mt-12 hidden lg:block" delay={0.08}>
-            <figure>
-              <p className="sr-only">{t("hero.summary")}</p>
-              <div className="rounded-[24px] border border-border bg-card/40 p-3 sm:p-4">
-                <ScrollEdges className="overflow-x-auto">
-                  <DeviceFrame size="desktop" className="min-w-[64rem]">
-                    <MockDesktopShell
-                      dataset={dataset}
-                      paidLabel={paidLabel}
-                      pendingLabel={pendingLabel}
-                    />
-                  </DeviceFrame>
-                </ScrollEdges>
-                <figcaption className="mt-3 text-center text-[12px] font-medium text-subtle-text">
-                  {t("hero.caption")}
-                </figcaption>
-              </div>
-            </figure>
-          </Reveal>
+          {/* The one task to try: mark the client's remaining payment as Paid. */}
+          <div id="demo" className="relative scroll-mt-24 lg:col-span-5">
+            <InstallDemo
+              locale={locale}
+              visit={demoVisit}
+              labels={{
+                title: t("demo.title"),
+                body: t("demo.body", { ...demoValues, paid: paidLabel }),
+                doneTitle: t("demo.doneTitle"),
+                doneBody: t("demo.doneBody", demoValues),
+                replay: tShowcase("inboxReplay"),
+                caption: t("hero.caption"),
+              }}
+            />
+          </div>
         </div>
+      </section>
+
+      {/* 1b. Help with the visitor's own services, right after the demo:
+          the next step for someone who liked it, before any install steps. */}
+      <section className="px-4 pb-16 sm:px-6 sm:pb-24">
+        <InstallHelpCard email={supportEmail} className="mx-auto max-w-3xl" />
       </section>
 
       {/* 2. The result on iPhone (optionality only — other platforms' install benefits stay BLOCKED) */}
@@ -163,9 +167,7 @@ function DevicePageContent({ locale }: DevicePageProps) {
               </p>
             </div>
           </div>
-          {/* Below `lg` the hero already shows this composition. */}
           <PhoneResult
-            className="hidden lg:block"
             dataset={dataset}
             paidLabel={paidLabel}
             pendingLabel={pendingLabel}
@@ -173,15 +175,14 @@ function DevicePageContent({ locale }: DevicePageProps) {
         </div>
       </section>
 
-      {/* 3. Installation guidance — iPhone steps open by default, then the help card */}
+      {/* 3. Installation guidance — iPhone steps open by default, then the pilot bonus */}
       <section
         id="iphone"
         className="scroll-mt-20 border-t border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28"
       >
         <div className="mx-auto max-w-6xl">
           <PlatformGuide iphoneSteps={<InstallSteps locale={locale} appHost={APP_HOST} />} />
-          <InstallHelpCard email={supportEmail} className="mx-auto mt-10 max-w-3xl" />
-          <InstallPilotBonus locale={locale} email={supportEmail} className="mx-auto mt-6 max-w-3xl" />
+          <InstallPilotBonus locale={locale} email={supportEmail} className="mx-auto mt-10 max-w-3xl" />
         </div>
       </section>
 
@@ -216,16 +217,13 @@ function DevicePageContent({ locale }: DevicePageProps) {
             <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
               {t.rich("limitations.storeBody", {
                 steps: (chunks) => <IphoneGuideLink>{chunks}</IphoneGuideLink>,
-                help: (chunks) => (
-                  <a
-                    href="#help"
-                    className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand-600"
-                  >
-                    {chunks}
-                  </a>
-                ),
               })}
             </p>
+            {/* Install trouble has its own subject, apart from the services offer above. */}
+            <div className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              <CopyContactField label={t("help.recipient")} value={supportEmail} labels={copyLabels} />
+              <CopyContactField label={t("help.subjectLabel")} value={t("limitations.supportSubject")} labels={copyLabels} />
+            </div>
           </div>
         </div>
       </section>
@@ -258,7 +256,7 @@ function DevicePageContent({ locale }: DevicePageProps) {
               landingPath={LANDING_PATH}
               locale={locale}
               location="install_final_signup"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-[16px] font-semibold text-primary-foreground mock-cta-brand-shadow transition-colors hover:bg-brand-700 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-[16px] font-semibold text-primary-foreground mock-cta-brand-shadow transition-colors hover:bg-brand-700 sm:w-auto dark:text-background dark:hover:bg-brand-500"
             >
               {t("cta.signup")}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />

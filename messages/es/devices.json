@@ -8,14 +8,20 @@
     "label": "Cómo abrir Perelai?"
   },
   "hero": {
-    "eyebrow": "Cómo abrir Perelai",
-    "title": "Abre Perelai en el navegador que ya tienes.",
-    "body": "Inicia sesión en <url>perelai.app</url> y empieza a trabajar. Instalar Perelai es opcional y depende de tu navegador. No hay ficha en App Store ni en Google Play.",
-    "signup": "Crear espacio de trabajo",
-    "login": "Iniciar sesión",
-    "micro": "Recibirás un correo de verificación para terminar de configurarlo.",
-    "caption": "Datos de ejemplo",
-    "summary": "Espacio de trabajo de Perelai en escritorio con rail de navegación, bandeja y calendario — datos de ejemplo."
+    "title": "Abre Perelai en tu teléfono",
+    "body": "Gestiona tus citas y registra los pagos desde el navegador. Prueba el ejemplo sin instalar nada ni registrarte.",
+    "demo": "Probar el ejemplo",
+    "signup": "Empezar la prueba gratuita",
+    "trialMicro": "21 días sin tarjeta.",
+    "loginPrompt": "¿Ya usas Perelai? <login>Inicia sesión</login>",
+    "iphoneLink": "Cómo añadir el icono al iPhone",
+    "caption": "Datos de ejemplo"
+  },
+  "demo": {
+    "title": "El cliente pagó el resto. Marca el pago.",
+    "body": "La cita cuesta {total}. El anticipo de {prepayment} ya está descontado y el cliente acaba de pagar los {balance} restantes. Pulsa «{paid}».",
+    "doneTitle": "Pago registrado.",
+    "doneBody": "Se registraron {total} por la cita: {prepayment} de anticipo y {balance} del saldo."
   },
   "showcase": {
     "title": "Un espacio de trabajo. La vista cambia con la pantalla.",
@@ -109,16 +115,20 @@
     }
   },
   "help": {
-    "title": "¿No funcionó?",
-    "body": "Te ayudamos a añadir Perelai a tu teléfono y a configurar tu primera cita.",
-    "details": "Cuéntanos qué teléfono tienes, a qué te dedicas y cuándo te viene bien.",
+    "title": "Te ayudamos a añadir tus servicios",
+    "body": "Envía el enlace a tu lista de precios o simplemente el nombre, el precio y la duración de algunos servicios. Te ayudamos a añadirlos a Perelai y te mostramos cómo registrar a tu primer cliente.",
     "button": "Escribir por correo",
     "emailHint": "Se abrirá un borrador en tu aplicación de correo.",
+    "recipient": "Para",
+    "subjectLabel": "Asunto",
+    "copyField": "Copiar",
+    "copiedField": "Copiado",
+    "copyFieldFailed": "Selecciona el texto y cópialo manualmente.",
     "copy": "Copiar dirección de correo",
     "copied": "Dirección copiada",
     "copyFailed": "No se pudo copiar automáticamente. Copia manualmente la dirección de correo de arriba.",
-    "mailSubject": "Ayuda con mi teléfono",
-    "mailBody": "Hola:\n\n¿Me pueden ayudar a añadir Perelai a mi teléfono?\n\nTeléfono:\nA qué me dedico:\nCuándo me viene bien:\n"
+    "mailSubject": "Ayuda para configurar mis servicios",
+    "mailBody": "Hola:\n\n¿Me pueden ayudar a añadir mis servicios a Perelai?\n\nEnlace a mi lista de precios o servicios (nombre, precio, duración):\n"
   },
   "pilotBonus": {
     "title": "{discount} de descuento en tu primer mes de pago de Perelai",
@@ -140,7 +150,8 @@
     "online": "Perelai necesita conexión a internet.",
     "browserDecides": "Esta página describe la ruta general. Tu propio navegador decide qué opción de instalación, si alguna, te ofrece.",
     "storeTitle": "¿Buscabas Perelai en el App Store?",
-    "storeBody": "No hay una app aparte en las tiendas. En iPhone puedes añadir Perelai a la pantalla de inicio — <steps>mira los pasos de arriba</steps>. Si no funciona, <help>te ayudamos</help>."
+    "storeBody": "No hay una app aparte en las tiendas. En iPhone puedes añadir Perelai a la pantalla de inicio — <steps>mira los pasos de arriba</steps>. Si no funciona, escríbenos y te ayudamos.",
+    "supportSubject": "No consigo añadir Perelai al iPhone"
   },
   "faq": {
     "title": "Preguntas",
@@ -160,7 +171,7 @@
   "cta": {
     "title": "Crea tu espacio de trabajo",
     "body": "Empieza en el navegador con tu oficio, tus servicios y tus clientes.",
-    "signup": "Crear espacio de trabajo",
+    "signup": "Empezar la prueba gratuita",
     "login": "Iniciar sesión",
     "micro": "Recibirás un correo de verificación para terminar de configurarlo."
   },

@@ -9,14 +9,17 @@ interface CopyContactFieldProps {
   label: string
   value: string
   labels: { copy: string; copied: string; failed: string }
+  /** Runs on each press, before copying; carries no copied text. */
+  onCopy?: () => void
 }
 
-export function CopyContactField({ label, value, labels }: CopyContactFieldProps) {
+export function CopyContactField({ label, value, labels, onCopy }: CopyContactFieldProps) {
   const textRef = useRef<HTMLSpanElement>(null)
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
   const action = `${labels.copy}: ${label}`
 
   async function copy() {
+    onCopy?.()
     const success = await copyVisibleText(value, textRef.current)
     setStatus(success ? "copied" : "failed")
   }

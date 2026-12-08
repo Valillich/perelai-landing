@@ -150,7 +150,9 @@ describe("device presentation source contracts", () => {
     expect(showcaseSource).not.toContain("next/image")
     expect(showcaseSource).not.toContain("/product/devices/")
     expect(showcaseSource).not.toMatch(/App Store|Google Play|badge/i)
-    expect(pageSource).toContain("MockDesktopShell")
+    // The page's own first screen is the one-visit Inbox demo; the desktop
+    // shell lives in the showcase.
+    expect(pageSource).toContain("InstallDemo")
     expect(pageSource).toContain("DeviceShowcase")
     expect(pageSource).toContain("PlatformGuide")
     expect(pageSource).not.toMatch(/Date\.now\(/)
