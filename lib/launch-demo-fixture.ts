@@ -67,6 +67,19 @@ export function formatVisitPrepaymentAmount(amount: number, _locale?: string): s
   return amount < 0 ? `−${formatted}` : formatted
 }
 
+/**
+ * A demo visit's start time as the Inbox card shows it ("4:00 PM", "16:00").
+ * The `/install` calendar and its hint line use the same call, so the three
+ * always print the same string.
+ */
+export function formatDemoVisitTime(locale: string, hourUtc: number): string {
+  return new Intl.DateTimeFormat(locale, {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(2026, 6, 15, hourUtc)))
+}
+
 /** Placeholder values for strings that quote the demo amounts. */
 export function visitPrepaymentValues(locale: string) {
   return {

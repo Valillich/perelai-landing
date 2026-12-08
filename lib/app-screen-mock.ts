@@ -50,6 +50,11 @@ export interface AppScreenFeedItem {
   direction: "income" | "expense"
 }
 
+/** A payment recorded on the page (the `/install` demo): a feed row plus its day of the month. */
+export interface RecordedPayment extends AppScreenFeedItem {
+  day: number
+}
+
 export interface AppScreenCategoryLine {
   categoryId: "color" | "styling"
   settledRevenue: number
@@ -223,13 +228,8 @@ export function buildAppScreenDataset(
   const kpis = getFinanceKpis()
   const totals = getFinanceTotals()
 
-  const feedDateFormatter = new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  })
   const feedDateLabel = (day: number, time: string) =>
-    `${feedDateFormatter.format(new Date(Date.UTC(year, month, day)))} · ${time}`
+    formatFeedDateLabel(locale, year, month, day, time)
 
   const feed: AppScreenFeedItem[] = FINANCE_OVERVIEW_FEED.map((item) => ({
     title: resolveFixtureName(locale, item.nameKey, base),
@@ -257,6 +257,52 @@ export function buildAppScreenDataset(
     })),
     openOrderBalance: totals.openOrderBalance,
   }
+}
+
+/**
+ * Finance after a recorded payment: one new income row on top, revenue
+ * plus profit (settled revenue − expenses) up by its amount, and the profit
+ * trend up by it from the payment's day on.
+ */
+export function withRecordedPayment(
+  dataset: AppScreenDataset,
+  payment: RecordedPayment | undefined,
+): AppScreenDataset {
+  if (!payment) return dataset
+  const { day, ...feedItem } = payment
+  return {
+    ...dataset,
+    kpis: {
+      ...dataset.kpis,
+      revenue: dataset.kpis.revenue + payment.amount,
+      profit: dataset.kpis.profit + payment.amount,
+    },
+    // The trend is cumulative profit at FINANCE_TREND_CHECKPOINT_DAYS (one
+    // point per checkpoint, in order), so every point from the payment's
+    // day on carries it.
+    trend: dataset.trend.map((point, index) =>
+      FINANCE_TREND_CHECKPOINT_DAYS[index] >= day
+        ? { ...point, profit: point.profit + payment.amount }
+        : point,
+    ),
+    feed: [feedItem, ...dataset.feed],
+  }
+}
+
+/** A Finance feed row's date label: "Jul 15 · 16:00". `month` is 0-based. */
+export function formatFeedDateLabel(
+  locale: AppLocale,
+  year: number,
+  month: number,
+  day: number,
+  time: string,
+): string {
+  const date = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month, day)))
+  return `${date} · ${time}`
 }
 
 /**

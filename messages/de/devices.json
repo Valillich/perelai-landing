@@ -8,20 +8,19 @@
     "label": "So öffnen Sie Perelai"
   },
   "hero": {
-    "title": "Öffnen Sie Perelai auf Ihrem Telefon",
-    "body": "Verwalten Sie Termine und Zahlungen direkt im Browser. Probieren Sie das Beispiel aus – ohne Installation und ohne Registrierung.",
+    "title": "Perelai auf dem Smartphone",
+    "body": "Planen Sie Termine und erfassen Sie Zahlungen direkt im Browser. Probieren Sie es an einem Beispieltermin aus – ohne Installation oder Registrierung.",
     "demo": "Beispiel ausprobieren",
-    "signup": "Kostenlosen Testzeitraum starten",
-    "trialMicro": "21 Tage ohne Karte.",
+    "signup": "Konto erstellen",
+    "trialMicro": "21 Tage kostenlos. Keine Karte nötig.",
     "loginPrompt": "Sie nutzen Perelai bereits? <login>Anmelden</login>",
     "iphoneLink": "So fügen Sie das Symbol zum iPhone-Home-Bildschirm hinzu",
     "caption": "Beispieldaten"
   },
   "demo": {
-    "title": "Der Kunde hat den Rest bezahlt. Markieren Sie die Zahlung.",
-    "body": "Der Termin kostet {total}. Die Anzahlung von {prepayment} ist bereits verrechnet, die restlichen {balance} hat der Kunde gerade bezahlt. Drücken Sie auf „{paid}“.",
-    "doneTitle": "Zahlung erfasst.",
-    "doneBody": "Für den Termin sind {total} erfasst: {prepayment} Anzahlung und {balance} Restzahlung."
+    "title": "Demo ohne Registrierung",
+    "task": "Tippen Sie beim Termin um {time} auf „{paid}“.",
+    "done": "Termin vollständig bezahlt. Anzahlung: {prepayment}. Restzahlung: {balance}. Gesamt: {total}."
   },
   "showcase": {
     "title": "Ein Arbeitsbereich. Die Ansicht ändert sich mit dem Bildschirm.",
@@ -52,10 +51,8 @@
     "fallbackBody": "Die Installation ist optional. Perelai läuft in einem unterstützten Browser, und dieser Weg funktioniert weiter, ob Sie etwas installieren oder nicht."
   },
   "result": {
-    "summary": "Ein iPhone-Home-Bildschirm mit dem Perelai-Symbol und der Terminplan, den dieses Symbol in einem eigenen Fenster öffnet — Beispieldaten.",
     "fromIcon": "Symbol auf dem Home-Bildschirm",
-    "ownWindow": "Terminplan im eigenen Fenster",
-    "caption": "Beispieldaten"
+    "ownWindow": "Terminplan im eigenen Fenster"
   },
   "guides": {
     "title": "Wo Sie starten",
@@ -171,7 +168,7 @@
   "cta": {
     "title": "Erstellen Sie Ihren Arbeitsbereich",
     "body": "Starten Sie im Browser mit Ihrem Gewerbe, Ihren Leistungen und Ihren Kunden.",
-    "signup": "Kostenlosen Testzeitraum starten",
+    "signup": "Konto erstellen",
     "login": "Anmelden",
     "micro": "Sie erhalten eine Bestätigungs-E-Mail, um die Einrichtung abzuschließen."
   },

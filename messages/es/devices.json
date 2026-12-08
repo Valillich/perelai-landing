@@ -8,20 +8,19 @@
     "label": "Cómo abrir Perelai?"
   },
   "hero": {
-    "title": "Abre Perelai en tu teléfono",
-    "body": "Gestiona tus citas y registra los pagos desde el navegador. Prueba el ejemplo sin instalar nada ni registrarte.",
+    "title": "Perelai en tu teléfono",
+    "body": "Agenda citas y registra los pagos en el navegador. Pruébalo con una cita de ejemplo sin instalar nada ni registrarte.",
     "demo": "Probar el ejemplo",
-    "signup": "Empezar la prueba gratuita",
-    "trialMicro": "21 días sin tarjeta.",
+    "signup": "Crear una cuenta",
+    "trialMicro": "21 días gratis, sin tarjeta.",
     "loginPrompt": "¿Ya usas Perelai? <login>Inicia sesión</login>",
     "iphoneLink": "Cómo añadir el icono al iPhone",
     "caption": "Datos de ejemplo"
   },
   "demo": {
-    "title": "El cliente pagó el resto. Marca el pago.",
-    "body": "La cita cuesta {total}. El anticipo de {prepayment} ya está descontado y el cliente acaba de pagar los {balance} restantes. Pulsa «{paid}».",
-    "doneTitle": "Pago registrado.",
-    "doneBody": "Se registraron {total} por la cita: {prepayment} de anticipo y {balance} del saldo."
+    "title": "Demo sin registro",
+    "task": "Pulsa «{paid}» en la cita de las {time}.",
+    "done": "Cita pagada por completo. Anticipo: {prepayment}. Pago del saldo: {balance}. Total: {total}."
   },
   "showcase": {
     "title": "Un espacio de trabajo. La vista cambia con la pantalla.",
@@ -52,10 +51,8 @@
     "fallbackBody": "La instalación es opcional. Perelai funciona en un navegador compatible, y esa vía sigue funcionando instales o no."
   },
   "result": {
-    "summary": "Una pantalla de inicio de iPhone con el icono de Perelai y la agenda que ese icono abre en su propia ventana — datos de ejemplo.",
     "fromIcon": "Icono en la pantalla de inicio",
-    "ownWindow": "Agenda en su propia ventana",
-    "caption": "Datos de ejemplo"
+    "ownWindow": "Agenda en su propia ventana"
   },
   "guides": {
     "title": "Por dónde empezar",
@@ -171,7 +168,7 @@
   "cta": {
     "title": "Crea tu espacio de trabajo",
     "body": "Empieza en el navegador con tu oficio, tus servicios y tus clientes.",
-    "signup": "Empezar la prueba gratuita",
+    "signup": "Crear una cuenta",
     "login": "Iniciar sesión",
     "micro": "Recibirás un correo de verificación para terminar de configurarlo."
   },

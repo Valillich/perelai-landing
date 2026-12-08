@@ -124,6 +124,35 @@ const FIXED_UI_KEYS = [
   "deposit.checkout_deposit_received",
   "deposit.checkout_balance_due",
 
+  // `/install` phone demo: the calendar header's Inbox button
+  // (CalendarPage, `calendar.open_inbox` in the terminology profile) and the
+  // Inbox sheet's close control (InboxSheet, `actions.close` in common.json).
+  "calendar.open_inbox",
+  "actions.close",
+  // ...and its Clients tab, as ClientsPage renders it: the KPI row
+  // (KpiCard titles, the "of total" trend label), the engagement status pill
+  // and the LTV caption, all in the terminology profile (beauty.json et al.).
+  "clients_page.kpi_total",
+  "clients_page.kpi_active",
+  "clients_page.kpi_of_total",
+  "clients_page.kpi_at_risk",
+  "clients_page.kpi_month_rev",
+  "clients_page.status_active",
+  "clients_page.ltv",
+  // ...and its Settings tab with the one path it opens, as SettingsPage and
+  // ServicesEditorPage render them: the "Work organization" section title
+  // (common.json), its Team and Services & Expenses tiles, the services
+  // editor's header, its Back control (`common:back`) and price caption
+  // (terminology profile, except `back`).
+  "settings_sections.work_organization",
+  "settings_page.team",
+  "settings_page.team_hint",
+  "settings_page.services_expenses",
+  "settings_page.services_expenses_hint",
+  "services_editor.header_title",
+  "services_editor.price",
+  "back",
+
   // DC3 — #prepayments chapter (MockVisitPrepaymentFlow): the online-booking
   // prepayment rule (DepositRuleFields) and the waiver action
   // (VisitDepositRequestSheet), both read from `deposit_rules.*` in common.json.
@@ -148,6 +177,9 @@ const COMMON_NS_KEYS = new Set([
   "product_stage.badge",
   "notes.pinned_title",
   "notes.visit_note",
+  "actions.close",
+  "settings_sections.work_organization",
+  "back",
 ])
 const COMMON_NS_PREFIXES = ["templates.", "desktop_navigation.", "cash_drawer.", "deposit.", "deposit_rules."]
 

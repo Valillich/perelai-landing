@@ -8,8 +8,14 @@ import { DevicePage } from "@/components/devices/device-page"
 import { Hero } from "@/components/homepage/hero"
 import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { messagesByLocale } from "@/i18n/messages"
+import { PhoneResult } from "@/components/devices/phone-result"
+import { railLabel } from "@/components/mock/MockDesktopRail"
+import { buildAppScreenDataset, formatDayTotal } from "@/lib/app-screen-mock"
+import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
-import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
+import { buildInstallDemoDataset, demoHint, installPhoneLabel } from "@/lib/install-demo"
+import { formatDemoVisitTime, VISIT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
+import { EXAMPLE_MARKET } from "@/lib/market"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
 
 vi.mock("@/i18n/navigation", () => ({
@@ -64,53 +70,173 @@ describe("/install first screen: try one task before signing up or installing", 
     expect(html.slice(0, demo)).not.toMatch(/App Store|Google Play|download/i)
   })
 
-  it.each(PUBLISHED_LOCALES)("states the task with the demo's own amounts and the app's Paid word (%s)", (locale) => {
-    const html = render(locale, createElement(DevicePage, { locale }))
-    const demo = messagesByLocale[locale].devices.demo
+  const demoSection = (html: string) => html.slice(html.indexOf('id="demo"'), html.indexOf('id="help"'))
+  const time = (locale: PublishedLocale) => formatDemoVisitTime(locale, VISIT_PREPAYMENT_DEMO.hourUtc)
+
+  it.each(PUBLISHED_LOCALES)("heads the phone with a light h2, and puts the hint and caption under it (%s)", (locale) => {
+    const section = demoSection(render(locale, createElement(DevicePage, { locale })))
+    const { demo, hero } = messagesByLocale[locale].devices
     const paid = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
-    const values = visitPrepaymentValues(locale)
+    const task = demo.task.replace("{time}", time(locale)).replace("{paid}", paid)
+    const frame = section.indexOf("mock-device-bezel")
 
-    for (const placeholder of ["{total}", "{prepayment}", "{balance}", "{paid}"]) {
-      expect(demo.body, `${locale} demo.body ${placeholder}`).toContain(placeholder)
-    }
-    const section = html.slice(html.indexOf('id="demo"'), html.indexOf('id="help"'))
-    expect(section).toContain(escapeHtml(demo.title))
-    expect(section).toContain(values.total)
-    expect(section).toContain(values.prepayment)
-    expect(section).toContain(values.balance)
-    // One visit, one Paid button, and no "mark all" for a single visit.
-    expect(count(section, `<span>${escapeHtml(paid)}</span>`)).toBe(1)
+    const heading = section.match(/<h2 class="([^"]*)">([^<]*)<\/h2>/)
+    expect(heading?.[2]).toBe(escapeHtml(demo.title))
+    expect(heading?.[1]).toContain("text-[15px]")
+    expect(section.indexOf(heading![0])).toBeLessThan(frame)
+
+    const hint = section.indexOf('aria-live="polite" data-demo-hint=""')
+    expect(hint, "the live hint is under the phone, not above it").toBeGreaterThan(frame)
+    expect(section.slice(0, frame)).not.toContain("data-demo-hint")
+    expect(section.slice(hint, section.indexOf("</p>", hint)), "the task shows first").toMatch(
+      new RegExp(`>${escapeHtml(task).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
+    )
+    // Quiet text, then the "Example data" caption.
+    expect(section.slice(section.lastIndexOf("<div", hint), hint)).toContain("text-[12px] font-medium")
+    expect(section.indexOf(`>${escapeHtml(hero.caption)}</p>`)).toBeGreaterThan(hint)
+    // The space of the longer text is reserved by invisible copies.
+    expect(section).toContain(`<p aria-hidden="true" class="invisible col-start-1 row-start-1">${escapeHtml(task)}</p>`)
+    // The {time} and {paid} values are the exact strings on the calendar card.
+    expect(section.slice(frame)).toContain(`>${escapeHtml(time(locale))}</span>`)
+    expect(count(section, `${escapeHtml(paid)}</button>`), "exactly one Paid button").toBe(1)
     expect(section).not.toContain(escapeHtml(inboxSettleLabel(locale, "inbox.mark_all_paid")))
-    expect(section).toContain("demo-cue")
+    expect(section.match(/(?<![-\w])demo-cue(?![-\w])/g), "one press hint, on the Paid button").toHaveLength(1)
   })
 
-  it.each(PUBLISHED_LOCALES)("has a result line with the same amounts for after the press (%s)", (locale) => {
-    const demo = messagesByLocale[locale].devices.demo
-    expect(demo.doneTitle.trim().length, locale).toBeGreaterThan(0)
-    for (const placeholder of ["{total}", "{prepayment}", "{balance}"]) {
-      expect(demo.doneBody, `${locale} demo.doneBody ${placeholder}`).toContain(placeholder)
+  it("shows the task only beside a Paid button, and the result on every tab", () => {
+    const labels = { task: "T", done: "D" }
+    expect(demoHint({ paid: false, tab: "calendar", inboxOpen: false }, labels)).toBe("T")
+    expect(demoHint({ paid: false, tab: "clients", inboxOpen: false }, labels)).toBe("")
+    expect(demoHint({ paid: false, tab: "finance", inboxOpen: false }, labels)).toBe("")
+    expect(demoHint({ paid: false, tab: "calendar", inboxOpen: true }, labels)).toBe("T")
+    expect(demoHint({ paid: false, tab: "settings", inboxOpen: false }, labels), "Settings before the press").toBe("")
+    for (const tab of ["calendar", "clients", "finance", "settings"]) {
+      expect(demoHint({ paid: true, tab, inboxOpen: false }, labels)).toBe("D")
     }
-    // The task shows first; the result is not in the first render.
-    const html = render(locale, createElement(DevicePage, { locale }))
-    expect(html).toContain(escapeHtml(demo.title))
-    expect(html).not.toContain(escapeHtml(demo.doneTitle))
+    const phone = readFileSync(join(process.cwd(), "components/devices/install-phone-demo.tsx"), "utf8")
+    expect(phone).toContain("const hint = demoHint({ paid, tab, inboxOpen }, labels)")
   })
 
-  it("swaps the task for the result when the visit is paid, and back on replay", () => {
-    const wrapper = readFileSync(join(process.cwd(), "components/devices/install-demo.tsx"), "utf8")
-    const inbox = readFileSync(join(process.cwd(), "components/mock/MockInboxSettleDemo.tsx"), "utf8")
-    expect(wrapper).toContain("onSettledChange={setSettled}")
-    expect(wrapper).toMatch(/settled \? labels\.doneTitle : labels\.title/)
-    expect(wrapper).toMatch(/settled \? labels\.doneBody : labels\.body/)
-    expect(wrapper).toContain('aria-live="polite"')
-    expect(inbox).toMatch(/const settled = remaining\.length === 0/)
-    expect(inbox).toMatch(/onSettledChange\?\.\(settled\)/)
+  it("pulses the Inbox dot only while the visit is unpaid, and not for reduced motion", () => {
+    const phone = readFileSync(join(process.cwd(), "components/devices/install-phone-demo.tsx"), "utf8")
+    expect(phone).toMatch(/\{!paid && \(\s*<span[\s\S]*?className="inbox-unread-pulse /)
+    const html = render("en", createElement(DevicePage, { locale: "en" }))
+    expect(html.match(/inbox-unread-pulse/g)).toHaveLength(1)
+    const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8")
+    const keyframes = css.slice(css.indexOf("@keyframes inbox-unread-pulse"), css.indexOf("@media", css.indexOf("@keyframes inbox-unread-pulse")))
+    expect(keyframes).toMatch(/opacity/)
+    expect(keyframes).toMatch(/transform/)
+    expect(keyframes).not.toMatch(/box-shadow|width|height|top|left/)
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.inbox-unread-pulse::after \{\s*animation: none;/)
+  })
+
+  it.each(PUBLISHED_LOCALES)("lets assistive technology read the Finance and Clients screens (%s)", (locale) => {
+    const section = demoSection(render(locale, createElement(DevicePage, { locale })))
+    const screen = (id: string) => {
+      const start = section.indexOf(`data-phone-screen="${id}"`)
+      return section.slice(start, section.indexOf("data-phone-screen=", start + 10))
+    }
+    const finance = screen("finance")
+    expect(finance).not.toContain('class="flex flex-col" aria-hidden="true"')
+    expect(finance).not.toContain('class="mt-4" aria-hidden="true"')
+    const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-07-15T12:00:00.000Z")
+    expect(finance).toContain(`>${escapeHtml(dataset.base.labels["chart_labels.revenue"])}</p>`)
+    expect(finance).toContain(`>${escapeHtml(dataset.feed[0].dateLabel)}</p>`)
+    const clients = section.slice(section.indexOf('data-phone-screen="clients"'), section.indexOf('data-phone-screen="finance"'))
+    expect(clients).toContain(`>${escapeHtml(installPhoneLabel(locale, "clients_page.kpi_total"))}</p>`)
+    expect(clients.match(/data-client-row=""/g)).toHaveLength(5)
+  })
+
+  it.each(PUBLISHED_LOCALES)("is a live phone: four nav buttons in the app's order, Calendar current (%s)", (locale) => {
+    const section = demoSection(render(locale, createElement(DevicePage, { locale })))
+    const keys = ["nav.calendar", "clients", "finance", "settings"] as const
+    const labels = new Set(keys.map((key) => escapeHtml(railLabel(locale, key))))
+    const navButtons = [...section.matchAll(/<button type="button" aria-label="([^"]*)"[^>]*>/g)].filter((match) =>
+      labels.has(match[1]),
+    )
+
+    expect(navButtons.map((match) => match[1])).toEqual(keys.map((key) => escapeHtml(railLabel(locale, key))))
+    expect(navButtons[0][0]).toContain('aria-current="true"')
+    for (const match of navButtons.slice(1)) expect(match[0]).not.toContain("aria-current")
+    // Inactive screens stay in the DOM, hidden and inert.
+    expect(section).toContain('data-phone-screen="calendar" class=')
+    expect(section).toContain('data-phone-screen="clients" hidden="" inert=""')
+    expect(section).toContain('data-phone-screen="finance" hidden="" inert=""')
+    expect(section).toContain('data-phone-screen="settings" hidden="" inert=""')
+    // The phone itself is not hidden from assistive technology.
+    const frame = section.indexOf('<div class="flex overflow-hidden border border-border bg-card mock-device-bezel')
+    expect(frame).toBeGreaterThan(-1)
+    expect(section.slice(0, frame)).not.toContain('aria-hidden="true"><div class="flex overflow-hidden')
+  })
+
+  it.each(PUBLISHED_LOCALES)("has the app's Inbox button with an unread dot, and the sheet closed (%s)", (locale) => {
+    const section = demoSection(render(locale, createElement(DevicePage, { locale })))
+    const button = section.match(/<button type="button" aria-label="([^"]*)" aria-haspopup="dialog" aria-expanded="false"/)
+    expect(button?.[1]).toBe(escapeHtml(installPhoneLabel(locale, "calendar.open_inbox")))
+    expect(section).toContain("data-unread-dot")
+    expect(section).not.toContain('role="dialog"')
+    // The Clients tab lists the example clients under the app's own heading.
+    expect(section).toContain(`>${escapeHtml(railLabel(locale, "clients"))}</span></h3>`)
+  })
+
+  it.each(PUBLISHED_LOCALES)("starts the day total with the $50 prepayment only (%s)", (locale) => {
+    const html = render(locale, createElement(DevicePage, { locale }))
+    const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-07-15T12:00:00.000Z")
+    const [visit] = buildInboxDemoVisits(dataset)
+    const day = buildInstallDemoDataset(dataset, visit)
+    const total = day.calendarCells.find((cell) => cell.isSelected)!.total!
+    const paidVisits = day.base.visits.slice(1).reduce((sum, paidVisit) => sum + paidVisit.amount, 0)
+    expect(total).toBe(paidVisits + VISIT_PREPAYMENT_DEMO.prepayment)
+    expect(demoSection(html)).toContain(`>${formatDayTotal(total)}</span>`)
+  })
+
+  it("shares one paid state between the Calendar, the Inbox sheet and Finance", () => {
+    const phone = readFileSync(join(process.cwd(), "components/devices/install-phone-demo.tsx"), "utf8")
+    expect(phone).toContain("completed: paid,")
+    expect(phone).toContain("paidHours={paid ? [visit.hourUtc] : []}")
+    expect(phone).toContain("onPaidHoursChange={(hours) => setVisitPaid(hours.includes(visit.hourUtc))}")
+    expect(phone).toContain("recordedPayment={paid ? payment : undefined} readable")
+    expect(phone).toContain("{hint}")
+    expect(phone).toContain("view={withDemoClientPayment(clients, amounts.recordedNow)}")
+    expect(phone).toContain('aria-live="polite"')
+    // The sheet: dialog, Esc, backdrop, focus in and back, reduced motion.
+    expect(phone).toContain('role="dialog"')
+    expect(phone).toContain('event.key === "Escape"')
+    expect(phone).toMatch(/data-sheet-backdrop=""[\s\S]*?onClick=\{closeInbox\}/)
+    expect(phone).toContain("sheet.current?.focus(")
+    expect(phone).toContain("inboxButton.current?.focus(")
+    expect(phone).toContain("useReducedMotion")
+    expect(phone).toContain('<DeviceFrame size="phone"')
+    // No CSS zoom: the phone fits 375px as drawn, so Paid keeps its 36px.
+    expect(phone).not.toMatch(/zoom/)
   })
 
   it("keeps both visits and the bulk button in the homepage demo", () => {
     const html = render("en", createElement(Hero, { locale: "en" }))
     expect(count(html, "<span>Paid</span>")).toBe(2)
     expect(html).toContain(escapeHtml(inboxSettleLabel("en", "inbox.mark_all_paid")))
+  })
+})
+
+describe("/install copy for the phone demo", () => {
+  it.each(PUBLISHED_LOCALES)("has the task and the result with their placeholders, and no old demo keys (%s)", (locale) => {
+    const { demo, result } = messagesByLocale[locale].devices
+    expect(Object.keys(demo).sort()).toEqual(["done", "task", "title"])
+    expect(demo.title.trim().length, `${locale} title`).toBeGreaterThan(0)
+    expect(demo.title.length, `${locale} title stays short`).toBeLessThanOrEqual(24)
+    for (const placeholder of ["{time}", "{paid}"]) expect(demo.task, `${locale} task`).toContain(placeholder)
+    for (const placeholder of ["{prepayment}", "{balance}", "{total}"]) expect(demo.done, `${locale} done`).toContain(placeholder)
+    expect(Object.keys(result).sort()).toEqual(["fromIcon", "ownWindow"])
+  })
+
+  it.each(PUBLISHED_LOCALES)("section 2 shows the Home Screen phone only, with its caption (%s)", (locale) => {
+    const html = render(locale, createElement(PhoneResult))
+    const { result } = messagesByLocale[locale].devices
+    expect(count(html, "mock-device-bezel"), "one phone").toBe(1)
+    expect(html).toContain(">Perelai</span>")
+    expect(html).not.toContain(escapeHtml(railLabel(locale, "nav.calendar")))
+    expect(html).toContain(escapeHtml(result.fromIcon))
+    expect(html).toContain(escapeHtml(result.ownWindow))
   })
 })
 
@@ -170,37 +296,40 @@ describe("owner-approved Russian and English source copy (2026-12-08)", () => {
     const { hero, demo, help } = messagesByLocale.ru.devices
     expect(hero.title).toBe("Perelai на телефоне")
     expect(hero.body).toBe(
-      "Записывайте клиентов и отмечайте оплаты прямо в браузере. В примере ниже можно попробовать без регистрации.",
+      "Записывайте клиентов и отмечайте оплаты прямо в браузере. Попробуйте на примере одного визита — без установки и регистрации.",
     )
     expect(hero.demo).toBe("Попробовать на примере")
-    expect(hero.signup).toBe("Начать бесплатный период")
-    expect(hero.trialMicro).toBe("21 день без карты.")
+    expect(hero.signup).toBe("Создать аккаунт")
+    expect(hero.trialMicro).toBe("21 день бесплатно, без карты.")
     expect(hero.loginPrompt).toBe("Уже пользуетесь Perelai? <login>Войти</login>")
     expect(hero.iphoneLink).toBe("Как добавить иконку на iPhone")
-    expect(demo.title).toBe("Клиент доплатил за визит. Отметьте оплату.")
+    expect(demo.title).toBe("Пример без регистрации")
+    expect(demo.task).toBe("У визита на {time} нажмите «{paid}».")
+    expect(demo.done).toBe("Визит оплачен полностью. Аванс — {prepayment}, доплата — {balance}. Всего {total}.")
     expect(help.title).toBe("Поможем добавить ваши услуги")
     expect(help.body).toBe(
       "Пришлите ссылку на прайс или просто названия, цены и длительность нескольких услуг. Поможем внести их в Perelai и покажем, как записать первого клиента.",
     )
     expect(help.mailSubject).toBe("Помощь с настройкой услуг")
-    expect(demo.doneTitle).toBe("Визит полностью оплачен.")
-    expect(demo.doneBody).toBe("Клиент внёс {prepayment} авансом и доплатил {balance}. Итого {total}.")
     expect(messagesByLocale.ru.devices.limitations.supportSubject).toBe("Не получается добавить Perelai на iPhone")
-    expect(messagesByLocale.ru.devices.cta.signup).toBe("Начать бесплатный период")
+    expect(messagesByLocale.ru.devices.cta.signup).toBe("Создать аккаунт")
     expect(messagesByLocale.ru.devices.cta.title).toBe("Добавьте свои услуги и запишите первого клиента.")
     expect(messagesByLocale.ru.devices.limitations.noStore).toBe("Perelai нет в App Store и Google Play.")
     expect(messagesByLocale.ru.devices.hero).not.toHaveProperty("eyebrow")
   })
 
   it("en", () => {
-    const { hero } = messagesByLocale.en.devices
-    expect(hero.title).toBe("Open Perelai on your phone")
+    const { hero, demo } = messagesByLocale.en.devices
+    expect(demo.title).toBe("Demo without sign-up")
+    expect(demo.task).toBe("Tap “{paid}” on the {time} visit.")
+    expect(demo.done).toBe("Paid in full. Deposit: {prepayment}. Final payment: {balance}. Total: {total}.")
+    expect(hero.title).toBe("Perelai on your phone")
     expect(hero.body).toBe(
-      "Manage appointments and track payments in your browser. Try the demo without installing anything or signing up.",
+      "Book clients and record payments in your browser. Try it with a sample appointment without installing anything or signing up.",
     )
     expect(hero.demo).toBe("Try the demo")
-    expect(hero.signup).toBe("Start free trial")
-    expect(hero.trialMicro).toBe("21 days. No card required.")
+    expect(hero.signup).toBe("Create an account")
+    expect(hero.trialMicro).toBe("21 days free. No card required.")
     expect(hero.loginPrompt).toBe("Already use Perelai? <login>Log in</login>")
     expect(hero.iphoneLink).toBe("How to add Perelai to your iPhone Home Screen")
   })

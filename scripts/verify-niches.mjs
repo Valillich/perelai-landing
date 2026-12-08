@@ -74,6 +74,12 @@ const DECLARED_KEY_SOURCES = [
     emptyMessage: "the hero Inbox demo would render hand-typed labels",
   },
   {
+    component: "InstallPhoneDemo",
+    file: path.join(ROOT, "lib/install-demo.ts"),
+    exportName: "INSTALL_PHONE_UI_KEYS",
+    emptyMessage: "the /install phone demo would render hand-typed labels",
+  },
+  {
     component: "MockVisitPrepaymentFlow",
     file: path.join(ROOT, "lib/visit-prepayment-demo.ts"),
     exportName: "VISIT_PREPAYMENT_UI_KEYS",

@@ -4,7 +4,12 @@ import { MockConnectedRecordsFeed } from "@/components/mock/MockConnectedRecords
 import { MockTrendChart } from "@/components/mock/MockTrendChart"
 import { RegionCurrency } from "@/components/mock/region-currency"
 import { cn } from "@/lib/cn"
-import type { AppScreenDataset } from "@/lib/app-screen-mock"
+import type { ReactNode } from "react"
+import {
+  withRecordedPayment,
+  type AppScreenDataset,
+  type RecordedPayment,
+} from "@/lib/app-screen-mock"
 
 interface MockFinanceScreenProps {
   dataset: AppScreenDataset
@@ -13,6 +18,19 @@ interface MockFinanceScreenProps {
   categoryLabels?: { color: string; styling: string }
   /** Suffix after the open-order amount, e.g. "on open orders". */
   openOrdersLabel?: string
+  /**
+   * A payment recorded elsewhere on the page (the `/install` demo visit):
+   * a new top row in the feed, revenue and profit up by its amount, and the
+   * profit trend up by it from its day on.
+   */
+  recordedPayment?: RecordedPayment
+  /**
+   * Expose the month, KPI tiles and records feed to assistive technology
+   * (the `/install` phone, where this is a real screen). The chart, the
+   * period tabs and the arrows stay hidden. Off by default: elsewhere the
+   * whole screen is a picture next to text that already describes it.
+   */
+  readable?: boolean
 }
 
 /**
@@ -20,11 +38,15 @@ interface MockFinanceScreenProps {
  * profit trend, KPI cards, optional category + open-order lines, and the feed.
  */
 export function MockFinanceScreen({
-  dataset,
+  dataset: baseDataset,
   className,
   categoryLabels,
   openOrdersLabel,
+  recordedPayment,
+  readable = false,
 }: MockFinanceScreenProps) {
+  const hidden = (node: ReactNode) => (readable ? <div aria-hidden="true">{node}</div> : node)
+  const dataset = withRecordedPayment(baseDataset, recordedPayment)
   const feedItems = dataset.feed.map((item, index) => ({
     id: `${item.title}-${index}`,
     title: item.title,
@@ -37,11 +59,12 @@ export function MockFinanceScreen({
 
   return (
     <div className="mx-auto w-full max-w-[460px]">
-      <div className={cn("flex flex-col", className)} aria-hidden="true">
+      <div className={cn("flex flex-col", className)} aria-hidden={readable ? undefined : "true"}>
         <div className="mb-3 flex items-center justify-between gap-2">
           {[ChevronLeft, ChevronRight].map((Icon, index) => (
             <span
               key={index}
+              aria-hidden={readable ? "true" : undefined}
               className={cn(
                 "mock-control-shadow flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground",
                 index === 1 && "order-3",
@@ -55,11 +78,11 @@ export function MockFinanceScreen({
           </h3>
         </div>
 
-        <MockPeriodTabs dataset={dataset} className="mb-4" />
+        {hidden(<MockPeriodTabs dataset={dataset} className="mb-4" />)}
 
-        <MockTrendChart dataset={dataset} gradientId="heroProfitAreaGradient" />
+        {hidden(<MockTrendChart dataset={dataset} gradientId="heroProfitAreaGradient" />)}
 
-        <MockKpiTiles dataset={dataset} className="mt-4" />
+        <MockKpiTiles dataset={dataset} className="mt-4" hideIcons={readable} />
 
         {showBreakdown ? (
           <>
@@ -89,8 +112,8 @@ export function MockFinanceScreen({
         ) : null}
       </div>
 
-      <div className="mt-4" aria-hidden="true">
-        <MockConnectedRecordsFeed items={feedItems} locale={dataset.locale} />
+      <div className="mt-4" aria-hidden={readable ? undefined : "true"}>
+        <MockConnectedRecordsFeed items={feedItems} locale={dataset.locale} hideIcons={readable} />
       </div>
     </div>
   )

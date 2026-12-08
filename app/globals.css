@@ -168,6 +168,36 @@
     }
   }
 
+  /* The `/install` phone's Inbox unread dot: a soft ring scales out and
+     fades while the demo visit is unpaid (the dot goes once it is paid).
+     Transform and opacity only; off for reduced motion. */
+  .inbox-unread-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    background: var(--color-amber-500, rgb(245 158 11));
+    opacity: 0;
+    pointer-events: none;
+    animation: inbox-unread-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s infinite;
+  }
+  @keyframes inbox-unread-pulse {
+    0% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .inbox-unread-pulse::after {
+      animation: none;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);

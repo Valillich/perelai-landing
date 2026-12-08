@@ -8,20 +8,19 @@
     "label": "Jak otworzyć Perelai?"
   },
   "hero": {
-    "title": "Otwórz Perelai na telefonie",
-    "body": "Prowadź wizyty i zaznaczaj płatności prosto w przeglądarce. Wypróbuj na przykładzie — bez instalacji i rejestracji.",
+    "title": "Perelai na telefonie",
+    "body": "Umawiaj klientów i odnotowuj płatności w przeglądarce. Sprawdź, jak to działa na przykładzie jednej wizyty — bez instalacji i rejestracji.",
     "demo": "Wypróbuj na przykładzie",
-    "signup": "Rozpocznij bezpłatny okres",
-    "trialMicro": "21 dni bez karty.",
+    "signup": "Utwórz konto",
+    "trialMicro": "21 dni za darmo, bez karty.",
     "loginPrompt": "Już korzystasz z Perelai? <login>Zaloguj się</login>",
     "iphoneLink": "Jak dodać ikonę na iPhonie",
     "caption": "Przykładowe dane"
   },
   "demo": {
-    "title": "Klient dopłacił za wizytę. Zaznacz płatność.",
-    "body": "Wizyta kosztuje {total}. Zaliczka {prepayment} jest już uwzględniona, a pozostałe {balance} klient właśnie zapłacił. Naciśnij „{paid}”.",
-    "doneTitle": "Płatność zaznaczona.",
-    "doneBody": "Za wizytę zapisano {total}: {prepayment} zaliczki i {balance} dopłaty."
+    "title": "Demo bez rejestracji",
+    "task": "Przy wizycie o {time} naciśnij „{paid}”.",
+    "done": "Wizyta opłacona w całości. Zaliczka: {prepayment}. Dopłata: {balance}. Razem: {total}."
   },
   "showcase": {
     "title": "Jedna przestrzeń pracy. Widok zmienia się z ekranem.",
@@ -52,10 +51,8 @@
     "fallbackBody": "Instalacja jest opcjonalna. Perelai działa w obsługiwanej przeglądarce i ta ścieżka działa niezależnie od tego, czy cokolwiek zainstalujesz."
   },
   "result": {
-    "summary": "Ekran początkowy iPhone’a z ikoną Perelai i harmonogram otwarty z tej ikony w osobnym oknie — przykładowe dane.",
     "fromIcon": "Ikona na ekranie początkowym",
-    "ownWindow": "Harmonogram w osobnym oknie",
-    "caption": "Przykładowe dane"
+    "ownWindow": "Harmonogram w osobnym oknie"
   },
   "guides": {
     "title": "Od czego zacząć",
@@ -171,7 +168,7 @@
   "cta": {
     "title": "Utwórz swoją przestrzeń pracy",
     "body": "Zacznij w przeglądarce ze swoim zawodem, usługami i klientami.",
-    "signup": "Rozpocznij bezpłatny okres",
+    "signup": "Utwórz konto",
     "login": "Zaloguj się",
     "micro": "Otrzymasz e-mail weryfikacyjny, aby dokończyć konfigurację."
   },

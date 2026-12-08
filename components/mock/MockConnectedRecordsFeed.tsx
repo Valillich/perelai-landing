@@ -21,6 +21,8 @@ interface MockConnectedRecordsFeedProps {
   className?: string
   /** When false, skip the outer decorative wrapper (Hero already frames). */
   framed?: boolean
+  /** Hide the direction icons from assistive technology when the rows are read. */
+  hideIcons?: boolean
 }
 
 /**
@@ -32,6 +34,7 @@ export function MockConnectedRecordsFeed({
   locale,
   className,
   framed = false,
+  hideIcons = false,
 }: MockConnectedRecordsFeedProps) {
   const list = (
     <div className={cn("space-y-2", className)}>
@@ -46,6 +49,7 @@ export function MockConnectedRecordsFeed({
             className="mock-card-flat flex items-center gap-3 p-3"
           >
             <span
+              aria-hidden={hideIcons ? "true" : undefined}
               className={cn(
                 "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
                 isIncome

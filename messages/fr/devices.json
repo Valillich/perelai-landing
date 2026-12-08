@@ -8,20 +8,19 @@
     "label": "Comment ouvrir Perelai?"
   },
   "hero": {
-    "title": "Ouvrez Perelai sur votre téléphone",
-    "body": "Gérez vos rendez-vous et vos paiements directement dans le navigateur. Essayez l’exemple sans rien installer ni créer de compte.",
+    "title": "Perelai sur votre téléphone",
+    "body": "Planifiez vos rendez-vous et notez les paiements dans votre navigateur. Faites l’essai avec un rendez-vous fictif, sans rien installer ni créer de compte.",
     "demo": "Essayer l’exemple",
-    "signup": "Commencer l’essai gratuit",
-    "trialMicro": "21 jours sans carte.",
+    "signup": "Créer un compte",
+    "trialMicro": "21 jours gratuits, sans carte bancaire.",
     "loginPrompt": "Vous utilisez déjà Perelai ? <login>Se connecter</login>",
     "iphoneLink": "Comment ajouter l’icône sur l’iPhone",
     "caption": "Données d'exemple"
   },
   "demo": {
-    "title": "Le client a réglé le reste. Marquez le paiement.",
-    "body": "La visite coûte {total}. L’acompte de {prepayment} est déjà déduit, et le client vient de régler les {balance} restants. Appuyez sur « {paid} ».",
-    "doneTitle": "Paiement enregistré.",
-    "doneBody": "{total} enregistrés pour la visite : {prepayment} d’acompte et {balance} de solde."
+    "title": "Démo sans inscription",
+    "task": "Appuyez sur « {paid} » pour la visite de {time}.",
+    "done": "Visite payée en totalité. Acompte : {prepayment}. Solde : {balance}. Total : {total}."
   },
   "showcase": {
     "title": "Un seul espace de travail. La vue change avec l’écran.",
@@ -52,10 +51,8 @@
     "fallbackBody": "L’installation est facultative. Perelai fonctionne dans un navigateur pris en charge, et cette voie continue de fonctionner que vous installiez quelque chose ou non."
   },
   "result": {
-    "summary": "Un écran d’accueil d’iPhone avec l’icône Perelai, et le planning que cette icône ouvre dans sa propre fenêtre — données d’exemple.",
     "fromIcon": "Icône sur l’écran d’accueil",
-    "ownWindow": "Planning dans sa propre fenêtre",
-    "caption": "Données d'exemple"
+    "ownWindow": "Planning dans sa propre fenêtre"
   },
   "guides": {
     "title": "Par où commencer",
@@ -171,7 +168,7 @@
   "cta": {
     "title": "Créez votre espace de travail",
     "body": "Commencez dans le navigateur avec votre métier, vos services et vos clients.",
-    "signup": "Commencer l’essai gratuit",
+    "signup": "Créer un compte",
     "login": "Se connecter",
     "micro": "Vous recevrez un e-mail de confirmation pour finaliser la configuration."
   },

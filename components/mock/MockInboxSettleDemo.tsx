@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion"
 import { Banknote, Check, CheckCheck, Clock, RotateCcw, Wallet } from "lucide-react"
-import { useEffect, useRef, useState, type MouseEvent } from "react"
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
 import type { AppLocale } from "@/i18n/locales"
 import { cn } from "@/lib/cn"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
-import { formatVisitPrepaymentAmount as formatDemoAmount } from "@/lib/launch-demo-fixture"
+import { formatDemoVisitTime, formatVisitPrepaymentAmount as formatDemoAmount } from "@/lib/launch-demo-fixture"
 
 export interface InboxDemoVisit {
   serviceName: string
@@ -25,6 +25,16 @@ interface MockInboxSettleDemoProps {
   cue?: boolean
   /** Told whether every visit is now paid (and again after "Show again"). */
   onSettledChange?: (settled: boolean) => void
+  /**
+   * Controlled mode: the paid visits' `hourUtc`, owned by the caller (the
+   * `/install` phone shares it with its Calendar and Finance). Omit it and the
+   * demo keeps its own state, as on the homepage.
+   */
+  paidHours?: readonly number[]
+  /** Asked for the next paid list in controlled mode (Paid, mark all, Show again). */
+  onPaidHoursChange?: (paidHours: number[]) => void
+  /** Rendered after the count in the header row, e.g. a sheet's close button. */
+  headerAction?: ReactNode
   className?: string
 }
 
@@ -42,11 +52,7 @@ function InboxVisitCard({
   cue?: boolean
 }) {
   const isPresent = useIsPresent()
-  const timeLabel = new Intl.DateTimeFormat(locale, {
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(2026, 6, 15, visit.hourUtc)))
+  const timeLabel = formatDemoVisitTime(locale, visit.hourUtc)
   const rows = [
     { key: "deposit.checkout_visit_cost" as const, amount: visit.total },
     { key: "deposit.checkout_deposit_received" as const, amount: -visit.prepayment },
@@ -126,8 +132,23 @@ function InboxVisitCard({
 }
 
 /** Visits can be marked paid one at a time or together. */
-export function MockInboxSettleDemo({ locale, visits, labels, cue = false, onSettledChange, className }: MockInboxSettleDemoProps) {
-  const [paidHours, setPaidHours] = useState<number[]>([])
+export function MockInboxSettleDemo({
+  locale,
+  visits,
+  labels,
+  cue = false,
+  onSettledChange,
+  paidHours: controlledPaidHours,
+  onPaidHoursChange,
+  headerAction,
+  className,
+}: MockInboxSettleDemoProps) {
+  const [ownPaidHours, setOwnPaidHours] = useState<number[]>([])
+  const paidHours = controlledPaidHours ?? ownPaidHours
+  const setPaidHours = (next: number[]) => {
+    if (controlledPaidHours) onPaidHoursChange?.(next)
+    else setOwnPaidHours(next)
+  }
   // The hint stops for good after the first press, replay included.
   const [pressed, setPressed] = useState(false)
   const prefersReducedMotion = useReducedMotion()
@@ -142,6 +163,17 @@ export function MockInboxSettleDemo({ locale, visits, labels, cue = false, onSet
   const emptyLabel = inboxSettleLabel(locale, "inbox.empty_caught_up")
   const bulkPaidLabel = inboxSettleLabel(locale, "inbox.mark_all_paid")
   const transition = { duration: prefersReducedMotion ? 0 : 0.22 }
+  const countBadge = (
+    <span
+      className={cn(
+        "mock-money inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-[12px] font-semibold",
+        remaining.length ? "bg-brand-600/10 text-brand-600" : "bg-secondary text-muted-foreground",
+      )}
+      aria-hidden="true"
+    >
+      {remaining.length}
+    </span>
+  )
 
   const settled = remaining.length === 0
   useEffect(() => {
@@ -163,15 +195,12 @@ export function MockInboxSettleDemo({ locale, visits, labels, cue = false, onSet
         <h3 className="mock-calendar-title">
           <span className="mock-calendar-month">{title}</span>
         </h3>
-        <span
-          className={cn(
-            "mock-money inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-[12px] font-semibold",
-            remaining.length ? "bg-brand-600/10 text-brand-600" : "bg-secondary text-muted-foreground",
-          )}
-          aria-hidden="true"
-        >
-          {remaining.length}
-        </span>
+        {headerAction ? (
+          <div className="flex items-center gap-2">
+            {countBadge}
+            {headerAction}
+          </div>
+        ) : countBadge}
       </div>
 
       <div className={remaining.length ? "mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5" : "sr-only"}>
@@ -215,7 +244,7 @@ export function MockInboxSettleDemo({ locale, visits, labels, cue = false, onSet
                 onPay={(event) => {
                   shouldMoveFocus.current = document.activeElement === event.currentTarget
                   setPressed(true)
-                  setPaidHours((paid) => paid.includes(visit.hourUtc) ? paid : [...paid, visit.hourUtc])
+                  if (!paidHours.includes(visit.hourUtc)) setPaidHours([...paidHours, visit.hourUtc])
                 }}
               />
             </motion.div>

@@ -48,9 +48,12 @@ export function MockPeriodTabs({
 export function MockKpiTiles({
   dataset,
   className,
+  hideIcons = false,
 }: {
   dataset: AppScreenDataset
   className?: string
+  /** Hide the selection check from assistive technology when the tiles are read. */
+  hideIcons?: boolean
 }) {
   const { kpis, base } = dataset
 
@@ -89,6 +92,7 @@ export function MockKpiTiles({
           )}
         >
           <span
+            aria-hidden={hideIcons ? "true" : undefined}
             className={cn(
               "absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full border",
               tile.active

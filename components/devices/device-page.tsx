@@ -4,8 +4,8 @@ import { CtaButton } from "@/components/cta-button"
 import { CopyContactField } from "@/components/devices/copy-contact-field"
 import { DeviceShowcase } from "@/components/devices/device-showcase"
 import { FaqAccordion } from "@/components/faq-accordion"
-import { InstallDemo } from "@/components/devices/install-demo"
 import { InstallHelpCard } from "@/components/devices/install-help-card"
+import { InstallPhoneDemo } from "@/components/devices/install-phone-demo"
 import { InstallPilotBonus } from "@/components/devices/install-pilot-bonus"
 import { InstallSteps } from "@/components/devices/install-steps"
 import { PhoneResult } from "@/components/devices/phone-result"
@@ -15,7 +15,13 @@ import type { PublishedLocale } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
-import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
+import {
+  buildDemoPaymentFeedItem,
+  buildInstallClients,
+  buildInstallDemoDataset,
+  buildInstallServices,
+} from "@/lib/install-demo"
+import { formatDemoVisitTime, visitPrepaymentValues } from "@/lib/launch-demo-fixture"
 import { EXAMPLE_MARKET } from "@/lib/market"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
 import { siteConfig } from "@/lib/site"
@@ -56,7 +62,12 @@ function DevicePageContent({ locale }: DevicePageProps) {
   const paidLabel = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
   const pendingLabel = tShowcase("pending")
   const supportEmail = getPricingContactEmail()
+  // One visit for the whole first screen: the Inbox's prepayment visit is
+  // also the Calendar's unpaid visit and the Finance row it records.
   const [demoVisit] = buildInboxDemoVisits(dataset)
+  const demoDataset = buildInstallDemoDataset(dataset, demoVisit)
+  // Amounts in the hint use the Inbox card's formatter; `/install` pins every
+  // mock to `EXAMPLE_MARKET` (USD), which formats the same "$250".
   const demoValues = visitPrepaymentValues(locale)
   const copyLabels = { copy: t("help.copyField"), copied: t("help.copiedField"), failed: t("help.copyFieldFailed") }
 
@@ -124,20 +135,30 @@ function DevicePageContent({ locale }: DevicePageProps) {
             </p>
           </div>
 
-          {/* The one task to try: mark the client's remaining payment as Paid. */}
-          <div id="demo" className="relative scroll-mt-24 lg:col-span-5">
-            <InstallDemo
-              locale={locale}
+          {/* The one task to try: mark the client's remaining payment as Paid,
+              in a phone that behaves like the app. No scroll margin of its
+              own: `html` already pads anchors by 6rem for the floating
+              header, and a second 6rem would push the Paid button below a
+              375×812 first screen. */}
+          <div id="demo" className="relative lg:col-span-5">
+            <InstallPhoneDemo
+              dataset={demoDataset}
               visit={demoVisit}
+              payment={buildDemoPaymentFeedItem(demoDataset, demoVisit)}
+              clients={buildInstallClients(demoDataset, demoVisit)}
+              services={buildInstallServices(demoDataset, demoVisit)}
               labels={{
                 title: t("demo.title"),
-                body: t("demo.body", { ...demoValues, paid: paidLabel }),
-                doneTitle: t("demo.doneTitle"),
-                doneBody: t("demo.doneBody", demoValues),
+                task: t("demo.task", {
+                  time: formatDemoVisitTime(locale, demoVisit.hourUtc),
+                  paid: paidLabel,
+                }),
+                done: t("demo.done", demoValues),
                 replay: tShowcase("inboxReplay"),
-                caption: t("hero.caption"),
+                unpaid: tShowcase("calendarUnpaid"),
               }}
             />
+            <p className="mt-1 text-center text-[12px] font-medium text-subtle-text">{t("hero.caption")}</p>
           </div>
         </div>
       </section>
@@ -150,7 +171,7 @@ function DevicePageContent({ locale }: DevicePageProps) {
 
       {/* 2. The result on iPhone (optionality only — other platforms' install benefits stay BLOCKED) */}
       <section className="border-t border-border px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,424px)]">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:gap-16">
           <div>
             <h2 className="text-balance text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[36px]">
               {t("installBenefits.title")}
@@ -167,11 +188,7 @@ function DevicePageContent({ locale }: DevicePageProps) {
               </p>
             </div>
           </div>
-          <PhoneResult
-            dataset={dataset}
-            paidLabel={paidLabel}
-            pendingLabel={pendingLabel}
-          />
+          <PhoneResult />
         </div>
       </section>
 

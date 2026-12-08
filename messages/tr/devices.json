@@ -8,20 +8,19 @@
     "label": "Perelai’yi nasıl açarsınız"
   },
   "hero": {
-    "title": "Perelai’yi telefonunuzda açın",
-    "body": "Randevularınızı yönetin ve ödemeleri doğrudan tarayıcıda işaretleyin. Örneği kurulum ve kayıt olmadan deneyin.",
+    "title": "Telefonunuzda Perelai",
+    "body": "Randevularınızı planlayın ve ödemeleri doğrudan tarayıcınızda kaydedin. Hiçbir şey yüklemeden veya hesap açmadan örnek bir randevu üzerinden deneyebilirsiniz.",
     "demo": "Örnekte deneyin",
-    "signup": "Ücretsiz denemeyi başlatın",
-    "trialMicro": "Kart olmadan 21 gün.",
+    "signup": "Hesap oluştur",
+    "trialMicro": "21 gün ücretsiz. Kart gerekmez.",
     "loginPrompt": "Perelai’yi zaten kullanıyor musunuz? <login>Giriş yapın</login>",
     "iphoneLink": "iPhone’a simge nasıl eklenir",
     "caption": "Örnek veriler"
   },
   "demo": {
-    "title": "Müşteri kalan tutarı ödedi. Ödemeyi işaretleyin.",
-    "body": "Randevu ücreti {total}. {prepayment} ön ödeme zaten düşüldü, kalan {balance} tutarını müşteri az önce ödedi. “{paid}” düğmesine basın.",
-    "doneTitle": "Ödeme işaretlendi.",
-    "doneBody": "Randevu için {total} kaydedildi: {prepayment} ön ödeme ve {balance} kalan ödeme."
+    "title": "Kayıt gerektirmeyen demo",
+    "task": "Saat {time} randevusunda “{paid}” düğmesine dokunun.",
+    "done": "Randevu tamamen ödendi. Ön ödeme: {prepayment}. Kalan ödeme: {balance}. Toplam: {total}."
   },
   "showcase": {
     "title": "Tek çalışma alanı. Görünüm ekranla birlikte değişir.",
@@ -52,10 +51,8 @@
     "fallbackBody": "Kurulum isteğe bağlıdır. Perelai desteklenen bir tarayıcıda çalışır ve bir şey kurup kurmamanızdan bağımsız olarak bu yol çalışmaya devam eder."
   },
   "result": {
-    "summary": "Perelai simgesinin bulunduğu bir iPhone ana ekranı ve bu simgenin ayrı bir pencerede açtığı takvim — örnek veriler.",
     "fromIcon": "Ana ekrandaki simge",
-    "ownWindow": "Ayrı penceredeki takvim",
-    "caption": "Örnek veriler"
+    "ownWindow": "Ayrı penceredeki takvim"
   },
   "guides": {
     "title": "Nereden başlanır",
@@ -171,7 +168,7 @@
   "cta": {
     "title": "Çalışma alanınızı oluşturun",
     "body": "Tarayıcıda mesleğiniz, hizmetleriniz ve müşterilerinizle başlayın.",
-    "signup": "Ücretsiz denemeyi başlatın",
+    "signup": "Hesap oluştur",
     "login": "Giriş yap",
     "micro": "Kurulumu tamamlamak için bir doğrulama e-postası alacaksınız."
   },

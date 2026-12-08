@@ -8,20 +8,19 @@
     "label": "Como abrir o Perelai?"
   },
   "hero": {
-    "title": "Abra o Perelai no seu celular",
-    "body": "Gerencie agendamentos e registre pagamentos direto no navegador. Experimente o exemplo sem instalar nada nem se cadastrar.",
+    "title": "Perelai no seu celular",
+    "body": "Agende clientes e registre pagamentos direto no navegador. Experimente com um agendamento de exemplo, sem instalar nada nem criar uma conta.",
     "demo": "Experimentar o exemplo",
-    "signup": "Começar o teste grátis",
-    "trialMicro": "21 dias sem cartão.",
+    "signup": "Criar uma conta",
+    "trialMicro": "21 dias grátis, sem cartão.",
     "loginPrompt": "Já usa o Perelai? <login>Entrar</login>",
     "iphoneLink": "Como adicionar o ícone no iPhone",
     "caption": "Dados de exemplo"
   },
   "demo": {
-    "title": "O cliente pagou o restante. Marque o pagamento.",
-    "body": "A visita custa {total}. O adiantamento de {prepayment} já foi descontado, e o cliente acabou de pagar os {balance} restantes. Toque em “{paid}”.",
-    "doneTitle": "Pagamento registrado.",
-    "doneBody": "{total} registrados pela visita: {prepayment} de adiantamento e {balance} do saldo."
+    "title": "Demo sem cadastro",
+    "task": "Toque em “{paid}” na visita das {time}.",
+    "done": "Visita paga integralmente. Adiantamento: {prepayment}. Pagamento do saldo: {balance}. Total: {total}."
   },
   "showcase": {
     "title": "Um espaço de trabalho. A vista muda com o ecrã.",
@@ -52,10 +51,8 @@
     "fallbackBody": "A instalação é opcional. O Perelai funciona num navegador suportado, e esse caminho continua a funcionar quer instale algo ou não."
   },
   "result": {
-    "summary": "Uma tela de início do iPhone com o ícone do Perelai e a agenda que esse ícone abre em uma janela própria — dados de exemplo.",
     "fromIcon": "Ícone na tela de início",
-    "ownWindow": "Agenda em janela própria",
-    "caption": "Dados de exemplo"
+    "ownWindow": "Agenda em janela própria"
   },
   "guides": {
     "title": "Por onde começar",
@@ -171,7 +168,7 @@
   "cta": {
     "title": "Crie o seu espaço de trabalho",
     "body": "Comece no navegador com o seu ofício, os seus serviços e os seus clientes.",
-    "signup": "Começar o teste grátis",
+    "signup": "Criar uma conta",
     "login": "Entrar",
     "micro": "Você receberá um e-mail de verificação para concluir a configuração."
   },

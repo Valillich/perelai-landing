@@ -1,5 +1,5 @@
-import { Banknote, ChevronLeft, ChevronRight, Clock, RotateCcw } from "lucide-react"
-import type { MouseEvent, Ref } from "react"
+import { Banknote, ChevronLeft, ChevronRight, Clock, RotateCcw, Wallet } from "lucide-react"
+import type { MouseEvent, ReactNode, Ref } from "react"
 import { MockCalendarGrid } from "@/components/mock/MockCalendarGrid"
 import { RegionCurrency } from "@/components/mock/region-currency"
 import { cn } from "@/lib/cn"
@@ -21,7 +21,18 @@ interface MockCalendarScreenProps {
     replayLabel: string
     /** The one idle press hint on the Paid button, until the first press. */
     cue?: boolean
+    /** Which of the day's visits is the demo; defaults to `UNPAID_DEMO_VISIT_INDEX`. */
+    visitIndex?: number
+    /** Added to the day cell once paid; defaults to the visit's full amount. */
+    paidAmount?: number
+    /**
+     * A visit with a prepayment: the card shows the prepayment beside the
+     * client and the balance still due (0 once paid), as the Inbox card does.
+     */
+    deposit?: { prepayment: number; balanceDue: number; balanceLabel: string }
   }
+  /** Rendered before the month title, e.g. the app's Inbox button; makes the header readable. */
+  headerStart?: ReactNode
   className?: string
 }
 
@@ -32,25 +43,28 @@ export function MockCalendarScreen({
   pendingLabel,
   compact = false,
   completionDemo,
+  headerStart,
   className,
 }: MockCalendarScreenProps) {
   const visits = dataset.base.visits
+  const demoIndex = completionDemo?.visitIndex ?? UNPAID_DEMO_VISIT_INDEX
   // The app's day cell shows the paid amount, so paying the demo visit adds it.
   const selectedDayExtra = completionDemo?.completed
-    ? (visits[UNPAID_DEMO_VISIT_INDEX]?.amount ?? 0)
+    ? (completionDemo.paidAmount ?? visits[demoIndex]?.amount ?? 0)
     : 0
 
   return (
     <div className={cn("mx-auto w-full max-w-[360px]", completionDemo?.completed && "pb-11")}>
-      <div className={cn("flex flex-col", className)} aria-hidden="true">
+      <div className={cn("flex flex-col", className)} aria-hidden={headerStart ? undefined : "true"}>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h3 className="mock-calendar-title">
+          {headerStart}
+          <h3 className={cn("mock-calendar-title", headerStart ? "min-w-0 flex-1 justify-center" : undefined)}>
             <span className={cn("mock-calendar-month capitalize", compact && "text-[16px]!")}>
               {dataset.monthLabel}
             </span>
             <span className={cn("mock-calendar-year", compact && "text-[10px]!")}>{dataset.yearLabel}</span>
           </h3>
-          <div className="flex gap-2">
+          <div className="flex gap-2" aria-hidden={headerStart ? "true" : undefined}>
             {[ChevronLeft, ChevronRight].map((Icon, index) => (
               <span
                 key={index}
@@ -98,10 +112,25 @@ export function MockCalendarScreen({
 
       <div className="mt-2 space-y-2">
         {visits.map((visit, index) => {
-          const demo = index === UNPAID_DEMO_VISIT_INDEX ? completionDemo : undefined
+          const demo = index === demoIndex ? completionDemo : undefined
           const isGhost = demo && !demo.completed
-          const isUnpaid = index === UNPAID_DEMO_VISIT_INDEX && !demo?.completed
+          const isUnpaid = index === demoIndex && !demo?.completed
+          const deposit = demo?.deposit
           const paymentLabel = isUnpaid ? (demo?.unpaidLabel ?? pendingLabel) : paidLabel
+          const payButton = isGhost ? (
+            <button
+              ref={demo.buttonRef}
+              type="button"
+              onClick={demo.onToggle}
+              className={cn(
+                "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-3 text-[12px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out [--demo-cue-color:rgba(var(--brand-600-rgb),0.7)] hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 active:scale-[0.97] motion-reduce:active:scale-100 dark:text-background dark:hover:bg-brand-500",
+                demo.cue && "demo-cue",
+              )}
+            >
+              <Banknote className="size-3.5" aria-hidden="true" />
+              {demo.payLabel}
+            </button>
+          ) : null
 
           return (
             <div
@@ -128,9 +157,21 @@ export function MockCalendarScreen({
                   <p className={cn("truncate font-medium text-foreground", compact ? "text-[11px]" : "text-[13.5px]")}>
                     {visit.serviceName}
                   </p>
-                  <p className={cn("truncate text-muted-foreground", compact ? "text-[10px]" : "text-[12px]")}>
-                    {visit.clientName}
-                  </p>
+                  {deposit ? (
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <p className={cn("truncate text-muted-foreground", compact ? "text-[10px]" : "text-[12px]")}>
+                        {visit.clientName}
+                      </p>
+                      <span className="inline-flex h-[18px] shrink-0 items-center gap-1 rounded-[6px] bg-emerald-500/10 px-1.5 text-[10px] font-bold tabular-nums text-emerald-800 dark:text-emerald-400">
+                        <Wallet className="size-[11px]" strokeWidth={2.25} aria-hidden="true" />
+                        <RegionCurrency amount={deposit.prepayment} locale={dataset.locale} />
+                      </span>
+                    </div>
+                  ) : (
+                    <p className={cn("truncate text-muted-foreground", compact ? "text-[10px]" : "text-[12px]")}>
+                      {visit.clientName}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex shrink-0 flex-col items-end justify-center gap-1">
@@ -152,20 +193,21 @@ export function MockCalendarScreen({
                 </div>
               </div>
 
-              {isGhost && (
+              {deposit ? (
+                <div className="mt-2 flex min-h-9 items-center justify-between gap-2">
+                  <p className="min-w-0 text-[12px] text-muted-foreground">
+                    {deposit.balanceLabel}{" "}
+                    <RegionCurrency
+                      amount={deposit.balanceDue}
+                      locale={dataset.locale}
+                      className="mock-money font-semibold text-foreground"
+                    />
+                  </p>
+                  {payButton}
+                </div>
+              ) : isGhost && (
                 <div className="mt-2 flex justify-end">
-                  <button
-                    ref={demo.buttonRef}
-                    type="button"
-                    onClick={demo.onToggle}
-                    className={cn(
-                      "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-3 text-[12px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out [--demo-cue-color:rgba(var(--brand-600-rgb),0.7)] hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 active:scale-[0.97] motion-reduce:active:scale-100 dark:text-background dark:hover:bg-brand-500",
-                      demo.cue && "demo-cue",
-                    )}
-                  >
-                    <Banknote className="size-3.5" aria-hidden="true" />
-                    {demo.payLabel}
-                  </button>
+                  {payButton}
                 </div>
               )}
             </div>

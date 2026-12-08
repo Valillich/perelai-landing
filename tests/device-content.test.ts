@@ -129,6 +129,7 @@ describe("device presentation source contracts", () => {
     "components/devices/install-trouble.tsx",
     "components/devices/install-help-card.tsx",
     "components/devices/phone-result.tsx",
+    "components/devices/install-phone-demo.tsx",
   ].map((path) => ({ path, source: readFileSync(join(ROOT, path), "utf8") }))
 
   it("keeps all platform guides present for server-visible HTML", () => {
@@ -150,9 +151,9 @@ describe("device presentation source contracts", () => {
     expect(showcaseSource).not.toContain("next/image")
     expect(showcaseSource).not.toContain("/product/devices/")
     expect(showcaseSource).not.toMatch(/App Store|Google Play|badge/i)
-    // The page's own first screen is the one-visit Inbox demo; the desktop
+    // The page's own first screen is the interactive phone demo; the desktop
     // shell lives in the showcase.
-    expect(pageSource).toContain("InstallDemo")
+    expect(pageSource).toContain("InstallPhoneDemo")
     expect(pageSource).toContain("DeviceShowcase")
     expect(pageSource).toContain("PlatformGuide")
     expect(pageSource).not.toMatch(/Date\.now\(/)
@@ -191,7 +192,12 @@ describe("device presentation source contracts", () => {
     expect(steps).not.toMatch(/https?:\/\/[a-z.]*perelai\.app/)
     const result = installSources.find(({ path }) => path.endsWith("phone-result.tsx"))!.source
     expect(result).toContain('size="phone"')
-    expect(result).toContain("MockMobileShell")
+    // One Home Screen phone: the schedule itself is the first screen's demo.
+    expect(result).not.toContain("MockMobileShell")
+    expect(result.match(/<DeviceFrame /g)).toHaveLength(1)
+    const phone = installSources.find(({ path }) => path.endsWith("install-phone-demo.tsx"))!.source
+    expect(phone).toContain('size="phone"')
+    expect(phone).toContain("MockBottomNav")
     expect(pageSource).toContain("PhoneResult")
     expect(pageSource).toContain("InstallHelpCard")
     expect(pageSource).toContain("getPricingContactEmail")
