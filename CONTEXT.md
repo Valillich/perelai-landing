@@ -1,6 +1,8 @@
 # Perelai Landing — Context
 
-> **Current authority — 2026-09-19 (POS0).** The inventory below describes an older landing and is historical wherever it conflicts with current code or these sources: [Product Marketing Context v11](.agents/product-marketing.md), [messaging rails](.cursor/plans/reference/messaging-and-claims.md), [commercial policy](docs/commercial-policy.md), and [launch-positioning plan](.cursor/plans/positioning/README.md). The launch category is appointments, clients and payment tracking for independent beauty professionals and small studios. The approved offer is a 21-day STUDIO trial without a card, then SOLO USD 19 or STUDIO USD 29 monthly per workspace (1 / up to 5 active performers), subject to BILL/TEAM/legal release evidence. Older finance-only, Founding Beta, no-billing and 19/29/49 tables below are not current rules. Routes are localized under `app/[locale]`, with Home, Pricing, Install and existing niche pages; inspect the current tree instead of restoring the old single-page structure. POS0 changes documentation only. The owner approved six exact RU hero strings on 2026-09-19: «Порядок в записях. Ясность в оплатах.» with the short action body and trial CTA/helper; see the [launch checklist](docs/launch-positioning-checklist.md) §2. Adapt the new UK/EN hero from that source in POS2; other new strings retain pending review. Do not reopen the RU choice or treat copy approval as release evidence.
+> **Production context · 2026-12-16.** The owner confirmed live production Billing. [Pricing](https://perelai.com/pricing) lists the 21-day cardless STUDIO trial and monthly SOLO USD 19 / STUDIO USD 29 for each business. The app decides eligibility and purchase timing. Preserve [release checks](lib/pricing-release.ts), the generated catalog and existing signup routes.
+>
+> Follow [Product Marketing Context](.agents/product-marketing.md), including the owner's December 5 hero update, [messaging rails](.cursor/plans/reference/messaging-and-claims.md) and [commercial policy](docs/commercial-policy.md). Earlier beta, single-page and pre-submission plans are historical.
 
 > Landing-specific context for LLM agents.
 > For the shared product context, see the root
@@ -28,21 +30,16 @@
 ```
 perelai-landing/
 ├── app/
-│   ├── globals.css            # Tailwind v4 theme tokens (CSS custom properties)
-│   ├── layout.tsx             # Root layout, <html lang="en">, metadata
-│   └── page.tsx               # Single landing page route
-├── components/
-│   └── landing/
-│       ├── landing-header.tsx  # Sticky nav: logo, anchor links, CTA
-│       ├── landing-hero.tsx    # Hero banner + value prop + mockup image
-│       ├── landing-features.tsx # Feature grid (One-Swipe Finances, etc.)
-│       ├── landing-how-it-works.tsx  # Before/After comparison
-│       ├── landing-cta.tsx     # Bottom CTA banner (#pricing anchor)
-│       ├── landing-footer.tsx  # Footer + navigation
-│       └── reveal.tsx          # Framer Motion scroll animation wrapper
-└── public/
-    ├── images/                 # Mockup graphics
-    └── landing/                # Hero visual assets
+│   ├── [locale]/         # Localized layout, home, pricing, install, niche and legal pages
+│   ├── globals.css
+│   ├── robots.ts
+│   └── sitemap.ts
+├── components/           # homepage, mock, pricing, niche, legal and shared UI
+├── config/niche-pages.ts # Page catalog
+├── data/                 # Generated niche, commercial and app UI data
+├── i18n/                 # Supported locales and routing
+├── lib/                  # URLs, environment, pricing release, demo fixtures
+└── public/               # Brand and product media
 ```
 
 ### Scripts
@@ -58,15 +55,11 @@ pnpm lint         # eslint .
 
 ## 2. Current state
 
-The landing is a **single-page marketing site** at an early stage.
-
-### What exists
-
-- One page (`/`) with: Header, Hero, Features, HowItWorks, CTA, Footer
-- Scroll-reveal animations via Framer Motion
-- Tailwind v4 design tokens (violet brand accent `#6a4cff`)
-- Basic SEO metadata in `layout.tsx` and `page.tsx`
-- In-page anchor navigation: `#features`, `#how`, `#pricing`
+Public pages are localized under `app/[locale]`. Pricing, Install, legal and
+`[nichePage]` routes have their own pages. The [hero](components/homepage/hero-showcase.tsx)
+already includes an [interactive Inbox](components/mock/MockInboxSettleDemo.tsx),
+Calendar and Finance. Reuse [the prepayment fixture](lib/launch-demo-fixture.ts)
+and existing payment/replay behavior for mobile layout work.
 
 ### Brand assets (added 2026-07-25)
 
@@ -88,21 +81,11 @@ The real Perelai mark — violet rounded tile with the white `P` monogram, copie
 > `/apple-icon.png` was serving the black `v0` tile and Google picked it up as the search-result
 > favicon. Never re-add a `public/` file whose name collides with an `app/` metadata convention
 > (`favicon.ico`, `icon.*`, `apple-icon.*`, `opengraph-image.*`, `twitter-image.*`).
-> Header and footer still render a generic `Sparkles` lucide icon as the logo — LP1.2 replaces it
-> with `perelai-mark-64.png`. An SVG master should be requested from design; none exists in either repo.
 
-### What does NOT exist yet
+### Verification
 
-- [ ] **Signup URL builder** (`buildAppSignupUrl`) — CTAs link to `/` instead of app registration
-- [ ] **UTM parameter handling** — no extraction, storage, or forwarding
-- [ ] **Niche-specific pages** (e.g., `/for-independent-colorists`)
-- [ ] **Analytics integration** — no tracking events
-- [ ] **i18n / localization** — hardcoded English only
-- [ ] **Environment variables** — app URLs hardcoded or missing
-- [ ] **Dedicated pricing page**
-- [ ] **Legal pages** — `/terms` and `/privacy` (the app links to its own in-app placeholders today)
-- [ ] **Sitemap, robots.txt, Open Graph images**
-- [ ] **Tests**
+Run `pnpm test` for the affected scenarios. `pnpm verify:niches` and
+`pnpm verify:commercial` check generated inputs before production builds.
 
 ---
 
@@ -146,8 +129,8 @@ Defined in `app/globals.css`:
 
 - Explain the product value proposition
 - Position for the target niche
-- Capture and forward acquisition context to the app
-- Build correct signup URLs with niche, UTM, and landing path
+- Forward only the permitted niche, language and released offer hints
+- Use the shared signup URL builder in `lib/urls.ts`
 - Present pricing transparently
 - Handle SEO, trust, and social proof
 
@@ -167,56 +150,17 @@ Defined in `app/globals.css`:
 
 ## 5. CTA strategy
 
-### Current CTA buttons (need updating)
-
-| Location | Current target | Should target |
-|----------|---------------|---------------|
-| Header "Get Started" | `/` | `buildAppSignupUrl(...)` |
-| Header "Log in" | `/` | `https://perelai.app/login` |
-| Hero primary | `/` | `buildAppSignupUrl(...)` |
-| Hero secondary | `#how` | `#how` (correct) |
-| Bottom CTA | `/` | `buildAppSignupUrl(...)` |
-
-### Planned signup URL helper
-
-```ts
-// Should be created at: utils/urls.ts or lib/urls.ts
-
-interface SignupUrlParams {
-  niche?: string;
-  source?: string;
-  campaign?: string;
-  landingPath?: string;
-}
-
-function buildAppSignupUrl(params: SignupUrlParams): string {
-  const url = new URL('/register', APP_URL); // APP_URL from env or config
-  // Map: niche → niche, source → utm_source, campaign → utm_campaign,
-  //       landingPath → landing_path
-  // Allowlist, escape, max-length, fallback
-  return url.toString();
-}
-```
-
-### CTA copy
-
-**Current stage:**
-```
-Primary:   Get Started Now / Join the Founding Beta
-Secondary: See how it works
-```
-
-**After self-service:**
-```
-Primary:   Start free trial
-Secondary: View demo
-```
+Reuse [buildAppSignupUrl and buildAppLoginUrl](lib/urls.ts). The signup helper
+accepts a validated niche, locale (`lng` in the URL) and, where released, an
+offer from [getOfferSignupRelease](lib/pricing-release.ts). Generic trial signup
+remains available without those hints. Preserve the current localized copy and
+keep UTM, campaign and landing-path forwarding disabled.
 
 ---
 
 ## 6. Niche landing pages plan
 
-The first niche page should be `/for-independent-colorists` with slug
+The first target niche page is `/for-independent-colorists` with slug
 `premium-colorist`, resolving to template `independent_colorist` in the app.
 
 Each niche page must adapt — not just swap the headline:
@@ -247,43 +191,16 @@ The full plan lives in `.cursor/plans/`:
 
 ## 7. SEO status
 
-### Currently present
-
-- `<title>` and `<meta name="description">` in page metadata
-- Favicons and app icons
-
-### Missing (to implement)
-
-- `sitemap.ts` / `sitemap.xml`
-- `robots.ts` / `robots.txt`
-- Open Graph and Twitter Card meta tags with images
-- JSON-LD structured data
-- Canonical URLs
-- Per-page unique metadata (when niche pages are added)
+See [sitemap](app/sitemap.ts), [robots](app/robots.ts), localized metadata
+and `components/seo`. Check the actual route and locale before scheduling SEO work.
 
 ---
 
-## 8. Analytics plan (not yet implemented)
+## 8. Analytics
 
-### Landing events to implement
-
-```
-landing_viewed           — page view with path
-landing_cta_clicked      — CTA click with niche, campaign, destination
-pricing_viewed           — scroll to / click on pricing section
-signup_started           — navigation to app registration
-```
-
-### Properties to attach
-
-```ts
-{
-  niche?: string;
-  source?: string;
-  campaign?: string;
-  landingPath?: string;
-}
-```
+[The analytics interface](lib/analytics.ts) defaults to a no-op adapter.
+[PostHog bootstrap](components/analytics/posthog-provider.tsx) is retained for
+future review. Launch v1 does not enable it. Preserve this boundary during UX work.
 
 ### Privacy rules
 
@@ -297,11 +214,8 @@ or any identifying information beyond marketing parameters.
 
 ### Homepage hero
 
-> **Your clients, bookings and cash flow — finally in one place.**
-
-Sub-headline:
-> Perelai turns appointments and customer requests into an actionable Inbox,
-> clear client history and a reliable view of what was booked, completed and paid.
+Use the localized December 5 copy in [Product Marketing Context](.agents/product-marketing.md).
+Show how to record a remaining payment and close the day. The demo operates on sample data.
 
 ### Product blocks
 
@@ -320,29 +234,12 @@ Sub-headline:
 - "Replace every tool"
 - "HIPAA-ready"
 
-### Current metadata issue
-
-The current title uses "personal CFO" which is aspirational. Consider revising to
-match actual product capabilities:
-
-```
-Current:  "Perelai — Booking & personal CFO for service pros"
-Better:   "Perelai — Clients, Bookings & Cash Flow for Independent Professionals"
-```
-
 ---
 
-## 10. Environment configuration (to implement)
+## 10. Environment configuration
 
-```env
-# Suggested .env.local structure
-NEXT_PUBLIC_APP_URL=https://perelai.app
-NEXT_PUBLIC_BOOKING_URL=https://book.perelai.app
-NEXT_PUBLIC_LANDING_URL=https://perelai.com
-
-# Analytics (when implemented)
-# NEXT_PUBLIC_ANALYTICS_ID=...
-```
+[lib/env.ts](lib/env.ts) validates `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_BOOKING_URL`
+and `NEXT_PUBLIC_LANDING_URL` at build time. Use the target deployment configuration.
 
 ---
 
@@ -364,11 +261,9 @@ Valid slugs for the first niche (`independent_colorist`), verified 2026-07-25:
 > catalog — `resolveNicheOnboardingContext()` returns `null` for it, which silently drops the
 > template recommendation and the acquisition attribution.
 
-The full verified catalog (34 templates, 74 slugs, waves, booking modes, `requiresStaff` and
-`regulated` flags) lives in
+The historical niche inventory is in
 [`.cursor/plans/reference/niche-catalog.md`](.cursor/plans/reference/niche-catalog.md).
-Phase LP2 of the relaunch plan replaces that hand-written mirror with
-`data/niche-catalog.generated.json` plus a `pnpm verify:niches` guard that fails the build on drift.
+Use `data/niche-catalog.generated.json` and `pnpm verify:niches` for current values.
 
 ### Pricing alignment
 
@@ -385,8 +280,9 @@ Current approved monthly display facts (source revision `launch-20260906.1`):
 Larger teams use the contact block, without a priced third plan. Display does not
 prove checkout availability. Plan-specific signup requires
 `NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE=true`; STUDIO additionally requires
-`NEXT_PUBLIC_TEAM_RELEASED=true` backed by TEAM-RELEASE evidence. Both remain
-off by default. Generic signup works independently. Launch analytics stays disabled.
+`NEXT_PUBLIC_TEAM_RELEASED=true` backed by TEAM-RELEASE evidence. These are build-time
+controls. Inspect the build configuration for a specific release. Generic signup works
+independently. Launch analytics stays disabled.
 
 ### Cross-domain handoff
 
