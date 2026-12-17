@@ -4,7 +4,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { NextIntlClientProvider } from "next-intl"
-import { HeroShowcase, ROTATE_MS } from "@/components/homepage/hero-showcase"
+import { FIRST_SCREEN_MS, HeroShowcase, ROTATE_MS } from "@/components/homepage/hero-showcase"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
 import enHome from "@/messages/en/home.json"
@@ -120,8 +120,11 @@ describe("HeroShowcase advances on its own until the visitor takes over", () => 
 
   it("moves Inbox → Calendar → Finance on a timer and wraps around", () => {
     expect(ROTATE_MS).toBeGreaterThanOrEqual(5000)
-    expect(source).toMatch(/window\.setInterval\(\(\) => setIndex\(\(current\) => \(current \+ 1\) % screens\.length\), ROTATE_MS\)/)
-    expect(source).toContain("window.clearInterval(timer)")
+    expect(source).toMatch(/window\.setTimeout\(\(\) => setIndex\(\(current\) => \(current \+ 1\) % screens\.length\), dwell\)/)
+    expect(source).toContain("index === 0 ? FIRST_SCREEN_MS : ROTATE_MS")
+    expect(source).toContain("window.clearTimeout(timer)")
+    // The Inbox has an action to understand, so it stays longer than the rest.
+    expect(FIRST_SCREEN_MS).toBeGreaterThan(ROTATE_MS)
   })
 
   it("stops for good on a tab pick or any press on a control inside a mock", () => {
@@ -129,6 +132,10 @@ describe("HeroShowcase advances on its own until the visitor takes over", () => 
     expect(source).toMatch(/onClickCapture=\{\(event\) => \{\s*if \(\(event\.target as Element\)\.closest\("button"\)\) setStopped\(true\)/)
     // Nothing ever sets it back.
     expect(source).not.toContain("setStopped(false)")
+  })
+
+  it("stops for good when a finger lands on the preview", () => {
+    expect(source).toMatch(/onPointerDown=\{\(event\) => event\.pointerType === "touch" && setStopped\(true\)\}/)
   })
 
   it("pauses on mouse hover and keyboard focus, and never runs with reduced motion", () => {

@@ -23,6 +23,7 @@
       "adminNote": "Kendileri de hizmet vermiyorsa.",
       "admin": "Yöneticiler hizmet veren kişi sayısına dahil edilmez"
     },
+    "sharedBenefit": "Ön ödemeyi mahsup edin · Kalan ödemeyi görün · Kapanmamış randevuları bulun",
     "currency": "Temel fiyatlar USD cinsindendir. Son para birimi ve geçerli vergiler ödemeden önce gösterilir.",
     "availability": "Abonelik satın alma henüz kullanılamıyor.",
     "perBusiness": "Perelai’de bir işletme için"

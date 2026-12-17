@@ -33,6 +33,12 @@ interface HeroShowcaseProps {
 export const ROTATE_MS = 7000
 
 /**
+ * The Inbox screen is the one with an action to understand (read the balance,
+ * then press Paid), so it stays longer before the first move.
+ */
+export const FIRST_SCREEN_MS = 12000
+
+/**
  * The Hero product preview: Inbox, Calendar and Finance in one grid cell, so
  * switching never shifts layout. The screens advance on their own until the
  * visitor takes over: picking a tab or pressing any control inside a mock
@@ -68,15 +74,19 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
   const rotating = !stopped && !hovered && !focused && !prefersReducedMotion
   useEffect(() => {
     if (!rotating) return
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % screens.length), ROTATE_MS)
-    return () => window.clearInterval(timer)
-  }, [rotating, screens.length])
+    const dwell = index === 0 ? FIRST_SCREEN_MS : ROTATE_MS
+    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % screens.length), dwell)
+    return () => window.clearTimeout(timer)
+  }, [rotating, index, screens.length])
 
   return (
     <div
       role="group"
       aria-roledescription="carousel"
       aria-label={labels.ariaLabel}
+      className="relative"
+      // A finger on the preview means the visitor is trying it: stop for good.
+      onPointerDown={(event) => event.pointerType === "touch" && setStopped(true)}
       // Mouse only: on touch a tap would leave the preview "hovered" for good.
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(false)}
@@ -85,7 +95,14 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
       }}
     >
-      <figure className="overflow-hidden rounded-[24px] border border-border bg-card/40 p-3 shadow-[0_24px_60px_-20px_rgba(var(--brand-600-rgb),0.3)] sm:p-4">
+      {/* Phones: the demo label sits on the frame's top edge so it costs no height. */}
+      <span
+        aria-hidden="true"
+        className="absolute left-4 top-0 z-10 -translate-y-1/2 rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground sm:hidden"
+      >
+        {labels.caption}
+      </span>
+      <figure className="overflow-hidden rounded-[24px] border border-border bg-card/40 p-2.5 shadow-[0_24px_60px_-20px_rgba(var(--brand-600-rgb),0.3)] sm:p-4">
         <p className="sr-only">
           {labels.ariaLabel}: {screens.map((screen) => screen.tab).join(", ")} — {labels.caption}
         </p>
@@ -116,6 +133,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
               >
                 {screen.key === "inbox" ? (
                   <MockInboxSettleDemo
+                    compact
                     cue={isActive}
                     locale={dataset.locale}
                     visits={inboxVisits}
@@ -180,7 +198,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
             </ScrollEdges>
           </div>
 
-          <span className="text-[12px] font-medium text-subtle-text">{labels.caption}</span>
+          <span className="hidden text-[12px] font-medium text-subtle-text sm:inline">{labels.caption}</span>
         </figcaption>
       </figure>
     </div>

@@ -91,6 +91,12 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                         </li>
                       ))}
                     </ul>
+                    {plan.code === "solo" ? (
+                      <p className="mt-6 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
+                        <span className="block font-semibold text-foreground">{t("capabilities.title")}</span>
+                        {t("plans.sharedBenefit")}
+                      </p>
+                    ) : null}
                   </article>
                 </Reveal>
               ))}

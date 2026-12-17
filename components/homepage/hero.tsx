@@ -20,19 +20,20 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
   const inboxVisits = buildInboxDemoVisits(dataset)
 
   return (
-    <section className="overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-24">
+    <section className="overflow-hidden pb-20 pt-1.5 min-[360px]:pt-6 sm:pb-28 sm:pt-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Text */}
-          <div className="lg:col-span-7">
-            <Reveal>
-              <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.08em] text-muted-foreground sm:text-[14px]">
+        <div className="grid grid-cols-1 items-center gap-0 sm:gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Text. Below `sm` the wrapper dissolves so the headline, the demo and then the
+              rest stack in that visual order (DOM order is unchanged). */}
+          <div className="contents sm:block lg:col-span-7">
+            <Reveal className="order-3 mt-8 sm:order-none sm:mt-0">
+              <p className="mb-2 text-[13px] font-medium uppercase tracking-[0.08em] text-muted-foreground sm:mb-4 sm:text-[14px]">
                 {t("hero.eyebrow")}
               </p>
             </Reveal>
 
-            <Reveal delay={0.04}>
-              <h1 className="text-balance text-[34px] font-bold leading-[1.08] tracking-tight text-foreground sm:text-[56px]">
+            <Reveal delay={0.04} className="order-1 sm:order-none">
+              <h1 className="text-balance text-[24px] font-bold leading-[1.1] min-[360px]:text-[30px] sm:leading-[1.08] tracking-tight text-foreground sm:text-[56px]">
                 {t("hero.title")}{" "}
                 <span className="block text-brand-600">
                   {t("hero.accent")}
@@ -40,14 +41,14 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
               </h1>
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <p className="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
+            <Reveal delay={0.08} className="order-4 sm:order-none">
+              <p className="mt-2 sm:mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
                 {t("hero.body")}
               </p>
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <Reveal delay={0.12} className="order-5 sm:order-none">
+              <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:items-center">
                 <CtaButton
                   destination="signup"
                   landingPath="/"
@@ -67,7 +68,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.16}>
+            <Reveal delay={0.16} className="order-6 sm:order-none">
               <p className="mt-4 text-[13px] text-subtle-text">
                 {t("hero.trialMicro")}
               </p>
@@ -78,7 +79,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
           </div>
 
           {/* Product preview */}
-          <div className="relative lg:col-span-5">
+          <div className="relative order-2 mt-4 sm:order-none sm:mt-0 lg:col-span-5">
             <Reveal delay={0.12}>
               <div
                 aria-hidden

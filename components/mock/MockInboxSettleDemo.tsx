@@ -23,6 +23,8 @@ interface MockInboxSettleDemoProps {
   labels: { replay: string; summary?: string }
   /** Show the one idle press hint on the first Paid button. */
   cue?: boolean
+  /** Phones only: tighter spacing so the balance sits higher (homepage hero). */
+  compact?: boolean
   /** Told whether every visit is now paid (and again after "Show again"). */
   onSettledChange?: (settled: boolean) => void
   /**
@@ -44,12 +46,14 @@ function InboxVisitCard({
   payButtonRef,
   onPay,
   cue = false,
+  compact = false,
 }: {
   visit: InboxDemoVisit
   locale: AppLocale
   payButtonRef: (button: HTMLButtonElement | null) => void
   onPay: (event: MouseEvent<HTMLButtonElement>) => void
   cue?: boolean
+  compact?: boolean
 }) {
   const isPresent = useIsPresent()
   const timeLabel = formatDemoVisitTime(locale, visit.hourUtc)
@@ -60,7 +64,7 @@ function InboxVisitCard({
   ]
 
   return (
-    <div className="mock-card-flat p-3" inert={!isPresent} aria-hidden={!isPresent}>
+    <div className={cn("mock-card-flat p-3", compact && "max-sm:p-2.5")} inert={!isPresent} aria-hidden={!isPresent}>
       <div className="flex items-stretch gap-3">
         <div className="mock-brand-subtle flex min-h-[46px] min-w-[50px] shrink-0 flex-col px-1.5 items-center justify-center rounded-xl border border-border">
           <Clock className="mb-1 size-3.5 text-brand-600" aria-hidden="true" />
@@ -84,7 +88,7 @@ function InboxVisitCard({
       </div>
 
       {visit.prepayment > 0 && (
-        <dl className="mt-3 space-y-1.5 rounded-xl border border-border/70 bg-card px-3 py-2.5 text-[12.5px]">
+        <dl className={cn("mt-3 space-y-1.5 rounded-xl border border-border/70 bg-card px-3 py-2.5 text-[12.5px]", compact && "max-sm:mt-2 max-sm:space-y-1 max-sm:py-2")}>
           {rows.map((row, index) => (
             <div
               key={row.key}
@@ -110,7 +114,7 @@ function InboxVisitCard({
         </dl>
       )}
 
-      <div className="mt-2 flex justify-end">
+      <div className={cn("mt-2 flex justify-end", compact && "max-sm:mt-1.5")}>
         <button
           ref={payButtonRef}
           type="button"
@@ -137,6 +141,7 @@ export function MockInboxSettleDemo({
   visits,
   labels,
   cue = false,
+  compact = false,
   onSettledChange,
   paidHours: controlledPaidHours,
   onPaidHoursChange,
@@ -168,6 +173,7 @@ export function MockInboxSettleDemo({
       className={cn(
         "mock-money inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-[12px] font-semibold",
         remaining.length ? "bg-brand-600/10 text-brand-600" : "bg-secondary text-muted-foreground",
+        compact && "max-sm:h-6 max-sm:min-w-6",
       )}
       aria-hidden="true"
     >
@@ -191,7 +197,7 @@ export function MockInboxSettleDemo({
   return (
     <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", className)}>
       {labels.summary && <p className="sr-only">{labels.summary}</p>}
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className={cn("mb-3 flex items-center justify-between gap-2", compact && "max-sm:mb-2")}>
         <h3 className="mock-calendar-title">
           <span className="mock-calendar-month">{title}</span>
         </h3>
@@ -240,6 +246,7 @@ export function MockInboxSettleDemo({
                   if (button) payButtons.current.set(visit.hourUtc, button)
                   else payButtons.current.delete(visit.hourUtc)
                 }}
+                compact={compact}
                 cue={cue && !pressed && index === 0}
                 onPay={(event) => {
                   shouldMoveFocus.current = document.activeElement === event.currentTarget
