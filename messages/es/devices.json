@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "Te ayudamos a añadir tus servicios",
-    "body": "Envía el enlace a tu lista de precios o simplemente el nombre, el precio y la duración de algunos servicios. Te ayudamos a añadirlos a Perelai y te mostramos cómo registrar a tu primer cliente.",
-    "button": "Escribir por correo",
-    "emailHint": "Se abrirá un borrador en tu aplicación de correo.",
+    "title": "Veamos un servicio de tu lista de precios",
+    "body": "Envíanos el enlace a tu lista pública de precios o los nombres, precios y duración de dos o tres servicios. Te mostraremos qué añadir al catálogo y cómo agendar tu primera cita.",
+    "button": "Abrir el correo",
+    "emailHint": "Se abrirá un borrador. Envíalo desde tu aplicación de correo.",
     "recipient": "Para",
     "subjectLabel": "Asunto",
     "copyField": "Copiar",
@@ -124,8 +124,12 @@
     "copy": "Copiar dirección de correo",
     "copied": "Dirección copiada",
     "copyFailed": "No se pudo copiar automáticamente. Copia manualmente la dirección de correo de arriba.",
-    "mailSubject": "Ayuda para configurar mis servicios",
-    "mailBody": "Hola:\n\n¿Me pueden ayudar a añadir mis servicios a Perelai?\n\nEnlace a mi lista de precios o servicios (nombre, precio, duración):\n"
+    "mailSubject": "Configurar servicios en Perelai",
+    "mailBody": "¿Podrían mostrarme cómo configurar en Perelai un servicio de mi lista de precios?",
+    "response": "Una persona te responderá por correo electrónico.",
+    "termsLink": "Condiciones y plazos de respuesta (sección 18)",
+    "privacy": "No envíes datos de clientes, contraseñas ni códigos de verificación.",
+    "privacyLink": "Aviso de privacidad"
   },
   "pilotBonus": {
     "title": "{discount} de descuento en tu primer mes de pago de Perelai",

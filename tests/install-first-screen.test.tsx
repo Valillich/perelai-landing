@@ -245,8 +245,17 @@ describe("/install copy for the phone demo", () => {
   })
 })
 
-describe("/install help card: we add the visitor's services", () => {
+describe("/install help card: guidance on one service", () => {
   const email = getPricingContactEmail()
+
+  it("offers a worked example without promising catalog entry on the visitor’s behalf", () => {
+    const { help } = messagesByLocale.ru.devices
+    expect(help.title).toBe("Разберём ваш прайс на примере одной услуги")
+    expect(help.body).toBe(
+      "Пришлите ссылку на публичный прайс или названия, цены и длительность двух-трёх услуг. Покажем, что добавить в каталог и как сделать первую запись.",
+    )
+    expect(help.mailSubject).toBe("Настройка услуг в Perelai")
+  })
 
   it.each(PUBLISHED_LOCALES)("comes right after the demo, before the iPhone steps (%s)", (locale) => {
     const html = render(locale, createElement(DevicePage, { locale }))
@@ -261,7 +270,14 @@ describe("/install help card: we add the visitor's services", () => {
     const card = html.slice(html.indexOf('id="help"'), html.indexOf("</section>", html.indexOf('id="help"')))
 
     expect(card).toContain(escapeHtml(help.title))
-    expect(card).toContain(`href="mailto:${email}?subject=${escapeHtml(encodeURIComponent(help.mailSubject))}&amp;body=`)
+    expect(card).toContain(`href="mailto:${email}?subject=${escapeHtml(encodeURIComponent(help.mailSubject))}&amp;body=${escapeHtml(encodeURIComponent(help.mailBody))}"`)
+    expect(card).toContain(escapeHtml(help.response))
+    expect(card).toContain(escapeHtml(help.privacy))
+    expect(card).toContain(escapeHtml(help.emailHint))
+    const prefix = locale === "en" ? "" : `/${locale}`
+    expect(card).toContain(`href="${prefix}/legal/terms"`)
+    expect(card).toContain(`href="${prefix}/legal/privacy"`)
+    expect(card.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
     expect(card).toContain(`aria-label="${escapeHtml(`${help.copyField}: ${help.recipient}`)}"`)
     expect(card).toContain(`aria-label="${escapeHtml(`${help.copyField}: ${help.subjectLabel}`)}"`)
     expect(card).toContain(`>${email}</span>`)
@@ -298,7 +314,7 @@ describe("/install: install trouble and the closing button", () => {
 
 describe("owner-approved Russian and English source copy (2026-12-08)", () => {
   it("ru", () => {
-    const { hero, demo, help } = messagesByLocale.ru.devices
+    const { hero, demo } = messagesByLocale.ru.devices
     expect(hero.title).toBe("Perelai на телефоне")
     expect(hero.body).toBe(
       "Записывайте клиентов и отмечайте оплаты прямо в браузере. Попробуйте на примере одного визита — без установки и регистрации.",
@@ -311,11 +327,6 @@ describe("owner-approved Russian and English source copy (2026-12-08)", () => {
     expect(demo.title).toBe("Пример без регистрации")
     expect(demo.task).toBe("У визита на {time} нажмите «{paid}».")
     expect(demo.done).toBe("Визит оплачен полностью. Аванс — {prepayment}, доплата — {balance}. Всего {total}.")
-    expect(help.title).toBe("Поможем добавить ваши услуги")
-    expect(help.body).toBe(
-      "Пришлите ссылку на прайс или просто названия, цены и длительность нескольких услуг. Поможем внести их в Perelai и покажем, как записать первого клиента.",
-    )
-    expect(help.mailSubject).toBe("Помощь с настройкой услуг")
     expect(messagesByLocale.ru.devices.limitations.supportSubject).toBe("Не получается добавить Perelai на iPhone")
     expect(messagesByLocale.ru.devices.cta.signup).toBe("Создать аккаунт")
     expect(messagesByLocale.ru.devices.cta.title).toBe("Добавьте свои услуги и запишите первого клиента.")

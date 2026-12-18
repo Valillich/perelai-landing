@@ -160,7 +160,11 @@
     "step2Title": "Przenieś kontakty.",
     "step2Body": "Zaimportuj kontakty z telefonu przez vCard.",
     "step3Title": "Dodaj pierwszą wizytę.",
-    "step3Body": "Wpisz najbliższą wizytę do kalendarza. Jeśli chcesz przyjmować zapisy online, udostępnij klientom swój link."
+    "step3Body": "Wpisz najbliższą wizytę do kalendarza. Jeśli chcesz przyjmować zapisy online, udostępnij klientom swój link.",
+    "helpTitle": "Potrzebujesz pomocy w konfiguracji?",
+    "helpBody": "Wyślij swój publiczny cennik. Już w okresie próbnym pokażemy na Twoim przykładzie, jak dodać usługę i odnotować zaliczkę.",
+    "helpLink": "Jak uzyskać pomoc",
+    "helpPrompt": "Wystarczy link albo nazwy, ceny i czas trwania dwóch lub trzech usług. Na przykładzie jednej z nich pokażemy, jak umówić wizytę."
   },
   "not": {
     "title": "Czym Perelai NIE jest",

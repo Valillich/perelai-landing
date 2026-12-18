@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "Wir helfen beim Anlegen Ihrer Leistungen",
-    "body": "Senden Sie uns einen Link zu Ihrer Preisliste oder einfach Name, Preis und Dauer einiger Leistungen. Wir helfen, sie in Perelai anzulegen, und zeigen Ihnen, wie Sie den ersten Kunden eintragen.",
-    "button": "E-Mail schreiben",
-    "emailHint": "Ein Entwurf öffnet sich in Ihrem E-Mail-Programm.",
+    "title": "Nehmen wir eine Leistung aus Ihrer Preisliste als Beispiel",
+    "body": "Schicken Sie uns den Link zu Ihrer öffentlichen Preisliste oder die Namen, Preise und Dauer von zwei bis drei Leistungen. Wir zeigen Ihnen, was Sie im Katalog eintragen und wie Sie den ersten Termin buchen.",
+    "button": "E-Mail-App öffnen",
+    "emailHint": "Es öffnet sich ein Entwurf. Senden Sie ihn in Ihrer E-Mail-App ab.",
     "recipient": "An",
     "subjectLabel": "Betreff",
     "copyField": "Kopieren",
@@ -124,8 +124,12 @@
     "copy": "E-Mail-Adresse kopieren",
     "copied": "Adresse kopiert",
     "copyFailed": "Automatisches Kopieren fehlgeschlagen. Kopieren Sie die E-Mail-Adresse oben manuell.",
-    "mailSubject": "Hilfe beim Anlegen meiner Leistungen",
-    "mailBody": "Hallo,\n\nkönnen Sie mir helfen, meine Leistungen in Perelai anzulegen?\n\nLink zur Preisliste oder Leistungen (Name, Preis, Dauer):\n"
+    "mailSubject": "Leistungen in Perelai einrichten",
+    "mailBody": "Können Sie mir zeigen, wie ich eine Leistung aus meiner Preisliste in Perelai einrichte?",
+    "response": "Sie erhalten eine persönliche Antwort per E-Mail.",
+    "termsLink": "Supportbedingungen und Antwortzeiten (Abschnitt 18)",
+    "privacy": "Bitte senden Sie keine Kundendaten, Passwörter oder Bestätigungscodes.",
+    "privacyLink": "Datenschutzhinweise"
   },
   "pilotBonus": {
     "title": "{discount} Rabatt auf Ihren ersten bezahlten Perelai-Monat",

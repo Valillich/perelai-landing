@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "Pomożemy dodać Twoje usługi",
-    "body": "Wyślij link do cennika albo po prostu nazwy, ceny i czas trwania kilku usług. Pomożemy dodać je do Perelai i pokażemy, jak zapisać pierwszego klienta.",
-    "button": "Napisz e-mail",
-    "emailHint": "W aplikacji pocztowej otworzy się szkic wiadomości.",
+    "title": "Omówmy jedną usługę z Twojego cennika",
+    "body": "Wyślij link do publicznego cennika albo podaj nazwy, ceny i czas trwania dwóch lub trzech usług. Pokażemy, co dodać do katalogu i jak umówić pierwszą wizytę.",
+    "button": "Otwórz pocztę",
+    "emailHint": "Otworzy się szkic wiadomości. Wyślij ją ze swojej poczty.",
     "recipient": "Do",
     "subjectLabel": "Temat",
     "copyField": "Kopiuj",
@@ -124,8 +124,12 @@
     "copy": "Skopiuj adres e-mail",
     "copied": "Adres skopiowany",
     "copyFailed": "Nie udało się skopiować adresu automatycznie. Skopiuj ręcznie adres e-mail powyżej.",
-    "mailSubject": "Pomoc w konfiguracji usług",
-    "mailBody": "Dzień dobry!\n\nProszę o pomoc w dodaniu moich usług do Perelai.\n\nLink do cennika lub usługi (nazwa, cena, czas trwania):\n"
+    "mailSubject": "Konfiguracja usług w Perelai",
+    "mailBody": "Jak skonfigurować w Perelai usługę z mojego cennika?",
+    "response": "Odpowie Ci e-mailem osoba z zespołu Perelai.",
+    "termsLink": "Warunki pomocy i czas odpowiedzi (sekcja 18)",
+    "privacy": "Nie przesyłaj danych klientów, haseł ani kodów weryfikacyjnych.",
+    "privacyLink": "Polityka prywatności"
   },
   "pilotBonus": {
     "title": "{discount} zniżki na pierwszy płatny miesiąc Perelai",

@@ -181,7 +181,11 @@
     "step2Title": "Import your contacts.",
     "step2Body": "Bring contacts from your phone using vCard.",
     "step3Title": "Add your first appointment.",
-    "step3Body": "Put your next appointment on the calendar. If you want to take bookings online, share your booking link."
+    "step3Body": "Put your next appointment on the calendar. If you want to take bookings online, share your booking link.",
+    "helpTitle": "Need help getting started?",
+    "helpBody": "Send your public price list during your free trial. We’ll show you how to set up a service and record a deposit using your example.",
+    "helpLink": "How to get help",
+    "helpPrompt": "A link is enough. You can also list the names, prices and durations of two or three services. We’ll use one to show you how to book your first appointment."
   },
   "not": {
     "title": "What Perelai is not",

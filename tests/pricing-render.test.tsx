@@ -26,6 +26,27 @@ function renderPricing(locale: (typeof PUBLISHED_LOCALES)[number]) {
 }
 
 describe("Pricing publication composition", () => {
+  it.each(PUBLISHED_LOCALES)("shows both support terms below the plans before opening the contact in %s", locale => {
+    vi.stubEnv("NEXT_PUBLIC_LEGAL_SUPPORT_EMAIL", "desk@example.test")
+    const html = renderPricing(locale)
+    const {pricing, devices} = messagesByLocale[locale]
+    const afterPlans = html.slice(html.lastIndexOf("</article>"), html.indexOf(pricing.plans.currency))
+    const [visible, details] = afterPlans.split("<details")
+    expect(visible).toContain(pricing.support.plans)
+    expect(visible).toContain(pricing.support.trial)
+    expect(html.split(pricing.support.plans)).toHaveLength(2)
+    expect(details).not.toMatch(/^[^>]*\bopen\b/)
+    expect(details).toContain(pricing.support.contact)
+    expect(details).toContain(pricing.support.prompt)
+    expect(details).toContain(`href="mailto:desk@example.test?subject=${encodeURIComponent(pricing.support.subject)}"`)
+    expect(details).toContain(">desk@example.test</span>")
+    expect(details).toContain(`>${pricing.support.subject}</span>`)
+    expect(details).not.toContain(encodeURIComponent(devices.help.mailSubject))
+    const prefix = locale === "en" ? "" : `/${locale}`
+    expect(details).toContain(`href="${prefix}/legal/terms"`)
+    expect(details).toContain(`href="${prefix}/legal/privacy"`)
+  })
+
   it.each(PUBLISHED_LOCALES)("renders catalog prices, generic signup and legal links in %s", locale => {
     vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "false")
     vi.stubEnv("NEXT_PUBLIC_TEAM_RELEASED", "false")

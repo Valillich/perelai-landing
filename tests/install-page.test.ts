@@ -129,6 +129,20 @@ describe("the /install route", () => {
 })
 
 describe("the /install cross-origin handoff", () => {
+  test("keeps the install email event on /install and the shared contact free of tracking or submission", () => {
+    const install = source("components/devices/install-help-card.tsx")
+    expect(install).toContain('name: "install_help_requested"')
+    expect(install).toContain('properties: { channel, source_page: "/install" }')
+    for (const file of [
+      "components/landing/support-contact.tsx",
+      "components/landing/support-disclosure.tsx",
+      "components/homepage/setup.tsx",
+      "components/pricing/pricing-page.tsx",
+    ]) {
+      expect(source(file), file).not.toMatch(/install_help_requested|analytics\.track|sendBeacon|fetch\(|<form\b/)
+    }
+  })
+
   test("routes the primary action through the signup helper without marketing attribution", () => {
     const url = new URL(buildAppSignupUrl({ locale: "uk" }))
 

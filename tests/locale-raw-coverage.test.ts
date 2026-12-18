@@ -135,6 +135,26 @@ describe("POS3 raw locale coverage (all 9 published locales)", () => {
 
   const enData = rawLocales.en
 
+  test.each(PUBLISHED_LOCALES)("%s: support terms and draft copy are localized without fallback", locale => {
+    const read = (lang: string, file: string) =>
+      JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages", lang, file + ".json"), "utf8"))
+    for (const [file, section, keys] of [
+      ["home", "setup", ["helpTitle", "helpBody", "helpLink", "helpPrompt"]],
+      ["pricing", "support", ["plans", "trial", "contact", "subject", "prompt"]],
+      ["devices", "help", ["title", "body", "button", "emailHint", "response", "termsLink", "privacy", "privacyLink", "mailSubject", "mailBody"]],
+    ] as const) {
+      const data = read(locale, file)[section]
+      const english = read("en", file)[section]
+      for (const key of keys) {
+        expect(data[key]?.trim(), `${locale}/${file}.${section}.${key}`).toBeTruthy()
+        if (locale !== "en") expect(data[key]).not.toBe(english[key])
+      }
+    }
+    const { support } = read(locale, "pricing")
+    expect(support.plans).toContain("SOLO")
+    expect(support.plans).toContain("STUDIO")
+  })
+
   test.each(PUBLISHED_LOCALES)("%s: all manifest scope keys exist and are non-empty", (locale) => {
     const data = rawLocales[locale]
     for (const key of MANIFEST_KEYS) {

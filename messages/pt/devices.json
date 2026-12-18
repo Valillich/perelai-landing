@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "Ajudamos a adicionar seus serviços",
-    "body": "Envie o link da sua tabela de preços ou apenas o nome, o preço e a duração de alguns serviços. Ajudamos a cadastrá-los no Perelai e mostramos como agendar seu primeiro cliente.",
-    "button": "Escrever por e-mail",
-    "emailHint": "Um rascunho será aberto no seu aplicativo de e-mail.",
+    "title": "Vamos usar um serviço da sua tabela de preços como exemplo",
+    "body": "Envie o link da sua tabela pública de preços ou os nomes, preços e a duração de dois ou três serviços. Mostraremos o que incluir no catálogo e como agendar o primeiro atendimento.",
+    "button": "Abrir o e-mail",
+    "emailHint": "Um rascunho será aberto. Envie a mensagem pelo seu aplicativo de e-mail.",
     "recipient": "Para",
     "subjectLabel": "Assunto",
     "copyField": "Copiar",
@@ -124,8 +124,12 @@
     "copy": "Copiar endereço de e-mail",
     "copied": "Endereço copiado",
     "copyFailed": "Não foi possível copiar automaticamente. Copie manualmente o endereço de e-mail acima.",
-    "mailSubject": "Ajuda para configurar meus serviços",
-    "mailBody": "Olá,\n\nVocês podem me ajudar a adicionar meus serviços ao Perelai?\n\nLink da tabela de preços ou serviços (nome, preço, duração):\n"
+    "mailSubject": "Configuração de serviços no Perelai",
+    "mailBody": "Podem me mostrar como configurar um serviço da minha tabela de preços no Perelai?",
+    "response": "Uma pessoa responderá por e-mail.",
+    "termsLink": "Condições de suporte e prazos de resposta (seção 18)",
+    "privacy": "Não envie dados de clientes, senhas ou códigos de verificação.",
+    "privacyLink": "Aviso de privacidade"
   },
   "pilotBonus": {
     "title": "{discount} de desconto no seu primeiro mês pago do Perelai",

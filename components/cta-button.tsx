@@ -21,8 +21,8 @@ export interface CtaButtonProps
   offer?: string
   landingPath?: string
   locale?: string
-  /** A fixed page position, never visitor-provided text. */
-  location: CtaPosition
+  /** A fixed page position, or null for links that must not emit analytics. */
+  location: CtaPosition | null
   children?: ReactNode
 }
 
@@ -56,7 +56,7 @@ export function CtaButton({
       href={href}
       onClick={(event) => {
         onClick?.(event)
-        if (event.defaultPrevented) return
+        if (event.defaultPrevented || location === null) return
 
         analytics.track(
           buildLandingCtaClickedEvent({

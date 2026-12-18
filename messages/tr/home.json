@@ -160,7 +160,11 @@
     "step2Title": "Kişilerinizi aktarın.",
     "step2Body": "vCard kullanarak telefonunuzdaki kişileri kolayca içe aktarın.",
     "step3Title": "İlk randevunuzu ekleyin.",
-    "step3Body": "Sıradaki randevunuzu takvime ekleyin. İnternetten randevu almak isterseniz bağlantınızı müşterilerinizle paylaşın."
+    "step3Body": "Sıradaki randevunuzu takvime ekleyin. İnternetten randevu almak isterseniz bağlantınızı müşterilerinizle paylaşın.",
+    "helpTitle": "Kurulum için yardıma mı ihtiyacınız var?",
+    "helpBody": "Herkese açık fiyat listenizi gönderin. Ücretsiz deneme süresinde kendi listenizden bir örnekle nasıl hizmet ekleyeceğinizi ve ön ödemeyi nasıl kaydedeceğinizi gösterelim.",
+    "helpLink": "Nasıl yardım alabilirim?",
+    "helpPrompt": "Bir bağlantı yeterli. İki veya üç hizmetin adını, ücretini ve süresini de yazabilirsiniz. Birini örnek alıp nasıl randevu oluşturacağınızı gösterelim."
   },
   "not": {
     "title": "Perelai NE DEĞİLDİR",

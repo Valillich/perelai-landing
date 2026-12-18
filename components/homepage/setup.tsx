@@ -1,9 +1,12 @@
-import { CalendarCheck, CalendarPlus, Check, Contact, LayoutList, Wallet } from "lucide-react"
+import { ArrowRight, CalendarCheck, CalendarPlus, Check, Contact, LayoutList, Wallet } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { CtaButton } from "@/components/cta-button"
 import { Reveal } from "@/components/landing/reveal"
+import { SupportDisclosure } from "@/components/landing/support-disclosure"
 import { cn } from "@/lib/cn"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
+import { getPricingContactEmail } from "@/lib/pricing-contact"
 import type { PublishedLocale } from "@/i18n/locales"
 
 const VISIT_STEPS = [1, 2, 3, 4] as const
@@ -21,6 +24,7 @@ const START_STEPS = [
  */
 export function Setup({ locale }: { locale: PublishedLocale }) {
   const t = useTranslations("home.setup")
+  const tHero = useTranslations("home.hero")
   const values = {
     ...visitPrepaymentValues(locale),
     paid: inboxSettleLabel(locale, "visit_detail.mark_as_paid"),
@@ -111,6 +115,27 @@ export function Setup({ locale }: { locale: PublishedLocale }) {
                 </li>
               ))}
             </ul>
+            <div className="mt-6 grid items-start gap-x-8 border-t border-border pt-5 md:grid-cols-[minmax(0,1fr)_auto]">
+              <div className="min-w-0 max-w-2xl">
+                <h3 className="text-[15px] font-semibold text-foreground">{t("helpTitle")}</h3>
+                <p className="mt-1 text-pretty text-[15px] leading-relaxed text-muted-foreground">{t("helpBody")}</p>
+                <SupportDisclosure
+                  placement="home"
+                  email={getPricingContactEmail()}
+                  label={t("helpLink")}
+                  prompt={t("helpPrompt")}
+                />
+              </div>
+              <CtaButton
+                destination="signup"
+                locale={locale}
+                location={null}
+                className="inline-flex min-h-11 w-fit items-center gap-2 rounded text-[15px] font-semibold text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+              >
+                {tHero("signup")}
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </CtaButton>
+            </div>
           </div>
         </Reveal>
       </div>

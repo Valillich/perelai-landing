@@ -6,6 +6,7 @@ import { Reveal } from "@/components/landing/reveal"
 import { CtaButton } from "@/components/cta-button"
 import { PricingPhoneLink } from "@/components/pricing/pricing-phone-link"
 import { CopyEmailLine } from "@/components/landing/copy-email-line"
+import { SupportDisclosure } from "@/components/landing/support-disclosure"
 import { PRICING_CAPABILITY_KEYS, PRICING_PLANS } from "@/content/pricing"
 import { Link } from "@/i18n/navigation"
 import { isPaidSubscriptionsLive } from "@/lib/pricing-release"
@@ -102,7 +103,20 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
               ))}
             </div>
             <Reveal>
-              <div className="mx-auto mt-6 max-w-3xl space-y-2 text-center text-[14px] leading-relaxed text-muted-foreground">
+              <div className="mx-auto mt-6 max-w-2xl text-center">
+                <p className="text-[15px] leading-relaxed text-muted-foreground">
+                  <strong className="block font-semibold text-foreground">{t("support.plans")}</strong>
+                  {t("support.trial")}
+                </p>
+                <SupportDisclosure
+                  placement="pricing"
+                  email={supportEmail}
+                  label={t("support.contact")}
+                  prompt={t("support.prompt")}
+                  questionSubject={t("support.subject")}
+                />
+              </div>
+              <div className="mx-auto mt-3 max-w-3xl space-y-2 text-center text-[14px] leading-relaxed text-muted-foreground">
                 <p>{t("plans.currency")}</p>
                 {showPendingBillingNotice ? <p>{t("plans.availability")}</p> : null}
               </div>

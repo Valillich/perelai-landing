@@ -192,6 +192,15 @@ describe("metadata limits across all published locales", () => {
 })
 
 describe("machine-readable files & answer-engine contract", () => {
+  test.each([["pricing.md", buildPricingMarkdown], ["llms.txt", buildLlmsTxt]] as const)("%s describes trial help and email support for both plans", (_, build) => {
+    const text = build()
+    expect(text).toContain(pricingEn.support.plans)
+    expect(text).toContain(pricingEn.support.trial)
+    const beforeTeams = text.slice(0, text.indexOf(pricingEn.largerTeams.title))
+    expect(beforeTeams).toContain(getPricingContactEmail())
+    expect(beforeTeams).toContain(devicesEn.help.privacy)
+  })
+
   test("llms.txt carries the platform answer verbatim", () => {
     const llms = buildLlmsTxt()
 

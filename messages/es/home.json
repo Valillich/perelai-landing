@@ -160,7 +160,11 @@
     "step2Title": "Importa tus contactos.",
     "step2Body": "Trae los contactos de tu teléfono usando vCard.",
     "step3Title": "Añade tu primera cita.",
-    "step3Body": "Anota tu próxima cita en el calendario. Si quieres aceptar reservas en línea, comparte tu enlace con los clientes."
+    "step3Body": "Anota tu próxima cita en el calendario. Si quieres aceptar reservas en línea, comparte tu enlace con los clientes.",
+    "helpTitle": "¿Necesitas ayuda para empezar?",
+    "helpBody": "Envíanos tu lista pública de precios. Ya durante la prueba gratuita te mostraremos con tu ejemplo cómo configurar un servicio y registrar un anticipo.",
+    "helpLink": "Cómo obtener ayuda",
+    "helpPrompt": "Basta con el enlace o los nombres, precios y duración de dos o tres servicios. Usaremos uno de ellos para mostrarte cómo agendar una cita."
   },
   "not": {
     "title": "Lo que Perelai NO es",

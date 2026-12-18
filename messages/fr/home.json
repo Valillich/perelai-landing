@@ -160,7 +160,11 @@
     "step2Title": "Importez vos contacts.",
     "step2Body": "Transférez les contacts de votre téléphone via un fichier vCard.",
     "step3Title": "Ajoutez votre premier rendez-vous.",
-    "step3Body": "Ajoutez votre prochain rendez-vous au calendrier. Si vous souhaitez recevoir des réservations en ligne, partagez votre lien avec vos clients."
+    "step3Body": "Ajoutez votre prochain rendez-vous au calendrier. Si vous souhaitez recevoir des réservations en ligne, partagez votre lien avec vos clients.",
+    "helpTitle": "Besoin d’aide pour démarrer ?",
+    "helpBody": "Envoyez-nous votre grille tarifaire publique. Dès l’essai gratuit, nous vous montrerons à partir de votre exemple comment configurer une prestation et enregistrer un acompte.",
+    "helpLink": "Comment obtenir de l’aide",
+    "helpPrompt": "Un lien suffit. Vous pouvez aussi indiquer le nom, le tarif et la durée de deux ou trois prestations. Nous en choisirons une pour vous montrer comment planifier un rendez-vous."
   },
   "not": {
     "title": "Ce que Perelai N’EST PAS",

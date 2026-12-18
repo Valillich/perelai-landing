@@ -28,6 +28,13 @@
     "availability": "La souscription payante n’est pas encore disponible.",
     "perBusiness": "Pour une entreprise dans Perelai"
   },
+  "support": {
+    "plans": "SOLO et STUDIO comprennent tous deux une assistance personnalisée par e-mail.",
+    "trial": "Vous pouvez obtenir de l’aide pour la configuration dès l’essai gratuit.",
+    "contact": "Comment poser une question",
+    "subject": "Question sur Perelai",
+    "prompt": "Dites-nous ce que vous souhaitez faire dans Perelai."
+  },
   "largerTeams": {
     "title": "Plus de cinq professionnels dans votre équipe ?",
     "body": "Parlez-nous de votre équipe et de vos besoins.",

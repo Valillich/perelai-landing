@@ -160,7 +160,11 @@
     "step2Title": "Importieren Sie Ihre Kontakte.",
     "step2Body": "Übertragen Sie Kontakte von Ihrem Smartphone per vCard.",
     "step3Title": "Tragen Sie den ersten Termin ein.",
-    "step3Body": "Fügen Sie den nächsten Termin im Kalender hinzu. Wenn Sie Online-Buchungen annehmen möchten, teilen Sie Ihren Buchungslink."
+    "step3Body": "Fügen Sie den nächsten Termin im Kalender hinzu. Wenn Sie Online-Buchungen annehmen möchten, teilen Sie Ihren Buchungslink.",
+    "helpTitle": "Brauchen Sie Hilfe bei der Einrichtung?",
+    "helpBody": "Schicken Sie uns Ihre öffentliche Preisliste. Schon in der Testphase zeigen wir Ihnen an Ihrem Beispiel, wie Sie eine Leistung anlegen und eine Anzahlung erfassen.",
+    "helpLink": "So erhalten Sie Hilfe",
+    "helpPrompt": "Ein Link genügt. Alternativ nennen Sie uns zwei bis drei Leistungen mit Preis und Dauer. An einer davon zeigen wir Ihnen, wie Sie den ersten Termin buchen."
   },
   "not": {
     "title": "Was Perelai NICHT ist",

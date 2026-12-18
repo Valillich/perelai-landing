@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { NextIntlClientProvider } from "next-intl"
 import { describe, expect, it } from "vitest"
+import { Setup } from "@/components/homepage/setup"
+import { PUBLISHED_LOCALES } from "@/i18n/locales"
+import { messagesByLocale } from "@/i18n/messages"
 
 const ROOT = process.cwd()
 const HOMEPAGE_PATH = resolve(ROOT, "components/homepage/homepage.tsx")
@@ -25,6 +31,36 @@ const EXPECTED_ORDER = [
 ] as const
 
 describe("Homepage section order (DC3)", () => {
+  it.each(PUBLISHED_LOCALES)("offers an optional setup email after the three steps, with signup still visible (%s)", locale => {
+    const messages = messagesByLocale[locale]
+    const html = renderToStaticMarkup(createElement(NextIntlClientProvider, {
+      locale, messages, timeZone: "UTC", children: createElement(Setup, { locale }),
+    }))
+    const section = html.slice(html.indexOf('id="how"'))
+    const help = section.slice(section.indexOf("</ul>"))
+    const details = help.match(/<details\b[^>]*>[\s\S]*?<\/details>/g)
+    expect(details).toHaveLength(1)
+    const contact = details![0]
+    const visible = help.replace(contact, "")
+    expect(visible).toContain(messages.home.setup.helpTitle)
+    expect(visible).toContain(messages.home.setup.helpBody)
+    expect(visible).toContain(`href="https://app.perelai.com/register?lng=${locale}"`)
+    expect(visible).toContain(messages.home.hero.signup)
+    expect(contact).not.toMatch(/^<details[^>]*\bopen\b/)
+    expect(contact).toContain(messages.home.setup.helpLink)
+    expect(contact).toContain(messages.home.setup.helpPrompt)
+    expect(contact).not.toContain(messages.home.setup.helpBody)
+    const prefix = locale === "en" ? "" : `/${locale}`
+    expect(contact).toContain(`href="${prefix}/legal/terms"`)
+    expect(contact).toContain(`href="${prefix}/legal/privacy"`)
+    const draft = new URL(contact.match(/href="(mailto:[^"]+)"/)![1].replaceAll("&amp;", "&"))
+    expect(draft.pathname).toBe("support@perelai.app")
+    expect([...draft.searchParams]).toEqual([
+      ["subject", messages.devices.help.mailSubject],
+      ["body", messages.devices.help.mailBody],
+    ])
+  })
+
   it("renders sections in the binding order", () => {
     const source = readFileSync(HOMEPAGE_PATH, "utf8")
     let cursor = -1

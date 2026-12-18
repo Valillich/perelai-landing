@@ -28,6 +28,13 @@
     "availability": "Subscription checkout is not available yet.",
     "perBusiness": "For one business in Perelai"
   },
+  "support": {
+    "plans": "SOLO and STUDIO both include personal email support.",
+    "trial": "You can get help setting up during your free trial.",
+    "contact": "How to ask a question",
+    "subject": "Question about Perelai",
+    "prompt": "Tell us what you’re trying to do in Perelai."
+  },
   "largerTeams": {
     "title": "More than five service professionals on your team?",
     "body": "Tell us about your team and what you need.",

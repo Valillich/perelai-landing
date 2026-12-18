@@ -12,6 +12,14 @@ function bulletList(items: string[]): string {
   return items.map((item) => `- ${item}`).join("\n")
 }
 
+function supportDetails(): string[] {
+  return [
+    pricingEn.support.plans,
+    pricingEn.support.trial,
+    `Email ${getPricingContactEmail()}. ${devicesEn.help.privacy}`,
+  ]
+}
+
 export function buildLlmsTxt(): string {
   const publishedNiches = getEnabledNichePages().map(
     (page) => `${page.path} (niche=${page.niche})`,
@@ -62,6 +70,7 @@ export function buildLlmsTxt(): string {
         const adminNote = plan.code === "studio" ? ` ${pricingEn.plans.studio.admin}. ${pricingEn.plans.studio.adminNote}` : ""
         return `${plan.name}: $${plan.monthlyUsd}${pricingEn.plans.perMonth}; ${pricingEn.plans.perBusiness}. ${capacity} ${pricingEn.plans[plan.code].access}.${adminNote}`
       }),
+      ...supportDetails(),
       pricingEn.plans.currency,
       ...(!isPaidSubscriptionsLive() ? [pricingEn.plans.availability] : []),
     ]),
@@ -121,6 +130,7 @@ export function buildPricingMarkdown(): string {
         const adminNote = plan.code === "studio" ? ` ${pricingEn.plans.studio.admin}. ${pricingEn.plans.studio.adminNote}` : ""
         return `${plan.name}: $${plan.monthlyUsd}${pricingEn.plans.perMonth}; ${pricingEn.plans.perBusiness}. ${capacity} ${pricingEn.plans[plan.code].access}.${adminNote}`
       }),
+      ...supportDetails(),
       pricingEn.plans.currency,
       ...(!isPaidSubscriptionsLive() ? [pricingEn.plans.availability] : []),
       pricingEn.billing.body,

@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "Nous vous aidons à ajouter vos services",
-    "body": "Envoyez le lien vers votre grille tarifaire, ou simplement le nom, le prix et la durée de quelques services. Nous vous aidons à les ajouter dans Perelai et vous montrons comment enregistrer votre premier client.",
-    "button": "Écrire un e-mail",
-    "emailHint": "Un brouillon s’ouvrira dans votre messagerie.",
+    "title": "Prenons un exemple dans votre grille tarifaire",
+    "body": "Envoyez-nous le lien vers votre grille tarifaire publique ou les noms, tarifs et durées de deux ou trois prestations. Nous vous montrerons quoi ajouter au catalogue et comment planifier votre premier rendez-vous.",
+    "button": "Ouvrir la messagerie",
+    "emailHint": "Un brouillon s’ouvrira. Envoyez-le depuis votre messagerie.",
     "recipient": "Destinataire",
     "subjectLabel": "Objet",
     "copyField": "Copier",
@@ -124,8 +124,12 @@
     "copy": "Copier l’adresse e-mail",
     "copied": "Adresse copiée",
     "copyFailed": "La copie automatique a échoué. Copiez manuellement l’adresse e-mail ci-dessus.",
-    "mailSubject": "Aide pour configurer mes services",
-    "mailBody": "Bonjour,\n\nPourriez-vous m’aider à ajouter mes services dans Perelai ?\n\nLien vers ma grille tarifaire ou services (nom, prix, durée) :\n"
+    "mailSubject": "Configurer mes prestations dans Perelai",
+    "mailBody": "Pouvez-vous me montrer comment configurer dans Perelai une prestation de ma grille tarifaire ?",
+    "response": "Une personne vous répondra par e-mail.",
+    "termsLink": "Conditions et délais de réponse (section 18)",
+    "privacy": "N’envoyez ni données de clients, ni mots de passe, ni codes de vérification.",
+    "privacyLink": "Politique de confidentialité"
   },
   "pilotBonus": {
     "title": "{discount} de réduction sur votre premier mois payant de Perelai",

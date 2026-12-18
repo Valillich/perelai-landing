@@ -28,6 +28,13 @@
     "availability": "Der Kauf von Abonnements ist noch nicht verfügbar.",
     "perBusiness": "Für ein Unternehmen in Perelai"
   },
+  "support": {
+    "plans": "SOLO und STUDIO enthalten beide persönlichen Support per E-Mail.",
+    "trial": "Hilfe bei der Einrichtung erhalten Sie schon in der kostenlosen Testphase.",
+    "contact": "So stellen Sie eine Frage",
+    "subject": "Frage zu Perelai",
+    "prompt": "Beschreiben Sie, was Sie in Perelai tun möchten."
+  },
   "largerTeams": {
     "title": "Mehr als fünf Fachkräfte in Ihrem Team?",
     "body": "Erzählen Sie uns von Ihrem Team und Ihren Anforderungen.",

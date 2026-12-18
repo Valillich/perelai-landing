@@ -28,6 +28,13 @@
     "availability": "Abonelik satın alma henüz kullanılamıyor.",
     "perBusiness": "Perelai’de bir işletme için"
   },
+  "support": {
+    "plans": "SOLO ve STUDIO planlarının ikisinde de e-postayla kişisel destek sunulur.",
+    "trial": "Ücretsiz deneme süresinde de kurulum için yardım alabilirsiniz.",
+    "contact": "Nasıl soru sorabilirim?",
+    "subject": "Perelai hakkında soru",
+    "prompt": "Perelai’de ne yapmak istediğinizi anlatın."
+  },
   "largerTeams": {
     "title": "Ekibinizde beşten fazla hizmet veren kişi mi var?",
     "body": "Bize ekibinizden ve ihtiyaçlarınızdan bahsedin.",

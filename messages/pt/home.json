@@ -160,7 +160,11 @@
     "step2Title": "Importe seus contatos.",
     "step2Body": "Traga os contatos do celular usando vCard.",
     "step3Title": "Adicione o primeiro agendamento.",
-    "step3Body": "Coloque o próximo atendimento no calendário. Se quiser aceitar agendamentos online, compartilhe seu link com os clientes."
+    "step3Body": "Coloque o próximo atendimento no calendário. Se quiser aceitar agendamentos online, compartilhe seu link com os clientes.",
+    "helpTitle": "Precisa de ajuda para começar?",
+    "helpBody": "Envie sua tabela pública de preços. Já durante o teste gratuito, vamos usar seu exemplo para mostrar como cadastrar um serviço e registrar um adiantamento.",
+    "helpLink": "Como obter ajuda",
+    "helpPrompt": "Basta enviar o link ou os nomes, os preços e a duração de dois ou três serviços. Vamos usar um deles para mostrar como agendar um atendimento."
   },
   "not": {
     "title": "O que o Perelai NÃO é",

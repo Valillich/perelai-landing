@@ -58,7 +58,9 @@ describe("contact address you can read and copy", () => {
     const link = html.indexOf(contact)
     expect(link).toBeGreaterThan(-1)
     expect(html.indexOf(`>${email}</span>`, link)).toBeGreaterThan(link)
-    expect(html.match(/href="mailto:/g), "only the Email us link opens mail").toHaveLength(1)
+    const largerTeams = html.slice(html.lastIndexOf("<aside", link), html.indexOf("</aside>", link))
+    expect(largerTeams.match(/href="mailto:/g), "only the Email us link in this block opens mail").toHaveLength(1)
+    expect(largerTeams).toContain(`href="mailto:${email}"`)
   })
 
   it("copies only on click and tracks nothing", () => {

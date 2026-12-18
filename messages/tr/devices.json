@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "Hizmetlerinizi eklemenize yardım edelim",
-    "body": "Fiyat listenizin bağlantısını ya da birkaç hizmetin adını, fiyatını ve süresini gönderin. Bunları Perelai’ye eklemenize yardım eder, ilk müşterinizi nasıl kaydedeceğinizi gösteririz.",
-    "button": "E-posta yaz",
-    "emailHint": "E-posta uygulamanızda bir taslak açılır.",
+    "title": "Fiyat listenizden bir hizmeti örnek alalım",
+    "body": "Herkese açık fiyat listenizin bağlantısını veya iki üç hizmetin adını, ücretini ve süresini gönderin. Kataloğa neler ekleyeceğinizi ve ilk randevunuzu nasıl oluşturacağınızı gösterelim.",
+    "button": "E-posta uygulamasını aç",
+    "emailHint": "Bir taslak açılır. Mesajınızı e-posta uygulamanızdan gönderin.",
     "recipient": "Kime",
     "subjectLabel": "Konu",
     "copyField": "Kopyala",
@@ -124,8 +124,12 @@
     "copy": "E-posta adresini kopyala",
     "copied": "Adres kopyalandı",
     "copyFailed": "Otomatik kopyalama başarısız oldu. Yukarıdaki e-posta adresini elle kopyalayın.",
-    "mailSubject": "Hizmet kurulumu için yardım",
-    "mailBody": "Merhaba,\n\nHizmetlerimi Perelai’ye eklememe yardım edebilir misiniz?\n\nFiyat listesi bağlantısı veya hizmetler (ad, fiyat, süre):\n"
+    "mailSubject": "Perelai’de hizmetleri ayarlama",
+    "mailBody": "Fiyat listemdeki bir hizmeti Perelai’de nasıl ayarlayacağımı gösterebilir misiniz?",
+    "response": "Ekibimizden biri size e-postayla yanıt verecek.",
+    "termsLink": "Destek koşulları ve yanıt süreleri (bölüm 18)",
+    "privacy": "Müşteri bilgilerini, şifreleri veya doğrulama kodlarını göndermeyin.",
+    "privacyLink": "Gizlilik bildirimi"
   },
   "pilotBonus": {
     "title": "Perelai’de ilk ücretli ayınıza {discount} indirim",

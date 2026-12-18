@@ -112,10 +112,10 @@
     }
   },
   "help": {
-    "title": "We'll help add your services",
-    "body": "Send a link to your price list, or just the names, prices and durations of a few services. We'll help add them to Perelai and show you how to book your first client.",
-    "button": "Write an email",
-    "emailHint": "Opens a draft in your email app.",
+    "title": "Let’s work through one service from your price list",
+    "body": "Send a link to your public price list or the names, prices and durations of two or three services. We’ll show you what to add to your service list and how to book your first appointment.",
+    "button": "Open email app",
+    "emailHint": "This opens a draft. Send it from your email app.",
     "recipient": "To",
     "subjectLabel": "Subject",
     "copyField": "Copy",
@@ -124,8 +124,12 @@
     "copy": "Copy email address",
     "copied": "Address copied",
     "copyFailed": "Couldn't copy automatically. Copy the email address above manually.",
-    "mailSubject": "Help setting up my services",
-    "mailBody": "Hi,\n\nCould you help me add my services to Perelai?\n\nPrice list link, or services (name, price, duration):\n"
+    "mailSubject": "Setting up services in Perelai",
+    "mailBody": "Could you show me how to set up a service from my price list?",
+    "response": "A real person will reply by email.",
+    "termsLink": "Support terms and response times (section 18)",
+    "privacy": "Please leave out client details, passwords and verification codes.",
+    "privacyLink": "Privacy notice"
   },
   "pilotBonus": {
     "title": "{discount} off your first paid month of Perelai",
