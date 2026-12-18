@@ -1,7 +1,8 @@
 # Product Marketing Context
 
-**Document version:** v18
-**Last updated:** 2026-12-05
+**Document version:** v19
+**Last updated:** 2026-12-18
+**Support positioning.** The product promise remains the DC1 working day. Personal email support gives someone considering a switch a practical way to get started and a place to ask about the next unfamiliar situation. See [CF-16](../docs/commercial-policy.md#cf-16-personal-email-support) and the [pilot](../docs/support-pilot.md). This revision records the local offer and a validation plan. The earlier owner approvals below cover their original scope.
 **Scope:** DC1 (dopamine-control wave). **The POS2 RU SOURCE FREEZE of 2026-09-19 is lifted by the owner's decision of 2026-12-05** (plan pack `.cursor/plans/dopamine-control-2026-12/` README §2, D1). The new hero frames Perelai around closing the working day: which visits are paid and what is left to close. The new hero strings in all nine published locales and the finance-claim rows FC11–FC12 were **approved by the owner on 2026-12-05** (reply to the DC1a report); approval of copy is not evidence of a published release or a native-speaker review. General framing is unchanged: independent professionals and small teams working by appointment, not beauty-only and not "any profession/CRM".
 
 ## Product Overview
@@ -61,6 +62,7 @@ Sources: owner decisions [2026-09-06](/Users/valery/Sites/beauty-finance/.cursor
 | Counting | A working owner counts. A service professional may count without a login. An administrator without a service-professional profile uses no performer place, but their access still requires STUDIO. Not “unlimited users”. |
 | After expiry | Without another valid access source, work is restricted. Expiry itself does not delete data; no indefinite retention or export promise. |
 | Paid renewal | Monthly after explicit purchase, with exact terms owned by BILL/legal. Do not confuse this with the cardless trial. |
+| Personal email support | Setup help is available during the free trial. Both SOLO and STUDIO include personal email support for questions about using Perelai. The same channel and scope apply to both. A prospect may ask a question before registering. See [CF-16](../docs/commercial-policy.md#cf-16-personal-email-support) for boundaries and release checks. |
 | Larger teams | Public Pricing shows a compact contact invitation after the trial CTA, with a caveat that a plan for more than five service professionals is unavailable. Do not display the internal STUDIO+ name, a price, custom terms or promised access. |
 | Price display | Approved USD anchors; final currency and applicable taxes confirmed at checkout. No local FX/VAT calculation; demo currency is separate. |
 
@@ -117,6 +119,7 @@ This replaces the prior solo-colorist/US-only restriction for the general Home. 
 2. **A practical solo-to-studio path:** The working day stays central; STUDIO adds role-based access when help is needed, subject to release checks.
 3. **Financial detail without making the homepage a finance manual:** Period metrics and category/client breakdowns remain useful secondary proof.
 4. **Cash reconciliation, implemented and in POS2 scope:** A small expected/count/difference example, not an accounting, fiscal or card-terminal claim. Landing implementation is unblocked; public-release evidence is separate.
+5. **A useful answer about the reader’s own work.** Demonstrate what “personal” means. A colorist charges extra for toner on some visits. Walk them through keeping the base price, adding toner only where needed, and checking the next appointment. This is an illustrative exchange. Keep general Home language useful to any professional working by appointment.
 
 These are value themes, not claims that no other product offers them. Preserve the existing interactive DOM previews, tokens, accessibility and localization. Fix only inaccurate data/labels, necessary spacing/order and the bounded new fragments in the launch plan.
 
@@ -131,6 +134,9 @@ These are value themes, not claims that no other product offers them. Preserve t
 | Does Perelai take prepayments for me? | No. The client pays the prepayment to the business's own payment link or account; the owner or business manager records it in Perelai and sees how much is left to pay (FC11). No card acquiring, no guaranteed no-show protection, no refund promises. 24/48 h cancellation windows only with a supported-markets qualifier. |
 | Do I need a card? What happens later? | Approved launch policy: no card for 21-day STUDIO; explicitly purchase SOLO/STUDIO after expiry. Publish only with actual trial and conversion readiness. |
 | Will Revenue equal cash in the drawer or my bank? | No such promise. Package usage adds no new payment or revenue; cash counts and payment-account balances are separate from analytics. |
+| Do I need to rebuild my entire price list to try this? | Start with one service. Send a public link or describe the service, price and duration. A person can explain the steps by email. The professional makes the changes and can continue without waiting for a reply. |
+| Will I lose that help if I choose SOLO? | Both paid plans include personal email support. For example, ask how to record a prepayment already received for a visit. No upgrade is needed for this help. |
+| Will someone set it all up for me? | We explain a specific example. Keep control of your workspace. Leave out client details, passwords and codes. No managed migration, assigned manager, call or instant reply is offered. |
 | Can I import clients? | vCard import is the narrow current claim. No migration time guarantee, full competitor migration or two-way Google Calendar claim. |
 | Can I export my data? | Export code exists, but launch packaging/restricted access and retention promises remain BILL/legal decisions. Omit a marketing guarantee. |
 | Can I work with a separate business in the same space? | Coworker is a separate-company mechanism. TC5 remains held in the landing contract; omit it from this launch copy. |
@@ -144,7 +150,15 @@ These are value themes, not claims that no other product offers them. Preserve t
 **Pull:** A concrete client journey and an honest trial with a visible next price.
 **Habit:** Existing calendar, messages and personal notes; no need to ridicule them.
 **Anxiety:** Setup effort, paying for an oversized tool, accidental charges, and access to financial reports.
-Answer these through short setup steps, SOLO/STUDIO distinction, explicit trial-end purchase and the specific administrator boundary—not a long anxiety manifesto.
+For setup anxiety, show what the reader can try alone and the smallest useful question they can send if stuck. After purchase, give a practical example of ongoing help. Keep the SOLO/STUDIO differences, explicit trial-end purchase and administrator permissions clear.
+
+### Where the support message belongs
+
+- **Hero.** Keep the approved daily outcome, visit demo, signup action and two helper lines. The support message belongs at the point where setup or plan choice becomes a question.
+- **Home `#how`.** After the three steps, show what someone can send and what they will learn using one service. Keep the trial visible. In the disclosure, explain who replies and how. Use “we” on the site. A human can sign an actual reply by name. Avoid promising access to the founder.
+- **Pricing.** Keep the two visible sentences together below the pair of plans, above currency information. Mention both plan names. “Personal” means a person replies by email about the customer’s own example. Prefer one clear statement over a badge in each card. A separate feature-list entry, a new FAQ and a paid-plan reminder on Home are conditional changes in the [comprehension study](../docs/experiment-backlog.md#6-personal-email-support).
+- **Install and the app.** Help with the immediate task. Keep the pilot discount, requests from larger teams and support separate. In-app examples demonstrate steps. Email covers the professional's particular question. The site video remains [a later decision](../docs/support-video-demo-plan.md).
+- **Social and niche pages.** Lead with a specific work question, give a useful answer, then offer to help by email with one example. Treat this as an invitation to try the product. Never imply that a testimonial, comparative advantage or conversion lift has been established.
 
 ## CTA and commercial presentation
 
@@ -224,6 +238,8 @@ The [launch checklist](../docs/launch-positioning-checklist.md) records exact so
 ## Changelog
 
 *Newest first. One line per revision: what changed and why.*
+
+- v19 (2026-12-18) — Defined personal email support during setup and across SOLO and STUDIO, including its role in switching, examples, boundaries and a comprehension study. The DC1 hero, prices and public strings are unchanged.
 
 - v18 (2026-12-05) — **DC1 supersedes POS2 (owner decision 2026-12-05):** lifted the September RU SOURCE FREEZE; recorded the "closing the day" internal compass and the new hero candidates (RU/EN table above; seven other locales adapted at the same time); added visit prepayment to one-liner, core story, JTBD, objections and glossary (≠ package ≠ subscription); two helper lines under the hero CTA. FC11/FC12 added to the finance claim contract. Owner approved the hero strings in all nine locales and FC11/FC12 the same day (DC1a review); no release evidence. DC1b (same day): the hero showcase opens on an Inbox demo (one visit, $250 cost − $50 prepayment = $200 balance due, "Paid" clears the Inbox) and the new `#how` (one visit from booking to payment, plus "How to get started") sits directly under the hero, so the secondary CTA now lands on the matching story.
 

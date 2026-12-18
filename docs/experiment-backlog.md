@@ -1,6 +1,6 @@
 # Experiment Backlog (LP12)
 
-This backlog contains hypotheses for A/B testing once sufficient traffic volume is reached.
+This backlog contains hypotheses for A/B testing once sufficient traffic volume is reached. [Personal email support](#6-personal-email-support) is a separate qualitative exercise.
 
 > **No number in this file is observed data.** Every baseline and sample figure below is an unvalidated
 > planning assumption carried over from LP12. No production baseline has been measured. MSG5
@@ -138,3 +138,22 @@ imply it is queued.
 **ICE Score:** 16 (Impact: 5, Confidence: 4, Ease: 7)
 **Hypothesis:** If we move the Terminology table above the FAQ rather than below it, then `signup_started` will increase, because proving we understand their specific industry vocabulary early builds trust before they reach the generic FAQs.
 **Sample required:** 50,000 sessions.
+
+## 6. Personal email support
+
+**Qualitative test · planned.** Can people see how to start with their own price list, find someone to ask and choose SOLO confidently? Use the [current local copy](../.agents/product-marketing.md#where-the-support-message-belongs) first. Keep the hero, plan prices, checkout, signup and video unchanged.
+
+Use five consenting professionals. Alternate which page they see first. On Home ask them to start with one service from a fictional price list. On Pricing ask them to pick a plan for someone who works alone and explain what happens if they have a question after purchase. Ask what they could do before paying, what would happen after writing and who would enter the service. Let each person show the contact path. Separate spontaneous discovery on the first page from prompted answers and recognition on the second. Record the starting page and exact non-identifying words with permission in the [pilot worksheet](support-pilot.md). No session replay, outbound campaign or new event.
+
+Review the two pages for each participant. Aim for at least four of five to explain trial help, inclusion in both paid plans, what a person will do by email and how to write without a hint. Record each answer separately and count how many meet all four. Do not treat page-order subgroups as conversion samples. If anyone expects a guaranteed immediate answer or someone entering data for them, review that expectation even if the group meets the target.
+
+| Repeated observation | Next change to test in isolation |
+|---|---|
+| The public price list feels like a prerequisite | Lead with a single service, price and duration. Keep the public link optional |
+| People think trial help ends when they subscribe | Add one short continuity sentence inside Home’s help disclosure |
+| People stop at SOLO or associate support with the last card | Try moving the existing shared statement above the pair on mobile. Keep the plan names together |
+| People look only in the full “Included in both plans” list | Only after a placement check, test one shared list item. Retain the visible trial condition and avoid repeating support in each card |
+| People see the offer but cannot explain what a useful reply looks like | Try one example in the existing disclosure. Consider one Pricing FAQ if the question persists |
+| The offer is understood and people can act | Keep the current page. Check delivery and the next independent appointment |
+
+Run any follow-up with fresh readers. A second read by the same person is a learning observation. Record each public iteration and its observation window in the [decision log](decision-log.md). Five sessions give direction about comprehension, without evidence of a change in conversion or retention.
