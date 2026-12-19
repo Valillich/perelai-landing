@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "29ca4f9fc40002f52de723d802395cee0c449bf5",
-  "generatedAt": "2026-12-18T23:30:10+07:00",
+  "sourceCommit": "347da5969ebc210eb396c2cfb7512ed771ffd5a0",
+  "generatedAt": "2026-12-19T14:28:06+07:00",
   "allowlist": [
     "actions.close",
     "back",
