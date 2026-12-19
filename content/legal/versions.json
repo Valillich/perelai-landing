@@ -6,10 +6,10 @@
     "approvalRef": "owner-paddle-promo-codes-20261205"
   },
   "privacy": {
-    "version": "2026-11-24.1",
-    "effectiveDate": "2026-11-24",
-    "sha256": "93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec",
-    "approvalRef": "owner-visit-deposit-release-b-20261124"
+    "version": "2026-12-19.1",
+    "effectiveDate": "2026-12-19",
+    "sha256": "c68f2ae1e3fb04604ad471e49eaa1d84c69b32587ddf6ea11568a2ae12994a81",
+    "approvalRef": "owner-support-channels-20261219"
   },
   "dpa": {
     "version": "2026-11-24.1",
@@ -30,10 +30,10 @@
     "approvalRef": "owner-platform-legal-evidence-20261017"
   },
   "subprocessors": {
-    "version": "2026-11-01.2",
-    "effectiveDate": "2026-11-01",
-    "sha256": "6b9e1a5455af872dcae2f69320f0bcc4c0877b71fe736940e3f9afe83382b54e",
-    "approvalRef": "owner-platform-legal-evidence-20261017"
+    "version": "2026-12-19.1",
+    "effectiveDate": "2026-12-19",
+    "sha256": "27d0c50ab9db32fcb1ad02e8cf4ae2ee4a0f555acb07f2fe05799c56246e31c1",
+    "approvalRef": "owner-support-channels-20261219"
   },
   "billing": {
     "version": "2026-12-05.1",

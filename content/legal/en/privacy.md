@@ -1,11 +1,11 @@
 ---
 document: privacy
-version: "2026-11-24.1"
-effectiveDate: "2026-11-24"
-lastReviewedDate: "2026-11-24"
+version: "2026-12-19.1"
+effectiveDate: "2026-12-19"
+lastReviewedDate: "2026-12-19"
 status: approved
 sourceLocale: en
-approvedBy: "owner-visit-deposit-release-b-20261124"
+approvedBy: "owner-support-channels-20261219"
 ---
 
 # Perelai Privacy Notice
@@ -24,6 +24,10 @@ We do not sell personal data, we do not use it for advertising, and our website 
 analytics or advertising trackers. Our application and database are hosted in Germany, and uploaded
 files and database backups are stored in the European Union; some providers and our operator's
 remote access are in other countries, as explained in section 11.
+
+If you use the in-app support form, Resend stores your message and request logs in the United
+States for 30 days in normal operation. Section 12 explains backups and how long we keep the
+conversation. You can also email {{SUPPORT_EMAIL}} directly.
 
 The detailed notice below controls if this summary is incomplete.
 
@@ -85,6 +89,7 @@ A business customer determines why and how it handles End Client contacts, servi
 requests, orders, reservations, notes, imported records, performer profiles, schedules and
 assignments, payment-status records and messages sent on its behalf. We process that **Customer
 Personal Data** on the business's instructions under our [Data Processing Addendum](/legal/dpa).
+This also applies when we help the business troubleshoot a problem involving those records.
 
 For a request about Customer Personal Data, contact the business you booked with or that collected
 your data first. We will assist it as required. If you cannot identify or reach the business, contact
@@ -147,9 +152,28 @@ such as the card brand where Paddle provides them. We also keep trial eligibilit
 
 ### Support and enquiries
 
-When you email us, including about STUDIO+, we process your contact details, the content of your
-messages and attachments, and our replies. Please do not send client records, health information,
-passwords or payment card details by email. An enquiry does not sign you up for marketing.
+When you email us, including about STUDIO+, we use your contact details, your messages, any
+attachments and our replies to handle your enquiry.
+
+Where the in-app support form is available, we send your question, the selected topic, a random
+request reference and your verified account email address to our support mailbox so we can reply
+by email. The form does not accept attachments. If you choose to include additional details, we
+show them before you send. These may include your interface language, screen category and, where
+relevant to your question and role, the workspace booking mode or general access status. You can
+send a question without these details.
+
+Resend processes and temporarily stores form submissions in the United States, including in API
+logs (sections 11 and 12). If you email {{SUPPORT_EMAIL}} directly, we do not route your incoming
+message through the form or Resend. Your own email provider may process it in other countries.
+
+If you contact us on Instagram or Threads, we use the messages and profile details visible to us on
+that platform to answer general questions. Meta also processes information under its
+[Privacy Policy](https://privacycenter.instagram.com/policy/) and, for Threads, its
+[Supplemental Privacy Policy](https://help.instagram.com/515230437301944). For account-specific
+questions, please use {{SUPPORT_EMAIL}} or, where available, the in-app support form.
+
+Please leave out End Client records, health information, passwords, verification codes and payment
+card details. Contacting support does not sign you up for marketing.
 
 ### Customer Personal Data controlled by a business
 
@@ -233,6 +257,9 @@ subscription endpoint and keys provided by your browser, the browser type and de
 We receive personal data:
 
 - directly from you when you browse, register, configure, submit, contact or choose a preference;
+- from your Perelai account and workspace settings when you submit an in-app support request (your
+  verified reply email address and any optional context you choose to include);
+- from Instagram or Threads (messages and profile details visible to us) if you contact us there;
 - from a business owner, staff member or other authorised user;
 - from an End Client using a public page;
 - from a CSV, vCard or Google Calendar source a business imports;
@@ -256,7 +283,9 @@ legal bases for Customer Personal Data.
 |---|---|---|
 | provide and administer an account and the Service | account, workspace, settings, essential communications | performance of a contract with you, or our legitimate interest in providing the Service to the business you represent or work for |
 | authenticate users and secure the Service | credentials, tokens, security events, logs | legitimate interests in security; legal obligation where applicable |
-| provide support and respond to enquiries | contact details, messages, diagnostic data | performance of a contract; legitimate interests in responding |
+| provide support you need under a contract with us or take steps you request before entering into one | contact details, messages, relevant email attachments, topic and request reference | performance of our contract with you or steps you request before entering into it, where this processing is necessary |
+| answer general enquiries, assist people acting for a business and use optional details to troubleshoot a question | contact details, messages, relevant email attachments, visible social profile details where applicable, topic, request reference and any support context you choose to send | our legitimate interests in responding to requests and helping people use the Service |
+| deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
 | remember language, theme and display choices | browser preferences | legitimate interests; storage necessary for the service you request |
 | administer trials, subscriptions and access | payer, trial, plan, Paddle status | performance of a contract; legitimate interests in reliable access control |
@@ -300,8 +329,9 @@ We disclose personal data only as needed for the purposes above to:
 
 - our infrastructure and service providers, listed with their functions and locations on our
   [Subprocessor List](/legal/subprocessors): Hetzner (application hosting and database), Cloudflare
-  (network delivery, security, file storage and backup storage), Resend (email delivery) and Zoho
-  (support mailbox);
+  (network delivery, security, file storage and backup storage), Resend (email delivery, temporary
+  storage and delivery troubleshooting) and Zoho (support mailbox);
+- Meta Platforms, when you message us on Instagram or Threads and we reply on that platform;
 - Google, when you choose Google sign-in or connect Google Calendar;
 - Paddle, as Merchant of Record for subscription purchases;
 - your browser vendor's push service, which relays encrypted notifications if you enable them;
@@ -310,6 +340,9 @@ We disclose personal data only as needed for the purposes above to:
 - a successor in a genuine transfer of the Service, subject to safeguards and notice; and
 - authorities or other persons where disclosure is legally required or necessary to protect rights,
   security and users.
+
+Resend uses [service providers](https://resend.com/legal/subprocessors) to deliver and secure
+email. For example, TypeSafe AI, Inc. checks a sample of outgoing messages for spam and phishing.
 
 We do not sell personal data or share it for cross-context behavioural advertising.
 
@@ -320,21 +353,35 @@ Falkenstein, Germany. Uploaded files and off-site database backups are stored in
 buckets restricted to the European Union. Other processing takes place outside the country where data
 is collected:
 
-- Resend delivers email from the United States;
-- Zoho Mail hosts our support mailbox in its EU service (`zoho.eu`); this hosting region does not
-  mean that every provider support activity or onward processing takes place only in the EU;
+- Resend (Plus Five Five, Inc.) delivers email and stores message content and logs in the United States.
+  For the in-app support form, this includes your question, topic, request reference, reply address
+  and any optional context you share. API logs can contain the full request, even if delivery fails.
+  Resend delivers the message to our support mailbox hosted by Zoho Mail in the EU (`zoho.eu`).
+  You can email {{SUPPORT_EMAIL}} directly instead of using the form;
+- Zoho Mail hosts our support mailbox in its EU service (`zoho.eu`). Its support and onward
+  processing may also take place outside the EU;
 - Cloudflare's network delivers and protects web traffic in many countries;
-- Paddle and Google process data in their own international infrastructure; and
+- Paddle and Google, and Meta if you contact us on Instagram or Threads, process data in their own
+  international infrastructure; and
 - the Perelai operator provides remote administration and support from Ukraine and, when travelling,
   from other countries, using protected connections.
 
 Where the GDPR or UK GDPR restricts a transfer, we rely on an adequacy decision or on the European
 Commission's standard contractual clauses, with the UK Addendum for UK transfers. These are
 incorporated in our providers' data processing agreements and, for transfers to Perelai in Ukraine,
-in our [Data Processing Addendum](/legal/dpa). For data collected in Ukraine, transfers take place to
-countries recognised as providing adequate protection or where necessary to perform the contract
-with you, as permitted by the Law of Ukraine "On Personal Data Protection". You can ask
-{{PRIVACY_EMAIL}} for more information about the safeguards used.
+in our [Data Processing Addendum](/legal/dpa).
+
+For transfers from Ukraine, we apply Article 29 of the Law of Ukraine "On Personal Data Protection".
+For in-app support we rely on the protection recognised under Article 29(3) for the United States
+and for countries in the European Economic Area. We also apply safeguards against interference with
+your private and family life: written data protection terms that limit how our email providers use
+these messages and require confidentiality, access to our mailbox and provider accounts limited to
+the Perelai operator, and the retention periods in section 12. The form is optional, and you can
+email {{SUPPORT_EMAIL}} directly instead. For other transfers we rely on the protection recognised
+by Ukrainian law or, where applicable, the need to perform a contract with you.
+
+Information processed abroad may be subject to lawful access by courts or public authorities
+in those countries. Contact {{PRIVACY_EMAIL}} for details of the safeguards or to request a copy.
 
 ## 12. Retention and deletion
 
@@ -353,8 +400,10 @@ or workspace, cancelling a subscription or removing a login is not a full erasur
 |---|---|
 | account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose |
 | sign-in and security tokens | app sign-in tokens are valid for 1 day; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
-| server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
-| support emails and enquiries | up to 24 months after the last message, longer only while an issue or claim is open |
+| Perelai server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
+| support conversations | in our active support mailbox and in the Instagram or Threads inboxes we control, up to 24 months after the last message in each conversation, longer only while an issue or claim is open; Meta keeps the copies it controls under its own policies |
+| support mailbox recovery and logs (Zoho Mail) | Deleted messages may remain in Trash for up to 180 days, depending on settings and message age. After removal from Trash, Zoho allows recovery for another 30 days. Zoho removes deleted data from backups after 3 months and keeps email logs for 6 months. |
+| email requests sent to the Resend API, including in-app support requests | While our Resend account is active, Resend normally keeps message content and logs for 30 days in the United States. It keeps backup copies for 7 days on a separate schedule. If we terminate the service, the provider agreement allows up to 90 days for deletion of remaining customer data, subject to applicable law. |
 | evidence of acceptance of our Terms and other documents | 1095 calendar days after active deletion of the relevant account or workspace, covering minimal evidence of acceptance of Perelai documents and of platform-presented disclosures regarding Perelai's role, the recipient business identity and accepted booking/prepayment terms (`PERELAI_TERMS_ACCEPTANCE`, `PERELAI_TERMS_REFERENCE`, `BOOKING_AGREEMENT`, `VISIT_DEPOSIT_AGREEMENT`), restricted to acceptance and claims evidence and excluding external payment links and full client records (`MARKETING_OPT_IN` is not retained on this basis) |
 | trial, subscription and access records | while the subscription relationship exists; necessary subscription and claims evidence for 1095 calendar days after that relationship ends, subject to the separate accounting duties below |
 | Paddle transaction, invoice and payout records | for the statutory period applicable to each tax or accounting document, counted from the legally required reporting or other starting point and extended where an audit, dispute or law requires; workspace deletion does not restart or shorten that period |
@@ -367,7 +416,7 @@ or workspace, cancelling a subscription or removing a login is not a full erasur
 | import files and previews | deleted when the import finishes or after 24 hours without activity; import issue reports expire after 7 days |
 | Workspace Data Export | each archive is available for 24 hours; action approvals expire after 10 minutes; export security records are kept for 12 months |
 | Google Calendar tokens and synchronisation state | until Calendar is disconnected or the workspace is deleted |
-| notification delivery logs | 180 days; read in-app notifications 90 days; archived in-app notifications 30 days; revoked push subscriptions 30 days |
+| Perelai notification delivery logs | 180 days; read in-app notifications 90 days; archived in-app notifications 30 days; revoked push subscriptions 30 days |
 | public booking, prepayment request, status and confirmation links | expire automatically and are removed by scheduled cleanup after expiry |
 | database backups | made daily; kept for up to 7 days in off-site storage and up to 10 days on the hosting server |
 
@@ -395,7 +444,8 @@ effect until lawfully changed; this notice does not automatically extend it.
 
 Uploaded files and attachments are stored in Cloudflare R2, separately from the application server,
 and are not included in database backups. We keep no additional backup copy of them, so a deleted
-file cannot be restored. Businesses should keep their originals. On database restore, the operator
+file cannot be restored. This applies to files uploaded to the Service. Email attachments follow
+the mailbox rules above. Businesses should keep their originals. On database restore, the operator
 must reconcile deletion instructions before returning restored data to use.
 
 ## 13. Your privacy rights
@@ -499,7 +549,8 @@ data to us, contact {{PRIVACY_EMAIL}}.
 
 ## 18. Automated processing
 
-Perelai does not use artificial intelligence or profiling to make decisions about you.
+Perelai does not use artificial intelligence or profiling to make decisions about you. Our email
+provider's automated spam and phishing checks are described in section 10.
 
 Some outcomes are determined automatically by fixed rules: public booking pages check availability,
 booking lead time, required fields, email confirmation and anti-abuse limits, and, depending on the

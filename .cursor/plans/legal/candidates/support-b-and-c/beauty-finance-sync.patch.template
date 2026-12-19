@@ -1,0 +1,287 @@
+diff --git a/.env.example b/.env.example
+index 0926837a..b5eb0838 100644
+--- a/.env.example
++++ b/.env.example
+@@ -24,7 +24,7 @@ API_PUBLIC_URL=http://localhost:3000
+ # Signup/booking copy versions remain separate; never rewrite prior evidence.
+ LEGAL_TERMS_VERSION=2026-12-05.1
+ LEGAL_DPA_VERSION=2026-11-24.1
+-LEGAL_PRIVACY_VERSION=2026-11-24.1
++LEGAL_PRIVACY_VERSION=<DATE>.1
+ # Purchase acceptance is separate from signup, but the purchase package pins
+ # the active Terms/Privacy versions above as well as the Billing version below.
+ # Matching versions do not enable checkout; keep the rollout flag off by default.
+@@ -56,7 +56,7 @@ VITE_APP_PUBLIC_URL=http://localhost:4200
+ VITE_PUBLIC_BOOKING_BASE_URL=http://book.localhost:4200
+ VITE_LEGAL_TERMS_VERSION=2026-12-05.1
+ VITE_LEGAL_DPA_VERSION=2026-11-24.1
+-VITE_LEGAL_PRIVACY_VERSION=2026-11-24.1
++VITE_LEGAL_PRIVACY_VERSION=<DATE>.1
+ VITE_LEGAL_BOOKING_TERMS_VERSION=2026-11-24.1
+ VITE_LEGAL_BILLING_VERSION=2026-12-05.1
+ VITE_LEGAL_SIGNUP_ACCEPTANCE_COPY_VERSION=signup-copy-2026-09-21
+diff --git a/apps/api/src/billing/billing-purchase-acceptance.integration.spec.ts b/apps/api/src/billing/billing-purchase-acceptance.integration.spec.ts
+index 2b060075..cfcee3b6 100644
+--- a/apps/api/src/billing/billing-purchase-acceptance.integration.spec.ts
++++ b/apps/api/src/billing/billing-purchase-acceptance.integration.spec.ts
+@@ -19,7 +19,7 @@ describePg('purchase evidence and attempt atomicity on PostgreSQL', () => {
+   const prefix = `g-be1-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+   // Purchase package effective date. Postgres stamps attempt createdAt with the wall clock and
+   // requires expiresAt >= createdAt, so never run earlier than the real time.
+-  const now = new Date(Math.max(Date.parse('2026-12-05T12:00:00.000Z'), Date.now()));
++  const now = new Date(Math.max(Date.parse('<DATE>T12:00:00.000Z'), Date.now()));
+   const legalPackage = PURCHASE_LEGAL_PACKAGE_V1;
+   let db: PrismaClient;
+   let repository: PrismaBillingRepository;
+diff --git a/apps/api/src/billing/billing-purchase-confirmation.integration.spec.ts b/apps/api/src/billing/billing-purchase-confirmation.integration.spec.ts
+index 59dba881..a773177d 100644
+--- a/apps/api/src/billing/billing-purchase-confirmation.integration.spec.ts
++++ b/apps/api/src/billing/billing-purchase-confirmation.integration.spec.ts
+@@ -20,7 +20,7 @@ describePg('G-BE2 purchase agreement confirmation on PostgreSQL', () => {
+   const externalTransactionId = `${prefix}-transaction`;
+   // Purchase package effective date. Postgres stamps attempt createdAt with the wall clock and
+   // requires expiresAt >= createdAt, so never run earlier than the real time.
+-  const now = new Date(Math.max(Date.parse('2026-12-05T12:00:00.000Z'), Date.now()));
++  const now = new Date(Math.max(Date.parse('<DATE>T12:00:00.000Z'), Date.now()));
+   const legalPackage = PURCHASE_LEGAL_PACKAGE_V1;
+   let shownCopy: typeof legalPackage.acceptanceCopy;
+   let db: PrismaClient;
+diff --git a/docs/legal/purchase-package-release-review.md b/docs/legal/purchase-package-release-review.md
+index cc5ea1fd..1b246a8c 100644
+--- a/docs/legal/purchase-package-release-review.md
++++ b/docs/legal/purchase-package-release-review.md
+@@ -62,6 +62,38 @@ rebuild Web with the matching `VITE_LEGAL_*` values. This does not authorize a
+ Live purchase or issuing promotional codes before a Paddle Sandbox purchase
+ shows both the discounted amount due now and the standard renewal amount.
+ 
++## Personal support Privacy Notice update — <DATE>
++
++**Decision:** `<OWNER_APPROVAL_REF>`. Owner scope: `B_AND_C`
++(Instagram/Threads enquiries and the in-app support form, described as "where
++available") in one Privacy Notice revision; Terms §18 stays as it is. The package
++now pins Privacy Notice `<DATE>.1` (effective <DATE>, SHA-256
++`<PRIVACY_SHA256>`), and its
++effective date moves to `<DATE>`. `.env.example` updates
++`LEGAL_PRIVACY_VERSION` and `VITE_LEGAL_PRIVACY_VERSION` to `<DATE>.1`.
++Terms and the Refund & Cancellation Policy (`2026-12-05.1`), all 9 purchase
++checkbox texts and hashes, `SANDBOX_PURCHASE_LEGAL_PACKAGE_V1` and the UTC
++effective-date check are unchanged. The Subprocessor List also moves to
++`<DATE>.1` on landing; it is not part of this package.
++
++Confirmation emails attach the new archived Privacy bytes through bundle
++`'2026-12-05.1:2026-12-05.1:<DATE>.1'`. All prior bundles, including
++`'2026-12-05.1:2026-12-05.1:2026-11-24.1'`, remain for historical evidence.
++Publishing this revision does not enable the support form, and switching the form
++on or off does not affect checkout.
++
++**Release evidence** — `<RELEASE_REVIEW_REF>`. Record the dated account-holder
++and business counts, notice decisions and delivery evidence, the transfer
++basis and retention assessment, provider settings and the verified Meta role
++under [plan 10, §3](../perelai-ux-plan/10-support-legal.md).
++
++The effective date must equal the production publication date in UTC; if
++publication slips past `<DATE>`, re-cut the revision with the actual date.
++Deploy order: workers that can read the new bundle first, then landing and API
++with `LEGAL_PRIVACY_VERSION`, then Web rebuilt with the matching
++`VITE_LEGAL_PRIVACY_VERSION`, not before the effective date. This does not
++authorize deployment or a Live purchase.
++
+ ## What the approved checkbox covers
+ 
+ The English checkbox (`purchase-en-2026-11-17.1`) explicitly
+diff --git a/libs/server/billing/src/lib/billing-purchase-acceptance.spec.ts b/libs/server/billing/src/lib/billing-purchase-acceptance.spec.ts
+index 0b776d65..0592a42a 100644
+--- a/libs/server/billing/src/lib/billing-purchase-acceptance.spec.ts
++++ b/libs/server/billing/src/lib/billing-purchase-acceptance.spec.ts
+@@ -9,7 +9,7 @@ import {join} from 'path';
+ import {PURCHASE_LEGAL_PACKAGE_V1, SANDBOX_PURCHASE_LEGAL_PACKAGE_V1, applicablePurchaseLegalPackage, localizePurchaseLegalPackage, purchaseLegalConfigurationFromEnvironment, purchaseLegalPackageIssues, sha256} from './purchase-legal-package';
+ import {PURCHASE_LEGAL_CONFIG, ServerBillingModule} from './server-billing.module';
+ 
+-const now = new Date('2026-12-05T12:00:00.000Z');
++const now = new Date('<DATE>T12:00:00.000Z');
+ const approvedPackage = PURCHASE_LEGAL_PACKAGE_V1;
+ const approvedVersions = {
+   termsVersion: approvedPackage.documents.terms.version,
+@@ -23,10 +23,10 @@ it('pins the owner-approved purchase copy and independently versioned canonical
+     'https://perelai.com/legal/terms', 'https://perelai.com/legal/billing', 'https://perelai.com/legal/privacy',
+   ]);
+   expect(PURCHASE_LEGAL_PACKAGE_V1.status).toBe('APPROVED');
+-  expect(PURCHASE_LEGAL_PACKAGE_V1.effectiveDate).toBe('2026-12-05');
++  expect(PURCHASE_LEGAL_PACKAGE_V1.effectiveDate).toBe('<DATE>');
+   expect(PURCHASE_LEGAL_PACKAGE_V1.acceptanceCopy.version).toBe('purchase-en-2026-11-17.1');
+   expect(PURCHASE_LEGAL_PACKAGE_V1.documents.terms.version).toBe('2026-12-05.1');
+-  expect(PURCHASE_LEGAL_PACKAGE_V1.documents.privacy.version).toBe('2026-11-24.1');
++  expect(PURCHASE_LEGAL_PACKAGE_V1.documents.privacy.version).toBe('<DATE>.1');
+   expect(PURCHASE_LEGAL_PACKAGE_V1.documents.billing.version).toBe('2026-12-05.1');
+   expect(PURCHASE_LEGAL_PACKAGE_V1.renewalPolicyVersion).toBe(PURCHASE_LEGAL_PACKAGE_V1.documents.billing.version);
+ });
+@@ -209,8 +209,8 @@ describe('purchase assent before checkout provider effect', () => {
+       copyVersion: approvedPackage.acceptanceCopy.version,
+     };
+     expect(applicablePurchaseLegalPackage({now, ...versions, package: {...approvedPackage, status: 'DRAFT'}})).toBeNull();
+-    expect(applicablePurchaseLegalPackage({now: new Date('2026-12-04T23:59:59.999Z'), ...versions, providerEnvironment: 'live'})).toBeNull();
+-    expect(applicablePurchaseLegalPackage({now: new Date('2026-12-05T00:00:00.000Z'), ...versions, providerEnvironment: 'live'})).toBe(approvedPackage);
++    expect(applicablePurchaseLegalPackage({now: new Date('<DAY_BEFORE>T23:59:59.999Z'), ...versions, providerEnvironment: 'live'})).toBeNull();
++    expect(applicablePurchaseLegalPackage({now: new Date('<DATE>T00:00:00.000Z'), ...versions, providerEnvironment: 'live'})).toBe(approvedPackage);
+     expect(applicablePurchaseLegalPackage({now, ...versions, package: approvedPackage, copyVersion: 'old-copy'})).toBeNull();
+     expect(applicablePurchaseLegalPackage({now, ...versions, providerEnvironment: 'live', billingVersion: '2026-11-17.1'})).toBeNull();
+   });
+diff --git a/libs/server/billing/src/lib/purchase-legal-package.ts b/libs/server/billing/src/lib/purchase-legal-package.ts
+index 6ec05659..be60f357 100644
+--- a/libs/server/billing/src/lib/purchase-legal-package.ts
++++ b/libs/server/billing/src/lib/purchase-legal-package.ts
+@@ -65,16 +65,17 @@ const PURCHASE_BILLING_POLICY = Object.freeze({
+  * Owner approval: owner-paddle-purchase-20261117 (docs/legal/purchase-package-release-review.md).
+  * Privacy reference sync: owner-paddle-purchase-privacy-sync-20261202 (Release B Privacy Notice).
+  * Promo codes update: owner-paddle-promo-codes-20261205 (2026-12-05.1 Terms & Billing).
++ * Personal support update: <OWNER_APPROVAL_REF> (<DATE>.1 Privacy Notice).
+  * This approves the pinned texts, not the checkout feature or production rollout.
+  */
+ export const PURCHASE_LEGAL_PACKAGE_V1: PurchaseLegalPackage = Object.freeze({
+   status: 'APPROVED',
+-  effectiveDate: '2026-12-05',
++  effectiveDate: '<DATE>',
+   acceptanceTranslations: PURCHASE_ACCEPTANCE_TRANSLATIONS,
+   documents: Object.freeze({
+     terms: {version: '2026-12-05.1', sha256: '8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d', effectiveDate: '2026-12-05', url: 'https://perelai.com/legal/terms'},
+     billing: PURCHASE_BILLING_POLICY,
+-    privacy: {version: '2026-11-24.1', sha256: '93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec', effectiveDate: '2026-11-24', url: 'https://perelai.com/legal/privacy'},
++    privacy: {version: '<DATE>.1', sha256: '<PRIVACY_SHA256>', effectiveDate: '<DATE>', url: 'https://perelai.com/legal/privacy'},
+   }),
+   acceptanceCopy: Object.freeze({
+     version: 'purchase-en-2026-11-17.1',
+diff --git a/libs/server/notifications/src/lib/delivery/notification-email-delivery.spec.ts b/libs/server/notifications/src/lib/delivery/notification-email-delivery.spec.ts
+index 61ec1754..ee8579cb 100644
+--- a/libs/server/notifications/src/lib/delivery/notification-email-delivery.spec.ts
++++ b/libs/server/notifications/src/lib/delivery/notification-email-delivery.spec.ts
+@@ -317,7 +317,7 @@ describe('delivery executor', () => {
+     expect(message.attachments?.map((item) => item.filename)).toEqual([
+       'perelai-terms-2026-12-05.1-en.txt',
+       'perelai-refund-2026-12-05.1-en.txt',
+-      'perelai-privacy-2026-11-24.1-en.txt',
++      'perelai-privacy-<DATE>.1-en.txt',
+     ]);
+   });
+ 
+diff --git a/libs/server/notifications/src/lib/legal-archive/README.md b/libs/server/notifications/src/lib/legal-archive/README.md
+index 37330a6e..50387eb6 100644
+--- a/libs/server/notifications/src/lib/legal-archive/README.md
++++ b/libs/server/notifications/src/lib/legal-archive/README.md
+@@ -24,6 +24,13 @@ promotional discount code update (`owner-paddle-promo-codes-20261205`), rendered
+ the same way; bundle `'2026-12-05.1:2026-12-05.1:2026-11-24.1'` pairs them with
+ the unchanged `2026-11-24.1` Privacy Notice while preserving all earlier
+ bundles (including `'2026-11-01.2:2026-11-17.1:2026-11-24.1'`).
++`<DATE>.1.en.privacy.ts` (SHA-256
++`<PRIVACY_SHA256>`) pins the
++personal support update (`<OWNER_APPROVAL_REF>`), rendered the
++same way; bundle `'2026-12-05.1:2026-12-05.1:<DATE>.1'` pairs it with the
++unchanged `2026-12-05.1` Terms and Refund Policy. The
++`'2026-12-05.1:2026-12-05.1:2026-11-24.1'` bundle stays for evidence that already
++references it.
+ Bundle matching uses the entire Terms/Billing/Privacy version tuple, not the
+ Terms version alone.
+ The same bytes are offered under a visibly non-contractual `sandbox-preview-*`
+diff --git a/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.spec.ts b/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.spec.ts
+index df867789..b339095d 100644
+--- a/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.spec.ts
++++ b/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.spec.ts
+@@ -12,14 +12,17 @@ describe('purchase legal document archive', () => {
+     expect(attachments.map((item) => item.filename)).toEqual([
+       'perelai-terms-2026-12-05.1-en.txt',
+       'perelai-refund-2026-12-05.1-en.txt',
+-      'perelai-privacy-2026-11-24.1-en.txt',
++      'perelai-privacy-<DATE>.1-en.txt',
+     ]);
+     expect(digests(attachments)).toEqual([
+       '8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d',
+       '69badf5d04634e2e65193c77fbfc227863f5f9aa5d868ab25c936094a597d1af',
+-      '93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec',
++      '<PRIVACY_SHA256>',
+     ]);
+-    expect(attachments[2].content.toString('utf8')).toContain('# Perelai Privacy Notice');
++    const privacy = attachments[2].content.toString('utf8');
++    expect(privacy).toContain('# Perelai Privacy Notice');
++    expect(privacy).toContain('Where the in-app support form is available');
++    expect(privacy).toContain('If you contact us on Instagram or Threads');
+     const terms = attachments[0].content.toString('utf8');
+     expect(terms).toContain('# Perelai Terms of Service');
+     expect(terms).not.toContain('2001010010001028235');
+@@ -54,6 +57,8 @@ describe('purchase legal document archive', () => {
+     sha256: '2e3bf53844c399fac2c26c93cbbc1bdce7b8772330f43e51076568fbe52ed3b3'};
+   const privacy_2026_11_01_2 = {version: '2026-11-01.2', effectiveDate: '2026-11-01',
+     sha256: '3bb1e649c45672d82764da155ce52c0be4b1e4a4b4dde6158b3d4e2ce37beb86'};
++  const privacy_2026_11_24_1 = {version: '2026-11-24.1', effectiveDate: '2026-11-24',
++    sha256: '93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec'};
+ 
+   it('preserves the separate historical .2 bundle after the Billing-only update', () => {
+     const attachments = resolvePurchaseLegalAttachments({
+@@ -88,7 +93,7 @@ describe('purchase legal document archive', () => {
+     const attachments = resolvePurchaseLegalAttachments({
+       terms: terms_2026_11_01_2,
+       billing: billing_2026_11_17_1,
+-      privacy: PURCHASE_LEGAL_PACKAGE_V1.documents.privacy,
++      privacy: privacy_2026_11_24_1,
+     });
+     expect(attachments.map((item) => item.filename)).toEqual([
+       'perelai-terms-2026-11-01.2-en.txt',
+@@ -102,6 +107,26 @@ describe('purchase legal document archive', () => {
+     ]);
+   });
+ 
++  it('preserves the previous 2026-12-05.1:2026-12-05.1:2026-11-24.1 bundle for prior purchases', () => {
++    const attachments = resolvePurchaseLegalAttachments({
++      terms: {version: '2026-12-05.1', effectiveDate: '2026-12-05',
++        sha256: '8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d'},
++      billing: {version: '2026-12-05.1', effectiveDate: '2026-12-05',
++        sha256: '69badf5d04634e2e65193c77fbfc227863f5f9aa5d868ab25c936094a597d1af'},
++      privacy: privacy_2026_11_24_1,
++    });
++    expect(attachments.map((item) => item.filename)).toEqual([
++      'perelai-terms-2026-12-05.1-en.txt',
++      'perelai-refund-2026-12-05.1-en.txt',
++      'perelai-privacy-2026-11-24.1-en.txt',
++    ]);
++    expect(digests(attachments)).toEqual([
++      '8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d',
++      '69badf5d04634e2e65193c77fbfc227863f5f9aa5d868ab25c936094a597d1af',
++      '93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec',
++    ]);
++  });
++
+   it('rejects unapproved mixtures of known versions and a wrong Billing effective date', () => {
+     const current = PURCHASE_LEGAL_PACKAGE_V1.documents;
+     expect(() => resolvePurchaseLegalAttachments({
+diff --git a/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.ts b/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.ts
+index f7c8e325..7059e4f8 100644
+--- a/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.ts
++++ b/libs/server/notifications/src/lib/legal-archive/purchase-legal-archive.ts
+@@ -8,6 +8,7 @@ import {BILLING_2026_11_17_1_EN} from './2026-11-17.1.en.billing';
+ import {PRIVACY_2026_11_24_1_EN} from './2026-11-24.1.en.privacy';
+ import {TERMS_2026_12_05_1_EN} from './2026-12-05.1.en.terms';
+ import {BILLING_2026_12_05_1_EN} from './2026-12-05.1.en.billing';
++import {PRIVACY_<DATE_UNDERSCORED>_1_EN} from './<DATE>.1.en.privacy';
+ 
+ type DocumentKind = 'terms' | 'billing' | 'privacy';
+ type DocumentRefs = Record<DocumentKind, {
+@@ -107,6 +108,21 @@ const BUNDLES: Readonly<Record<string, ArchiveBundle>> = Object.freeze({
+       privacy: '93075be111cbe9698bf752b542dbcbfa18b364a8142bf15f02127fa9c265afec',
+     }),
+   }),
++  // Personal support update: <DATE>.1 Privacy Notice with unchanged 2026-12-05.1 Terms & Refund Policy.
++  '2026-12-05.1:2026-12-05.1:<DATE>.1': Object.freeze({
++    effectiveDate: '<DATE>',
++    documentEffectiveDates: Object.freeze({terms: '2026-12-05', billing: '2026-12-05'}),
++    content: Object.freeze({
++      terms: TERMS_2026_12_05_1_EN,
++      billing: BILLING_2026_12_05_1_EN,
++      privacy: PRIVACY_<DATE_UNDERSCORED>_1_EN,
++    }),
++    digests: Object.freeze({
++      terms: '8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d',
++      billing: '69badf5d04634e2e65193c77fbfc227863f5f9aa5d868ab25c936094a597d1af',
++      privacy: '<PRIVACY_SHA256>',
++    }),
++  }),
+ });
+ const DOCUMENTS = ['terms', 'billing', 'privacy'] as const;
+ 

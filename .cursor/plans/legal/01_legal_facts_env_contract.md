@@ -1,5 +1,26 @@
 # Perelai legal facts inventory and env contract
 
+**Support channels B_AND_C provider & account evidence — 2026-12-19 UTC (owner approved,
+`owner-support-channels-20261219`):** On 2026-12-19 UTC the owner approved Privacy `2026-12-19.1`
+and Subprocessors `2026-12-19.1`, effective 2026-12-19. The approval record and hashes are in
+[candidates/support-b-and-c](candidates/support-b-and-c/README.md). Publication and deployment are
+a separate decision. On 2026-12-19 UTC the owner confirmed **0 external user
+accounts** in the production database (re-verify on the actual publication day) and supplied six
+settings screenshots recorded with SHA-256 digests in
+[candidates/support-b-and-c/README.md](candidates/support-b-and-c/README.md):
+- **Resend:** `Free` plan (30-day message/API-log retention in the US + 7-day backup schedule),
+  `Domains: 1/3`, `Inboxes: 0/3`, `1 of 1` API key (`perelaiBeta`) scoped to `Sending access` only
+  (cannot read sent email bodies via API), owner profile MFA `Enabled`, domain `Enable tracking
+  metrics` unconfigured (Open/Click Tracking off), `TLS: Opportunistic`.
+- **Zoho Mail EU (`zoho.eu`):** `Plan: Mail Free` (confirmed by Admin Dashboard screenshot),
+  `Your account is in the Europe data center.`, `Junk cleanup interval = 30` days (confirmed by
+  `support@perelai.app` Mail Settings screenshot), no `eDiscovery` menu; `Zoho Mail Users` lists
+  only two internal accounts (`admin@perelai.app` [+1 alias, Super Admin] and `support@perelai.app`)
+  with no external users; on **both** `admin@perelai.app` and `support@perelai.app`, screenshots
+  confirm MFA `Enabled` (`OTP Authenticator`), zero `Application-Specific Passwords` and zero
+  `Connected Apps` (15 screenshots total in `candidates/support-b-and-c/README.md`). Minor check
+  remaining: visually confirm the Resend `Team` member table lists only the owner.
+
 **Release B deposit-flow preparation — 2026-11-21 (DRAFT pending owner approval):**
 Prepared `2026-11-21.1` draft revisions (effective target `2026-11-21`) for `booking-terms.md`,
 `privacy.md`, and `dpa.md` covering the US/USD `APPOINTMENT` `CUSTOM / DEPOSIT` refundable
