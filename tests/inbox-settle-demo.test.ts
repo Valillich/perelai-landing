@@ -19,11 +19,13 @@ import uiStrings from "@/data/app-ui-strings.generated.json"
 const decode = (html: string) =>
   html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
 
-function renderDemo(locale: (typeof PUBLISHED_LOCALES)[number]) {
+function renderDemo(locale: (typeof PUBLISHED_LOCALES)[number], paidHours: number[] = []) {
   return decode(
     renderToStaticMarkup(
       createElement(MockInboxSettleDemo, {
         locale,
+        variant: "hero",
+        paidHours,
         visits: [
           { ...VISIT_PREPAYMENT_DEMO, serviceName: "Colour", clientName: "First client" },
           { ...VISIT_WITHOUT_PREPAYMENT_DEMO, serviceName: "Consultation", clientName: "Second client" },
@@ -60,10 +62,12 @@ describe("MockInboxSettleDemo (DC1 hero demo)", () => {
     const html = renderDemo(locale)
     const amount = (value: number) => formatVisitPrepaymentAmount(value, locale)
 
-    expect(html).toContain(amount(250))
-    expect(html).toContain(amount(-50))
-    expect(html).toContain(amount(200))
-    expect(html).toContain(amount(120))
+    for (const value of [250, -50, 200, 120]) {
+      expect(html.split(amount(value))).toHaveLength(2)
+    }
+    expect(html.split(amount(50))).toHaveLength(2)
+    expect(html).toContain(inboxSettleLabel(locale, "deposit.checkout_visit_cost"))
+    expect(html).toContain(inboxSettleLabel(locale, "deposit.checkout_deposit_received"))
     expect(html).toContain(inboxSettleLabel(locale, "visit_detail.mark_as_paid"))
     expect(html).toContain(inboxSettleLabel(locale, "inbox.mark_all_paid"))
     expect(html).toContain(inboxSettleLabel(locale, "deposit.checkout_balance_due"))
@@ -75,10 +79,31 @@ describe("MockInboxSettleDemo (DC1 hero demo)", () => {
     expect(html).not.toMatch(/\{\{|<b>/)
   })
 
+  it.each(PUBLISHED_LOCALES)("%s: shows the right client after either payment, then offers replay", (locale) => {
+    const first = VISIT_PREPAYMENT_DEMO.hourUtc
+    const second = VISIT_WITHOUT_PREPAYMENT_DEMO.hourUtc
+    const paid = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
+    const count = inboxSettleLabel(locale, "inbox.unpaid_follow_ups")
+    for (const [hour, client, due] of [[first, "First client", 120], [second, "Second client", 200]] as const) {
+      const html = renderDemo(locale, [hour])
+      expect(html).toContain(count.replace("{{count}}", "1"))
+      expect(html).toContain(`${client} · ${paid}`)
+      expect(html).toContain(formatVisitPrepaymentAmount(due, locale))
+      expect(html).not.toContain(inboxSettleLabel(locale, "inbox.mark_all_paid"))
+      expect(html).not.toContain("Summary")
+      expect(html).toContain("Replay")
+    }
+    const empty = renderDemo(locale, [first, second])
+    expect(empty).toContain(inboxSettleLabel(locale, "inbox.empty_caught_up"))
+    expect(empty).not.toContain("<article")
+    expect(empty).toContain("Replay")
+  })
+
   it("offers both individual pay actions and the bulk action before replay", () => {
     const html = renderDemo("en")
     expect(html.match(/<button[^>]*type="button"/g)).toHaveLength(3)
     expect(html).toContain("Mark all paid")
+    expect(html.indexOf("Mark all paid")).toBeGreaterThan(html.lastIndexOf("</article>"))
     expect(html).toContain("Paid</span>")
     expect(html).toContain("First client")
     expect(html).toContain("Second client")
@@ -109,6 +134,7 @@ describe("#how — one visit from booking to payment (DC1)", () => {
       renderToStaticMarkup(
         createElement(NextIntlClientProvider, {
           locale,
+          timeZone: "UTC",
           messages: messagesByLocale[locale],
           children: createElement(Setup, { locale }),
         }),

@@ -23,8 +23,8 @@ interface MockInboxSettleDemoProps {
   labels: { replay: string; summary?: string }
   /** Show the one idle press hint on the first Paid button. */
   cue?: boolean
-  /** Phones only: tighter spacing so the balance sits higher (homepage hero). */
-  compact?: boolean
+  /** The landing page emphasizes the balance. The install sheet mirrors the app. */
+  variant?: "hero" | "app"
   /** Told whether every visit is now paid (and again after "Show again"). */
   onSettledChange?: (settled: boolean) => void
   /**
@@ -40,21 +40,85 @@ interface MockInboxSettleDemoProps {
   className?: string
 }
 
-function InboxVisitCard({
-  visit,
-  locale,
-  payButtonRef,
-  onPay,
-  cue = false,
-  compact = false,
-}: {
+interface VisitCardProps {
   visit: InboxDemoVisit
   locale: AppLocale
   payButtonRef: (button: HTMLButtonElement | null) => void
   onPay: (event: MouseEvent<HTMLButtonElement>) => void
   cue?: boolean
-  compact?: boolean
-}) {
+}
+
+function HeroVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardProps) {
+  const isPresent = useIsPresent()
+  const hasDeposit = visit.prepayment > 0
+  return (
+    <article
+      inert={!isPresent}
+      aria-hidden={!isPresent}
+      className="rounded-[18px] border border-border/80 bg-card p-3 shadow-[0_3px_10px_rgba(var(--mock-shadow-rgb),0.04)] sm:p-4"
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-600/10 text-[16px] font-semibold text-brand-700 dark:text-accent-purple-text sm:size-10"
+        >
+          {visit.clientName.slice(0, 1)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <h4 className="text-[16px] font-semibold leading-tight tracking-tight">{visit.clientName}</h4>
+            <span className="whitespace-nowrap text-[12px] tabular-nums text-muted-foreground">
+              {formatDemoVisitTime(locale, visit.hourUtc)}
+            </span>
+          </div>
+          <p className="mt-0.5 text-pretty text-[13px] leading-snug text-muted-foreground">{visit.serviceName}</p>
+        </div>
+      </div>
+      {hasDeposit && (
+        <dl className="my-3 space-y-1 border-y border-dashed border-border py-2.5 text-[13px] text-muted-foreground">
+          <div className="flex items-baseline justify-between gap-2">
+            <dt>{inboxSettleLabel(locale, "deposit.checkout_visit_cost")}</dt>
+            <dd className="mock-money font-semibold text-foreground">{formatDemoAmount(visit.total, locale)}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2">
+            <dt>{inboxSettleLabel(locale, "deposit.checkout_deposit_received")}</dt>
+            <dd className="mock-money font-semibold text-emerald-800 dark:text-emerald-400">
+              {formatDemoAmount(-visit.prepayment, locale)}
+            </dd>
+          </div>
+        </dl>
+      )}
+      <div className={cn("flex flex-wrap items-center justify-between gap-2", !hasDeposit && "mt-2")}>
+        <dl>
+          <dt className={hasDeposit ? "text-[13px] font-medium text-muted-foreground" : "sr-only"}>
+            {inboxSettleLabel(locale, "deposit.checkout_balance_due")}
+          </dt>
+          <dd className={cn("font-bold leading-tight tabular-nums", hasDeposit ? "text-[32px] tracking-tight" : "text-[19px]")}>
+            {formatDemoAmount(visit.total - visit.prepayment, locale)}
+          </dd>
+        </dl>
+        <button
+          type="button"
+          ref={payButtonRef}
+          onClick={onPay}
+          className={cn(
+            "ml-auto inline-flex min-h-11 min-w-24 items-center justify-center gap-1.5 rounded-xl px-4 text-[14px] font-semibold transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 active:scale-[0.97] motion-reduce:active:scale-100",
+            hasDeposit
+              ? "bg-emerald-700 text-white shadow-sm hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
+              : "bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-400",
+            cue && "demo-cue [--demo-cue-color:var(--color-emerald-500)]",
+          )}
+        >
+          <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
+          <span>{inboxSettleLabel(locale, "visit_detail.mark_as_paid")}</span>
+          <span className="sr-only"> · {visit.clientName}</span>
+        </button>
+      </div>
+    </article>
+  )
+}
+
+function AppVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardProps) {
   const isPresent = useIsPresent()
   const timeLabel = formatDemoVisitTime(locale, visit.hourUtc)
   const rows = [
@@ -64,7 +128,7 @@ function InboxVisitCard({
   ]
 
   return (
-    <div className={cn("mock-card-flat p-3", compact && "max-sm:p-2.5")} inert={!isPresent} aria-hidden={!isPresent}>
+    <div className="mock-card-flat p-3" inert={!isPresent} aria-hidden={!isPresent}>
       <div className="flex items-stretch gap-3">
         <div className="mock-brand-subtle flex min-h-[46px] min-w-[50px] shrink-0 flex-col px-1.5 items-center justify-center rounded-xl border border-border">
           <Clock className="mb-1 size-3.5 text-brand-600" aria-hidden="true" />
@@ -88,7 +152,7 @@ function InboxVisitCard({
       </div>
 
       {visit.prepayment > 0 && (
-        <dl className={cn("mt-3 space-y-1.5 rounded-xl border border-border/70 bg-card px-3 py-2.5 text-[12.5px]", compact && "max-sm:mt-2 max-sm:space-y-1 max-sm:py-2")}>
+        <dl className="mt-3 space-y-1.5 rounded-xl border border-border/70 bg-card px-3 py-2.5 text-[12.5px]">
           {rows.map((row, index) => (
             <div
               key={row.key}
@@ -114,7 +178,7 @@ function InboxVisitCard({
         </dl>
       )}
 
-      <div className={cn("mt-2 flex justify-end", compact && "max-sm:mt-1.5")}>
+      <div className="mt-2 flex justify-end">
         <button
           ref={payButtonRef}
           type="button"
@@ -141,7 +205,7 @@ export function MockInboxSettleDemo({
   visits,
   labels,
   cue = false,
-  compact = false,
+  variant = "app",
   onSettledChange,
   paidHours: controlledPaidHours,
   onPaidHoursChange,
@@ -161,6 +225,11 @@ export function MockInboxSettleDemo({
   const replayButton = useRef<HTMLButtonElement>(null)
   const shouldMoveFocus = useRef(false)
   const remaining = visits.filter((visit) => !paidHours.includes(visit.hourUtc))
+  const hero = variant === "hero"
+  const VisitCard = hero ? HeroVisitCard : AppVisitCard
+  const paidVisit = hero && remaining.length > 0 && paidHours.length === 1
+    ? visits.find((visit) => visit.hourUtc === paidHours[0])
+    : undefined
 
   const title = inboxSettleLabel(locale, "inbox.title")
   const sectionLabel = inboxSettleLabel(locale, "inbox.unpaid_follow_ups")
@@ -173,7 +242,6 @@ export function MockInboxSettleDemo({
       className={cn(
         "mock-money inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-[12px] font-semibold",
         remaining.length ? "bg-brand-600/10 text-brand-600" : "bg-secondary text-muted-foreground",
-        compact && "max-sm:h-6 max-sm:min-w-6",
       )}
       aria-hidden="true"
     >
@@ -194,43 +262,49 @@ export function MockInboxSettleDemo({
     button?.focus({ preventScroll: true })
   }, [paidHours, visits])
 
+  const replay = (
+    <button
+      ref={replayButton}
+      type="button"
+      onClick={(event) => {
+        shouldMoveFocus.current = document.activeElement === event.currentTarget
+        setPaidHours([])
+      }}
+      className={cn(
+        "inline-flex items-center gap-1.5 self-center rounded-full border border-border bg-card px-3.5 font-semibold text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
+        hero ? "mt-3 min-h-11 text-[13px]" : "mt-4 min-h-9 text-[12.5px]",
+      )}
+    >
+      <RotateCcw className="size-3.5" aria-hidden="true" />
+      {labels.replay}
+    </button>
+  )
+
   return (
-    <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", className)}>
-      {labels.summary && <p className="sr-only">{labels.summary}</p>}
-      <div className={cn("mb-3 flex items-center justify-between gap-2", compact && "max-sm:mb-2")}>
-        <h3 className="mock-calendar-title">
-          <span className="mock-calendar-month">{title}</span>
-        </h3>
-        {headerAction ? (
+    <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", hero && "min-h-[29.5rem] sm:min-h-[30rem]", className)}>
+      {labels.summary && paidHours.length === 0 && <p className="sr-only">{labels.summary}</p>}
+      <div className={hero ? "px-1" : "mb-3 flex items-center justify-between gap-2"}>
+        <h3 className={hero ? "text-[23px] font-bold leading-tight tracking-tight" : "mock-calendar-month"}>{title}</h3>
+        {!hero && (
           <div className="flex items-center gap-2">
             {countBadge}
             {headerAction}
           </div>
-        ) : countBadge}
+        )}
       </div>
-
-      <div className={remaining.length ? "mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5" : "sr-only"}>
-        <p role="status" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-          {remaining.length ? sectionLabel : emptyLabel}
+      <div role="status" aria-atomic="true" className={settled ? "sr-only" : hero ? "mb-3 px-1" : "mb-2 px-0.5"}>
+        <p className={cn("text-muted-foreground", hero ? "mt-0.5 text-[13px]" : "text-[11px] font-semibold uppercase tracking-wide")}>
+          {settled ? emptyLabel : sectionLabel}
         </p>
-        {/* One visit has nothing to close together. */}
-        {visits.length > 1 && remaining.length > 0 && (
-          <button
-            type="button"
-            onClick={(event) => {
-              shouldMoveFocus.current = document.activeElement === event.currentTarget
-              setPressed(true)
-              setPaidHours(visits.map((visit) => visit.hourUtc))
-            }}
-            className="ml-auto inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-brand-600/20 bg-brand-600/10 px-3 py-1.5 text-start text-[12px] font-semibold leading-tight text-brand-700 transition-[color,background-color,transform] duration-150 ease-out hover:bg-brand-600/15 active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-accent-purple-text"
-          >
-            <CheckCheck className="size-3.5 shrink-0" aria-hidden="true" />
-            {bulkPaidLabel}
-          </button>
+        {paidVisit && (
+          <p className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-[14px] font-semibold text-emerald-800 dark:text-emerald-400">
+            <Check className="size-4" aria-hidden="true" />
+            {paidVisit.clientName} · {inboxSettleLabel(locale, "visit_detail.mark_as_paid")}
+          </p>
         )}
       </div>
 
-      <div className="relative flex flex-col gap-2">
+      <div className={cn("relative flex flex-col gap-2.5", hero && !paidVisit && "flex-1 justify-center")}>
         <AnimatePresence initial={false} mode="popLayout">
           {remaining.map((visit, index) => (
             <motion.div
@@ -239,14 +313,13 @@ export function MockInboxSettleDemo({
               exit={{ opacity: 0 }}
               transition={transition}
             >
-              <InboxVisitCard
+              <VisitCard
                 visit={visit}
                 locale={locale}
                 payButtonRef={(button) => {
                   if (button) payButtons.current.set(visit.hourUtc, button)
                   else payButtons.current.delete(visit.hourUtc)
                 }}
-                compact={compact}
                 cue={cue && !pressed && index === 0}
                 onPay={(event) => {
                   shouldMoveFocus.current = document.activeElement === event.currentTarget
@@ -258,27 +331,32 @@ export function MockInboxSettleDemo({
           ))}
         </AnimatePresence>
 
-        {remaining.length === 0 && (
+        {paidVisit && replay}
+        {settled && (
           <div className="flex min-h-48 flex-col items-center justify-center py-6 text-center">
             <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-emerald-500/10">
               <Check className="size-7 text-emerald-800 dark:text-emerald-400" aria-hidden="true" />
             </div>
-            <p className="text-[14px] font-medium text-muted-foreground">{emptyLabel}</p>
-            <button
-              ref={replayButton}
-              type="button"
-              onClick={(event) => {
-                shouldMoveFocus.current = document.activeElement === event.currentTarget
-                setPaidHours([])
-              }}
-              className="mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[12.5px] font-semibold text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-            >
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-              {labels.replay}
-            </button>
+            <p className={hero ? "text-[19px] font-semibold tracking-tight" : "text-[14px] font-medium text-muted-foreground"}>{emptyLabel}</p>
+            {replay}
           </div>
         )}
       </div>
+
+      {remaining.length > 1 && (
+        <button
+          type="button"
+          onClick={(event) => {
+            shouldMoveFocus.current = document.activeElement === event.currentTarget
+            setPressed(true)
+            setPaidHours(visits.map((visit) => visit.hourUtc))
+          }}
+          className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 self-center rounded-xl px-3 text-[13px] font-semibold text-brand-700 transition-colors hover:bg-brand-600/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-accent-purple-text"
+        >
+          <CheckCheck className="size-4" aria-hidden="true" />
+          {bulkPaidLabel}
+        </button>
+      )}
     </div>
   )
 }

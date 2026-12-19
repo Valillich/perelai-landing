@@ -4,7 +4,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { NextIntlClientProvider } from "next-intl"
-import { FIRST_SCREEN_MS, HeroShowcase, ROTATE_MS } from "@/components/homepage/hero-showcase"
+import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
 import enHome from "@/messages/en/home.json"
@@ -52,8 +52,8 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
     expect(calendarTabIndex).toBeGreaterThan(inboxTabIndex)
     expect(financeTabIndex).toBeGreaterThan(calendarTabIndex)
 
-    // All screens share one grid cell, so Calendar markup is present on first
-    // paint and reserves the height (CLS 0), only hidden.
+    // All screens stay mounted. Only Inbox participates in the initial layout.
+    expect(html.match(/<div hidden="" inert="" aria-hidden="true"/g)).toHaveLength(2)
     // The status badge uses the same app word as the button (FC2/FC12).
     expect(html).toContain(`>${uiStrings.locales.en["visit_detail.mark_as_paid"]}<`)
     expect(html).not.toContain("Settled")
@@ -115,43 +115,10 @@ describe("Calendar demo day total follows the app's paid amount", () => {
   })
 })
 
-describe("HeroShowcase advances on its own until the visitor takes over", () => {
-  const source = readFileSync(join(process.cwd(), "components/homepage/hero-showcase.tsx"), "utf8")
-
-  it("moves Inbox → Calendar → Finance on a timer and wraps around", () => {
-    expect(ROTATE_MS).toBeGreaterThanOrEqual(5000)
-    expect(source).toMatch(/window\.setTimeout\(\(\) => setIndex\(\(current\) => \(current \+ 1\) % screens\.length\), dwell\)/)
-    expect(source).toContain("index === 0 ? FIRST_SCREEN_MS : ROTATE_MS")
-    expect(source).toContain("window.clearTimeout(timer)")
-    // The Inbox has an action to understand, so it stays longer than the rest.
-    expect(FIRST_SCREEN_MS).toBeGreaterThan(ROTATE_MS)
-  })
-
-  it("stops for good on a tab pick or any press on a control inside a mock", () => {
-    expect(source).toMatch(/onClick=\{\(\) => \{\s*setIndex\(screenIndex\)\s*setStopped\(true\)/)
-    expect(source).toMatch(/onClickCapture=\{\(event\) => \{\s*if \(\(event\.target as Element\)\.closest\("button"\)\) setStopped\(true\)/)
-    // Nothing ever sets it back.
-    expect(source).not.toContain("setStopped(false)")
-  })
-
-  it("stops for good when a finger lands on the preview", () => {
-    expect(source).toMatch(/onPointerDown=\{\(event\) => event\.pointerType === "touch" && setStopped\(true\)\}/)
-  })
-
-  it("pauses on mouse hover and keyboard focus, and never runs with reduced motion", () => {
-    expect(source).toContain("const rotating = !stopped && !hovered && !focused && !prefersReducedMotion")
-    expect(source).toMatch(/onPointerEnter=\{\(event\) => event\.pointerType === "mouse" && setHovered\(true\)\}/)
-    expect(source).toMatch(/event\.currentTarget\.contains\(event\.relatedTarget/)
-  })
-
-  it("starts on the Inbox screen", () => {
-    const html = renderToStaticMarkup(
-      createElement(NextIntlClientProvider, {
-        locale: "en",
-        messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels, inboxVisits }),
-      }),
-    )
-    expect(html).toMatch(new RegExp(`aria-current="true"[^>]*>${inboxTab}</button>`))
+describe("HeroShowcase manual navigation", () => {
+  it("never replaces the selected screen on a timer", () => {
+    const source = readFileSync(join(process.cwd(), "components/homepage/hero-showcase.tsx"), "utf8")
+    expect(source).not.toMatch(/set(?:Timeout|Interval)\(/)
+    expect(source).toContain("onClick={() => setIndex(screenIndex)}")
   })
 })
