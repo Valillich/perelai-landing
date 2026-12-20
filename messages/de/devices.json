@@ -22,6 +22,11 @@
     "task": "Tippen Sie beim Termin um {time} auf „{paid}“.",
     "done": "Termin vollständig bezahlt. Anzahlung: {prepayment}. Restzahlung: {balance}. Gesamt: {total}."
   },
+  "calendar": {
+    "today": "Heute",
+    "empty": "Keine Termine an diesem Tag",
+    "scheduled": "Gebucht"
+  },
   "showcase": {
     "title": "Ein Arbeitsbereich. Die Ansicht ändert sich mit dem Bildschirm.",
     "body": "Perelai hat eine Webadresse. Öffnen Sie sie in einem unterstützten Browser, melden Sie sich an — und Sie sind in Ihrem Arbeitsbereich: keine separate Version für jeden Bildschirm. Je breiter der Bildschirm, desto mehr vom Tag bleibt im Blick.",

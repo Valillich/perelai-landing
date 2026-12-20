@@ -2,13 +2,13 @@ import uiStrings from "@/data/app-ui-strings.generated.json"
 import type { InboxDemoVisit } from "@/components/mock/MockInboxSettleDemo"
 import type { AppLocale } from "@/i18n/locales"
 import type { AppScreenDataset, RecordedPayment } from "@/lib/app-screen-mock"
-import { formatFeedDateLabel } from "@/lib/app-screen-mock"
+import { formatFeedDateLabel, withRecordedPayment } from "@/lib/app-screen-mock"
 import { FINANCE_VISIT_ROWS } from "@/lib/finance-fixture"
 import { formatDemoVisitTime } from "@/lib/launch-demo-fixture"
 import { CLIENT_NAME_KEYS } from "@/lib/mock-data"
 
 /**
- * The `/install` phone demo: one visit, shared by the Calendar, the Inbox
+ * The `/install` phone demo: reference day shared by the Calendar, the Inbox
  * sheet and Finance. Everything here is pure, so the money arithmetic is
  * tested once instead of being re-derived in three components.
  */
@@ -24,6 +24,7 @@ import { CLIENT_NAME_KEYS } from "@/lib/mock-data"
  */
 export const INSTALL_PHONE_UI_KEYS = [
   "calendar.open_inbox",
+  "memberships.package_credit_applied",
   "actions.close",
   "clients_page.kpi_total",
   "clients_page.kpi_active",
@@ -81,13 +82,14 @@ export function settleDemoVisit(visit: Pick<InboxDemoVisit, "total" | "prepaymen
 /**
  * The line under the phone. Before the press the task names a Paid button,
  * so it shows only where one is (the Calendar tab or the open Inbox sheet);
- * elsewhere the line stays empty, its space reserved. The result shows on
- * every tab.
+ * elsewhere the line stays empty, its space reserved. While browsing another day,
+ * neither the task nor the result should refer to an unrelated visit.
  */
 export function demoHint(
-  state: { paid: boolean; tab: string; inboxOpen: boolean },
+  state: { paid: boolean; tab: string; inboxOpen: boolean; onDemoDay?: boolean },
   labels: { task: string; done: string },
 ): string {
+  if (state.tab === "calendar" && !state.inboxOpen && state.onDemoDay === false) return ""
   if (state.paid) return labels.done
   return state.tab === "calendar" || state.inboxOpen ? labels.task : ""
 }
@@ -119,8 +121,18 @@ export function buildInstallDemoDataset(
   const dayTotal =
     later.reduce((sum, paidVisit) => sum + paidVisit.amount, 0) + settleDemoVisit(visit, false).received
 
+  // Include the two already settled visits in this phone's monthly totals.
+  // The ledger already includes $50 for the demo client on the 15th.
+  const today = dataset.calendarCells.find((cell) => cell.isToday)!.day
+  const finance = later.reduce((current, item, index) => withRecordedPayment(current, {
+    day: today,
+    title: item.serviceName,
+    dateLabel: formatFeedDateLabel(locale, Number(dataset.yearLabel), monthIndexOf(dataset), today, `${LATER_VISIT_HOURS[index]}:00`),
+    amount: item.amount,
+    direction: "income",
+  }), dataset)
   return {
-    ...dataset,
+    ...finance,
     base: { ...dataset.base, visits },
     calendarCells: dataset.calendarCells.map((cell) =>
       cell.isSelected ? { ...cell, total: dayTotal } : cell,
@@ -133,8 +145,8 @@ export function buildInstallDemoDataset(
 export function buildDemoPaymentFeedItem(
   dataset: AppScreenDataset,
   visit: InboxDemoVisit,
+  day = dataset.calendarCells.find((cell) => cell.isToday)!.day,
 ): RecordedPayment {
-  const day = Number(dataset.calendarCells.find((cell) => cell.isSelected)?.key.slice(8, 10))
   return {
     day,
     title: visit.serviceName,
@@ -224,7 +236,8 @@ export function buildInstallClients(dataset: AppScreenDataset, visit: InboxDemoV
       const key = CLIENT_NAME_KEYS[index]
       const ledger = FINANCE_VISIT_ROWS.filter((row) => row.clientKey === key)
       const settled = ledger.filter((row) => row.paymentStatus === "paid")
-      const ltv = settled.reduce((sum, row) => sum + row.amount, 0)
+      const later = dataset.base.visits.slice(1).filter((item) => item.clientName === name)
+      const ltv = [...settled, ...later].reduce((sum, row) => sum + row.amount, 0)
       const hourToday = todayHours.get(name)
       // Ledger visits carry a day only; count them at noon.
       const hoursAgo = hourToday !== undefined
@@ -253,13 +266,16 @@ export function buildInstallClients(dataset: AppScreenDataset, visit: InboxDemoV
   }
 }
 
-/** The Clients tab after the demo payment: the client's LTV and month revenue up by it. */
-export function withDemoClientPayment(view: InstallClientsView, amount: number): InstallClientsView {
+/** Credit the matching client and the month by the same amount. */
+export function withDemoClientPayment(view: InstallClientsView, amount: number, clientName?: string): InstallClientsView {
   if (!amount) return view
   return {
     ...view,
     monthRevenue: view.monthRevenue + amount,
-    rows: view.rows.map((row) => (row.demo ? { ...row, ltv: row.ltv + amount, growing: true } : row)),
+    rows: view.rows.map((row) => {
+      const matches = clientName ? row.name === clientName : row.demo
+      return matches ? { ...row, ltv: row.ltv + amount, growing: true } : row
+    }),
   }
 }
 

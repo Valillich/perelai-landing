@@ -15,8 +15,8 @@ import type { PublishedLocale } from "@/i18n/locales"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { buildInstallMonth } from "@/lib/demo-calendar"
 import {
-  buildDemoPaymentFeedItem,
   buildInstallClients,
   buildInstallDemoDataset,
   buildInstallServices,
@@ -63,8 +63,7 @@ function DevicePageContent({ locale }: DevicePageProps) {
   const paidLabel = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
   const pendingLabel = tShowcase("pending")
   const supportEmail = getPricingContactEmail()
-  // One visit for the whole first screen: the Inbox's prepayment visit is
-  // also the Calendar's unpaid visit and the Finance row it records.
+  // Open the calendar on the same prepayment example as the Inbox.
   const [demoVisit] = buildInboxDemoVisits(dataset)
   const demoDataset = buildInstallDemoDataset(dataset, demoVisit)
   // Amounts in the hint use the Inbox card's formatter; `/install` pins every
@@ -144,12 +143,14 @@ function DevicePageContent({ locale }: DevicePageProps) {
           <div id="demo" className="relative lg:col-span-5">
             <InstallPhoneDemo
               dataset={demoDataset}
-              visit={demoVisit}
-              payment={buildDemoPaymentFeedItem(demoDataset, demoVisit)}
+              month={buildInstallMonth(demoDataset, demoVisit)}
               clients={buildInstallClients(demoDataset, demoVisit)}
               services={buildInstallServices(demoDataset, demoVisit)}
               labels={{
                 title: t("demo.title"),
+                today: t("calendar.today"),
+                empty: t("calendar.empty"),
+                scheduled: t("calendar.scheduled"),
                 task: t("demo.task", {
                   time: formatDemoVisitTime(locale, demoVisit.hourUtc),
                   paid: paidLabel,

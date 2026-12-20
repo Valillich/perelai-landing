@@ -22,6 +22,11 @@
     "task": "Toque em “{paid}” na visita das {time}.",
     "done": "Visita paga integralmente. Adiantamento: {prepayment}. Pagamento do saldo: {balance}. Total: {total}."
   },
+  "calendar": {
+    "today": "Hoje",
+    "empty": "Nenhum agendamento para este dia",
+    "scheduled": "Agendado"
+  },
   "showcase": {
     "title": "Um espaço de trabalho. A vista muda com o ecrã.",
     "body": "O Perelai vive num único endereço web. Abra-o num navegador suportado, inicie sessão e está no seu espaço de trabalho — não há uma versão separada para cada ecrã. Quanto mais largo o ecrã, mais do dia permanece à vista.",

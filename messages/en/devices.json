@@ -22,6 +22,11 @@
     "task": "Tap “{paid}” on the {time} visit.",
     "done": "Paid in full. Deposit: {prepayment}. Final payment: {balance}. Total: {total}."
   },
+  "calendar": {
+    "today": "Today",
+    "empty": "No appointments for this day",
+    "scheduled": "Booked"
+  },
   "showcase": {
     "title": "One workspace. The view changes with the screen.",
     "body": "Perelai lives at one web address. Open it in a supported browser, sign in, and you are in your workspace — there is no separate version to find for each screen. As the screen gets wider, more of the day stays in view.",

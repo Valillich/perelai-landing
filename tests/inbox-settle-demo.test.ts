@@ -19,13 +19,13 @@ import uiStrings from "@/data/app-ui-strings.generated.json"
 const decode = (html: string) =>
   html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
 
-function renderDemo(locale: (typeof PUBLISHED_LOCALES)[number], paidHours: number[] = []) {
+function renderDemo(locale: (typeof PUBLISHED_LOCALES)[number], paidIds: number[] = []) {
   return decode(
     renderToStaticMarkup(
       createElement(MockInboxSettleDemo, {
         locale,
         variant: "hero",
-        paidHours,
+        paidIds,
         visits: [
           { ...VISIT_PREPAYMENT_DEMO, serviceName: "Colour", clientName: "First client" },
           { ...VISIT_WITHOUT_PREPAYMENT_DEMO, serviceName: "Consultation", clientName: "Second client" },

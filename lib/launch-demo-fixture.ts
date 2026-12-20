@@ -72,12 +72,12 @@ export function formatVisitPrepaymentAmount(amount: number, _locale?: string): s
  * The `/install` calendar and its hint line use the same call, so the three
  * always print the same string.
  */
-export function formatDemoVisitTime(locale: string, hourUtc: number): string {
+export function formatDemoVisitTime(locale: string, hourUtc: number, minute = 0): string {
   return new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
     timeZone: "UTC",
-  }).format(new Date(Date.UTC(2026, 6, 15, hourUtc)))
+  }).format(new Date(Date.UTC(2026, 6, 15, hourUtc, minute)))
 }
 
 /** Placeholder values for strings that quote the demo amounts. */

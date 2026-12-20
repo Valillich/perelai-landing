@@ -15,6 +15,13 @@ export interface InboxDemoVisit {
   total: number
   prepayment: number
   hourUtc: number
+  /** Multi-day examples identify each visit independently of its time. */
+  id?: number
+  dateLabel?: string
+}
+
+function visitId(visit: InboxDemoVisit) {
+  return visit.id ?? visit.hourUtc
 }
 
 interface MockInboxSettleDemoProps {
@@ -29,13 +36,12 @@ interface MockInboxSettleDemoProps {
   /** Told whether every visit is now paid (and again after "Show again"). */
   onSettledChange?: (settled: boolean) => void
   /**
-   * Controlled mode: the paid visits' `hourUtc`, owned by the caller (the
-   * `/install` phone shares it with its Calendar and Finance). Omit it and the
-   * demo keeps its own state, as on the homepage.
+   * Both the Hero and the install phone share payment IDs with Calendar
+   * and Finance. Standalone previews can keep their own state.
    */
-  paidHours?: readonly number[]
+  paidIds?: readonly number[]
   /** Asked for the next paid list in controlled mode (Paid, mark all, Show again). */
-  onPaidHoursChange?: (paidHours: number[]) => void
+  onPaidIdsChange?: (paidIds: number[]) => void
   /** Optional header control, e.g. a sheet's close button or the English demo. */
   headerAction?: ReactNode
   className?: string
@@ -113,6 +119,7 @@ function AppVisitCard({ visit, locale, payButton }: VisitCardProps) {
 
   return (
     <div className="mock-unpaid-visit p-3" inert={!isPresent} aria-hidden={!isPresent}>
+      {visit.dateLabel && <p className="mb-2 text-[12px] font-medium text-muted-foreground">{visit.dateLabel}</p>}
       <div className="flex items-stretch gap-3">
         <div className="mock-brand-subtle flex min-h-[46px] min-w-[50px] shrink-0 flex-col px-1.5 items-center justify-center rounded-xl border border-border">
           <Clock className="mb-1 size-3.5 text-brand-600" aria-hidden="true" />
@@ -177,16 +184,16 @@ export function MockInboxSettleDemo({
   cue = false,
   variant = "app",
   onSettledChange,
-  paidHours: controlledPaidHours,
-  onPaidHoursChange,
+  paidIds: controlledPaidIds,
+  onPaidIdsChange,
   headerAction,
   className,
 }: MockInboxSettleDemoProps) {
-  const [ownPaidHours, setOwnPaidHours] = useState<number[]>([])
-  const paidHours = controlledPaidHours ?? ownPaidHours
-  const setPaidHours = (next: number[]) => {
-    if (controlledPaidHours) onPaidHoursChange?.(next)
-    else setOwnPaidHours(next)
+  const [ownPaidIds, setOwnPaidIds] = useState<number[]>([])
+  const paidIds = controlledPaidIds ?? ownPaidIds
+  const setPaidIds = (next: number[]) => {
+    if (controlledPaidIds) onPaidIdsChange?.(next)
+    else setOwnPaidIds(next)
   }
   // The hint stops for good after the first press, replay included.
   const [pressed, setPressed] = useState(false)
@@ -194,11 +201,11 @@ export function MockInboxSettleDemo({
   const payButtons = useRef(new Map<number, HTMLButtonElement>())
   const replayButton = useRef<HTMLButtonElement>(null)
   const shouldMoveFocus = useRef(false)
-  const remaining = visits.filter((visit) => !paidHours.includes(visit.hourUtc))
+  const remaining = visits.filter((visit) => !paidIds.includes(visitId(visit)))
   const hero = variant === "hero"
   const VisitCard = hero ? HeroVisitCard : AppVisitCard
-  const paidVisit = hero && remaining.length > 0 && paidHours.length === 1
-    ? visits.find((visit) => visit.hourUtc === paidHours[0])
+  const paidVisit = hero && remaining.length > 0 && paidIds.length === 1
+    ? visits.find((visit) => visitId(visit) === paidIds[0])
     : undefined
 
   const title = inboxSettleLabel(locale, "inbox.title")
@@ -227,10 +234,10 @@ export function MockInboxSettleDemo({
   useEffect(() => {
     if (!shouldMoveFocus.current) return
     shouldMoveFocus.current = false
-    const next = visits.find((visit) => !paidHours.includes(visit.hourUtc))
-    const button = next ? payButtons.current.get(next.hourUtc) : replayButton.current
+    const next = visits.find((visit) => !paidIds.includes(visitId(visit)))
+    const button = next ? payButtons.current.get(visitId(next)) : replayButton.current
     button?.focus({ preventScroll: true })
-  }, [paidHours, visits])
+  }, [paidIds, visits])
 
   const replay = (
     <button
@@ -238,7 +245,7 @@ export function MockInboxSettleDemo({
       type="button"
       onClick={(event) => {
         shouldMoveFocus.current = document.activeElement === event.currentTarget
-        setPaidHours([])
+        setPaidIds([])
       }}
       className={cn(
         "inline-flex items-center gap-1.5 self-center rounded-full border border-border bg-card px-3.5 font-semibold text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
@@ -252,7 +259,7 @@ export function MockInboxSettleDemo({
 
   return (
     <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", hero && "min-h-[29.5rem] sm:min-h-[30rem]", className)}>
-      {labels.summary && paidHours.length === 0 && <p className="sr-only">{labels.summary}</p>}
+      {labels.summary && paidIds.length === 0 && <p className="sr-only">{labels.summary}</p>}
       <div className={hero ? "flex flex-wrap items-center justify-between gap-x-2 px-1" : "mb-3 flex items-center justify-between gap-2"}>
         <h3 className={hero ? "text-[23px] font-bold leading-tight tracking-tight" : "mock-calendar-month"}>{title}</h3>
         {hero ? headerAction : (
@@ -278,7 +285,7 @@ export function MockInboxSettleDemo({
         <AnimatePresence initial={false} mode="popLayout">
           {remaining.map((visit, index) => (
             <motion.div
-              key={visit.hourUtc}
+              key={visitId(visit)}
               layout={prefersReducedMotion ? false : "position"}
               exit={{ opacity: 0 }}
               transition={transition}
@@ -289,14 +296,14 @@ export function MockInboxSettleDemo({
                 payButton={
                   <MockPaidButton
                     ref={(button) => {
-                      if (button) payButtons.current.set(visit.hourUtc, button)
-                      else payButtons.current.delete(visit.hourUtc)
+                      if (button) payButtons.current.set(visitId(visit), button)
+                      else payButtons.current.delete(visitId(visit))
                     }}
                     cue={cue && !pressed && index === 0}
                     onClick={(event) => {
                       shouldMoveFocus.current = document.activeElement === event.currentTarget
                       setPressed(true)
-                      if (!paidHours.includes(visit.hourUtc)) setPaidHours([...paidHours, visit.hourUtc])
+                      if (!paidIds.includes(visitId(visit))) setPaidIds([...paidIds, visitId(visit)])
                     }}
                   >
                     <span>{inboxSettleLabel(locale, "visit_detail.mark_as_paid")}</span>
@@ -326,7 +333,7 @@ export function MockInboxSettleDemo({
           onClick={(event) => {
             shouldMoveFocus.current = document.activeElement === event.currentTarget
             setPressed(true)
-            setPaidHours(visits.map((visit) => visit.hourUtc))
+            setPaidIds(visits.map(visitId))
           }}
           className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 self-center rounded-xl px-3 text-[13px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-emerald-300"
         >

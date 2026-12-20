@@ -7,6 +7,8 @@ import { NextIntlClientProvider } from "next-intl"
 import { PUBLISHED_LOCALES } from "@/i18n/locales"
 import { messagesByLocale } from "@/i18n/messages"
 import { HeroShowcase } from "@/components/homepage/hero-showcase"
+import { buildHeroMonth, selectDemoDay } from "@/lib/demo-calendar"
+import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
 import enHome from "@/messages/en/home.json"
@@ -16,6 +18,7 @@ const REFERENCE = "2026-12-15T12:00:00.000Z"
 
 const dataset = buildAppScreenDataset("independent_colorist", "en", "US", REFERENCE)
 const labels = {
+  ...messagesByLocale.en.devices.calendar,
   ariaLabel: enHome.hero.showcase.ariaLabel,
   calendarTab: enHome.hero.showcase.calendarTab,
   financeTab: enHome.hero.showcase.financeTab,
@@ -32,6 +35,7 @@ const inboxVisits = [
   { ...VISIT_PREPAYMENT_DEMO, serviceName: "Dimensional Color / Balayage", clientName: "Ana" },
   { ...VISIT_WITHOUT_PREPAYMENT_DEMO, serviceName: "Consultation", clientName: "Mia" },
 ]
+const month = buildHeroMonth(dataset, inboxVisits)
 const inboxTab = uiStrings.locales.en["inbox.title"]
 
 describe("English Inbox video", () => {
@@ -44,7 +48,7 @@ describe("English Inbox video", () => {
         children: createElement(HeroShowcase, {
           dataset: buildAppScreenDataset("independent_colorist", locale, "US", REFERENCE),
           labels,
-          inboxVisits,
+          month,
         }),
       }),
     )
@@ -71,7 +75,7 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
       createElement(NextIntlClientProvider, {
         locale: "en",
         messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels, inboxVisits }),
+        children: createElement(HeroShowcase, { dataset, labels, month }),
       }),
     )
 
@@ -102,7 +106,7 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
       createElement(NextIntlClientProvider, {
         locale: "en",
         messages: { home: enHome },
-        children: createElement(HeroShowcase, { dataset, labels, inboxVisits }),
+        children: createElement(HeroShowcase, { dataset, labels, month }),
       }),
     )
 
@@ -111,8 +115,54 @@ describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () =
     expect(html).toMatch(new RegExp(`aria-current="false"[^>]*>${labels.calendarTab}</button>`))
     expect(html).toMatch(new RegExp(`aria-current="false"[^>]*>${labels.financeTab}</button>`))
 
-    expect(html).not.toContain('aria-pressed=')
+    expect(html.split("</figcaption>")[0]).not.toContain('aria-pressed=')
+    expect(html.match(/data-day="\d+"/g)).toHaveLength(31)
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1)
+    expect(html).not.toMatch(/lucide-chevron-(left|right)/)
     expect(html).toContain('focus-visible:ring-2')
+  })
+})
+
+describe("shared Hero payments", () => {
+  it.each(PUBLISHED_LOCALES)("%s: either visit, both and replay agree with the calendar and Finance", (locale) => {
+    const base = buildAppScreenDataset("independent_colorist", locale, "US", REFERENCE)
+    const appointments = buildInboxDemoVisits(base)
+    const demo = buildHeroMonth(base, appointments)
+    const [ana, mia] = demo.inbox
+    expect(demo.inbox).toHaveLength(2)
+    expect(demo.days[15].visits).toMatchObject(appointments.map((visit) => ({
+      serviceName: visit.serviceName, clientName: visit.clientName, amount: visit.total,
+    })))
+    expect(ana.payment).toMatchObject({ day: 15, amount: 200 })
+    expect(mia.payment).toMatchObject({ day: 15, amount: 120 })
+    const cases = [
+      { ids: [], added: 0 },
+      { ids: [ana.id], added: 200 },
+      { ids: [mia.id], added: 120 },
+      { ids: [ana.id, mia.id], added: 320 },
+      { ids: [mia.id, ana.id, mia.id], added: 320 },
+      { ids: [], added: 0 },
+    ]
+    for (const { ids, added } of cases) {
+      for (const date of [15, 1, 2, 14, 31]) {
+        const { calendar, finance, payments } = selectDemoDay(demo, base, date, ids)
+        expect(payments).toHaveLength(date === 15 ? 2 : 0)
+        expect(calendar.calendarCells.find((cell) => cell.isToday)).toMatchObject({
+          isSelected: date === 15, total: 50 + added, hasUnread: added < 320,
+        })
+        expect(calendar.calendarCells.reduce((sum, cell) => sum + (cell.total ?? 0), 0)).toBe(535 + added)
+        expect(finance.kpis).toEqual({ revenue: 535 + added, profit: 295 + added, cost: 240 })
+        expect(finance.trend.at(-1)?.profit).toBe(295 + added)
+        expect(finance.feed.length).toBe(base.feed.length + new Set(ids).size)
+        for (const visit of demo.inbox) {
+          const rows = finance.feed.filter((item) => item.dateLabel === visit.payment.dateLabel)
+          expect(rows).toHaveLength(Number(ids.includes(visit.id)))
+          if (rows.length) expect(rows[0]).toMatchObject({
+            title: `${visit.clientName} · ${visit.serviceName}`, amount: visit.total - visit.prepayment, direction: "income",
+          })
+        }
+      }
+    }
   })
 })
 

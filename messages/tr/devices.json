@@ -22,6 +22,11 @@
     "task": "Saat {time} randevusunda “{paid}” düğmesine dokunun.",
     "done": "Randevu tamamen ödendi. Ön ödeme: {prepayment}. Kalan ödeme: {balance}. Toplam: {total}."
   },
+  "calendar": {
+    "today": "Bugün",
+    "empty": "Bu gün için randevu yok",
+    "scheduled": "Planlı"
+  },
   "showcase": {
     "title": "Tek çalışma alanı. Görünüm ekranla birlikte değişir.",
     "body": "Perelai tek bir web adresinde yaşar. Desteklenen bir tarayıcıda açın, oturum açın — ve çalışma alanınızdasınızdır: her ekran için ayrı bir sürüm aramanız gerekmez. Ekran genişledikçe günün daha fazlası görünür kalır.",

@@ -5,6 +5,7 @@ import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { Reveal } from "@/components/landing/reveal"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { buildHeroMonth } from "@/lib/demo-calendar"
 import { buildInboxDemoVisits } from "@/lib/inbox-demo-visits"
 import { visitPrepaymentValues } from "@/lib/launch-demo-fixture"
 import { EXAMPLE_MARKET } from "@/lib/market"
@@ -12,6 +13,7 @@ import type { PublishedLocale } from "@/i18n/locales"
 
 export function Hero({ locale }: { locale: PublishedLocale }) {
   const t = useTranslations("home")
+  const calendar = useTranslations("devices.calendar")
   const dataset = buildAppScreenDataset(
     "independent_colorist",
     locale,
@@ -52,6 +54,9 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
                 labels={{
                   ariaLabel: t("hero.showcase.ariaLabel"),
                   calendarTab: t("hero.showcase.calendarTab"),
+                  today: calendar("today"),
+                  empty: calendar("empty"),
+                  scheduled: calendar("scheduled"),
                   financeTab: t("hero.showcase.financeTab"),
                   pending: t("hero.showcase.pending"),
                   caption: t("hero.imageCaption"),
@@ -66,7 +71,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
                     bulkPaid: inboxSettleLabel(locale, "inbox.mark_all_paid"),
                   }),
                 }}
-                inboxVisits={inboxVisits}
+                month={buildHeroMonth(dataset, inboxVisits)}
               />
             </Reveal>
           </div>

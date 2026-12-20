@@ -22,6 +22,11 @@
     "task": "Pulsa «{paid}» en la cita de las {time}.",
     "done": "Cita pagada por completo. Anticipo: {prepayment}. Pago del saldo: {balance}. Total: {total}."
   },
+  "calendar": {
+    "today": "Hoy",
+    "empty": "No hay citas para este día",
+    "scheduled": "Reserva"
+  },
   "showcase": {
     "title": "Un espacio de trabajo. La vista cambia con la pantalla.",
     "body": "Perelai vive en una sola dirección web. Ábrelo en un navegador compatible, inicia sesión y estás en tu espacio de trabajo: no hay una versión aparte para cada pantalla. Cuanto más ancha es la pantalla, más del día permanece a la vista.",

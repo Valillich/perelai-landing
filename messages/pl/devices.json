@@ -22,6 +22,11 @@
     "task": "Przy wizycie o {time} naciśnij „{paid}”.",
     "done": "Wizyta opłacona w całości. Zaliczka: {prepayment}. Dopłata: {balance}. Razem: {total}."
   },
+  "calendar": {
+    "today": "Dzisiaj",
+    "empty": "Brak wizyt w tym dniu",
+    "scheduled": "Plan"
+  },
   "showcase": {
     "title": "Jedna przestrzeń pracy. Widok zmienia się z ekranem.",
     "body": "Perelai ma jeden adres w sieci. Otwórz go w obsługiwanej przeglądarce, zaloguj się — i jesteś w swoim obszarze roboczym: nie szukasz osobnej wersji na każdy ekran. Im szerszy ekran, tym więcej dnia pozostaje w widoku.",

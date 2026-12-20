@@ -5,9 +5,11 @@ import { useEffect, useRef, useState } from "react"
 import { HeroDemo } from "@/components/homepage/hero-demo"
 import { MockCalendarScreen } from "@/components/mock/MockCalendarScreen"
 import { MockFinanceScreen } from "@/components/mock/MockFinanceScreen"
-import { MockInboxSettleDemo, type InboxDemoVisit } from "@/components/mock/MockInboxSettleDemo"
+import { MockInboxSettleDemo } from "@/components/mock/MockInboxSettleDemo"
 import { ScrollEdges } from "@/components/scroll-edges"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
+import { selectDemoDay, type DemoMonth } from "@/lib/demo-calendar"
+import { installPhoneLabel } from "@/lib/install-demo"
 import { cn } from "@/lib/cn"
 import type { AppScreenDataset } from "@/lib/app-screen-mock"
 
@@ -16,6 +18,9 @@ interface HeroShowcaseProps {
   labels: {
     ariaLabel: string
     calendarTab: string
+    today: string
+    empty: string
+    scheduled: string
     financeTab: string
     pending: string
     caption: string
@@ -27,16 +32,24 @@ interface HeroShowcaseProps {
     inboxSummary: string
     calendarUnpaid: string
   }
-  inboxVisits: readonly InboxDemoVisit[]
+  month: DemoMonth
 }
 
 /** Keep the selected screen and its state until the visitor switches screens. */
-export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps) {
+export function HeroShowcase({ dataset, labels, month }: HeroShowcaseProps) {
   const [index, setIndex] = useState(0)
-  const [calendarCompleted, setCalendarCompleted] = useState(false)
-  // The Calendar press hint stops for good after the first press.
-  const [calendarPressed, setCalendarPressed] = useState(false)
-  const calendarControl = useRef<HTMLButtonElement>(null)
+  const [selected, setSelected] = useState(month.today)
+  const [paidIds, setPaidIds] = useState<number[]>([])
+  const [pressed, setPressed] = useState(false)
+  const view = selectDemoDay(month, dataset, selected, paidIds)
+  const todayRef = useRef<HTMLButtonElement>(null)
+  const nextPayment = useRef<HTMLButtonElement>(null)
+  const replay = useRef<HTMLButtonElement>(null)
+  const firstUnpaid = view.payments.find((visit) => !paidIds.includes(visit.id))
+  const updatePayments = (ids: number[]) => {
+    setPressed(true)
+    setPaidIds(ids)
+  }
   const shouldMoveCalendarFocus = useRef(false)
   const prefersReducedMotion = useReducedMotion()
   // The badge and the button use the app's own word (FC2/FC12: Paid = settled).
@@ -45,8 +58,9 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
   useEffect(() => {
     if (!shouldMoveCalendarFocus.current) return
     shouldMoveCalendarFocus.current = false
-    calendarControl.current?.focus({ preventScroll: true })
-  }, [calendarCompleted])
+    const target = nextPayment.current ?? replay.current
+    target?.focus()
+  }, [paidIds])
 
   const screens = [
     { key: "inbox", tab: inboxSettleLabel(dataset.locale, "inbox.title") },
@@ -111,33 +125,53 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                   <MockInboxSettleDemo
                     variant="hero"
                     headerAction={dataset.locale === "en" && process.env.NEXT_PUBLIC_HERO_DEMO_ENABLED !== "false" && <HeroDemo />}
-                    cue={isActive}
+                    cue={isActive && !pressed}
                     locale={dataset.locale}
-                    visits={inboxVisits}
+                    visits={month.inbox}
+                    paidIds={paidIds}
+                    onPaidIdsChange={updatePayments}
                     labels={{ replay: labels.inboxReplay, summary: labels.inboxSummary }}
                   />
                 ) : screen.key === "calendar" ? (
                   <MockCalendarScreen
-                    dataset={dataset}
+                    dataset={view.calendar}
+                    selection={{
+                      onSelect: setSelected,
+                      todayRef,
+                      todayLabel: labels.today,
+                      emptyLabel: labels.empty,
+                      packageLabel: installPhoneLabel(dataset.locale, "memberships.package_credit_applied"),
+                      scheduledLabel: view.scheduled ? labels.scheduled : undefined,
+                    }}
                     paidLabel={paidLabel}
                     pendingLabel={labels.pending}
-                    completionDemo={{
-                      completed: calendarCompleted,
-                      onToggle: (event) => {
-                        shouldMoveCalendarFocus.current = document.activeElement === event.currentTarget
-                        setCalendarPressed(true)
-                        setCalendarCompleted((completed) => !completed)
-                      },
-                      buttonRef: calendarControl,
-                      payLabel: paidLabel,
-                      unpaidLabel: labels.calendarUnpaid,
-                      replayLabel: labels.inboxReplay,
-                      cue: isActive && !calendarPressed,
-                    }}
+                    completionDemo={view.payments.map((visit) => {
+                      const completed = paidIds.includes(visit.id)
+                      return {
+                        completed,
+                        visitIndex: visit.visitIndex,
+                        onToggle: (event) => {
+                          shouldMoveCalendarFocus.current = document.activeElement === event.currentTarget
+                          updatePayments(completed ? [] : [...paidIds, visit.id])
+                        },
+                        buttonRef: completed ? replay : visit === firstUnpaid ? nextPayment : null,
+                        payLabel: paidLabel,
+                        unpaidLabel: labels.calendarUnpaid,
+                        replayLabel: labels.inboxReplay,
+                        cue: isActive && !pressed && visit === firstUnpaid,
+                        deposit: visit.prepayment ? {
+                          prepayment: visit.prepayment,
+                          balanceDue: completed ? 0 : visit.payment.amount,
+                          balanceLabel: inboxSettleLabel(dataset.locale, "deposit.checkout_balance_due"),
+                        } : undefined,
+                      }
+                    })}
                   />
                 ) : (
                   <MockFinanceScreen
-                    dataset={dataset}
+                    dataset={view.finance}
+                    readable
+                    fixedMonth
                     categoryLabels={{
                       color: labels.categoryColor,
                       styling: labels.categoryStyling,

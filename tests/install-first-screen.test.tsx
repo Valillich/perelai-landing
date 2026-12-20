@@ -113,13 +113,15 @@ describe("/install first screen: try one task before signing up or installing", 
     for (const tab of ["calendar", "clients", "finance", "settings"]) {
       expect(demoHint({ paid: true, tab, inboxOpen: false }, labels)).toBe("D")
     }
-    const phone = readFileSync(join(process.cwd(), "components/devices/install-phone-demo.tsx"), "utf8")
-    expect(phone).toContain("const hint = demoHint({ paid, tab, inboxOpen }, labels)")
+    for (const paid of [true, false]) {
+      expect(demoHint({ paid, tab: "calendar", inboxOpen: false, onDemoDay: false }, labels)).toBe("")
+      expect(demoHint({ paid, tab: "calendar", inboxOpen: true, onDemoDay: false }, labels)).toBe(paid ? "D" : "T")
+    }
   })
 
-  it("pulses the Inbox dot only while the visit is unpaid, and not for reduced motion", () => {
+  it("pulses the Inbox dot while any visit is unpaid, and not for reduced motion", () => {
     const phone = readFileSync(join(process.cwd(), "components/devices/install-phone-demo.tsx"), "utf8")
-    expect(phone).toMatch(/\{!paid && \(\s*<span[\s\S]*?className="inbox-unread-pulse /)
+    expect(phone).toMatch(/\{paidIds.length < month.inbox.length && \(\s*<span[\s\S]*?className="inbox-unread-pulse /)
     const html = render("en", createElement(DevicePage, { locale: "en" }))
     expect(html.match(/inbox-unread-pulse/g)).toHaveLength(1)
     const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8")
@@ -184,6 +186,17 @@ describe("/install first screen: try one task before signing up or installing", 
     expect(clients).toContain(escapeHtml(installPhoneLabel(locale, "clients_page.kpi_total")))
   })
 
+  it.each(PUBLISHED_LOCALES)("opens the month with one keyboard stop on the demo day (%s)", (locale) => {
+    const section = demoSection(render(locale, createElement(DevicePage, { locale })))
+    const buttons = section.match(/<button [^>]*data-day="\d+"[^>]*>/g) ?? []
+    expect(buttons.length).toBeGreaterThanOrEqual(28)
+    expect(buttons.filter((button) => button.includes('tabindex="0"'))).toEqual([buttons[14]])
+    expect(buttons[14]).toContain('aria-current="date"')
+    expect(buttons[14]).toContain('aria-pressed="true"')
+    expect(buttons.every((button) => button.includes("aria-label="))).toBe(true)
+    expect(section.slice(0, section.indexOf('data-phone-screen="clients"'))).not.toMatch(/lucide-chevron-(left|right)/)
+  })
+
   it.each(PUBLISHED_LOCALES)("starts the day total with the $50 prepayment only (%s)", (locale) => {
     const html = render(locale, createElement(DevicePage, { locale }))
     const dataset = buildAppScreenDataset("independent_colorist", locale, EXAMPLE_MARKET, "2026-12-15T12:00:00.000Z")
@@ -198,11 +211,11 @@ describe("/install first screen: try one task before signing up or installing", 
   it("shares one paid state between the Calendar, the Inbox sheet and Finance", () => {
     const phone = readFileSync(join(process.cwd(), "components/devices/install-phone-demo.tsx"), "utf8")
     expect(phone).toContain("completed: paid,")
-    expect(phone).toContain("paidHours={paid ? [visit.hourUtc] : []}")
-    expect(phone).toContain("onPaidHoursChange={(hours) => setVisitPaid(hours.includes(visit.hourUtc))}")
-    expect(phone).toContain("recordedPayment={paid ? payment : undefined} readable")
+    expect(phone).toContain("paidIds={paidIds}")
+    expect(phone).toContain("onPaidIdsChange={updatePayments}")
+    expect(phone).toContain("dataset={view.finance} readable")
     expect(phone).toContain("{hint}")
-    expect(phone).toContain("view={withDemoClientPayment(clients, amounts.recordedNow)}")
+    expect(phone).toContain("view={view.clients}")
     expect(phone).toContain('aria-live="polite"')
     // The sheet: dialog, Esc, backdrop, focus in and back, reduced motion.
     expect(phone).toContain('role="dialog"')

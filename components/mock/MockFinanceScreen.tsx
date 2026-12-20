@@ -31,6 +31,8 @@ interface MockFinanceScreenProps {
    * whole screen is a picture next to text that already describes it.
    */
   readable?: boolean
+  /** The interactive Hero covers a single month. */
+  fixedMonth?: boolean
 }
 
 /**
@@ -44,6 +46,7 @@ export function MockFinanceScreen({
   openOrdersLabel,
   recordedPayment,
   readable = false,
+  fixedMonth = false,
 }: MockFinanceScreenProps) {
   const hidden = (node: ReactNode) => (readable ? <div aria-hidden="true">{node}</div> : node)
   const dataset = withRecordedPayment(baseDataset, recordedPayment)
@@ -61,7 +64,7 @@ export function MockFinanceScreen({
     <div className="mx-auto w-full max-w-[460px]">
       <div className={cn("flex flex-col", className)} aria-hidden={readable ? undefined : "true"}>
         <div className="mb-3 flex items-center justify-between gap-2">
-          {[ChevronLeft, ChevronRight].map((Icon, index) => (
+          {!fixedMonth && [ChevronLeft, ChevronRight].map((Icon, index) => (
             <span
               key={index}
               aria-hidden={readable ? "true" : undefined}
@@ -78,7 +81,7 @@ export function MockFinanceScreen({
           </h3>
         </div>
 
-        {hidden(<MockPeriodTabs dataset={dataset} className="mb-4" />)}
+        {!fixedMonth && hidden(<MockPeriodTabs dataset={dataset} className="mb-4" />)}
 
         {hidden(<MockTrendChart dataset={dataset} gradientId="heroProfitAreaGradient" />)}
 

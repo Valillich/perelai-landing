@@ -142,8 +142,8 @@ describe("/install demo money: $250 visit, $50 prepayment, $200 balance", () => 
         children: createElement(MockFinanceScreen, { dataset: day, recordedPayment: payment }),
       }),
     )
-    expect(html).toContain(">$735</span>")
-    expect(html).toContain(">$495</span>")
+    expect(html).toContain(">$1,044</span>")
+    expect(html).toContain(">$804</span>")
     expect(html.indexOf("Dec 15 · 16:00")).toBeLessThan(html.indexOf(day.feed[0].dateLabel))
   })
 
@@ -159,9 +159,9 @@ describe("/install demo money: $250 visit, $50 prepayment, $200 balance", () => 
 
 describe("the controllable Inbox demo", () => {
   const { visit } = setup()
-  const render = (paidHours?: number[]) =>
+  const render = (paidIds?: number[]) =>
     renderToStaticMarkup(
-      createElement(MockInboxSettleDemo, { locale: "en", visits: [visit], labels: { replay: "Show again" }, paidHours }),
+      createElement(MockInboxSettleDemo, { locale: "en", visits: [visit], labels: { replay: "Show again" }, paidIds }),
     )
 
   it("follows the caller's paid list when given one", () => {
@@ -247,8 +247,8 @@ describe("the /install Clients tab", () => {
   it("moves month revenue and the client's LTV by $200 when paid", () => {
     const before = renderClients("en", 0)
     const after = renderClients("en", 200)
-    expect(before).toContain(">$535</span>")
-    expect(after).toContain(">$735</span>")
+    expect(before).toContain(">$844</span>")
+    expect(after).toContain(">$1,044</span>")
     expect(before).toContain(">$115</span>")
     expect(after).toContain(">$315</span>")
   })

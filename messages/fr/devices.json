@@ -22,6 +22,11 @@
     "task": "Appuyez sur « {paid} » pour la visite de {time}.",
     "done": "Visite payée en totalité. Acompte : {prepayment}. Solde : {balance}. Total : {total}."
   },
+  "calendar": {
+    "today": "Aujourd’hui",
+    "empty": "Aucun rendez-vous ce jour-là",
+    "scheduled": "Prévu"
+  },
   "showcase": {
     "title": "Un seul espace de travail. La vue change avec l’écran.",
     "body": "Perelai vit à une seule adresse web. Ouvrez-le dans un navigateur pris en charge, connectez-vous, et vous êtes dans votre espace de travail — pas de version séparée à chercher pour chaque écran. Plus l’écran est large, plus la journée reste visible.",

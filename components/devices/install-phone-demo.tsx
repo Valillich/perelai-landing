@@ -9,16 +9,15 @@ import { InstallSettingsScreen, type InstallSettingsView } from "@/components/de
 import { MockBottomNav, type BottomNavTabId } from "@/components/mock/MockBottomNav"
 import { MockCalendarScreen } from "@/components/mock/MockCalendarScreen"
 import { MockFinanceScreen } from "@/components/mock/MockFinanceScreen"
-import { MockInboxSettleDemo, type InboxDemoVisit } from "@/components/mock/MockInboxSettleDemo"
-import type { AppScreenDataset, RecordedPayment } from "@/lib/app-screen-mock"
+import { MockInboxSettleDemo } from "@/components/mock/MockInboxSettleDemo"
+import type { AppScreenDataset } from "@/lib/app-screen-mock"
+import { selectInstallDay, type DemoMonth } from "@/lib/demo-calendar"
 import { cn } from "@/lib/cn"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
 import {
   INSTALL_DEMO_VISIT_INDEX,
   demoHint,
   installPhoneLabel,
-  settleDemoVisit,
-  withDemoClientPayment,
   type InstallClientsView,
   type InstallServiceRow,
 } from "@/lib/install-demo"
@@ -30,10 +29,7 @@ type InstallPhoneTab = (typeof INSTALL_PHONE_TABS)[number]
 interface InstallPhoneDemoProps {
   /** The `/install` day (`buildInstallDemoDataset`): the demo visit first, unpaid. */
   dataset: AppScreenDataset
-  /** The same visit as the Inbox shows it. */
-  visit: InboxDemoVisit
-  /** The Finance row the payment records (`buildDemoPaymentFeedItem`). */
-  payment: RecordedPayment
+  month: DemoMonth
   /** The Clients tab before the payment (`buildInstallClients`). */
   clients: InstallClientsView
   /** Settings → Services & Expenses (`buildInstallServices`). */
@@ -42,6 +38,9 @@ interface InstallPhoneDemoProps {
   labels: {
     /** The light heading above the phone. */
     title: string
+    today: string
+    empty: string
+    scheduled: string
     task: string
     done: string
     replay: string
@@ -50,15 +49,12 @@ interface InstallPhoneDemoProps {
   className?: string
 }
 
-/**
- * The `/install` first screen: a phone that behaves like the app. One unpaid
- * visit (with a prepayment) can be marked Paid from its Calendar card or from
- * the Inbox sheet; either way the Calendar, the Inbox and Finance follow one
- * `paid` state, and "Show again" resets all three.
- */
-export function InstallPhoneDemo({ dataset, visit, payment, clients, services, labels, className }: InstallPhoneDemoProps) {
+/** One month and one list of payments shared by all four phone tabs. */
+export function InstallPhoneDemo({ dataset, month, clients, services, labels, className }: InstallPhoneDemoProps) {
   const locale = dataset.locale
-  const [paid, setPaid] = useState(false)
+  const [selected, setSelected] = useState(month.today)
+  const [paidIds, setPaidIds] = useState<number[]>([])
+  const todayRef = useRef<HTMLButtonElement>(null)
   // The press hint stops for good after the first press, replay included.
   const [pressed, setPressed] = useState(false)
   const [tab, setTab] = useState<InstallPhoneTab>("calendar")
@@ -76,14 +72,21 @@ export function InstallPhoneDemo({ dataset, visit, payment, clients, services, l
   // Set by a press inside Settings, so leaving the tab (which resets it to the root) moves no focus.
   const moveSettingsFocus = useRef(false)
 
-  const amounts = settleDemoVisit(visit, paid)
-  const hint = demoHint({ paid, tab, inboxOpen }, labels)
+  const view = selectInstallDay(month, dataset, clients, selected, paidIds)
+  const visit = view.outstanding
+  const paid = paidIds.includes(selected)
+  const hint = demoHint({
+    paid: paidIds.includes(month.today),
+    tab,
+    inboxOpen,
+    onDemoDay: selected === month.today,
+  }, labels)
   const paidLabel = inboxSettleLabel(locale, "visit_detail.mark_as_paid")
   const inboxTitle = inboxSettleLabel(locale, "inbox.title")
 
-  const setVisitPaid = (next: boolean) => {
+  const updatePayments = (next: number[]) => {
     setPressed(true)
-    setPaid(next)
+    setPaidIds(next)
   }
 
   const closeInbox = () => {
@@ -139,8 +142,8 @@ export function InstallPhoneDemo({ dataset, visit, payment, clients, services, l
     >
       <span className="relative">
         <Inbox className="size-6" aria-hidden="true" />
-        {/* The app's unread dot: on while the visit waits to be paid. */}
-        {!paid && (
+        {/* A different day can still have an outstanding payment. */}
+        {paidIds.length < month.inbox.length && (
           <span
             aria-hidden="true"
             data-unread-dot=""
@@ -154,33 +157,40 @@ export function InstallPhoneDemo({ dataset, visit, payment, clients, services, l
   const screens: Record<InstallPhoneTab, ReactNode> = {
     calendar: (
       <MockCalendarScreen
-        dataset={dataset}
+        dataset={view.calendar}
+        selection={{
+          onSelect: setSelected,
+          todayRef,
+          todayLabel: labels.today,
+          emptyLabel: labels.empty,
+          packageLabel: installPhoneLabel(locale, "memberships.package_credit_applied"),
+          scheduledLabel: view.scheduled ? labels.scheduled : undefined,
+        }}
         paidLabel={paidLabel}
         pendingLabel={labels.unpaid}
         headerStart={inboxButtonNode}
-        completionDemo={{
+        completionDemo={visit && {
           completed: paid,
           onToggle: (event) => {
             shouldMoveCalendarFocus.current = document.activeElement === event.currentTarget
-            setVisitPaid(!paid)
+            updatePayments(paid ? paidIds.filter((id) => id !== selected) : [...paidIds, selected])
           },
           buttonRef: calendarControl,
           payLabel: paidLabel,
           unpaidLabel: labels.unpaid,
           replayLabel: labels.replay,
-          cue: !pressed,
+          cue: !pressed && selected === month.today,
           visitIndex: INSTALL_DEMO_VISIT_INDEX,
-          paidAmount: settleDemoVisit(visit, true).recordedNow,
-          deposit: {
+          deposit: visit.prepayment ? {
             prepayment: visit.prepayment,
-            balanceDue: amounts.balanceDue,
+            balanceDue: paid ? 0 : visit.payment.amount,
             balanceLabel: inboxSettleLabel(locale, "deposit.checkout_balance_due"),
-          },
+          } : undefined,
         }}
       />
     ),
-    clients: <InstallClientsScreen locale={locale} view={withDemoClientPayment(clients, amounts.recordedNow)} />,
-    finance: <MockFinanceScreen dataset={dataset} recordedPayment={paid ? payment : undefined} readable />,
+    clients: <InstallClientsScreen locale={locale} view={view.clients} />,
+    finance: <MockFinanceScreen dataset={view.finance} readable />,
     settings: (
       <InstallSettingsScreen
         locale={locale}
@@ -254,10 +264,10 @@ export function InstallPhoneDemo({ dataset, visit, payment, clients, services, l
                   <div aria-hidden="true" className="mx-auto mb-3 h-1 w-9 rounded-full bg-border" />
                   <MockInboxSettleDemo
                     locale={locale}
-                    visits={[visit]}
+                    visits={month.inbox}
                     labels={{ replay: labels.replay }}
-                    paidHours={paid ? [visit.hourUtc] : []}
-                    onPaidHoursChange={(hours) => setVisitPaid(hours.includes(visit.hourUtc))}
+                    paidIds={paidIds}
+                    onPaidIdsChange={updatePayments}
                     headerAction={
                       <button
                         type="button"
