@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { NextIntlClientProvider } from "next-intl"
+import { PUBLISHED_LOCALES } from "@/i18n/locales"
+import { messagesByLocale } from "@/i18n/messages"
 import { HeroShowcase } from "@/components/homepage/hero-showcase"
 import { buildAppScreenDataset } from "@/lib/app-screen-mock"
 import { VISIT_PREPAYMENT_DEMO, VISIT_WITHOUT_PREPAYMENT_DEMO } from "@/lib/launch-demo-fixture"
@@ -31,6 +33,37 @@ const inboxVisits = [
   { ...VISIT_WITHOUT_PREPAYMENT_DEMO, serviceName: "Consultation", clientName: "Mia" },
 ]
 const inboxTab = uiStrings.locales.en["inbox.title"]
+
+describe("English Inbox video", () => {
+  it.each(PUBLISHED_LOCALES)("%s: only English offers the demo, with no media before a click", (locale) => {
+    const render = () => renderToStaticMarkup(
+      createElement(NextIntlClientProvider, {
+        locale,
+        timeZone: "UTC",
+        messages: messagesByLocale[locale],
+        children: createElement(HeroShowcase, {
+          dataset: buildAppScreenDataset("independent_colorist", locale, "US", REFERENCE),
+          labels,
+          inboxVisits,
+        }),
+      }),
+    )
+    try {
+      vi.stubEnv("NEXT_PUBLIC_HERO_DEMO_ENABLED", "true")
+      const html = render()
+      expect(html.includes("Watch demo · 0:20")).toBe(locale === "en")
+      expect(html.includes('aria-haspopup="dialog"')).toBe(locale === "en")
+      expect(html).not.toMatch(/<video|\.mp4|poster=/)
+
+      vi.stubEnv("NEXT_PUBLIC_HERO_DEMO_ENABLED", "false")
+      const disabled = render()
+      expect(disabled).not.toMatch(/Watch demo|<dialog|<video/)
+      expect(disabled).toContain("$200")
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+})
 
 describe("HeroShowcase inbox-first order and accessibility contract (DC1)", () => {
   it("renders Inbox, then Calendar, then Finance in the sr-only summary and tab markup", () => {

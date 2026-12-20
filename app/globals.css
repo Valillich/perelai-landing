@@ -116,6 +116,10 @@
 }
 
 @layer base {
+  html:has(dialog[open][data-hero-demo]) {
+    overflow: hidden;
+  }
+
   * {
     @apply border-border;
     /* Kill the grey flash iOS paints under taps; real states come from classes. */
@@ -453,6 +457,17 @@ html {
   border: 1px solid var(--border);
   box-shadow: 0 4px 12px rgba(16, 24, 40, 0.04);
   border-radius: 12px;
+}
+
+/* Shared by the actionable Inbox and Calendar visits on / and /install. */
+.mock-unpaid-visit {
+  border: 1px dashed rgba(var(--brand-600-rgb), 0.5);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.dark .mock-unpaid-visit {
+  background: #262b33;
 }
 
 .mock-calendar-title {

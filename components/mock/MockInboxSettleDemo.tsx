@@ -1,8 +1,9 @@
 "use client"
 
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion"
-import { Banknote, Check, CheckCheck, Clock, RotateCcw, Wallet } from "lucide-react"
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
+import { Check, CheckCheck, Clock, RotateCcw, Wallet } from "lucide-react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
+import { MockPaidButton } from "@/components/mock/MockPaidButton"
 import type { AppLocale } from "@/i18n/locales"
 import { cn } from "@/lib/cn"
 import { inboxSettleLabel } from "@/lib/inbox-settle-demo"
@@ -35,7 +36,7 @@ interface MockInboxSettleDemoProps {
   paidHours?: readonly number[]
   /** Asked for the next paid list in controlled mode (Paid, mark all, Show again). */
   onPaidHoursChange?: (paidHours: number[]) => void
-  /** Rendered after the count in the header row, e.g. a sheet's close button. */
+  /** Optional header control, e.g. a sheet's close button or the English demo. */
   headerAction?: ReactNode
   className?: string
 }
@@ -43,19 +44,17 @@ interface MockInboxSettleDemoProps {
 interface VisitCardProps {
   visit: InboxDemoVisit
   locale: AppLocale
-  payButtonRef: (button: HTMLButtonElement | null) => void
-  onPay: (event: MouseEvent<HTMLButtonElement>) => void
-  cue?: boolean
+  payButton: ReactNode
 }
 
-function HeroVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardProps) {
+function HeroVisitCard({ visit, locale, payButton }: VisitCardProps) {
   const isPresent = useIsPresent()
   const hasDeposit = visit.prepayment > 0
   return (
     <article
       inert={!isPresent}
       aria-hidden={!isPresent}
-      className="rounded-[18px] border border-border/80 bg-card p-3 shadow-[0_3px_10px_rgba(var(--mock-shadow-rgb),0.04)] sm:p-4"
+      className="mock-unpaid-visit p-3 sm:p-4"
     >
       <div className="flex items-center gap-2.5">
         <span
@@ -97,28 +96,13 @@ function HeroVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardPro
             {formatDemoAmount(visit.total - visit.prepayment, locale)}
           </dd>
         </dl>
-        <button
-          type="button"
-          ref={payButtonRef}
-          onClick={onPay}
-          className={cn(
-            "ml-auto inline-flex min-h-11 min-w-24 items-center justify-center gap-1.5 rounded-xl px-4 text-[14px] font-semibold transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 active:scale-[0.97] motion-reduce:active:scale-100",
-            hasDeposit
-              ? "bg-emerald-700 text-white shadow-sm hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
-              : "bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-400",
-            cue && "demo-cue [--demo-cue-color:var(--color-emerald-500)]",
-          )}
-        >
-          <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
-          <span>{inboxSettleLabel(locale, "visit_detail.mark_as_paid")}</span>
-          <span className="sr-only"> · {visit.clientName}</span>
-        </button>
+        {payButton}
       </div>
     </article>
   )
 }
 
-function AppVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardProps) {
+function AppVisitCard({ visit, locale, payButton }: VisitCardProps) {
   const isPresent = useIsPresent()
   const timeLabel = formatDemoVisitTime(locale, visit.hourUtc)
   const rows = [
@@ -128,7 +112,7 @@ function AppVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardProp
   ]
 
   return (
-    <div className="mock-card-flat p-3" inert={!isPresent} aria-hidden={!isPresent}>
+    <div className="mock-unpaid-visit p-3" inert={!isPresent} aria-hidden={!isPresent}>
       <div className="flex items-stretch gap-3">
         <div className="mock-brand-subtle flex min-h-[46px] min-w-[50px] shrink-0 flex-col px-1.5 items-center justify-center rounded-xl border border-border">
           <Clock className="mb-1 size-3.5 text-brand-600" aria-hidden="true" />
@@ -179,21 +163,7 @@ function AppVisitCard({ visit, locale, payButtonRef, onPay, cue }: VisitCardProp
       )}
 
       <div className="mt-2 flex justify-end">
-        <button
-          ref={payButtonRef}
-          type="button"
-          onClick={onPay}
-          className={cn(
-            // A border, a hairline shadow and a press response set the live
-            // button apart from the flat status pills elsewhere on the page.
-            "inline-flex min-h-9 min-w-[96px] items-center justify-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/12 px-4 text-[13px] font-semibold text-emerald-800 shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-[color,background-color,transform] duration-150 ease-out hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 active:scale-[0.97] motion-reduce:active:scale-100 dark:text-emerald-400",
-            cue && "demo-cue",
-          )}
-        >
-          <Banknote className="size-4 shrink-0" aria-hidden="true" />
-          <span>{inboxSettleLabel(locale, "visit_detail.mark_as_paid")}</span>
-          <span className="sr-only"> · {visit.clientName}</span>
-        </button>
+        {payButton}
       </div>
     </div>
   )
@@ -283,9 +253,9 @@ export function MockInboxSettleDemo({
   return (
     <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", hero && "min-h-[29.5rem] sm:min-h-[30rem]", className)}>
       {labels.summary && paidHours.length === 0 && <p className="sr-only">{labels.summary}</p>}
-      <div className={hero ? "px-1" : "mb-3 flex items-center justify-between gap-2"}>
+      <div className={hero ? "flex flex-wrap items-center justify-between gap-x-2 px-1" : "mb-3 flex items-center justify-between gap-2"}>
         <h3 className={hero ? "text-[23px] font-bold leading-tight tracking-tight" : "mock-calendar-month"}>{title}</h3>
-        {!hero && (
+        {hero ? headerAction : (
           <div className="flex items-center gap-2">
             {countBadge}
             {headerAction}
@@ -316,16 +286,23 @@ export function MockInboxSettleDemo({
               <VisitCard
                 visit={visit}
                 locale={locale}
-                payButtonRef={(button) => {
-                  if (button) payButtons.current.set(visit.hourUtc, button)
-                  else payButtons.current.delete(visit.hourUtc)
-                }}
-                cue={cue && !pressed && index === 0}
-                onPay={(event) => {
-                  shouldMoveFocus.current = document.activeElement === event.currentTarget
-                  setPressed(true)
-                  if (!paidHours.includes(visit.hourUtc)) setPaidHours([...paidHours, visit.hourUtc])
-                }}
+                payButton={
+                  <MockPaidButton
+                    ref={(button) => {
+                      if (button) payButtons.current.set(visit.hourUtc, button)
+                      else payButtons.current.delete(visit.hourUtc)
+                    }}
+                    cue={cue && !pressed && index === 0}
+                    onClick={(event) => {
+                      shouldMoveFocus.current = document.activeElement === event.currentTarget
+                      setPressed(true)
+                      if (!paidHours.includes(visit.hourUtc)) setPaidHours([...paidHours, visit.hourUtc])
+                    }}
+                  >
+                    <span>{inboxSettleLabel(locale, "visit_detail.mark_as_paid")}</span>
+                    <span className="sr-only"> · {visit.clientName}</span>
+                  </MockPaidButton>
+                }
               />
             </motion.div>
           ))}
@@ -351,7 +328,7 @@ export function MockInboxSettleDemo({
             setPressed(true)
             setPaidHours(visits.map((visit) => visit.hourUtc))
           }}
-          className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 self-center rounded-xl px-3 text-[13px] font-semibold text-brand-700 transition-colors hover:bg-brand-600/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-accent-purple-text"
+          className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 self-center rounded-xl px-3 text-[13px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-emerald-300"
         >
           <CheckCheck className="size-4" aria-hidden="true" />
           {bulkPaidLabel}

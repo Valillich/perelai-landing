@@ -87,6 +87,10 @@ describe("/install demo money: $250 visit, $50 prepayment, $200 balance", () => 
 
     const before = render(false)
     const after = render(true)
+    expect(count(before, "mock-unpaid-visit")).toBe(1)
+    expect(count(before, "lucide-banknote")).toBe(1)
+    expect(after).not.toContain("mock-unpaid-visit")
+    expect(after).not.toContain("lucide-banknote")
     expect(before).toContain(`>${formatDayTotal(selected.total!)}</span>`)
     expect(after).toContain(`>${formatDayTotal(selected.total! + 200)}</span>`)
     expect(after).not.toContain(`>${formatDayTotal(selected.total! + 250)}</span>`)
@@ -161,8 +165,13 @@ describe("the controllable Inbox demo", () => {
     )
 
   it("follows the caller's paid list when given one", () => {
-    expect(render([])).toContain("<span>Paid</span>")
+    const pending = render([])
+    expect(pending).toContain("<span>Paid</span>")
+    expect(count(pending, "mock-unpaid-visit")).toBe(1)
+    expect(count(pending, "lucide-banknote")).toBe(1)
     const settled = render([visit.hourUtc])
+    expect(settled).not.toContain("mock-unpaid-visit")
+    expect(settled).not.toContain("lucide-banknote")
     expect(settled).not.toContain("<span>Paid</span>")
     expect(settled).toContain(inboxSettleLabel("en", "inbox.empty_caught_up"))
   })

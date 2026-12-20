@@ -62,6 +62,8 @@ describe("MockInboxSettleDemo (DC1 hero demo)", () => {
     const html = renderDemo(locale)
     const amount = (value: number) => formatVisitPrepaymentAmount(value, locale)
 
+    expect(html.match(/mock-unpaid-visit/g)).toHaveLength(2)
+    expect(html.match(/lucide-banknote/g)).toHaveLength(2)
     for (const value of [250, -50, 200, 120]) {
       expect(html.split(amount(value))).toHaveLength(2)
     }
@@ -86,6 +88,8 @@ describe("MockInboxSettleDemo (DC1 hero demo)", () => {
     const count = inboxSettleLabel(locale, "inbox.unpaid_follow_ups")
     for (const [hour, client, due] of [[first, "First client", 120], [second, "Second client", 200]] as const) {
       const html = renderDemo(locale, [hour])
+      expect(html.match(/mock-unpaid-visit/g)).toHaveLength(1)
+      expect(html.match(/lucide-banknote/g)).toHaveLength(1)
       expect(html).toContain(count.replace("{{count}}", "1"))
       expect(html).toContain(`${client} · ${paid}`)
       expect(html).toContain(formatVisitPrepaymentAmount(due, locale))
@@ -94,6 +98,8 @@ describe("MockInboxSettleDemo (DC1 hero demo)", () => {
       expect(html).toContain("Replay")
     }
     const empty = renderDemo(locale, [first, second])
+    expect(empty).not.toContain("mock-unpaid-visit")
+    expect(empty).not.toContain("lucide-banknote")
     expect(empty).toContain(inboxSettleLabel(locale, "inbox.empty_caught_up"))
     expect(empty).not.toContain("<article")
     expect(empty).toContain("Replay")

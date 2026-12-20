@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
+import { HeroDemo } from "@/components/homepage/hero-demo"
 import { MockCalendarScreen } from "@/components/mock/MockCalendarScreen"
 import { MockFinanceScreen } from "@/components/mock/MockFinanceScreen"
 import { MockInboxSettleDemo, type InboxDemoVisit } from "@/components/mock/MockInboxSettleDemo"
@@ -109,6 +110,7 @@ export function HeroShowcase({ dataset, labels, inboxVisits }: HeroShowcaseProps
                 {screen.key === "inbox" ? (
                   <MockInboxSettleDemo
                     variant="hero"
+                    headerAction={dataset.locale === "en" && process.env.NEXT_PUBLIC_HERO_DEMO_ENABLED !== "false" && <HeroDemo />}
                     cue={isActive}
                     locale={dataset.locale}
                     visits={inboxVisits}
