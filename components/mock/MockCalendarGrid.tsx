@@ -71,7 +71,7 @@ export function MockCalendarGrid({ dataset, compact = false, selectedDayExtra = 
                 >
                   {cell.day}
                   {active && cell.hasUnread && cell.total != null && (
-                    <span className="mock-attention-dot absolute right-0.5 top-1 size-1.5 rounded-full" />
+                    <span className="mock-attention-dot absolute right-1 top-1 size-1.5 rounded-full" />
                   )}
                 </span>
 
