@@ -294,8 +294,8 @@ legal bases for Customer Personal Data.
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
 | remember language, theme and display choices | browser preferences | legitimate interests; storage necessary for the service you request |
-| limit repeated waitlist requests left with the same email address across booking pages | keyed digest of the typed email address, compared for up to 24 hours | legitimate interests in preventing abuse |
 | administer trials, subscriptions and access | payer, trial, plan, Paddle status | performance of a contract; legitimate interests in reliable access control |
+| notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
 | record, carry out and withdraw account deletion instructions, reconcile restored backups and establish or defend specific claims | internal account and workspace identifiers, request dates and status | our legitimate interests in carrying out the instruction correctly and showing that we did; legal obligation where a specific law requires the record |
@@ -338,7 +338,11 @@ We disclose personal data only as needed for the purposes above to:
 - our infrastructure and service providers, listed with their functions and locations on our
   [Subprocessor List](/legal/subprocessors): Hetzner (application hosting and database), Cloudflare
   (network delivery, security, file storage and backup storage), Resend (email delivery, temporary
-  storage and delivery troubleshooting) and Zoho (support mailbox);
+  storage and delivery troubleshooting) and Zoho (support mailbox and a restricted mailbox with minimal
+  records of account deletion requests, used to apply them again after a backup is restored);
+- the authorised owners and the payer of a workspace, if they are different people. We notify them of
+  changes affecting workspace access, billing or renewal and limit each notice to the workspace, the
+  relevant dates, the billing or access status and any action the recipient needs to take;
 - Meta Platforms, when you message us on Instagram or Threads and we reply on that platform;
 - Google, when you choose Google sign-in or connect Google Calendar;
 - Paddle, as Merchant of Record for subscription purchases;
@@ -366,8 +370,9 @@ is collected:
   and any optional context you share. API logs can contain the full request, even if delivery fails.
   Resend delivers the message to our support mailbox hosted by Zoho Mail in the EU (`zoho.eu`).
   You can email {{SUPPORT_EMAIL}} directly instead of using the form;
-- Zoho Mail hosts our support mailbox in its EU service (`zoho.eu`). Its support and onward
-  processing may also take place outside the EU;
+- Zoho Mail hosts two of our mailboxes in its EU service (`zoho.eu`): the support mailbox and the
+  restricted mailbox with minimal records of account deletion requests, kept for backup recovery. Its
+  support and onward processing may also take place outside the EU;
 - Cloudflare's network delivers and protects web traffic in many countries;
 - Paddle and Google, and Meta if you contact us on Instagram or Threads, process data in their own
   international infrastructure; and
@@ -401,8 +406,9 @@ remain in restricted backups until the rotation described below removes it.
 You can delete your account in the app, under **My profile**, or by writing to {{SUPPORT_EMAIL}} from the
 account email. This also deletes every workspace of which you are the only owner. Access closes when you
 confirm. For 7 days you can withdraw the request by signing in and choosing **Keep my account**, or by
-writing to {{SUPPORT_EMAIL}} from the account email. When we accept your request, we begin disconnecting
-your Google Calendar connections and stopping renewal of the subscriptions you pay for. We retry
+writing to {{SUPPORT_EMAIL}} from the account email. A withdrawal received at {{SUPPORT_EMAIL}} before the
+stated deadline is timely even if we verify it later. When we accept your request, we begin disconnecting
+your Google Calendar connections and ask Paddle to stop renewal of the subscriptions you pay for. We retry
 unsuccessful requests while the deletion request is open.
 
 If you only work in someone else's workspace, we delete your account and access. That business continues to
@@ -410,16 +416,15 @@ control the records of your work there, including your performer profile, subjec
 applicable law.
 
 **What remains of the account.** We remove your sign-in details, name and language and replace your email
-address with a non-deliverable placeholder. A disabled internal identifier remains linked to billing,
-acceptance and deletion records and to work recorded in another business's workspace. We need it so that
-those records stay complete and can be told apart. We treat it as personal data while it can be linked to
+address with a non-deliverable placeholder. We retain a disabled account identifier and limited technical
+metadata only while needed for records we may lawfully keep: billing, acceptance and deletion records and
+work recorded in another business's workspace. We treat them as personal data while they can be linked to
 you. Each kind of record follows its own period in the table below, and records in another business's
-workspace follow that business's instructions. We do not yet remove the identifier automatically when the
-last of these records is gone. You can ask {{PRIVACY_EMAIL}} to review whether it is still needed.
+workspace follow that business's instructions. You can ask {{PRIVACY_EMAIL}} to review whether the
+identifier is still needed.
 
-**If someone else is involved.** If you pay for a workspace that someone else owns, we tell its owners that
-the person who pays is deleting their account. If someone else pays for a workspace you are deleting, we
-tell them that it is closing.
+**If someone else is involved.** If different people own and pay for a workspace, we notify the authorised
+owners and the payer of changes affecting workspace access, billing or renewal, as described in section 10.
 
 To delete a workspace and keep your account, write to {{SUPPORT_EMAIL}} from the account email. We verify
 the requester's authority and coordinate the scope, any data return and the deletion. The workspace
@@ -429,30 +434,30 @@ or workspace, cancelling a subscription or removing a person's access is not a f
 
 | Category | Retention |
 |---|---|
-| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 7 days for changing your mind are part of those 30 days. The copy of your address used to send our final confirmation is scheduled for removal from the application's mail queue 3 days after active deletion; the email itself follows the Resend period in this table |
+| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 7 days for changing your mind and the 3 days after them, when we carry out nothing irreversible, are part of those 30 days. The copy of your address used to send our final confirmation is scheduled for removal from the application's mail queue 3 days after active deletion; the email itself follows the Resend period in this table |
 | sign-in and security tokens | app sign-in tokens are valid for 1 day and are renewed while you stay signed in; a sign-in session ends within 30 days after its last renewal and no later than 180 days after you signed in; signing out ends it for that browser, and a password reset ends it in every browser; when we accept an account deletion request, we end all renewal sessions for that account and block access while the request is pending; after a sign-out or password reset, a sign-in token already issued may remain valid until its 1 day ends; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
 | Perelai server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
 | support conversations | in our active support mailbox and in the Instagram or Threads inboxes we control, up to 24 months after the last message in each conversation, longer only while an issue or claim is open; Meta keeps the copies it controls under its own policies |
-| support mailbox recovery and logs (Zoho Mail) | Deleted messages may remain in Trash for up to 180 days, depending on settings and message age. After removal from Trash, Zoho allows recovery for another 30 days. Zoho removes deleted data from backups after 3 months and keeps email logs for 6 months. |
+| recovery and logs of our support mailbox and of the restricted mailbox for account deletion records (Zoho Mail) | How long messages stay in the active mailboxes is stated in the separate rows about support conversations and account deletion records. Deleted messages may remain in Trash for up to 180 days, depending on settings and message age. After removal from Trash, Zoho allows recovery for another 30 days. Zoho removes deleted data from backups after 3 months and keeps email logs for 6 months. |
 | email requests sent to the Resend API, including in-app support requests | While our Resend account is active, Resend normally keeps message content and logs for 30 days in the United States. It keeps backup copies for 7 days on a separate schedule. If we terminate the service, the provider agreement allows up to 90 days for deletion of remaining customer data, subject to applicable law. |
 | evidence of acceptance of our Terms and other documents | 1095 calendar days after active deletion of the relevant account or workspace, covering minimal evidence of acceptance of Perelai documents and of platform-presented disclosures regarding Perelai's role, the recipient business identity and accepted booking/prepayment terms (`PERELAI_TERMS_ACCEPTANCE`, `PERELAI_TERMS_REFERENCE`, `BOOKING_AGREEMENT`, `VISIT_DEPOSIT_AGREEMENT`), restricted to acceptance and claims evidence and excluding external payment links and full client records (`MARKETING_OPT_IN` is not retained on this basis) |
 | trial, subscription and access records | while the subscription relationship exists; necessary subscription and claims evidence for 1095 calendar days after that relationship ends, subject to the separate accounting duties below |
 | Paddle transaction, invoice and payout records | for the statutory period applicable to each tax or accounting document, counted from the legally required reporting or other starting point and extended where an audit, dispute or law requires; workspace deletion does not restart or shorten that period |
 | uncompleted booking requests and contacts with no completed visit | eligible for cleanup 90 calendar days after closure (or creation if unanswered and not closed), including where a prepayment request was issued or reported as paid but no funds were actually received and no visit took place; removed within the following 30 calendar days, no later than 120 calendar days, subject to the shorter booking-notice limits below. Actual receipt or refund does not extend the ordinary client-record or booking-request-content periods; necessary operational settlement records follow their separate schedule below |
-| waitlist requests | a request left with a typed name and email address expires after 24 hours if it is not confirmed by email, and the next hourly cleanup removes it with that name and address; a request added to a client record — after that confirmation, directly from the End Client's personal booking link, or by the business's own staff — is removed by the first hourly cleanup once 30 calendar days have passed since it was withdrawn, closed or fulfilled, or its dates passed. A client record created on confirmation is removed with its last waitlist request if the business has not used or changed it since; otherwise it follows the period for contacts with no completed visit above or for ordinary client data below. Keyed digests of the IP address and of the email address or client record, used only to limit repeated requests, are erased by the first hourly cleanup after 24 hours. These periods apply to our application; the confirmation email itself, with the recipient address and delivery data, follows the longer Resend period in this table |
+| waitlist requests | a request left with a typed name and email address expires after 24 hours if it is not confirmed by email, and the next hourly cleanup removes it with that name and address; a request added to a client record — after that confirmation, directly from the End Client's personal booking link, or by the business's own staff — is removed by the first hourly cleanup once 30 calendar days have passed since it was withdrawn, closed or fulfilled, or its dates passed. A client record created on confirmation is removed with its last waitlist request if the business has not used or changed it since; otherwise it follows the period for contacts with no completed visit above or for ordinary client data below. Keyed digests of the IP address and of the email address or client record, used only to limit repeated requests to the same business, are erased by the first hourly cleanup after 24 hours. These periods apply to our application; the confirmation email itself, with the recipient address and delivery data, follows the longer Resend period in this table |
 | ordinary client contact data and visit history | eligible for cleanup 24 calendar months after the last completed visit; deleted or irreversibly anonymised within the following 30 calendar days, subject to the shorter booking-notice limits below and specific continuing purposes |
 | necessary operational prepayment and refund settlement records | where money was actually received or refunded, only the receipt/refund identifiers, amounts, reconciliation statuses and necessary request references are eligible for cleanup 24 calendar months after the last completed visit or completion of settlement or refund (whichever is later), and deleted or irreversibly anonymised within the following 30 calendar days, unless needed for an identified dispute or legal duty; this separate schedule does not extend retention of the full booking request or client profile |
-| workspace after a confirmed deletion instruction | operator-led deletion from active systems without undue delay and no later than 30 calendar days; residual backup copies removed within the following 30 calendar days; an earlier applicable legal deadline takes priority |
+| workspace after a confirmed deletion instruction | operator-led deletion from active systems without undue delay and no later than 30 calendar days; residual backup copies removed within the following 30 calendar days. These periods cover routine closure and isolated backups. We handle statutory privacy requests separately and comply with any earlier applicable deadline |
 | inactive workspace without a paid subscription or other valid access | may be closed after 6 consecutive months in restricted mode and at least 30 days' email notice to the owner; this is discretionary, not automatic deletion at 6 months. Ordinary retention still applies until closure, which starts the deletion schedule above |
 | minimal record of a workspace deletion | 1095 calendar days after completion, without the deleted workspace content |
-| minimal record of an account deletion request | internal account and workspace identifiers, dates and status, without your name, email address or workspace content. A withdrawn request is removed by the first hourly cleanup once 30 calendar days have passed since you withdrew it, and a completed one once 1095 calendar days have passed since active deletion. The earlier settings of your workspaces are removed as soon as the request is withdrawn or completed. We keep a record longer only while a specific legal duty or dispute requires it |
+| minimal record of an account deletion request | internal account and workspace identifiers, dates and status, without your name, email address or workspace content. We keep a minimal record of a withdrawal to prevent an incorrect deletion after a restore. We keep a minimal record of a completed deletion to demonstrate that we carried out the instruction and to resolve related claims. A withdrawn request is removed by the first hourly cleanup once 30 calendar days have passed since you withdrew it, and a completed one once 1095 calendar days have passed since active deletion. The earlier settings of your workspaces are removed as soon as the request is withdrawn or completed. We keep a record longer only while a specific legal duty or dispute requires it |
 | copy of an account deletion request kept for backup recovery | internal identifiers, dates and status in a restricted mailbox outside our application server, hosted by Zoho Mail in the EU. We use it to apply deletions and withdrawals again if a backup is restored. We delete these messages once no backup made before the request was closed remains, normally about 30 days after it was closed; the Zoho recovery periods above then apply |
 | import files and previews | deleted when the import finishes or after 24 hours without activity; import issue reports expire after 7 days |
 | Workspace Data Export | each archive is available for 24 hours; action approvals expire after 10 minutes; export security records are kept for 12 months |
 | Google Calendar tokens and synchronisation state | until disconnection is completed or the relevant workspace is deleted. We initiate disconnection when we accept your account deletion request |
 | Perelai notification delivery logs | 180 days; read in-app notifications 90 days; archived in-app notifications 30 days; revoked push subscriptions 30 days |
 | public booking, prepayment request, status and confirmation links | expire automatically and are removed by scheduled cleanup after expiry |
-| receipt links | have no expiry date of their own. Public booking pages close when workspace closure is confirmed. Anyone with an existing receipt link may still be able to view the receipt until the link is disabled or the workspace is deleted, whichever happens first. After a confirmed account deletion request this is no later than 30 calendar days after confirmation. Contact the business or {{PRIVACY_EMAIL}} if a link needs to be disabled sooner |
+| receipt links | have no expiry date of their own. Public booking pages close when workspace closure is confirmed. Existing receipt links may remain accessible to anyone with the link until we disable it or delete the workspace, whichever happens first. Unless the closure request is withdrawn, we disable all remaining links no later than 30 calendar days after confirmation. Contact the business or {{PRIVACY_EMAIL}} to request earlier deactivation |
 | database backups | made daily; kept for up to 7 days in off-site storage and up to 10 days on the hosting server |
 
 Where a Business uses a Booking Privacy Notice v2 or v3, including with a refundable-prepayment

@@ -205,10 +205,10 @@ posted to your bank or card account. A Perelai **Public Receipt** or payment con
 likewise an operational record only; ask the Business for legally required payment or tax
 documentation.
 
-Public booking pages close when workspace closure is confirmed. Anyone with an existing receipt link may
-still be able to view the receipt until the link is disabled or the workspace is deleted, whichever
-happens first. This may take up to 30 days after confirmation. Contact the Business or
-{{PRIVACY_EMAIL}} if a link needs to be disabled sooner.
+Public booking pages close when workspace closure is confirmed. Existing receipt links may remain
+accessible to anyone with the link until we disable it or delete the workspace, whichever happens first.
+Unless the closure request is withdrawn, we disable all remaining links no later than 30 calendar days
+after confirmation. Contact the Business or {{PRIVACY_EMAIL}} to request earlier deactivation.
 
 Prepaid Packages and instalment schedules displayed through Perelai are arrangements with the
 Business. Cancelling a Package stops future redemption; it does not by itself issue a refund or

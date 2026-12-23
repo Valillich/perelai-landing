@@ -52,6 +52,11 @@ The Customer determines the purposes of processing, the Data Subjects and the da
 or collected through its workspace. Schedule 1 describes the subject matter, duration, nature,
 purpose, data and Data Subjects.
 
+Where the Customer accepts waitlist requests through its public booking page, the Customer instructs
+Perelai to receive waitlist requests, verify typed email addresses, withhold unconfirmed requests from
+staff and delete them on the schedule in section 12. These instructions apply from the moment a request is
+submitted.
+
 This DPA does not govern processing for which Perelai acts as an independent Controller, as described
 in the [Privacy Notice](/legal/privacy), such as account administration, sign-in security,
 subscriptions and Perelai's own legal obligations. Security, troubleshooting, support and exports
@@ -212,16 +217,19 @@ of which they are the only owner. When an authorised sole owner confirms account
 instructs Perelai to close the listed workspaces immediately and to delete their data after the 7-day
 withdrawal period, within the 30-day period below. The owner may withdraw that instruction before the
 deadline shown by signing in and selecting "Keep my account" or by a verified request to
-{{SUPPORT_EMAIL}}. Signing in alone does not withdraw it. The withdrawal period does not apply to a request
-to delete one workspace and keep the account, and does not delay any earlier deadline required by law.
+{{SUPPORT_EMAIL}}. Signing in alone does not withdraw it. A withdrawal received at {{SUPPORT_EMAIL}} before
+the stated deadline is timely even if Perelai verifies it later. For 3 days after the deadline Perelai
+carries out nothing irreversible, so that it can verify the owner's authority and apply such an email. The
+withdrawal period does not apply to a request to delete one workspace and keep the account, and does not
+delay any earlier deadline required by law.
 
 If the owner withdraws in time, Perelai restores the previous workspace and booking-page settings, subject
 to the Customer's current plan. Other access and connections ended by the request are not restored
 automatically, as described in section 17.3 of the Terms.
 
 The Customer is responsible for telling End Clients about the closure and for appointments, prepayments
-and refunds it owes them. Perelai does not send them a closure notice on the Customer's behalf and
-continues to assist with their requests under this DPA.
+and refunds it owes them. Perelai does not send them a closure notice on the Customer's behalf. Perelai
+continues to handle its own legal obligations and to assist the Customer under this DPA.
 
 On termination, workspace closure or the Customer's confirmed instruction to delete a workspace,
 Perelai will, at the Customer's choice, return and then delete, or delete, Customer Personal Data, as
@@ -233,11 +241,12 @@ follows:
   eligible data. The operator checks for an open return request before deleting a workspace and returns
   the data first, subject to applicable law and the deletion deadline.
 - **Public access:** public booking pages for the workspace are disabled when closure is confirmed.
-  Anyone with an existing receipt link may still be able to view the receipt until the link is disabled
-  or the workspace is deleted, whichever happens first. After a confirmed account deletion request this
-  is no later than 30 calendar days after confirmation, even if deletion is not yet complete. The
-  Customer or {{PRIVACY_EMAIL}} can be asked to have a link disabled sooner. Publicly accessible images
-  stop working by the time active deletion is completed.
+  Existing receipt links may remain accessible to anyone with the link until Perelai disables it or
+  deletes the workspace, whichever happens first. Unless the closure request is withdrawn, Perelai
+  disables all remaining links no later than 30 calendar days after confirmation, even if deletion is not
+  yet complete. This applies both to account deletion and to deleting one workspace. The Customer or
+  {{PRIVACY_EMAIL}} can be asked for earlier deactivation. Publicly accessible images stop working by the
+  time active deletion is completed.
 - **Active systems:** the operator deletes Customer Personal Data from the database, file storage
   and job queues through a controlled cleanup process without undue delay and no later than
   30 calendar days after the confirmed instruction. Deletion is not instant, including when it
@@ -249,6 +258,8 @@ follows:
   These backups cover the database only. Uploaded files and attachments are kept in separate object
   storage without an additional backup copy, so a deleted or lost file may be unrecoverable. The
   Customer should keep their originals.
+- **Statutory requests:** these periods cover routine closure and isolated backups. Statutory privacy
+  requests are handled separately, and any earlier applicable deadline is complied with.
 - **Inactive workspaces:** a workspace that remains in restricted mode without a paid subscription
   or other valid access for six consecutive months may be closed after at least 30 days' email
   notice to the Company owner. Closure is discretionary, not automatic on the six-month anniversary;
@@ -400,6 +411,8 @@ For the term of the Agreement plus the return, deletion and backup periods in se
   public pages;
 - organising, storing, retrieving, displaying and updating client and operational records;
 - creating and managing bookings, requests, orders and reservations as configured;
+- receiving waitlist requests, verifying typed email addresses, withholding unconfirmed requests from the
+  Customer's staff and deleting them on the schedule in section 12;
 - importing and synchronising calendar events and supported files;
 - sending booking and service messages on the Customer's instructions;
 - generating operational reports, status and receipt views;

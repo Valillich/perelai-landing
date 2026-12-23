@@ -22,11 +22,13 @@ record system or the provider of services offered by a Perelai customer.
 - Each eligible payer relationship receives one 21-day STUDIO trial without a payment card.
   Eligible workspaces added during that trial share its original end date. After the trial you choose
   and buy a monthly subscription; nothing is charged automatically at the end of the trial.
-- Subscriptions are sold through Paddle, our Merchant of Record. You can cancel at any time; access
-  continues until the end of the paid month.
+- Subscriptions are sold through Paddle, our Merchant of Record. You can cancel at any time. If you
+  cancel renewal only, access continues until the end of the paid period. If you confirm account
+  deletion, access closes immediately, including for workspaces you solely own.
 - Your business data remains yours. We process your clients' data on your instructions under our
-  [Data Processing Addendum](/legal/dpa). You can get a copy of it, and you can delete your account and
-  workspaces in the app or by writing to us.
+  [Data Processing Addendum](/legal/dpa). You can get a copy of it, and you can delete your account in
+  the app or by writing to us. To delete just one workspace and keep your account, contact
+  {{SUPPORT_EMAIL}}.
 
 The detailed clauses below control if this summary conflicts with them.
 
@@ -416,11 +418,14 @@ app shows the pending status and a support route; do not pay again because a pag
 Subscriptions renew monthly after your affirmative purchase until cancelled. Where a promotional
 discount applies for a limited number of billing periods, renewals after that promotional period ends
 are charged at the standard recurring plan amount shown in Paddle Checkout before purchase unless you
-cancel beforehand. You may cancel renewal at any time; cancellation takes effect at the end of the
-paid period, with access until then. Deleting your account is different: access closes at once, as
-described in section 17.3. There is no voluntary prorated refund for unused time and no
-separate money-back guarantee. Mandatory rights and Paddle's applicable remedies remain, including for
-incorrect charges, defects or non-delivery. The [Refund & Cancellation Policy](/legal/billing)
+cancel beforehand.
+
+You may cancel renewal at any time. Cancelling renewal keeps your access until the end of the paid
+period. Confirming account deletion closes your access immediately, as described in section 17.3.
+Neither automatically issues a refund for unused time, and we do not offer a separate money-back
+guarantee. Neither waives any right under applicable law, Paddle's terms or our agreement, including
+for incorrect charges, defects or non-delivery. You can request a refund through Paddle or
+{{SUPPORT_EMAIL}} even after access closes. The [Refund & Cancellation Policy](/legal/billing)
 explains promotional code rules, requests, confirmations and data and access consequences. Signup or a
 free trial is not a recurring-payment authorisation.
 
@@ -526,15 +531,22 @@ paid until where there is one. We also show how to turn off renewal only and kee
 a single-use code sent to the account email.
 
 **Your clients.** Before you confirm, review upcoming appointments, active waitlist requests, prepayments
-and outstanding refunds. Tell affected clients how to reach you and arrange any changes or refunds you owe.
-Closing your workspace stops booking reminders. Perelai does not send a closure notice to your clients on
-your behalf. Deletion does not depend on whether you have done this.
+and outstanding refunds. Please contact affected clients before confirming and tell them how to reach you.
+You remain responsible for appointments, prepayments and refunds. Closing your workspace stops booking
+reminders. Perelai does not send a closure notice to your clients on your behalf. Perelai continues to
+handle its own legal obligations and to assist you under the DPA. Deletion does not depend on whether you
+have contacted your clients.
 
 **What happens when you confirm.** We sign you out and close the deleted workspaces to everyone who uses
 them. Their public booking pages close, and visit reminders to their clients stop. We end your access to
-other owners' workspaces. We begin disconnecting your Google Calendar connections and stopping renewal of
-the subscriptions you pay for. Provider confirmation can take longer. We retry unsuccessful requests while
-your deletion request is open and follow up as needed.
+other owners' workspaces. We begin disconnecting your Google Calendar connections and ask Paddle to stop
+renewal of the subscriptions you pay for. Provider confirmation can take longer. We retry unsuccessful
+requests while your deletion request is open and follow up as needed.
+
+**Payments.** Account deletion does not automatically issue a refund or waive any right under applicable
+law, Paddle's terms or our agreement. A renewal payment may still go through before Paddle confirms
+cancellation. We review charges for periods when the workspace was closed and arrange any refund due
+through Paddle. You can request a refund through Paddle or {{SUPPORT_EMAIL}} even after access closes.
 
 **Changing your mind.** For 7 days after the request you can withdraw it: sign in and choose **Keep my
 account**, or write to {{SUPPORT_EMAIL}} from the account email. Signing in alone does not withdraw it. We
@@ -543,14 +555,19 @@ rights. We do not automatically restore membership in other workspaces, reconnec
 re-enable device notifications or restart renewal that was turned off. We also stop asking Paddle to turn
 renewal off, so check your subscription: we tell you if we could not confirm that renewal is off.
 
-**After those 7 days** the deletion can no longer be withdrawn. We ask Paddle to end the subscriptions you
-pay for in the workspaces being deleted, even if paid time is left. The
+A withdrawal received at {{SUPPORT_EMAIL}} before the stated deadline is timely even if we verify it later.
+For 3 days after the deadline we carry out nothing irreversible, so that we can verify your authority and
+apply such an email.
+
+**After those 7 days** you can no longer withdraw the deletion. Once the 3 further days have passed, we ask
+Paddle to end the subscriptions you pay for in the workspaces being deleted, even if paid time is left. The
 [Refund & Cancellation Policy](/legal/billing) explains what this means for refunds.
 
-**When the owner and the payer are different people.** If someone else pays for your workspace, we write to
-them and coordinate billing closure with them and Paddle. Closing a workspace does not give you authority
-to manage another person's payment account. If you pay for a workspace that someone else owns, it stays with
-its owner together with the period already paid for. We stop renewal and write to its owner.
+**When the owner and the payer are different people.** We notify the authorised owners and the payer of
+changes affecting workspace access, billing or renewal. If someone else pays for your workspace, we
+coordinate billing closure with them and Paddle. Closing a workspace does not give you authority to manage
+another person's payment account. If you pay for a workspace that someone else owns, we ask Paddle to stop
+renewal and notify the workspace owners. The workspace keeps its remaining paid time.
 
 **Deleting a workspace and keeping your account.** The Company owner can request this by writing to
 {{SUPPORT_EMAIL}} from the account email. Archiving a workspace in the app does not erase its data and is
@@ -563,16 +580,21 @@ reasonably necessary and is not used to delay an applicable legal deadline.
 **Time limit.** A deletion request confirmed in the app, or the owner's confirmed request by email, is a
 confirmed deletion instruction. The operator deletes the workspace's Customer Data from active systems
 through a controlled cleanup process without undue delay and no later than 30 calendar days after that
-instruction. The 7 days for changing your mind apply to account deletion and are part of those 30 days.
-Anyone with an existing receipt link may still be able to view the receipt until the link is disabled or
-the workspace is deleted, whichever happens first, and no later than 30 days after confirmation. Write to
-{{SUPPORT_EMAIL}} if a link needs to be disabled sooner. Publicly accessible images stop working by the
-time the workspace is deleted. Deletion is not instant. When your account has been deleted, we confirm it
-by email. An earlier deadline required by applicable law takes priority.
+instruction. The 7 days for changing your mind apply to account deletion. They and the 3 days after them
+are part of those 30 days. Deletion is not instant. When your account has been deleted, we confirm it by
+email. Publicly accessible images stop working by the time the workspace is deleted.
+
+**Receipt links.** Existing receipt links may remain accessible to anyone with the link until we disable it
+or delete the workspace, whichever happens first. Unless the closure request is withdrawn, we disable all
+remaining links no later than 30 calendar days after confirmation. This applies both to account deletion
+and to deleting one workspace. Contact the Business or {{PRIVACY_EMAIL}} to request earlier deactivation.
 
 Residual copies in backups are kept out of ordinary use and deleted within the following 30 days, so
 ordinarily no later than 60 days after the confirmed instruction. If a backup is ever restored, earlier
 deletion instructions are applied again before the data returns to use.
+
+These periods cover routine closure and isolated backups. We handle statutory privacy requests separately
+and comply with any earlier applicable deadline.
 
 We keep only the limited records described in the DPA and Privacy Notice, such as evidence of
 acceptance of these Terms, a minimal record of the deletion request and accounting records, for the
