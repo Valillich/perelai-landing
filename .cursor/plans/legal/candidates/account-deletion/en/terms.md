@@ -493,8 +493,8 @@ public booking submissions fail neutrally without revealing the workspace's bill
 ### 17.1 Cancelling a subscription
 
 Cancelling a subscription stops future renewals. It does not delete the workspace or its data. See the
-[Refund & Cancellation Policy](/legal/billing) for how to cancel. Deleting your account also ends the
-subscriptions of the workspaces deleted with it, as described in section 17.3.
+[Refund & Cancellation Policy](/legal/billing) for how to cancel. What deleting your account does to a
+subscription is described in section 17.3.
 
 ### 17.2 Getting a copy of your data
 
@@ -509,7 +509,10 @@ during restricted mode and after cancellation, until the data is deleted. We do 
 export, data return or switching to another provider.
 
 Once you confirm deletion of your account, you can no longer generate an archive in the app, so download
-it first. Until the data is deleted, you can still ask {{SUPPORT_EMAIL}} for a copy.
+it first. The in-app archive does not include all waitlist records. Contact {{SUPPORT_EMAIL}} for a
+separate return of eligible data. Until the data is deleted, you can still ask for a copy. If we receive a
+valid return request before active deletion, we arrange secure return before erasing the requested data,
+subject to applicable law and the deletion deadline.
 
 ### 17.3 Closing a workspace and deletion
 
@@ -518,20 +521,36 @@ it first. Until the data is deleted, you can still ask {{SUPPORT_EMAIL}} for a c
 the only owner. In workspaces owned by someone else, you only lose access.
 
 Before you confirm in the app, we show which workspaces will be deleted, how many other people will lose
-access, what is kept, any active subscription and where to get a copy of the data. You confirm with a
-single-use code sent to the account email.
+access, what is kept, where to get a copy of the data and, for each affected subscription, the date it is
+paid until where there is one. We also show how to turn off renewal only and keep access. You confirm with
+a single-use code sent to the account email.
+
+**Your clients.** Before you confirm, review upcoming appointments, active waitlist requests, prepayments
+and outstanding refunds. Tell affected clients how to reach you and arrange any changes or refunds you owe.
+Closing your workspace stops booking reminders. Perelai does not send a closure notice to your clients on
+your behalf. Deletion does not depend on whether you have done this.
 
 **What happens when you confirm.** We sign you out and close the deleted workspaces to everyone who uses
 them. Their public booking pages close, and visit reminders to their clients stop. We end your access to
-other owners' workspaces, disconnect your Google Calendar connections and turn off renewal of the
-subscriptions of the workspaces being deleted. We do not tell your clients that you are closing, so
-please contact them about upcoming appointments yourself.
+other owners' workspaces. We begin disconnecting your Google Calendar connections and stopping renewal of
+the subscriptions you pay for. Provider confirmation can take longer. We retry unsuccessful requests while
+your deletion request is open and follow up as needed.
 
-**Changing your mind.** For 7 days after the request you can sign in and choose to keep the account. Your
-workspaces then return as they were. Access to other owners' workspaces, Google Calendar connections,
-subscription renewal and device notifications do not return automatically. After those 7 days the
-deletion can no longer be cancelled, and the subscriptions end even if paid time is left. The
+**Changing your mind.** For 7 days after the request you can withdraw it: sign in and choose **Keep my
+account**, or write to {{SUPPORT_EMAIL}} from the account email. Signing in alone does not withdraw it. We
+then restore the previous workspace and booking-page settings, subject to your current plan and access
+rights. We do not automatically restore membership in other workspaces, reconnect Google Calendar,
+re-enable device notifications or restart renewal that was turned off. We also stop asking Paddle to turn
+renewal off, so check your subscription: we tell you if we could not confirm that renewal is off.
+
+**After those 7 days** the deletion can no longer be withdrawn. We ask Paddle to end the subscriptions you
+pay for in the workspaces being deleted, even if paid time is left. The
 [Refund & Cancellation Policy](/legal/billing) explains what this means for refunds.
+
+**When the owner and the payer are different people.** If someone else pays for your workspace, we write to
+them and coordinate billing closure with them and Paddle. Closing a workspace does not give you authority
+to manage another person's payment account. If you pay for a workspace that someone else owns, it stays with
+its owner together with the period already paid for. We stop renewal and write to its owner.
 
 **Deleting a workspace and keeping your account.** The Company owner can request this by writing to
 {{SUPPORT_EMAIL}} from the account email. Archiving a workspace in the app does not erase its data and is
@@ -544,10 +563,12 @@ reasonably necessary and is not used to delay an applicable legal deadline.
 **Time limit.** A deletion request confirmed in the app, or the owner's confirmed request by email, is a
 confirmed deletion instruction. The operator deletes the workspace's Customer Data from active systems
 through a controlled cleanup process without undue delay and no later than 30 calendar days after that
-instruction. The 7 days for changing your mind are part of those 30 days. Links already sent to clients,
-such as receipts, and publicly accessible images stop working by the time the workspace is deleted.
-Deletion is not instant. When your account has been deleted, we confirm it by email. An earlier deadline
-required by applicable law takes priority.
+instruction. The 7 days for changing your mind apply to account deletion and are part of those 30 days.
+Anyone with an existing receipt link may still be able to view the receipt until the link is disabled or
+the workspace is deleted, whichever happens first, and no later than 30 days after confirmation. Write to
+{{SUPPORT_EMAIL}} if a link needs to be disabled sooner. Publicly accessible images stop working by the
+time the workspace is deleted. Deletion is not instant. When your account has been deleted, we confirm it
+by email. An earlier deadline required by applicable law takes priority.
 
 Residual copies in backups are kept out of ordinary use and deleted within the following 30 days, so
 ordinarily no later than 60 days after the confirmed instruction. If a backup is ever restored, earlier
@@ -555,9 +576,9 @@ deletion instructions are applied again before the data returns to use.
 
 We keep only the limited records described in the DPA and Privacy Notice, such as evidence of
 acceptance of these Terms, a minimal record of the deletion request and accounting records, for the
-periods stated there, with restricted access. Records of your work in other owners' workspaces,
-including a performer profile there, and bookings you made as a client belong to those businesses and
-stay with them. Cancelling, not paying, a trial ending, removing a person's workspace access or
+periods stated there, with restricted access. Other businesses continue to control records of your work in
+their workspaces, including a performer profile there, and of bookings you made as a client, subject to
+your rights under applicable law. Cancelling, not paying, a trial ending, removing a person's workspace access or
 deactivating a performer is not a deletion instruction.
 
 ### 17.4 Inactive restricted workspaces

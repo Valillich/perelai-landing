@@ -157,20 +157,32 @@ does not renew. The confirmation shows the effective date. Closing a browser, un
 stopping use does not cancel a subscription. Cancelling renewal is different from requesting a refund or
 deleting a workspace.
 
-**If you delete your account,** we also turn off renewal for each workspace deleted with it.
-Unlike an ordinary cancellation, access closes when you confirm, even if paid time is left. If you do not
-cancel the deletion within 7 days, those subscriptions then end. If Paddle does not confirm the change at
-once, we keep trying and, if needed, complete it by hand. If you decide to keep the account, renewal stays
-off until you turn it on again. If you want to use the rest of the paid period, cancel renewal first and
-delete the account when the period ends.
+**If you delete your account.** You can cancel renewal and keep access until the paid period ends. If you
+confirm account deletion instead, access ends immediately, even if paid time remains. We ask Paddle to stop
+renewal of each subscription you pay for, and retry while the deletion request is open. A payment that
+falls due before Paddle confirms may still be taken; section 10 explains how to report it.
+
+If you do not withdraw the request within 7 days, we ask Paddle to end any subscription you pay for in the
+workspaces being deleted that is still in force. If you withdraw, check your billing status. We do not
+automatically restart renewal that was turned off. If Paddle had not confirmed the change by then, we stop
+asking, renewal may still be on, and we tell you so that you can turn it off yourself.
+
+**If the owner and the payer are different people.** If someone else pays for your workspace, we coordinate
+billing closure with the payer and Paddle. Closing a workspace does not give you authority to manage
+another person's payment account. If you pay for a workspace that someone else owns, it keeps the period
+already paid for, and we stop renewal.
 
 ## 8. Refunds
 
-Cancelling, downgrading or deleting your account does not entitle you to a prorated refund for unused
-subscription time, and Perelai does not offer a separate money-back guarantee. Deleting your account is
-not a refund request and does not stop you from making one.
+Cancelling or downgrading does not entitle you to a prorated refund for unused subscription time, and
+Perelai does not offer a separate money-back guarantee.
 
-This does not limit mandatory withdrawal or other statutory rights, remedies for incorrect or duplicate
+Account deletion does not automatically trigger a prorated refund. This does not limit any right to
+withdraw or obtain a refund under applicable law, Paddle's terms or our agreement with you, including the
+refunds described in section 17.5 of the Terms and section 6 of the DPA. You can still request a refund
+through Paddle or {{SUPPORT_EMAIL}}, also after your access has closed.
+
+This section does not limit mandatory withdrawal or other statutory rights, remedies for incorrect or duplicate
 charges, misdescription, defects or failure to supply, or refunds available under Paddle's terms.
 Requests are assessed on their facts; a request is not refused merely because the product is intended
 for businesses or because you used a trial. Any agreed or legally required refund of a Paddle
@@ -220,7 +232,7 @@ mode as described in section 3.
 
 Cancellation, refunds, trial expiry and failed payments do not themselves delete workspace data.
 The workspace archive control does not erase data either. You can delete your account, together with the
-workspaces you own, in the app under **My profile** or by writing to {{SUPPORT_EMAIL}}. To delete a
+workspaces for which you are the sole owner, in the app under **My profile** or by writing to {{SUPPORT_EMAIL}}. To delete a
 workspace and keep your account, write to {{SUPPORT_EMAIL}}.
 [Terms section 17](/legal/terms), the [Privacy Notice](/legal/privacy) and the
 [Data Processing Addendum](/legal/dpa) explain data copies, retention, closure and deletion. You can get

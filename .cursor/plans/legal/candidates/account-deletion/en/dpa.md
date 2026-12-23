@@ -153,8 +153,8 @@ exporting data.
 
 The Service provides controls to view, correct, export and archive records and to delete eligible
 individual records. Archiving does not erase Personal Data, and a workspace cannot be fully erased
-through the archive control. Full workspace deletion and erasure that cannot be completed through
-available controls are handled by the operator on request to {{PRIVACY_EMAIL}}. Workspace Data Export
+through the archive control. Full workspace deletion follows section 12. For other erasure that cannot be
+completed using the available controls, contact {{PRIVACY_EMAIL}}. Workspace Data Export
 is a Company-wide archive and is not a complete response to an individual Data Subject. Perelai
 will provide reasonable additional assistance by email. Assistance required by law
 is not delayed because a subscription is unpaid or restricted. Material bespoke work outside standard
@@ -207,20 +207,37 @@ Workspace Data Export where available, and can ask {{SUPPORT_EMAIL}} for a copy 
 machine-readable format. Perelai provides it within 30 days of a verified request, without charge.
 
 The Company owner can instruct Perelai to delete a workspace by writing to {{SUPPORT_EMAIL}} from the
-account email, or by deleting their account in the app, which also deletes every workspace of which they
-are the only owner. An account deletion request confirmed in the app is the Customer's confirmed
-instruction. For 7 days the owner can withdraw it by signing in and choosing to keep the account. Those
-7 days are part of the 30-day period below.
+account email. Deleting the owner's account, in the app or by verified email, also deletes every workspace
+of which they are the only owner. When an authorised sole owner confirms account deletion, the Customer
+instructs Perelai to close the listed workspaces immediately and to delete their data after the 7-day
+withdrawal period, within the 30-day period below. The owner may withdraw that instruction before the
+deadline shown by signing in and selecting "Keep my account" or by a verified request to
+{{SUPPORT_EMAIL}}. Signing in alone does not withdraw it. The withdrawal period does not apply to a request
+to delete one workspace and keep the account, and does not delay any earlier deadline required by law.
+
+If the owner withdraws in time, Perelai restores the previous workspace and booking-page settings, subject
+to the Customer's current plan. Other access and connections ended by the request are not restored
+automatically, as described in section 17.3 of the Terms.
+
+The Customer is responsible for telling End Clients about the closure and for appointments, prepayments
+and refunds it owes them. Perelai does not send them a closure notice on the Customer's behalf and
+continues to assist with their requests under this DPA.
 
 On termination, workspace closure or the Customer's confirmed instruction to delete a workspace,
 Perelai will, at the Customer's choice, return and then delete, or delete, Customer Personal Data, as
 follows:
 
 - **Return:** available on request until active deletion is completed. After an account deletion request
-  is confirmed, a Workspace Data Export can no longer be generated in the app.
+  is confirmed, a Workspace Data Export can no longer be generated in the app. The in-app archive does
+  not include all waitlist records; the Customer can ask {{SUPPORT_EMAIL}} for a separate return of
+  eligible data. The operator checks for an open return request before deleting a workspace and returns
+  the data first, subject to applicable law and the deletion deadline.
 - **Public access:** public booking pages for the workspace are disabled when closure is confirmed.
-  Links already sent to End Clients, such as receipts, and publicly accessible images stop working by
-  the time active deletion is completed.
+  Anyone with an existing receipt link may still be able to view the receipt until the link is disabled
+  or the workspace is deleted, whichever happens first. After a confirmed account deletion request this
+  is no later than 30 calendar days after confirmation, even if deletion is not yet complete. The
+  Customer or {{PRIVACY_EMAIL}} can be asked to have a link disabled sooner. Publicly accessible images
+  stop working by the time active deletion is completed.
 - **Active systems:** the operator deletes Customer Personal Data from the database, file storage
   and job queues through a controlled cleanup process without undue delay and no later than
   30 calendar days after the confirmed instruction. Deletion is not instant, including when it
@@ -248,9 +265,13 @@ platform-presented disclosures for booking and prepayment requests (`PERELAI_TER
 software-only role, the recipient business identity and the accepted terms, for 1095 calendar days
 after active deletion of the relevant account or workspace (excluding external payment URLs, full
 client profiles and marketing permission records, which are not retained on this basis); a minimal
-record of the deletion request and its completion, without workspace content, for 1095 calendar days
+record of the workspace deletion and its completion, without workspace content, for 1095 calendar days
 after completion; and any Customer Personal Data that applicable law requires Perelai to keep, for
 the period required. Such data is not used for any other purpose.
+
+Perelai records withdrawal of an account deletion instruction. For its own account administration and
+compliance records, including withdrawn requests, Perelai acts as controller as described in section 12
+of the Privacy Notice. This does not extend retention of workspace content.
 
 During the Agreement, the standard no-fee booking profile uses operator-led cleanup cycles rather than
 instant expiry. Subject to the specific continuing purposes below:
@@ -441,7 +462,7 @@ As set out in section 12.
 |---|---|
 | Governance | The Perelai operator is responsible for data protection and security and handles deletion, retention, recovery and incident decisions. These activities may be performed manually; this DPA does not promise a dedicated compliance team or fully automated operations. |
 | Personnel | Customer Personal Data is accessed only by the operator, who is bound by confidentiality. Any future personnel will be bound by confidentiality and given access only as needed. |
-| Authentication | Individual user accounts; passwords stored as salted bcrypt hashes; signed access tokens valid for 1 day, renewed through a server-side session that ends within 30 days after its last renewal and no later than 180 days after sign-in; sign-out ends the session for that browser and a password reset ends all sessions, while an access token already issued may remain valid until it expires; session tokens stored by Perelai only as hashes; optional Google sign-in with short-lived, bound OAuth state. |
+| Authentication | Individual user accounts; passwords stored as salted bcrypt hashes; signed access tokens valid for 1 day, renewed through a server-side session that ends within 30 days after its last renewal and no later than 180 days after sign-in; sign-out ends the session for that browser and a password reset ends all sessions, while an access token already issued may remain valid until it expires; when Perelai accepts an account deletion request, it ends all renewal sessions for that account and blocks access while the request is pending; session tokens stored by Perelai only as hashes; optional Google sign-in with short-lived, bound OAuth state. |
 | Access control and isolation | Role-based permissions within each Company; server-side authorisation on each request; data queries scoped to the current Company and current membership; a role in one Company grants no access to another. |
 | Administrative access | Limited to the operator, using encrypted connections; production data is not copied to personal devices except as strictly necessary for a specific support or recovery task and deleted afterwards. |
 | Encryption in transit | Web, app and API traffic is served over HTTPS (TLS). |

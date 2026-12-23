@@ -134,7 +134,8 @@ link you open are not stored in your browser or passed to the app.
 - role, permissions, invitations, workspace memberships and any linked performer profile;
 - language and preference settings;
 - sign-in, verification, security and audit events;
-- account deletion requests: their dates and status;
+- account deletion requests: their dates and status and, while a request is open, the earlier settings of
+  the workspaces it closes;
 - evidence of accepting our Terms, Data Processing Addendum and other documents, including the
   version, time, language and method.
 
@@ -297,7 +298,7 @@ legal bases for Customer Personal Data.
 | administer trials, subscriptions and access | payer, trial, plan, Paddle status | performance of a contract; legitimate interests in reliable access control |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
-| carry out account deletion requests, show that they were completed and apply them again if a backup is restored | internal account and workspace identifiers, request dates and status | legal obligation where applicable; otherwise our legitimate interests in completing deletion and showing that we did |
+| record, carry out and withdraw account deletion instructions, reconcile restored backups and establish or defend specific claims | internal account and workspace identifiers, request dates and status | our legitimate interests in carrying out the instruction correctly and showing that we did; legal obligation where a specific law requires the record |
 | secure Workspace Data Export | requester, Company, action, status, timestamps | legitimate interests in security |
 | comply with law and valid requests from authorities | relevant records | legal obligation |
 
@@ -399,10 +400,26 @@ remain in restricted backups until the rotation described below removes it.
 
 You can delete your account in the app, under **My profile**, or by writing to {{SUPPORT_EMAIL}} from the
 account email. This also deletes every workspace of which you are the only owner. Access closes when you
-confirm, and for 7 days you can sign in and choose to keep the account. If you only work in someone
-else's workspace, we delete your account and access. Records of your work there, including your
-performer profile, belong to that business and stay with it; they are no longer linked to an account
-with your name or email address.
+confirm. For 7 days you can withdraw the request by signing in and choosing **Keep my account**, or by
+writing to {{SUPPORT_EMAIL}} from the account email. When we accept your request, we begin disconnecting
+your Google Calendar connections and stopping renewal of the subscriptions you pay for. We retry
+unsuccessful requests while the deletion request is open.
+
+If you only work in someone else's workspace, we delete your account and access. That business continues to
+control the records of your work there, including your performer profile, subject to your rights under
+applicable law.
+
+**What remains of the account.** We remove your sign-in details, name and language and replace your email
+address with a non-deliverable placeholder. A disabled internal identifier remains linked to billing,
+acceptance and deletion records and to work recorded in another business's workspace. We need it so that
+those records stay complete and can be told apart. We treat it as personal data while it can be linked to
+you. Each kind of record follows its own period in the table below, and records in another business's
+workspace follow that business's instructions. We do not yet remove the identifier automatically when the
+last of these records is gone. You can ask {{PRIVACY_EMAIL}} to review whether it is still needed.
+
+**If someone else is involved.** If you pay for a workspace that someone else owns, we tell its owners that
+the person who pays is deleting their account. If someone else pays for a workspace you are deleting, we
+tell them that it is closing.
 
 To delete a workspace and keep your account, write to {{SUPPORT_EMAIL}} from the account email. We verify
 the requester's authority and coordinate the scope, any data return and the deletion. The workspace
@@ -412,8 +429,8 @@ or workspace, cancelling a subscription or removing a person's access is not a f
 
 | Category | Retention |
 |---|---|
-| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 7 days for changing your mind are part of those 30 days. The address used for our final email is removed from our application by scheduled cleanup 3 days after the account is deleted; the email itself follows the Resend period in this table |
-| sign-in and security tokens | app sign-in tokens are valid for 1 day and are renewed while you stay signed in; a sign-in session ends within 30 days after its last renewal and no later than 180 days after you signed in; signing out ends it for that browser, and a password reset or a confirmed account deletion ends it in every browser; after a sign-out or password reset, a sign-in token already issued may remain valid until its 1 day ends; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
+| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 7 days for changing your mind are part of those 30 days. The copy of your address used to send our final confirmation is scheduled for removal from the application's mail queue 3 days after active deletion; the email itself follows the Resend period in this table |
+| sign-in and security tokens | app sign-in tokens are valid for 1 day and are renewed while you stay signed in; a sign-in session ends within 30 days after its last renewal and no later than 180 days after you signed in; signing out ends it for that browser, and a password reset ends it in every browser; when we accept an account deletion request, we end all renewal sessions for that account and block access while the request is pending; after a sign-out or password reset, a sign-in token already issued may remain valid until its 1 day ends; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
 | Perelai server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
 | support conversations | in our active support mailbox and in the Instagram or Threads inboxes we control, up to 24 months after the last message in each conversation, longer only while an issue or claim is open; Meta keeps the copies it controls under its own policies |
 | support mailbox recovery and logs (Zoho Mail) | Deleted messages may remain in Trash for up to 180 days, depending on settings and message age. After removal from Trash, Zoho allows recovery for another 30 days. Zoho removes deleted data from backups after 3 months and keeps email logs for 6 months. |
@@ -428,12 +445,14 @@ or workspace, cancelling a subscription or removing a person's access is not a f
 | workspace after a confirmed deletion instruction | operator-led deletion from active systems without undue delay and no later than 30 calendar days; residual backup copies removed within the following 30 calendar days; an earlier applicable legal deadline takes priority |
 | inactive workspace without a paid subscription or other valid access | may be closed after 6 consecutive months in restricted mode and at least 30 days' email notice to the owner; this is discretionary, not automatic deletion at 6 months. Ordinary retention still applies until closure, which starts the deletion schedule above |
 | minimal record of a workspace deletion | 1095 calendar days after completion, without the deleted workspace content |
-| minimal record of an account deletion request | 1095 calendar days after the deletion is completed or cancelled: internal account and workspace identifiers, dates and status, without your name, email address or workspace content. A copy is kept in a restricted mailbox outside our application server, so that the deletion can be applied again if a backup is restored |
+| minimal record of an account deletion request | internal account and workspace identifiers, dates and status, without your name, email address or workspace content. A withdrawn request is removed by the first hourly cleanup once 30 calendar days have passed since you withdrew it, and a completed one once 1095 calendar days have passed since active deletion. The earlier settings of your workspaces are removed as soon as the request is withdrawn or completed. We keep a record longer only while a specific legal duty or dispute requires it |
+| copy of an account deletion request kept for backup recovery | internal identifiers, dates and status in a restricted mailbox outside our application server, hosted by Zoho Mail in the EU. We use it to apply deletions and withdrawals again if a backup is restored. We delete these messages once no backup made before the request was closed remains, normally about 30 days after it was closed; the Zoho recovery periods above then apply |
 | import files and previews | deleted when the import finishes or after 24 hours without activity; import issue reports expire after 7 days |
 | Workspace Data Export | each archive is available for 24 hours; action approvals expire after 10 minutes; export security records are kept for 12 months |
-| Google Calendar tokens and synchronisation state | until Calendar is disconnected, the workspace is deleted or you confirm deletion of your account |
+| Google Calendar tokens and synchronisation state | until disconnection is completed or the relevant workspace is deleted. We initiate disconnection when we accept your account deletion request |
 | Perelai notification delivery logs | 180 days; read in-app notifications 90 days; archived in-app notifications 30 days; revoked push subscriptions 30 days |
 | public booking, prepayment request, status and confirmation links | expire automatically and are removed by scheduled cleanup after expiry |
+| receipt links | have no expiry date of their own. Public booking pages close when workspace closure is confirmed. Anyone with an existing receipt link may still be able to view the receipt until the link is disabled or the workspace is deleted, whichever happens first. After a confirmed account deletion request this is no later than 30 calendar days after confirmation. Contact the business or {{PRIVACY_EMAIL}} if a link needs to be disabled sooner |
 | database backups | made daily; kept for up to 7 days in off-site storage and up to 10 days on the hosting server |
 
 Where a Business uses a Booking Privacy Notice v2 or v3, including with a refundable-prepayment
