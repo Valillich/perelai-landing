@@ -183,10 +183,11 @@ card details. Contacting support does not sign you up for marketing.
 - services, appointments, visits and service history;
 - requests, orders, reservations and public booking submissions, including the versions of business
   and Perelai terms presented and any acceptance recorded;
-- waitlist requests left on a public booking page or recorded by the business: the contact details,
-  service, preferred performer, days and hours, the existing appointment where the End Client asks to
-  come earlier, whether the email address was confirmed, and the time and wording version of the
-  permission to be contacted;
+- waitlist requests left on a public booking page or recorded by the business: the contact details and
+  contact method, service, preferred performer, days and hours, the existing appointment where the End
+  Client asks to come earlier, and the time the permission to be contacted was recorded; for requests
+  left on the booking page, also whether the email address was confirmed and the version of the
+  permission wording shown; for requests recorded by the business, also who recorded them;
 - prepayment request records (requested amount, currency, agreed total and remaining balance, payment
   deadline and status), End Client payment-report marks (such as selecting "I have paid"), business
   reconciliation and refund status entries (including applied and unapplied prepayment records), and
