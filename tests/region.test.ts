@@ -1,12 +1,12 @@
-import { afterEach, describe, expect, test, vi } from "vitest"
+import { describe, expect, test } from "vitest"
 import {
-  chooseDisplayMarket,
   detectMarket,
   formatCurrency,
   localePrimaryMarket,
   MARKET_STORAGE_KEY,
   resolveMarketOverride,
   SUPPORTED_MARKETS,
+  TIMEZONE_MARKET_MAP,
   type MarketStorage,
 } from "../lib/region"
 
@@ -52,6 +52,21 @@ describe("detectMarket precedence", () => {
     expect(detectMarket("en", { timezone: "Europe/Berlin" })).toBe("DE")
     expect(detectMarket("en", { timezone: "America/Toronto" })).toBe("CA")
     expect(detectMarket("en", { timezone: "Australia/Sydney" })).toBe("AU")
+  })
+
+  test("covers every IANA zone of the four priced countries", () => {
+    // Zone counts from zone.tab 2026f; older names a browser may report come on top.
+    const zones = Object.entries(TIMEZONE_MARKET_MAP)
+    for (const [market, count] of [["US", 29], ["UA", 2], ["CA", 23], ["AU", 12]] as const) {
+      expect(zones.filter(([, code]) => code === market).length).toBeGreaterThanOrEqual(count)
+    }
+    for (const [zone] of zones) {
+      expect(() => new Intl.DateTimeFormat("en", { timeZone: zone }), zone).not.toThrow()
+    }
+    expect(detectMarket("uk", { timezone: "America/Regina", language: "uk" })).toBe("CA")
+    expect(detectMarket("uk", { timezone: "America/Moncton", language: "uk" })).toBe("CA")
+    expect(detectMarket("uk", { timezone: "Australia/Darwin", language: "uk" })).toBe("AU")
+    expect(detectMarket("uk", { timezone: "America/Boise", language: "uk" })).toBe("US")
   })
 
   test("uses language region subtag when timezone is unknown", () => {
@@ -105,35 +120,6 @@ describe("explicit market override", () => {
   test("returns nothing when no override was requested or stored", () => {
     expect(resolveMarketOverride({ search: "?utm_source=x", storage: memoryStorage() })).toBeUndefined()
     expect(resolveMarketOverride()).toBeUndefined()
-  })
-})
-
-describe("pricing country picker", () => {
-  afterEach(() => vi.unstubAllGlobals())
-
-  test("a manual choice replaces the URL pin without losing the route or other parameters", () => {
-    const storage = memoryStorage()
-    const history = { state: { page: 2 }, replaceState: vi.fn() }
-    vi.stubGlobal("window", {
-      location: new URL("https://perelai.app/uk/pricing?market=UA&via=demo#plans"),
-      localStorage: storage,
-      history,
-    })
-    expect(chooseDisplayMarket("CA", "uk")).toBe("CA")
-    expect(history.replaceState).toHaveBeenCalledWith(
-      history.state, "", new URL("https://perelai.app/uk/pricing?via=demo#plans"),
-    )
-    expect(storage.values[MARKET_STORAGE_KEY]).toBe("CA")
-    expect(chooseDisplayMarket("auto", "uk")).toBe(detectMarket("uk"))
-    expect(storage.values[MARKET_STORAGE_KEY]).toBeUndefined()
-  })
-
-  test("blocked local storage still allows price comparison", () => {
-    vi.stubGlobal("window", {
-      location: new URL("https://perelai.app/pricing"),
-      get localStorage() { throw new Error("Storage disabled") },
-    })
-    expect(chooseDisplayMarket("AU", "en")).toBe("AU")
   })
 })
 

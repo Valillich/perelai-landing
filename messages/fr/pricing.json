@@ -9,13 +9,11 @@
     "body": "21 jours sans carte bancaire. Choisissez ensuite SOLO ou STUDIO si vous souhaitez continuer."
   },
   "market": {
-    "label": "Tarifs par pays",
-    "choose": "Choisir un pays",
-    "auto": "Détection automatique",
-    "US": "États-Unis",
-    "UA": "Ukraine",
-    "CA": "Canada",
-    "AU": "Australie"
+    "US": "Tarifs pour les États-Unis. Paddle ajoute les taxes applicables lors du paiement.",
+    "UA": "Tarifs pour l’Ukraine, taxes comprises.",
+    "CA": "Tarifs pour le Canada. Paddle ajoute les taxes applicables lors du paiement.",
+    "AU": "Tarifs pour l’Australie, taxes comprises.",
+    "billingCountry": "Le prix final dépend du pays de facturation."
   },
   "plans": {
     "monthly": "Mensuel",
@@ -33,7 +31,7 @@
       "admin": "Les administrateurs ne prennent pas de places de professionnels"
     },
     "sharedBenefit": "Déduisez l’acompte · Voyez le reste à payer · Retrouvez les rendez-vous non clôturés",
-    "currency": "Les tarifs affichés correspondent au pays sélectionné. Le prix et la devise peuvent varier selon le pays de facturation. Avant de payer, vérifiez les taxes, le total dû et le montant du renouvellement mensuel.",
+    "currency": "Avant de payer, vérifiez les taxes, le total dû et le montant du renouvellement mensuel.",
     "availability": "La souscription payante n’est pas encore disponible.",
     "perBusiness": "Pour une entreprise dans Perelai"
   },

@@ -5,7 +5,7 @@ import { LandingFooter } from "@/components/landing/landing-footer"
 import { Reveal } from "@/components/landing/reveal"
 import { CtaButton } from "@/components/cta-button"
 import { PricingPhoneLink } from "@/components/pricing/pricing-phone-link"
-import { MonthlyAmount, PricingMarketPicker } from "@/components/pricing/pricing-market"
+import { MonthlyPrice, PricingMarketProvider } from "@/components/pricing/pricing-market"
 import { CopyEmailLine } from "@/components/landing/copy-email-line"
 import { SupportDisclosure } from "@/components/landing/support-disclosure"
 import { PRICING_CAPABILITY_KEYS, PRICING_PLANS } from "@/content/pricing"
@@ -47,7 +47,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
 
         <section className="px-4 pb-10 sm:px-6 sm:pb-12">
           <div className="mx-auto max-w-5xl">
-            <PricingMarketPicker locale={locale}>
+            <PricingMarketProvider>
               <div className="grid gap-5 md:grid-cols-2">
                 {PRICING_PLANS.map((plan, index) => (
                   <Reveal key={plan.code} delay={index * 0.08} className="h-full">
@@ -63,12 +63,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                           {t("plans.monthly")}
                         </span>
                       </div>
-                      <p className="mt-8 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                        <MonthlyAmount offer={plan.offerCode} />
-                        <span className="text-[14px] text-muted-foreground">
-                          {t("plans.perMonth")}
-                        </span>
-                      </p>
+                      <MonthlyPrice offer={plan.offerCode} />
                       <p className="mt-2 text-[14px] text-muted-foreground">{t("plans.perBusiness")}</p>
                       <ul className="mt-8 space-y-4 border-t border-border pt-7">
                         {(plan.code === "studio"
@@ -102,7 +97,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                   </Reveal>
                 ))}
               </div>
-            </PricingMarketPicker>
+            </PricingMarketProvider>
             <Reveal>
               <div className="mx-auto mt-6 max-w-2xl text-center">
                 <p className="text-[15px] leading-relaxed text-muted-foreground">

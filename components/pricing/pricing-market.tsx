@@ -1,70 +1,60 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
-import { ChevronDown, Globe2 } from "lucide-react"
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
-import {
-  PRICING_MARKETS, PRICING_REVISION, isPricingMarket, monthlyPrice, pricingCurrency,
-  type PricingMarket, type PRICING_PLANS,
-} from "@/content/pricing"
-import type { PublishedLocale } from "@/i18n/locales"
-import { chooseDisplayMarket, detectBrowserMarket, localePrimaryMarket } from "@/lib/region"
+import { PRICING_MARKETS, PRICING_REVISION, monthlyPrice, type PricingMarket, type PRICING_PLANS } from "@/content/pricing"
+import { detectBrowserPricingMarket } from "@/lib/pricing-market"
 
+/** `null` until the browser has detected the country. */
 const CurrentMarket = createContext<PricingMarket | null>(null)
 
-export function PricingMarketPicker({ locale, children }: { locale: PublishedLocale; children: ReactNode }) {
+const subscribe = () => () => {}
+
+/**
+ * The server renders the US price for everyone. It holds its place but stays
+ * invisible until the country is known, so a visitor never sees one price
+ * replaced by another. Without JavaScript the `noscript` rule shows it.
+ */
+export function PricingMarketProvider({ children }: { children: ReactNode }) {
   const t = useTranslations("pricing.market")
-  const [country, setCountry] = useState(() => localePrimaryMarket(locale))
-  useEffect(() => {
-    setCountry(detectBrowserMarket(locale))
-  }, [locale])
-  // Other markets exist for demo content. Don't invent a local subscription for them.
-  const market = isPricingMarket(country) ? country : null
+  const market = useSyncExternalStore(subscribe, detectBrowserPricingMarket, () => null)
 
   return (
     <CurrentMarket.Provider value={market}>
-      <div id="plans" data-price-revision={PRICING_REVISION} className="mb-6 flex justify-center">
-        <label className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-medium">
-          {t("label")}
-          <span className="relative inline-flex max-w-full items-center">
-            <Globe2 aria-hidden className="pointer-events-none absolute left-4 size-4 text-brand-600" />
-            <select
-              className="h-11 max-w-full cursor-pointer appearance-none rounded-full border border-border bg-card px-10 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-              value={market ?? ""}
-              onChange={event => {
-                const value = event.currentTarget.value
-                if (value === "auto" || isPricingMarket(value)) setCountry(chooseDisplayMarket(value, locale))
-              }}
-            >
-              {!market && <option value="" disabled>{t("choose")}</option>}
-              {PRICING_MARKETS.map(code => (
-                <option key={code} value={code}>{t(code)} · {pricingCurrency(code)}</option>
-              ))}
-              <option value="auto">{t("auto")}</option>
-            </select>
-            <ChevronDown aria-hidden className="pointer-events-none absolute right-4 size-4" />
-          </span>
-        </label>
+      <noscript>
+        <style>{"[data-price-pending]{visibility:visible}"}</style>
+      </noscript>
+      {/* All notes share one grid cell: the longest sets the height, so nothing moves. */}
+      <div
+        id="plans"
+        data-price-revision={PRICING_REVISION}
+        className="mx-auto mb-6 grid max-w-3xl text-center text-[14px] leading-relaxed text-muted-foreground"
+      >
+        {PRICING_MARKETS.map(code => (
+          <p
+            key={code}
+            data-price-pending={!market && code === "US" ? "" : undefined}
+            className={`col-start-1 row-start-1 text-balance ${code === market ? "" : "invisible"}`}
+          >
+            {t(code)} {t("billingCountry")}
+          </p>
+        ))}
       </div>
       {children}
     </CurrentMarket.Provider>
   )
 }
 
-export function MonthlyAmount({ offer }: { offer: (typeof PRICING_PLANS)[number]["offerCode"] }) {
+export function MonthlyPrice({ offer }: { offer: (typeof PRICING_PLANS)[number]["offerCode"] }) {
   const market = useContext(CurrentMarket)
-  const t = useTranslations("pricing.market")
+  const t = useTranslations("pricing.plans")
   return (
-    <span aria-live="polite" aria-atomic="true" className="font-bold leading-none tracking-tight">
-      {market ? (
-        <span className="text-[42px]">{monthlyPrice(market, offer)}</span>
-      ) : (
-        <span className="grid gap-2 text-base">
-          {PRICING_MARKETS.map(code => (
-            <span key={code}>{t(code)} · {monthlyPrice(code, offer)}</span>
-          ))}
-        </span>
-      )}
-    </span>
+    <p
+      data-price-pending={market ? undefined : ""}
+      className={`mt-8 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 ${market ? "" : "invisible"}`}
+    >
+      <span className="text-[42px] font-bold leading-none tracking-tight">{monthlyPrice(market ?? "US", offer)}</span>
+      <span className="text-[14px] text-muted-foreground">{t("perMonth")}</span>
+    </p>
   )
 }

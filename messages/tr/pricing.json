@@ -9,13 +9,11 @@
     "body": "Banka kartı olmadan 21 gün. Devam etmek isterseniz ardından SOLO veya STUDIO’yu seçin."
   },
   "market": {
-    "label": "Ülkeye göre fiyatlar",
-    "choose": "Ülke seçin",
-    "auto": "Otomatik algıla",
-    "US": "ABD",
-    "UA": "Ukrayna",
-    "CA": "Kanada",
-    "AU": "Avustralya"
+    "US": "Fiyatlar ABD için geçerlidir. Paddle, ödeme sırasında geçerli vergileri ekler.",
+    "UA": "Fiyatlar Ukrayna için geçerlidir ve vergi dahildir.",
+    "CA": "Fiyatlar Kanada için geçerlidir. Paddle, ödeme sırasında geçerli vergileri ekler.",
+    "AU": "Fiyatlar Avustralya için geçerlidir ve vergi dahildir.",
+    "billingCountry": "Nihai fiyat, fatura adresinizin bulunduğu ülkeye bağlıdır."
   },
   "plans": {
     "monthly": "Aylık",
@@ -33,7 +31,7 @@
       "admin": "Yöneticiler hizmet veren kişi sayısına dahil edilmez"
     },
     "sharedBenefit": "Ön ödemeyi mahsup edin · Kalan ödemeyi görün · Kapanmamış randevuları bulun",
-    "currency": "Fiyatlar seçilen ülke için geçerlidir. Fatura adresinizin bulunduğu ülkeye göre fiyat ve para birimi değişebilir. Ödemeden önce vergileri, toplam tutarı ve aylık yenileme ücretini kontrol edin.",
+    "currency": "Ödemeden önce vergileri, toplam tutarı ve aylık yenileme ücretini kontrol edin.",
     "availability": "Abonelik satın alma henüz kullanılamıyor.",
     "perBusiness": "Perelai’de bir işletme için"
   },
