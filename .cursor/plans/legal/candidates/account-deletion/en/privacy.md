@@ -635,9 +635,10 @@ Some outcomes are determined automatically by fixed rules: public booking pages 
 booking lead time, required fields, email confirmation and anti-abuse limits, and, depending on the
 business's settings, may accept a valid request automatically; our trial rules allow one trial per
 payer; and a workspace is restricted automatically when a trial or paid period ends without a
-subscription. These rules implement the business's settings or our contract terms. If an automated
-outcome affects you, you can ask for a person to review it: contact the business for booking outcomes
-or {{SUPPORT_EMAIL}} for account and subscription outcomes.
+subscription, or when a renewal payment is still outstanding 7 days after the first failed attempt.
+These rules implement the business's settings or our contract terms. If an automated outcome affects
+you, you can ask for a person to review it: contact the business for booking outcomes or
+{{SUPPORT_EMAIL}} for account and subscription outcomes.
 
 ## 19. Changes to this notice
 
