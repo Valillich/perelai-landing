@@ -102,11 +102,18 @@ and Paddle Checkout accepts it before you confirm purchase; unapplied codes are 
 retroactively to completed charges. Promotional codes have no cash value, cannot be combined (at most
 one code per subscription), and apply only to the single workspace subscription where redeemed.
 
-Before checkout, you select your billing country in the app. For the United States, Canada and
-Australia, we also ask for your billing postal code. We use these details to ask Paddle for a price
-preview. The app shows the workspace, plan, billing country, price, currency, tax calculated for
-these details, amount due now, recurring amount, billing interval and cancellation terms. The
-preview does not include a promotional discount because you enter the code in Paddle Checkout.
+Country prices are intended for businesses that operate in the relevant country. By default, your
+billing country is the country where your business operates, as recorded for the workspace. If your
+billing address is in a different country, contact {{SUPPORT_EMAIL}} before you buy. We may ask for
+additional information. If we approve that billing country for the workspace, the price for that
+country applies. Section 13.3 of the [Terms](/legal/terms) covers the accuracy of business and
+billing information.
+
+For the United States, Canada and Australia, we also ask for your billing postal code before
+checkout. We use the country and any postal code to ask Paddle for a price preview. The app shows
+the workspace, plan, billing country, price, currency, tax calculated for these details, amount due
+now, recurring amount, billing interval and cancellation terms. The preview does not include a
+promotional discount because you enter the code in Paddle Checkout.
 
 Any applicable tax is included in the price for Ukraine and Australia. For the United States and
 Canada, it is added to the price. If you change your address within the same country in Paddle
@@ -117,11 +124,12 @@ and any postal code we asked for. We send these details to Paddle as described i
 [Privacy Notice](/legal/privacy).
 
 Your agreement in the app covers the country and amounts shown in the preview. Paddle Checkout may
-let you choose another billing country, which can change the currency and price. That requires a new
-preview and your new agreement. The app tries to close Paddle Checkout before payment and ask you to
-agree again, but it may not always be able to do so. If the window stays open, do not confirm the
-payment. Return to the app and select the country there. If the terms do not suit you, leave
-checkout without confirming the purchase.
+let you enter a different billing country, which can change the currency and price. The app tries to
+close Paddle Checkout before payment, but it may not always be able to do so. If the window stays
+open, do not confirm the payment. Return to the app. If we have not approved the different billing
+country for the workspace, contact {{SUPPORT_EMAIL}} first. You will then need a new preview and
+must agree to it before buying. If the terms do not suit you, leave checkout without confirming the
+purchase.
 
 Before you pay, the order summary in Paddle Checkout shows the billing currency, any applied
 discount, applicable tax, amount due now, recurring amount and next billing date. If the summary is

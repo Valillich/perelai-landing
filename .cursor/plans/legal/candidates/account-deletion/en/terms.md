@@ -362,8 +362,8 @@ SOLO covers 1 active service performer and STUDIO covers up to 5. Each subscript
 monthly for one Company. The [pricing page](/pricing#plans) shows the standard price of a new web
 subscription for the country our website estimates on your device, or the United States price if
 that country is not one of the four listed in section 13.3. The estimate does not establish
-eligibility, change an existing subscription or set your billing country. You select your billing
-country in the app before you buy.
+eligibility, change an existing subscription or set your billing country. Section 13.3 explains
+which country's price applies when you buy.
 
 There is no annual plan or lifetime price lock. Perelai
 may from time to time offer limited promotional discount codes subject to stated eligibility,
@@ -416,12 +416,23 @@ We set country prices for the United States (USD), Ukraine (UAH), Canada (CAD) a
 These prices may differ from a currency conversion. At present, you can buy a web subscription only
 if your billing country is one of these four. If it is another country, contact {{SUPPORT_EMAIL}}.
 
-You select your billing country in the app before you buy. For the United States, Canada and
-Australia, we also ask for your billing postal code. Your language and the currency your Company
-uses for bookkeeping do not determine the subscription price. We use the country and any postal
-code to ask Paddle for a price preview. Before you agree, the app shows the price, the tax calculated for
-these details, the amount due now and the recurring amount. Any applicable tax is included in the
-price for Ukraine and Australia and added to the price for the United States and Canada.
+Country prices are intended for businesses that operate in the relevant country. By default, your
+billing country is the country where your business operates, as recorded for the Company. If your
+billing address is in a different country, contact {{SUPPORT_EMAIL}} before you buy. We may ask for
+additional information. If we approve that billing country for the Company, the price for that
+country applies.
+
+You must provide accurate business and billing information and keep it up to date. You must not
+misrepresent where your business operates or your billing address to obtain a lower subscription
+price. An owner or payer may live in or pay from a different country from the one where the business
+operates. That alone does not breach these Terms.
+
+For the United States, Canada and Australia, we also ask for your billing postal code. Your language
+and the currency your Company uses for bookkeeping do not determine the subscription price. We use
+the country and any postal code to ask Paddle for a price preview. Before you agree, the app shows
+the price, the tax calculated for these details, the amount due now and the recurring amount. Any
+applicable tax is included in the price for Ukraine and Australia and added to the price for the
+United States and Canada.
 
 After you agree and continue, we send Paddle your account email address, billing country and any
 postal code we asked for, and Paddle Checkout opens with these details. Section 4 of the
@@ -429,10 +440,11 @@ postal code we asked for, and Paddle Checkout opens with these details. Section 
 Checkout, the tax and total may change.
 
 Your agreement in the app covers the country and amounts shown in the preview. Paddle Checkout may
-let you choose another billing country, which can change the currency and price. That requires a new
-preview and your new agreement. The app tries to close Paddle Checkout before payment and ask you to
-agree again, but it may not always be able to do so. If the window stays open, do not confirm the
-payment. Return to the app and select the country there.
+let you enter a different billing country, which can change the currency and price. The app tries to
+close Paddle Checkout before payment, but it may not always be able to do so. If the window stays
+open, do not confirm the payment. Return to the app. If we have not approved the different billing
+country for the Company, contact {{SUPPORT_EMAIL}} first. You will then need a new preview and must
+agree to it before buying.
 
 Check the order summary in Paddle Checkout before confirming. The purchase terms include the plan,
 currency, subtotal, any discount, tax, total due and recurring amount shown there when you confirm.
