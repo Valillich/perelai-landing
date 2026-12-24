@@ -161,6 +161,11 @@ not a price change. If we change the standard plan price or other material subsc
 notify you by email at least 30 days before the change applies to your next renewal, and you can
 cancel before it applies.
 
+**If your business moves to another country.** Section 13.3 of the [Terms](/legal/terms) explains
+when to contact us and how the price or billing currency may change. Any such change needs the
+payer's confirmation and does not affect a period already paid for. It does not replace or shorten
+the email notice described above.
+
 Changing a paid subscription between SOLO and STUDIO is not currently available in the app. Changing
 plans, or cancelling and purchasing again later, does not carry over or reinstate a promotional
 discount unless Paddle Checkout expressly shows that it continues to apply. If we make plan changes

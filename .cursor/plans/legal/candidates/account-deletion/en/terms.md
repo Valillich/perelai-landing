@@ -427,6 +427,15 @@ misrepresent where your business operates or your billing address to obtain a lo
 price. An owner or payer may live in or pay from a different country from the one where the business
 operates. That alone does not breach these Terms.
 
+If your business moves to another country, contact {{SUPPORT_EMAIL}} before your next renewal. A
+temporary trip or a payment card from another country is not a move. Moving does not change the
+price of a period already paid for, and it does not automatically change the price or currency of an
+existing subscription. If a different price or billing currency is available for the new country, we
+will show it to the payer for confirmation. It applies only from the next renewal after the payer
+confirms it and any required notice period ends. If the payer does not confirm it, the move does not
+change the current price or currency, and the payer can cancel renewal at any time. The notice
+described in section 6 of the [Refund & Cancellation Policy](/legal/billing) still applies.
+
 For the United States, Canada and Australia, we also ask for your billing postal code. Your language
 and the currency your Company uses for bookkeeping do not determine the subscription price. We use
 the country and any postal code to ask Paddle for a price preview. Before you agree, the app shows
