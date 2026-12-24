@@ -1,6 +1,6 @@
 import catalog from "@/data/niche-catalog.generated.json"
 import { getEnabledNichePages } from "@/config/niche-pages"
-import { PRICING_CAPABILITY_KEYS, PRICING_PLANS } from "@/content/pricing"
+import { PRICING_CAPABILITY_KEYS, PRICING_MARKETS, PRICING_PLANS, PRICING_REVISION, monthlyPrice, pricingCurrency } from "@/content/pricing"
 import devicesEn from "@/messages/en/devices.json"
 import homeEn from "@/messages/en/home.json"
 import pricingEn from "@/messages/en/pricing.json"
@@ -10,6 +10,23 @@ import { toAbsoluteLandingUrl } from "@/lib/seo"
 
 function bulletList(items: string[]): string {
   return items.map((item) => `- ${item}`).join("\n")
+}
+
+function monthlyPlans(): string[] {
+  return [
+    `Standard monthly prices by billing country (${PRICING_REVISION})`,
+    ...PRICING_MARKETS.map(code => {
+      const plans = PRICING_PLANS.map(plan =>
+        `${plan.name}: ${monthlyPrice(code, plan.offerCode)}${pricingEn.plans.perMonth}`
+      )
+      return `${pricingEn.market[code]} (${pricingCurrency(code)}): ${plans.join(", ")}; ${pricingEn.plans.perBusiness}`
+    }),
+    ...PRICING_PLANS.map(plan => {
+      const capacity = pricingEn.plans[plan.code].capacity.replace("{limit}", String(plan.performerLimit))
+      const adminNote = plan.code === "studio" ? ` ${pricingEn.plans.studio.admin}. ${pricingEn.plans.studio.adminNote}` : ""
+      return `${plan.name}: ${capacity} ${pricingEn.plans[plan.code].access}.${adminNote}`
+    }),
+  ]
 }
 
 function supportDetails(): string[] {
@@ -65,11 +82,7 @@ export function buildLlmsTxt(): string {
       pricingEn.trial.body,
       pricingEn.cta.micro,
       pricingEn.billing.body,
-      ...PRICING_PLANS.map((plan) => {
-        const capacity = pricingEn.plans[plan.code].capacity.replace("{limit}", String(plan.performerLimit))
-        const adminNote = plan.code === "studio" ? ` ${pricingEn.plans.studio.admin}. ${pricingEn.plans.studio.adminNote}` : ""
-        return `${plan.name}: $${plan.monthlyUsd}${pricingEn.plans.perMonth}; ${pricingEn.plans.perBusiness}. ${capacity} ${pricingEn.plans[plan.code].access}.${adminNote}`
-      }),
+      ...monthlyPlans(),
       ...supportDetails(),
       pricingEn.plans.currency,
       ...(!isPaidSubscriptionsLive() ? [pricingEn.plans.availability] : []),
@@ -125,11 +138,7 @@ export function buildPricingMarkdown(): string {
       pricingEn.hero.body,
       pricingEn.trial.body,
       pricingEn.cta.micro,
-      ...PRICING_PLANS.map((plan) => {
-        const capacity = pricingEn.plans[plan.code].capacity.replace("{limit}", String(plan.performerLimit))
-        const adminNote = plan.code === "studio" ? ` ${pricingEn.plans.studio.admin}. ${pricingEn.plans.studio.adminNote}` : ""
-        return `${plan.name}: $${plan.monthlyUsd}${pricingEn.plans.perMonth}; ${pricingEn.plans.perBusiness}. ${capacity} ${pricingEn.plans[plan.code].access}.${adminNote}`
-      }),
+      ...monthlyPlans(),
       ...supportDetails(),
       pricingEn.plans.currency,
       ...(!isPaidSubscriptionsLive() ? [pricingEn.plans.availability] : []),

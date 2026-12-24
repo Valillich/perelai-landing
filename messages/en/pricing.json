@@ -8,6 +8,15 @@
     "title": "Try Perelai for free",
     "body": "21 days, no card required. Then choose SOLO or STUDIO if you’d like to continue."
   },
+  "market": {
+    "label": "Show prices for",
+    "choose": "Choose country",
+    "auto": "Detect automatically",
+    "US": "United States",
+    "UA": "Ukraine",
+    "CA": "Canada",
+    "AU": "Australia"
+  },
   "plans": {
     "monthly": "Monthly",
     "perMonth": "/month",
@@ -24,7 +33,7 @@
       "admin": "Administrators don’t count toward the professional limit"
     },
     "sharedBenefit": "Apply the prepayment · See the balance due · Find visits not yet closed",
-    "currency": "Base prices are in USD. Final currency and applicable taxes are shown before payment.",
+    "currency": "Prices are for the selected country. Your billing country may change the price and currency. Check taxes, the total due and the monthly renewal amount before paying.",
     "availability": "Subscription checkout is not available yet.",
     "perBusiness": "For one business in Perelai"
   },

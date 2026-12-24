@@ -8,6 +8,15 @@
     "title": "Perelai’yi ücretsiz deneyin",
     "body": "Banka kartı olmadan 21 gün. Devam etmek isterseniz ardından SOLO veya STUDIO’yu seçin."
   },
+  "market": {
+    "label": "Ülkeye göre fiyatlar",
+    "choose": "Ülke seçin",
+    "auto": "Otomatik algıla",
+    "US": "ABD",
+    "UA": "Ukrayna",
+    "CA": "Kanada",
+    "AU": "Avustralya"
+  },
   "plans": {
     "monthly": "Aylık",
     "perMonth": "/ay",
@@ -24,7 +33,7 @@
       "admin": "Yöneticiler hizmet veren kişi sayısına dahil edilmez"
     },
     "sharedBenefit": "Ön ödemeyi mahsup edin · Kalan ödemeyi görün · Kapanmamış randevuları bulun",
-    "currency": "Temel fiyatlar USD cinsindendir. Son para birimi ve geçerli vergiler ödemeden önce gösterilir.",
+    "currency": "Fiyatlar seçilen ülke için geçerlidir. Fatura adresinizin bulunduğu ülkeye göre fiyat ve para birimi değişebilir. Ödemeden önce vergileri, toplam tutarı ve aylık yenileme ücretini kontrol edin.",
     "availability": "Abonelik satın alma henüz kullanılamıyor.",
     "perBusiness": "Perelai’de bir işletme için"
   },

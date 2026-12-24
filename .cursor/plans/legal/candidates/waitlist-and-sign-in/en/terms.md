@@ -293,12 +293,13 @@ appropriate.
 ### 12.1 Service communications
 
 We may send communications needed for account verification, authentication, security, support,
-billing, legal notices and Service administration. In the current release, messages sent through
-Perelai to End Clients are limited to handling their bookings and waitlist requests, including email
-verification, confirmations, proposed times, changes, reminders and cancellations. Promotional
-campaigns, advertising and automated marketing journeys are outside the current Service. You must
-not insert promotional offers or advertising into booking notifications or use their templates,
-links or sending functions to run marketing campaigns.
+billing, legal notices and Service administration. On the Customer's instructions, we may send End
+Clients service messages about their requests, appointments, reservations, orders, waitlist requests,
+prepayments, payments, refunds, receipts and service packages. These messages may include email
+verification, confirmations, proposed times, status updates, changes, reminders and cancellations.
+The Service does not support promotional campaigns, advertising or automated marketing. You must
+not include advertising or promotional offers in service messages or use their templates, links or
+sending functions for marketing.
 
 ### 12.2 A booking does not grant marketing permission
 

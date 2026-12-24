@@ -44,7 +44,7 @@ notices when you choose to use them.
 
 | Organisation | Function | Role |
 |---|---|---|
-| Paddle (the Paddle entity shown at checkout) | checkout, subscription billing, indirect tax, invoices and refunds for Perelai subscriptions | Merchant of Record and independent controller for the purchase |
+| Paddle (the Paddle entity shown at checkout) | price previews in the app, checkout, subscription billing, indirect tax, invoices and refunds for Perelai subscriptions | Merchant of Record and independent controller for the purchase |
 | Google | Google sign-in and, if a workspace connects it, read-only Google Calendar import | independent controller for the user's Google account; source of imported calendar data |
 | Browser push services (for example Google, Mozilla, Apple, Microsoft) | relaying encrypted Web Push notifications if a user enables them | operated by the user's browser vendor |
 

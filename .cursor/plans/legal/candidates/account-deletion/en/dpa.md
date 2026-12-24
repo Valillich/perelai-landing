@@ -218,10 +218,13 @@ instructs Perelai to close the listed workspaces immediately and to delete their
 withdrawal period, within the 30-day period below. The owner may withdraw that instruction before the
 deadline shown by signing in and selecting "Keep my account" or by a verified request to
 {{SUPPORT_EMAIL}}. Signing in alone does not withdraw it. A withdrawal received at {{SUPPORT_EMAIL}} before
-the stated deadline is timely even if Perelai verifies it later. For 3 days after the deadline Perelai
-carries out nothing irreversible, so that it can verify the owner's authority and apply such an email. The
-withdrawal period does not apply to a request to delete one workspace and keep the account, and does not
-delay any earlier deadline required by law.
+the stated deadline is timely even if Perelai verifies it later.
+For 3 days after the withdrawal deadline Perelai checks for timely withdrawals and verifies the
+owner's authority. During those 3 days Perelai does not permanently delete the account or its workspaces
+or ask Paddle to end their subscriptions immediately. While the request is open, Perelai continues
+trying to stop automatic renewal of subscriptions paid for by the person who requested deletion.
+The withdrawal and review periods do not apply to a request to delete one workspace and keep
+the account. Neither period delays any earlier deadline required by law.
 
 If the owner withdraws in time, Perelai restores the previous workspace and booking-page settings, subject
 to the Customer's current plan. Other access and connections ended by the request are not restored

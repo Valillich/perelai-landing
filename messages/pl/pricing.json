@@ -8,6 +8,15 @@
     "title": "Wypróbuj Perelai bezpłatnie",
     "body": "21 dni bez karty płatniczej. Potem wybierz SOLO lub STUDIO, jeśli chcesz kontynuować."
   },
+  "market": {
+    "label": "Ceny dla kraju",
+    "choose": "Wybierz kraj",
+    "auto": "Wykryj automatycznie",
+    "US": "Stany Zjednoczone",
+    "UA": "Ukraina",
+    "CA": "Kanada",
+    "AU": "Australia"
+  },
   "plans": {
     "monthly": "Miesięcznie",
     "perMonth": "/mies.",
@@ -24,7 +33,7 @@
       "admin": "Administratorzy nie zajmują miejsc specjalistów"
     },
     "sharedBenefit": "Odlicz zaliczkę · Sprawdź kwotę do dopłaty · Znajdź niezamknięte wizyty",
-    "currency": "Ceny bazowe podano w USD. Ostateczna waluta i należne podatki zostaną pokazane przed płatnością.",
+    "currency": "Ceny dotyczą wybranego kraju. Cena i waluta mogą się zmienić w zależności od kraju rozliczenia. Przed płatnością sprawdź podatki, kwotę do zapłaty i koszt miesięcznego odnowienia.",
     "availability": "Zakup subskrypcji nie jest jeszcze dostępny.",
     "perBusiness": "Za jedną firmę w Perelai"
   },

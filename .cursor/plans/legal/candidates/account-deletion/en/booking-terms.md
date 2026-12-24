@@ -124,13 +124,14 @@ Business's disclosed terms and applicable law allow.
 Provide current contact information so the Business can confirm or update your request. Review the
 details before submitting and promptly contact the Business about errors.
 
-In the current release, messages and links shared with you in connection with the Booking Service
-are limited to handling your booking or waitlist request, such as confirmations, proposed times, prepayment requests
-and payment or refund status updates, changes, reminders and cancellations, including direct
-delivery by the Business of a protected link to a prepayment request page through a communication
-channel agreed with you. These
-messages must not be used to deliver promotional offers or advertising. Applicable communication
-rules still govern them; a booking-related label alone does not establish a legal exemption.
+Messages and links sent through the Booking Service are limited to handling your requests,
+appointments, reservations, orders and waitlist requests, including any related prepayments,
+payments, refunds and receipts. They may include email verification, confirmations, proposed times,
+status updates, changes, reminders and cancellations. If you enter an email address for a waitlist
+request, Perelai sends a verification email. The Business may contact you directly about an opening.
+The Business may also send you a protected link to a prepayment request through a channel you have
+agreed to use. These messages must not contain promotional offers or advertising. Calling a message a booking
+update does not by itself exempt it from applicable communication rules.
 
 Submitting a booking, providing contact details or accepting these Booking Terms does not give
 permission to send you advertising. Perelai does not provide a feature to collect or verify marketing

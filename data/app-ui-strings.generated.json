@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "93c5a69f266737e805314295d5a15595c750e9e9",
-  "generatedAt": "2026-12-19T22:56:35+07:00",
+  "sourceCommit": "8ccb4890c1803095fadbea1b23c57c2092704af5",
+  "generatedAt": "2026-12-24T11:38:37+07:00",
   "allowlist": [
     "actions.close",
     "back",
@@ -2378,7 +2378,7 @@
       "inbox.ready_to_confirm": "Randevular ({{count}})",
       "inbox.title": "Gelen kutusu",
       "inbox.unpaid_follow_ups": "Ödeme bekliyor ({{count}})",
-      "memberships.apply_from_package": "{{package}} · {{remaining}} left",
+      "memberships.apply_from_package": "{{package}} · {{remaining}} kaldı",
       "memberships.package_credit_applied": "Paket uygulandı",
       "memberships.package_credit_available": "Paket kullanılabilir",
       "month": "Ay",

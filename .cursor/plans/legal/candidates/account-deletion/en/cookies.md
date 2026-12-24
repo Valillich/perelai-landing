@@ -41,7 +41,7 @@ cookie consent banner.
 | `NEXT_LOCALE` | first-party cookie | serve the website in your language | 1 year |
 | `cf_clearance` | Cloudflare security cookie, only when a security check is shown | remember that your browser passed a security check | up to 1 year |
 | `perelai-theme` | first-party local storage | remember light or dark theme | until you change or clear it |
-| `perelai-market` | first-party local storage | remember a display market you choose | until you change or clear it |
+| `perelai-market` | first-party local storage | remember the country you select for price comparisons and examples, including a country specified in a page link. Automatic detection does not save a choice or set your billing country | until you change or clear it |
 
 Our hosting and network providers also receive standard request data, such as IP address and browser
 information, to deliver and protect pages. See the [Subprocessor List](/legal/subprocessors).

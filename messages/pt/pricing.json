@@ -8,6 +8,15 @@
     "title": "Experimente o Perelai grátis",
     "body": "21 dias sem cartão bancário. Depois, escolha SOLO ou STUDIO se quiser continuar."
   },
+  "market": {
+    "label": "Preços por país",
+    "choose": "Escolha o país",
+    "auto": "Detectar automaticamente",
+    "US": "Estados Unidos",
+    "UA": "Ucrânia",
+    "CA": "Canadá",
+    "AU": "Austrália"
+  },
   "plans": {
     "monthly": "Mensal",
     "perMonth": "/mês",
@@ -24,7 +33,7 @@
       "admin": "Administradores não ocupam vagas de profissionais"
     },
     "sharedBenefit": "Desconte o adiantamento · Veja o saldo a pagar · Encontre atendimentos em aberto",
-    "currency": "Os preços base estão em USD. A moeda final e os impostos aplicáveis são mostrados antes do pagamento.",
+    "currency": "Os preços são para o país selecionado. O preço e a moeda podem variar conforme o país de cobrança. Antes de pagar, confira os impostos, o total a pagar e o valor da renovação mensal.",
     "availability": "A compra de assinaturas ainda não está disponível.",
     "perBusiness": "Por um negócio no Perelai"
   },

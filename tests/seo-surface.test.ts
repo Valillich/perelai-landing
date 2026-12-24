@@ -7,7 +7,6 @@ import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { localizePath } from "@/i18n/paths"
 import { buildPricingMarkdown, buildLlmsTxt } from "@/lib/machine-readable"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
-import { PRICING_PLANS } from "@/content/pricing"
 import { buildLocalizedPageMetadata, SEO_DESCRIPTION_MAX, SEO_TITLE_MAX, toAbsoluteLandingUrl } from "@/lib/seo"
 import { getFaqPageJsonLd, getSoftwareApplicationJsonLd } from "@/lib/structured-data"
 
@@ -217,8 +216,13 @@ describe("machine-readable files & answer-engine contract", () => {
     expect(pricing).toContain(pricingEn.billing.body)
     expect(pricing).toContain(pricingEn.plans.currency)
     expect(pricing).toContain(pricingEn.capabilities.finance)
-    for (const plan of PRICING_PLANS) {
-      expect(pricing).toContain(`${plan.name}: $${plan.monthlyUsd}/month; ${pricingEn.plans.perBusiness}`)
+    for (const text of [pricing, buildLlmsTxt()]) {
+      for (const line of [
+        "United States (USD): SOLO: $19/month, STUDIO: $29/month",
+        "Ukraine (UAH): SOLO: 299 ₴/month, STUDIO: 499 ₴/month",
+        "Canada (CAD): SOLO: CA$22/month, STUDIO: CA$34/month",
+        "Australia (AUD): SOLO: A$26/month, STUDIO: A$39/month",
+      ]) expect(text).toContain(`${line}; ${pricingEn.plans.perBusiness}`)
     }
     expect(pricing).toContain(pricingEn.plans.studio.admin)
     expect(pricing).toContain(pricingEn.plans.studio.adminNote)

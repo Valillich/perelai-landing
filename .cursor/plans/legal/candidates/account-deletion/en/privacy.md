@@ -119,8 +119,13 @@ The actual data depends on the features used.
 
 - IP address, approximate location derived from it, browser, device and request data processed by
   our hosting and network providers to deliver and protect pages;
-- your language, theme and display preferences stored in your browser (see the
+- your language, theme and display preferences, including a selected country, stored in your browser (see the
   [Cookie Policy](/legal/cookies)).
+
+To suggest a country for displaying prices, our website checks your browser’s time zone and
+language on your device. You can choose another country or return to automatic detection.
+The display choice does not set your billing country. Viewing the price list does not send
+your selection to Paddle.
 
 Our website does not use analytics, advertising pixels or marketing cookies. Campaign parameters in a
 link you open are not stored in your browser or passed to the app.
@@ -142,6 +147,12 @@ link you open are not stored in your browser or passed to the app.
 We store passwords only as salted hashes, never in plain text.
 
 ### Subscriptions and billing
+
+For a price preview in the app, we send Paddle the plan’s price identifier, quantity and a
+country code. When you accept an offer, we keep a record of the country, price and currency
+shown in the preview and the applicable price list version. We keep this separately from
+the actual amounts and currency reported by Paddle. The subscription and claims evidence
+period in section 12 applies to this price record.
 
 Subscriptions are purchased through Paddle. Paddle collects the buyer's name, email, billing address,
 tax or business identifiers and payment details under its own
@@ -294,8 +305,8 @@ legal bases for Customer Personal Data.
 | answer general enquiries, assist people acting for a business and use optional details to troubleshoot a question | contact details, messages, relevant email attachments, visible social profile details where applicable, topic, request reference and any support context you choose to send | our legitimate interests in responding to requests and helping people use the Service |
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
-| remember language, theme and display choices | browser preferences | legitimate interests; storage necessary for the service you request |
-| administer trials, subscriptions and access | payer, trial, plan, Paddle status | performance of a contract; legitimate interests in reliable access control |
+| suggest a country for price display and remember display choices | browser time zone, language, theme and country preference | legitimate interests; storage necessary for the service you request |
+| preview prices and administer trials, subscriptions and access | payer, trial, plan, country, price, currency, price list version and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
 | notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
@@ -318,10 +329,14 @@ transfers, deletion, return and audits.
 ## 8. Communications
 
 We send service messages such as email verification, password reset, security alerts, invitations,
-trial and subscription notices, account deletion notices, support replies and legal notices. On a business's instructions we
-send its End Clients booking messages such as confirmations, proposed times, changes, reminders and
-cancellations, and an email to confirm a waitlist request left with a typed email address. End Clients can manage booking reminders through the preference link in those
-messages.
+trial and subscription notices, account deletion notices, support replies and legal notices.
+On a business's instructions, we may send its End Clients service messages about their requests,
+appointments, reservations, orders, waitlist requests, prepayments, payments, refunds, receipts and
+service packages. These messages may include email verification, confirmations, proposed times,
+status updates, changes, reminders and cancellations. When an End Client enters an email address
+for a waitlist request, we send a verification email. The business decides whether to contact the
+End Client about an opening and sends that message itself.
+End Clients can manage booking reminders using the preferences link in reminder emails.
 
 Perelai does not currently send marketing emails. If we introduce them, we will ask for any required
 consent first and include an unsubscribe link.
@@ -346,7 +361,7 @@ We disclose personal data only as needed for the purposes above to:
   relevant dates, the billing or access status and any action the recipient needs to take;
 - Meta Platforms, when you message us on Instagram or Threads and we reply on that platform;
 - Google, when you choose Google sign-in or connect Google Calendar;
-- Paddle, as Merchant of Record for subscription purchases;
+- Paddle for price previews and as Merchant of Record for subscription purchases;
 - your browser vendor's push service, which relays encrypted notifications if you enable them;
 - people authorised by a business to access its workspace, according to their role;
 - professional advisers, insurers and auditors under confidentiality;
@@ -409,8 +424,10 @@ account email. This also deletes every workspace of which you are the only owner
 confirm. For 7 days you can withdraw the request by signing in and choosing **Keep my account**, or by
 writing to {{SUPPORT_EMAIL}} from the account email. A withdrawal received at {{SUPPORT_EMAIL}} before the
 stated deadline is timely even if we verify it later. When we accept your request, we begin disconnecting
-your Google Calendar connections and ask Paddle to stop renewal of the subscriptions you pay for. We retry
-unsuccessful requests while the deletion request is open.
+your Google Calendar connections and ask Paddle to stop renewal of the subscriptions you pay for.
+For 3 days after the withdrawal deadline we check for timely withdrawals. During those 3 days we do not
+permanently delete your account or its workspaces or ask Paddle to end their subscriptions immediately.
+We continue trying to stop renewal of the subscriptions you pay for while the request is open.
 
 If you only work in someone else's workspace, we delete your account and access. That business continues to
 control the records of your work there, including your performer profile, subject to your rights under
@@ -435,7 +452,7 @@ or workspace, cancelling a subscription or removing a person's access is not a f
 
 | Category | Retention |
 |---|---|
-| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 7 days for changing your mind and the 3 days after them, when we carry out nothing irreversible, are part of those 30 days. The copy of your address used to send our final confirmation is scheduled for removal from the application's mail queue 3 days after active deletion; the email itself follows the Resend period in this table |
+| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 30 days include the 7 days for withdrawal and the following 3 days for checking timely withdrawals. The copy of your address used to send our final confirmation is scheduled for removal from the application's mail queue 3 days after active deletion; the email itself follows the Resend period in this table |
 | sign-in and security tokens | app sign-in tokens are valid for 1 day and are renewed while you stay signed in; a sign-in session ends within 30 days after its last renewal and no later than 180 days after you signed in; signing out ends it for that browser, and a password reset ends it in every browser; when we accept an account deletion request, we end all renewal sessions for that account and block access while the request is pending; after a sign-out or password reset, a sign-in token already issued may remain valid until its 1 day ends; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
 | Perelai server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
 | support conversations | in our active support mailbox and in the Instagram or Threads inboxes we control, up to 24 months after the last message in each conversation, longer only while an issue or claim is open; Meta keeps the copies it controls under its own policies |

@@ -1,4 +1,28 @@
 import catalog from "@/data/commercial-offers.generated.json"
+import prices from "@/data/regional-prices.v1.json"
+
+// CF-17. Display only. The app still owns eligibility and the checkout amount.
+export const PRICING_REVISION = prices.revision
+export type PricingMarket = keyof typeof prices.markets
+export const PRICING_MARKETS = Object.keys(prices.markets) as PricingMarket[]
+
+export function isPricingMarket(code: string): code is PricingMarket {
+  return Object.hasOwn(prices.markets, code)
+}
+
+export function pricingCurrency(code: PricingMarket) {
+  return prices.markets[code].currency
+}
+
+export function monthlyPrice(market: PricingMarket, offer: "SOLO_MONTHLY" | "STUDIO_MONTHLY") {
+  const amount = prices.markets[market][offer] / 100
+  switch (market) {
+    case "US": return `$${amount}`
+    case "CA": return `CA$${amount}`
+    case "AU": return `A$${amount}`
+    case "UA": return `${amount} ₴`
+  }
+}
 
 export const PRICING_CAPABILITY_KEYS = [
   "calendar",
@@ -23,7 +47,7 @@ export const PRICING_PLANS = catalog.offers
   .map(offer => ({
     code: offer.planCode.toLowerCase() as "solo" | "studio",
     name: offer.planCode,
-    offerCode: offer.offerCode,
+    offerCode: offer.offerCode as "SOLO_MONTHLY" | "STUDIO_MONTHLY",
     monthlyUsd: offer.canonicalAmountMinor / 100,
     performerLimit: offer.performerLimit,
   }))

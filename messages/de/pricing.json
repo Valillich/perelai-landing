@@ -8,6 +8,15 @@
     "title": "Testen Sie Perelai kostenlos",
     "body": "21 Tage ohne Zahlungskarte. Wählen Sie danach SOLO oder STUDIO, wenn Sie weitermachen möchten."
   },
+  "market": {
+    "label": "Preise anzeigen für",
+    "choose": "Land auswählen",
+    "auto": "Automatisch erkennen",
+    "US": "USA",
+    "UA": "Ukraine",
+    "CA": "Kanada",
+    "AU": "Australien"
+  },
   "plans": {
     "monthly": "Monatlich",
     "perMonth": "/Monat",
@@ -24,7 +33,7 @@
       "admin": "Administratoren belegen keine Plätze für Fachkräfte"
     },
     "sharedBenefit": "Anzahlung anrechnen · Offenen Betrag sehen · Nicht abgeschlossene Termine finden",
-    "currency": "Die Basispreise sind in USD angegeben. Endgültige Währung und anfallende Steuern werden vor der Zahlung angezeigt.",
+    "currency": "Die Preise gelten für das ausgewählte Land. Je nach Rechnungsland können Preis und Währung abweichen. Prüfen Sie vor der Zahlung die Steuern, den Gesamtbetrag und den monatlichen Verlängerungspreis.",
     "availability": "Der Kauf von Abonnements ist noch nicht verfügbar.",
     "perBusiness": "Für ein Unternehmen in Perelai"
   },

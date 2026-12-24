@@ -1,5 +1,6 @@
-import { describe, expect, test } from "vitest"
+import { afterEach, describe, expect, test, vi } from "vitest"
 import {
+  chooseDisplayMarket,
   detectMarket,
   formatCurrency,
   localePrimaryMarket,
@@ -104,6 +105,35 @@ describe("explicit market override", () => {
   test("returns nothing when no override was requested or stored", () => {
     expect(resolveMarketOverride({ search: "?utm_source=x", storage: memoryStorage() })).toBeUndefined()
     expect(resolveMarketOverride()).toBeUndefined()
+  })
+})
+
+describe("pricing country picker", () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  test("a manual choice replaces the URL pin without losing the route or other parameters", () => {
+    const storage = memoryStorage()
+    const history = { state: { page: 2 }, replaceState: vi.fn() }
+    vi.stubGlobal("window", {
+      location: new URL("https://perelai.app/uk/pricing?market=UA&via=demo#plans"),
+      localStorage: storage,
+      history,
+    })
+    expect(chooseDisplayMarket("CA", "uk")).toBe("CA")
+    expect(history.replaceState).toHaveBeenCalledWith(
+      history.state, "", new URL("https://perelai.app/uk/pricing?via=demo#plans"),
+    )
+    expect(storage.values[MARKET_STORAGE_KEY]).toBe("CA")
+    expect(chooseDisplayMarket("auto", "uk")).toBe(detectMarket("uk"))
+    expect(storage.values[MARKET_STORAGE_KEY]).toBeUndefined()
+  })
+
+  test("blocked local storage still allows price comparison", () => {
+    vi.stubGlobal("window", {
+      location: new URL("https://perelai.app/pricing"),
+      get localStorage() { throw new Error("Storage disabled") },
+    })
+    expect(chooseDisplayMarket("AU", "en")).toBe("AU")
   })
 })
 

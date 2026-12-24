@@ -78,12 +78,16 @@ permissions or workspace configuration.
 
 ## 4. Prices, taxes and purchase confirmation
 
-The plans are monthly subscriptions for a single workspace:
+The [pricing page](/pricing#plans) shows standard monthly prices for one workspace. SOLO
+covers 1 active service performer and STUDIO covers up to 5. Choose a country to see prices
+for new web subscriptions in that market.
 
-| Plan | Monthly USD base price | Active service performers |
-|---|---|---|
-| SOLO | $19 | 1 |
-| STUDIO | $29 | Up to 5 |
+| Billing country | Currency |
+|---|---|
+| United States | US dollar (USD) |
+| Ukraine | Ukrainian hryvnia (UAH) |
+| Canada | Canadian dollar (CAD) |
+| Australia | Australian dollar (AUD) |
 
 There are no annual plans or lifetime price locks. STUDIO+ is contact-only: asking about it does not
 purchase a subscription, reserve a price or capacity, or grant access.
@@ -94,10 +98,14 @@ and Paddle Checkout accepts it before you confirm purchase; unapplied codes are 
 retroactively to completed charges. Promotional codes have no cash value, cannot be combined (at most
 one code per subscription), and apply only to the single workspace subscription where redeemed.
 
-The purchase review in Perelai shows the selected workspace, plan, USD base price, monthly billing
-interval and cancellation terms. Prices are set in US dollars. Paddle may present a supported local
-currency and determines the tax that applies to your location; tax may be included in or added to the
-price. Before you pay, the order summary in Paddle Checkout shows the billing currency, any applied
+Before checkout, Perelai shows the workspace, plan, country used for the price preview, monthly
+price, currency, billing interval and cancellation terms. The preview may change if the billing
+location or tax details you give Paddle differ. Paddle applies the price for your billing country
+and calculates applicable tax, which may be included in the price or added to it. Check the
+updated amounts if you change your details. If the terms do not suit you, leave checkout
+without confirming the purchase.
+
+Before you pay, the order summary in Paddle Checkout shows the billing currency, any applied
 discount, applicable tax, amount due now, recurring amount and next billing date. If the summary is
 collapsed, select **Show order summary**. Your workspace's bookkeeping currency does not set your
 subscription price. Your bank may charge conversion or cross-border fees.

@@ -314,10 +314,14 @@ transfers, deletion, return and audits.
 ## 8. Communications
 
 We send service messages such as email verification, password reset, security alerts, invitations,
-trial and subscription notices, support replies and legal notices. On a business's instructions we
-send its End Clients booking messages such as confirmations, proposed times, changes, reminders and
-cancellations, and an email to confirm a waitlist request left with a typed email address. End Clients can manage booking reminders through the preference link in those
-messages.
+trial and subscription notices, support replies and legal notices.
+On a business's instructions, we may send its End Clients service messages about their requests,
+appointments, reservations, orders, waitlist requests, prepayments, payments, refunds, receipts and
+service packages. These messages may include email verification, confirmations, proposed times,
+status updates, changes, reminders and cancellations. When an End Client enters an email address
+for a waitlist request, we send a verification email. The business decides whether to contact the
+End Client about an opening and sends that message itself.
+End Clients can manage booking reminders using the preferences link in reminder emails.
 
 Perelai does not currently send marketing emails. If we introduce them, we will ask for any required
 consent first and include an unsubscribe link.

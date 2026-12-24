@@ -5,6 +5,7 @@ import { LandingFooter } from "@/components/landing/landing-footer"
 import { Reveal } from "@/components/landing/reveal"
 import { CtaButton } from "@/components/cta-button"
 import { PricingPhoneLink } from "@/components/pricing/pricing-phone-link"
+import { MonthlyAmount, PricingMarketPicker } from "@/components/pricing/pricing-market"
 import { CopyEmailLine } from "@/components/landing/copy-email-line"
 import { SupportDisclosure } from "@/components/landing/support-disclosure"
 import { PRICING_CAPABILITY_KEYS, PRICING_PLANS } from "@/content/pricing"
@@ -46,62 +47,62 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
 
         <section className="px-4 pb-10 sm:px-6 sm:pb-12">
           <div className="mx-auto max-w-5xl">
-            <div className="grid gap-5 md:grid-cols-2">
-              {PRICING_PLANS.map((plan, index) => (
-                <Reveal key={plan.code} delay={index * 0.08} className="h-full">
-                  <article className="flex h-full flex-col rounded-[24px] border border-border bg-card p-7 shadow-[0_12px_36px_rgba(16,24,40,0.05)] sm:p-9">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h2 className="text-[22px] font-bold tracking-tight">{plan.name}</h2>
-                        <p className="mt-2 text-[15px] text-muted-foreground">
-                          {t(`plans.${plan.code}.description`)}
-                        </p>
+            <PricingMarketPicker locale={locale}>
+              <div className="grid gap-5 md:grid-cols-2">
+                {PRICING_PLANS.map((plan, index) => (
+                  <Reveal key={plan.code} delay={index * 0.08} className="h-full">
+                    <article className="flex h-full flex-col rounded-[24px] border border-border bg-card p-7 shadow-[0_12px_36px_rgba(16,24,40,0.05)] sm:p-9">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h2 className="text-[22px] font-bold tracking-tight">{plan.name}</h2>
+                          <p className="mt-2 text-[15px] text-muted-foreground">
+                            {t(`plans.${plan.code}.description`)}
+                          </p>
+                        </div>
+                        <span className="rounded-full bg-brand-600/10 px-3 py-1 text-[12px] font-semibold text-brand-600">
+                          {t("plans.monthly")}
+                        </span>
                       </div>
-                      <span className="rounded-full bg-brand-600/10 px-3 py-1 text-[12px] font-semibold text-brand-600">
-                        {t("plans.monthly")}
-                      </span>
-                    </div>
-                    <p className="mt-8 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                      <span className="text-[42px] font-bold leading-none tracking-tight">
-                        ${plan.monthlyUsd}
-                      </span>
-                      <span className="text-[14px] text-muted-foreground">
-                        {t("plans.perMonth")}
-                      </span>
-                    </p>
-                    <p className="mt-2 text-[14px] text-muted-foreground">{t("plans.perBusiness")}</p>
-                    <ul className="mt-8 space-y-4 border-t border-border pt-7">
-                      {(plan.code === "studio"
-                        ? ["capacity", "access", "admin"] as const
-                        : ["capacity", "access"] as const
-                      ).map((key) => (
-                        <li key={key} className="flex items-start gap-3 text-[15px] leading-snug">
-                          {plan.code === "solo" && key === "access" ? (
-                            <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                          ) : (
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
-                          )}
-                          <div>
-                            <span>{t(`plans.${plan.code}.${key}`, { limit: plan.performerLimit })}</span>
-                            {plan.code === "studio" && key === "admin" ? (
-                              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                                {t("plans.studio.adminNote")}
-                              </p>
-                            ) : null}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                    {plan.code === "solo" ? (
-                      <p className="mt-6 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
-                        <span className="block font-semibold text-foreground">{t("capabilities.title")}</span>
-                        {t("plans.sharedBenefit")}
+                      <p className="mt-8 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                        <MonthlyAmount offer={plan.offerCode} />
+                        <span className="text-[14px] text-muted-foreground">
+                          {t("plans.perMonth")}
+                        </span>
                       </p>
-                    ) : null}
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+                      <p className="mt-2 text-[14px] text-muted-foreground">{t("plans.perBusiness")}</p>
+                      <ul className="mt-8 space-y-4 border-t border-border pt-7">
+                        {(plan.code === "studio"
+                          ? ["capacity", "access", "admin"] as const
+                          : ["capacity", "access"] as const
+                        ).map((key) => (
+                          <li key={key} className="flex items-start gap-3 text-[15px] leading-snug">
+                            {plan.code === "solo" && key === "access" ? (
+                              <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                            ) : (
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+                            )}
+                            <div>
+                              <span>{t(`plans.${plan.code}.${key}`, { limit: plan.performerLimit })}</span>
+                              {plan.code === "studio" && key === "admin" ? (
+                                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                                  {t("plans.studio.adminNote")}
+                                </p>
+                              ) : null}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                      {plan.code === "solo" ? (
+                        <p className="mt-6 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
+                          <span className="block font-semibold text-foreground">{t("capabilities.title")}</span>
+                          {t("plans.sharedBenefit")}
+                        </p>
+                      ) : null}
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </PricingMarketPicker>
             <Reveal>
               <div className="mx-auto mt-6 max-w-2xl text-center">
                 <p className="text-[15px] leading-relaxed text-muted-foreground">

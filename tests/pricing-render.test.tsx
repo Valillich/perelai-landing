@@ -51,8 +51,15 @@ describe("Pricing publication composition", () => {
     vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "false")
     vi.stubEnv("NEXT_PUBLIC_TEAM_RELEASED", "false")
     const html = renderPricing(locale)
-    expect(html).toContain("$19")
-    expect(html).toContain("$29")
+    expect(html).toContain('data-price-revision="regional-20261224.1"')
+    for (const market of ["UA", "US", "CA", "AU"] as const) {
+      expect(html).toContain(messagesByLocale[locale].pricing.market[market])
+    }
+    expect(html).toContain(locale === "uk" ? "299 ₴" : "$19")
+    expect(html).toContain(locale === "uk" ? "499 ₴" : "$29")
+    if (locale === "uk") expect(html).not.toMatch(/\$19|\$29/)
+    expect(html).not.toMatch(/href="[^"]*\/register\?[^"]*(?:market|currency|country|amount|price)=/)
+    expect(html).toContain(messagesByLocale[locale].pricing.plans.availability)
     expect(html.match(/href="[^"]*\/register\?[^" ]*"/g)).toHaveLength(2)
     expect(html).toContain(messagesByLocale[locale].pricing.cta.micro)
     expect(html).not.toContain("offer=")
@@ -64,6 +71,14 @@ describe("Pricing publication composition", () => {
     expect(html).toContain('href="/install#iphone"')
     expect(html).toContain(messagesByLocale[locale].pricing.faq.q8)
     expect(html).not.toMatch(/(?:pri|pro|ctm)_[a-z0-9]+|paddle\.js|\{limit\}/)
+  })
+
+  it("lists the four real markets when the locale has no country price", () => {
+    const html = renderPricing("pl")
+    for (const amount of ["$19", "$29", "299 ₴", "499 ₴", "CA$22", "CA$34", "A$26", "A$39"]) {
+      expect(html).toContain(amount)
+    }
+    expect(html).not.toContain("PLN")
   })
 
   it.each(["false", "true"])("shows only generic signup when checkout is live and TEAM release is %s", team => {

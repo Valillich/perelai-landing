@@ -199,20 +199,35 @@ export function detectMarket(locale?: string, options: DetectionOptions = {}): S
   return localePrimaryMarket(locale)
 }
 
+function browserStorage(): MarketStorage | undefined {
+  try {
+    return window.localStorage
+  } catch {
+    // Storage access can throw outright when cookies are blocked.
+    return undefined
+  }
+}
+
 /** Browser entry point: reads the live override before detecting. */
 export function detectBrowserMarket(locale?: string): SupportedMarket {
   if (typeof window === "undefined") return localePrimaryMarket(locale)
-
-  let storage: MarketStorage | undefined
-  try {
-    storage = window.localStorage
-  } catch {
-    // Storage access can throw outright when cookies are blocked.
-  }
-
   return detectMarket(locale, {
-    override: resolveMarketOverride({ search: window.location.search, storage }),
+    override: resolveMarketOverride({ search: window.location.search, storage: browserStorage() }),
   })
+}
+
+/** A new manual choice must also supersede a previously pinned URL on reload. */
+export function chooseDisplayMarket(code: SupportedMarket | "auto", locale: string): SupportedMarket {
+  const url = new URL(window.location.href)
+  if (url.searchParams.has(MARKET_QUERY_PARAM)) {
+    url.searchParams.delete(MARKET_QUERY_PARAM)
+    window.history.replaceState(window.history.state, "", url)
+  }
+  const override = resolveMarketOverride({
+    search: new URLSearchParams({ [MARKET_QUERY_PARAM]: code }).toString(),
+    storage: browserStorage(),
+  })
+  return detectMarket(locale, { override })
 }
 
 export interface UseMarketResult {

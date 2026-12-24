@@ -1,5 +1,7 @@
 # POS0 — позиционирование и компактный launch-copy
 
+> **Обновление от 24.12.2026.** Для регионального выпуска использовать [CF-17](commercial-policy.md) и [план внедрения](../.cursor/plans/regional-pricing/README.md). Цены 19 и 29 USD в прежних макетах ниже относятся к США. Текущие тексты о валюте и налогах хранятся в `messages/{locale}/pricing.json`.
+
 **G-INT-R / PAR-P-R corrective checkpoint, 05.10:** R1/R2 исправлены в app working
 tree без commit/deploy; R3 ждёт final clean app revision владельца и штатный generated
 refresh. Landing 486/487, freshness/prebuild HOLD; commercial/types/lint/manifest PASS.

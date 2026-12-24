@@ -2,6 +2,7 @@ import {existsSync, readFileSync, writeFileSync} from "node:fs"
 import {resolve, dirname} from "node:path"
 import {fileURLToPath} from "node:url"
 import {pathToFileURL} from "node:url"
+import {deepStrictEqual} from "node:assert"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const appRoot = resolve(root, process.env.PERELAI_APP_REPO ?? "../beauty-finance")
@@ -12,6 +13,21 @@ if (!source && process.argv.includes("--write")) throw new Error("App commercial
 const catalog = source ? source.getPublicOfferCatalog() : JSON.parse(readFileSync(target, "utf8"))
 const serialized = `${JSON.stringify(catalog, null, 2)}\n`
 const policy = readFileSync(resolve(root, "docs/commercial-policy.md"), "utf8")
+// CF-17 extends display only until the app exports the regional catalog.
+// Keep validating the actual v1 handoff independently of the new schedule.
+const schedule = JSON.parse(readFileSync(resolve(root, "data/regional-prices.v1.json"), "utf8"))
+deepStrictEqual(schedule, {
+  revision: "regional-20261224.1",
+  baseRevision: catalog.sourceRevision,
+  markets: {
+    US: {currency: "USD", SOLO_MONTHLY: catalog.offers[0].canonicalAmountMinor, STUDIO_MONTHLY: catalog.offers[1].canonicalAmountMinor},
+    UA: {currency: "UAH", SOLO_MONTHLY: 29900, STUDIO_MONTHLY: 49900},
+    CA: {currency: "CAD", SOLO_MONTHLY: 2200, STUDIO_MONTHLY: 3400},
+    AU: {currency: "AUD", SOLO_MONTHLY: 2600, STUDIO_MONTHLY: 3900},
+  },
+}, "Unapproved regional schedule or mismatched base revision")
+const regionalRow = policy.split("\n").find(line => line.startsWith("| CF-17 |"))
+if (!regionalRow?.includes(schedule.revision)) throw new Error("Missing CF-17 price schedule")
 if (catalog.schemaVersion !== 1 || catalog.sourceRevision !== "launch-20260906.1") throw new Error("Unsupported commercial revision")
 if (Object.keys(catalog).some(key => !["schemaVersion", "sourceRevision", "offers"].includes(key))) throw new Error("Unsupported commercial schema")
 if (/paddle|checkout|customer|subscription|https?:|(?:pri|pro|ctm)_[a-z0-9]/i.test(serialized)) throw new Error("Provider data in public catalog")
@@ -30,6 +46,9 @@ for (const [index, offer] of catalog.offers.entries()) {
 }
 for (const locale of ["en", "uk", "pl", "ru", "es", "fr", "de", "pt", "tr"]) {
   const messages = {pricing: JSON.parse(readFileSync(resolve(root, `messages/${locale}/pricing.json`), "utf8"))}
+  for (const key of ["label", "choose", "auto", ...Object.keys(schedule.markets)]) {
+    if (!messages.pricing.market?.[key]?.trim()) throw new Error(`Missing market copy: ${locale}/${key}`)
+  }
   for (const offer of catalog.offers) {
     const plan = messages.pricing?.plans?.[offer.planCode.toLowerCase()]
     if (!plan?.description || !plan.capacity?.includes("{limit}")) throw new Error(`Missing approved plan copy: ${locale}/${offer.planCode}`)
