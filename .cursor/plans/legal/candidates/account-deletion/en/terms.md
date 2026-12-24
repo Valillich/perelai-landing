@@ -297,12 +297,13 @@ appropriate.
 
 We may send communications needed for account verification, authentication, security, support,
 billing, legal notices and Service administration. On the Customer's instructions, we may send End
-Clients service messages about their requests, appointments, reservations, orders, waitlist requests,
-prepayments, payments, refunds, receipts and service packages. These messages may include email
-verification, confirmations, proposed times, status updates, changes, reminders and cancellations.
-The Service does not support promotional campaigns, advertising or automated marketing. You must
-not include advertising or promotional offers in service messages or use their templates, links or
-sending functions for marketing.
+Clients service messages about their requests, appointments, reservations, orders, waitlist
+requests, prepayments, payments, refunds, receipts and service packages. These messages may include
+email verification, personal links to appointments, confirmations, proposed times, status updates,
+changes, reminders, cancellations, copies of accepted prepayment terms and notices that the Customer
+has kept a prepayment. The Service does not support promotional campaigns, advertising or automated
+marketing. You must not include advertising or promotional offers in service messages or use their
+templates, links or sending functions for marketing.
 
 ### 12.2 A booking does not grant marketing permission
 
@@ -358,9 +359,11 @@ or refunding one does not change another's price or grant access to its data. Th
 combined invoices.
 
 SOLO covers 1 active service performer and STUDIO covers up to 5. Each subscription is billed
-monthly for one Company. The [pricing page](/pricing#plans) lists standard prices for new web
-subscriptions by country. Selecting a country there lets you compare prices. It does not establish
-eligibility, change an existing subscription or set your billing country.
+monthly for one Company. The [pricing page](/pricing#plans) shows the standard price of a new web
+subscription for the country our website estimates on your device, or the United States price if
+that country is not one of the four listed in section 13.3. The estimate does not establish
+eligibility, change an existing subscription or set your billing country. You select your billing
+country in the app before you buy.
 
 There is no annual plan or lifetime price lock. Perelai
 may from time to time offer limited promotional discount codes subject to stated eligibility,
@@ -409,17 +412,27 @@ purchase and charges the buyer under the [Paddle Buyer Terms](https://www.paddle
 This does not make Paddle the operator of the Service and does not make Perelai or Paddle the seller
 of a Customer's End Client services.
 
-We set country prices for the United States (USD), Ukraine (UAH), Canada (CAD) and Australia
-(AUD). These prices may differ from a currency conversion. Paddle uses your billing location
-at checkout to apply the relevant price and calculate tax. Your language and the currency
-your Company uses for bookkeeping do not determine the subscription price. Tax may be included
-in the displayed price or added to it.
+We set country prices for the United States (USD), Ukraine (UAH), Canada (CAD) and Australia (AUD).
+These prices may differ from a currency conversion. At present, you can buy a web subscription only
+if your billing country is one of these four. If it is another country, contact {{SUPPORT_EMAIL}}.
 
-If you change the billing details, check the updated order summary before confirming. The
-purchase terms include the plan, currency, subtotal, any discount, tax, total due and recurring
-amount shown in Paddle Checkout when you confirm. A later change to the pricing page alone
-does not change your agreed renewal price. Section 6 of the [Refund & Cancellation Policy](/legal/billing)
-explains notice of changes to the standard price and your right to cancel.
+You select your billing country in the app before you buy. Your language and the currency your
+Company uses for bookkeeping do not determine the subscription price. We ask Paddle for a price
+preview for that country. Before you agree, the app shows the price, the tax or a note that it will
+be determined at checkout, the amount due now and the recurring amount. Any applicable tax is
+included in the price for Ukraine and Australia and added to the price for the United States and
+Canada. If the tax depends on the address you give Paddle, Paddle Checkout shows the final tax and
+total before you pay.
+
+Your agreement in the app covers the country and amounts shown in that preview. Changing the billing
+country in Paddle Checkout requires a new preview and your new agreement. In that case, do not
+confirm the payment. Return to the app and select the country there.
+
+Check the order summary in Paddle Checkout before confirming. The purchase terms include the plan,
+currency, subtotal, any discount, tax, total due and recurring amount shown there when you confirm.
+A later change to the pricing page alone does not change your agreed renewal price. Section 6 of the
+[Refund & Cancellation Policy](/legal/billing) explains notice of changes to the standard price and
+your right to cancel.
 
 ### 13.4 Activation, renewal, cancellation, failed payment and refunds
 
@@ -445,15 +458,16 @@ If a renewal payment fails, Paddle may retry collection and notify you. While pa
 the workspace may be placed in restricted mode; the app shows the status and how to recover it.
 Restriction for non-payment does not delete data.
 
-Where plan changes are available in the app, a paid SOLO to STUDIO upgrade takes effect after
+Changing a paid subscription between SOLO and STUDIO is not currently available in the app. If we
+make it available, these rules will apply. A paid SOLO to STUDIO upgrade takes effect after
 successful payment of the prorated amount calculated by Paddle and shown to you for confirmation. A
 paid STUDIO to SOLO downgrade takes effect at the next renewal without proration or refund, and the
 workspace must first fit SOLO: at most one active performer, no active non-owner memberships and no
 live team invitations, including administrative invitations. Scheduling the downgrade immediately
 prevents new team admission and growth beyond SOLO while the current paid STUDIO period continues.
 An authorised person handles affected work and cash custody; Perelai does not choose staff to delete
-or revoke. Ordinary cancellation requires no SOLO preparation. Plan changes keep the same subscription
-and billing date and leave other Companies unchanged.
+or revoke. Plan changes keep the same subscription and billing date and leave other Companies
+unchanged. Ordinary cancellation requires no SOLO preparation.
 
 ## 14. Intellectual property and feedback
 

@@ -119,13 +119,13 @@ The actual data depends on the features used.
 
 - IP address, approximate location derived from it, browser, device and request data processed by
   our hosting and network providers to deliver and protect pages;
-- your language, theme and display preferences, including a selected country, stored in your browser (see the
-  [Cookie Policy](/legal/cookies)).
+- your language and theme preferences, and a country specified in a page link and used to show
+  examples, stored in your browser (see the [Cookie Policy](/legal/cookies)).
 
-To suggest a country for displaying prices, our website checks your browser’s time zone and
-language on your device. You can choose another country or return to automatic detection.
-The display choice does not set your billing country. Viewing the price list does not send
-your selection to Paddle.
+To decide which country's subscription price to show, our website checks your browser's time zone
+and language on your device. If they do not indicate Ukraine, Canada or Australia, it shows the
+United States price. We do not save this result or send it to our servers or Paddle. It does not set
+your billing country, which you select in the app before you buy.
 
 Our website does not use analytics, advertising pixels or marketing cookies. Campaign parameters in a
 link you open are not stored in your browser or passed to the app.
@@ -148,11 +148,12 @@ We store passwords only as salted hashes, never in plain text.
 
 ### Subscriptions and billing
 
-For a price preview in the app, we send Paddle the plan’s price identifier, quantity and a
-country code. When you accept an offer, we keep a record of the country, price and currency
-shown in the preview and the applicable price list version. We keep this separately from
-the actual amounts and currency reported by Paddle. The subscription and claims evidence
-period in section 12 applies to this price record.
+For a price preview in the app, we send Paddle the plan's price identifier, a quantity of one and
+the code of the billing country you select. When you accept an offer, we keep a record of the
+country, price, currency, tax information, amount due now and recurring amount shown in the preview,
+and the applicable price list version. We keep this separately from the actual amounts and currency
+reported by Paddle. The subscription and claims evidence period in section 12 applies to this price
+record.
 
 Subscriptions are purchased through Paddle. Paddle collects the buyer's name, email, billing address,
 tax or business identifiers and payment details under its own
@@ -305,8 +306,8 @@ legal bases for Customer Personal Data.
 | answer general enquiries, assist people acting for a business and use optional details to troubleshoot a question | contact details, messages, relevant email attachments, visible social profile details where applicable, topic, request reference and any support context you choose to send | our legitimate interests in responding to requests and helping people use the Service |
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
-| suggest a country for price display and remember display choices | browser time zone, language, theme and country preference | legitimate interests; storage necessary for the service you request |
-| preview prices and administer trials, subscriptions and access | payer, trial, plan, country, price, currency, price list version and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
+| show a subscription price for an estimated country and remember display choices | browser time zone and language, saved language and theme, and a country specified in a page link for examples | legitimate interests; storage necessary for the service you request |
+| preview prices and administer trials, subscriptions and access | payer, trial, plan, billing country, price, currency, tax information, price list version and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
 | notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
@@ -328,15 +329,17 @@ transfers, deletion, return and audits.
 
 ## 8. Communications
 
-We send service messages such as email verification, password reset, security alerts, invitations,
-trial and subscription notices, account deletion notices, support replies and legal notices.
+We may send service messages such as email verification, password reset, one-time security codes,
+workspace export results, trial and subscription notices, purchase confirmations, account deletion
+notices, support replies, and security and legal notices.
 On a business's instructions, we may send its End Clients service messages about their requests,
 appointments, reservations, orders, waitlist requests, prepayments, payments, refunds, receipts and
-service packages. These messages may include email verification, confirmations, proposed times,
-status updates, changes, reminders and cancellations. When an End Client enters an email address
-for a waitlist request, we send a verification email. The business decides whether to contact the
-End Client about an opening and sends that message itself.
-End Clients can manage booking reminders using the preferences link in reminder emails.
+service packages. These messages may include email verification, personal links to appointments,
+confirmations, proposed times, status updates, changes, reminders, cancellations, copies of accepted
+prepayment terms and notices that the business has kept a prepayment. When an End Client enters an
+email address for a waitlist request, we send a verification email. The business decides whether to
+contact the End Client about an opening and sends that message itself.
+End Clients can manage booking reminders using the preferences link in emails that include it.
 
 Perelai does not currently send marketing emails. If we introduce them, we will ask for any required
 consent first and include an unsubscribe link.
