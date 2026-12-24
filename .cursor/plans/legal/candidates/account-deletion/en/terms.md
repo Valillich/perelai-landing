@@ -416,17 +416,23 @@ We set country prices for the United States (USD), Ukraine (UAH), Canada (CAD) a
 These prices may differ from a currency conversion. At present, you can buy a web subscription only
 if your billing country is one of these four. If it is another country, contact {{SUPPORT_EMAIL}}.
 
-You select your billing country in the app before you buy. Your language and the currency your
-Company uses for bookkeeping do not determine the subscription price. We ask Paddle for a price
-preview for that country. Before you agree, the app shows the price, the tax or a note that it will
-be determined at checkout, the amount due now and the recurring amount. Any applicable tax is
-included in the price for Ukraine and Australia and added to the price for the United States and
-Canada. If the tax depends on the address you give Paddle, Paddle Checkout shows the final tax and
-total before you pay.
+You select your billing country in the app before you buy. For the United States, Canada and
+Australia, we also ask for your billing postal code. Your language and the currency your Company
+uses for bookkeeping do not determine the subscription price. We use the country and any postal
+code to ask Paddle for a price preview. Before you agree, the app shows the price, the tax calculated for
+these details, the amount due now and the recurring amount. Any applicable tax is included in the
+price for Ukraine and Australia and added to the price for the United States and Canada.
 
-Your agreement in the app covers the country and amounts shown in that preview. Changing the billing
-country in Paddle Checkout requires a new preview and your new agreement. In that case, do not
-confirm the payment. Return to the app and select the country there.
+After you agree and continue, we send Paddle your account email address, billing country and any
+postal code we asked for, and Paddle Checkout opens with these details. Section 4 of the
+[Privacy Notice](/legal/privacy) explains this. If you change your address within the same country in Paddle
+Checkout, the tax and total may change.
+
+Your agreement in the app covers the country and amounts shown in the preview. Paddle Checkout may
+let you choose another billing country, which can change the currency and price. That requires a new
+preview and your new agreement. The app tries to close Paddle Checkout before payment and ask you to
+agree again, but it may not always be able to do so. If the window stays open, do not confirm the
+payment. Return to the app and select the country there.
 
 Check the order summary in Paddle Checkout before confirming. The purchase terms include the plan,
 currency, subtotal, any discount, tax, total due and recurring amount shown there when you confirm.
