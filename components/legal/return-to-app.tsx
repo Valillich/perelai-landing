@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import { useSearchParams } from "next/navigation"
 import { analytics, trackAnalyticsEventOnce } from "@/lib/analytics"
+import { LEGAL_COPY } from "@/lib/legal/copy"
 import {
   buildLegalReturnDestination,
   validReturnFrom,
@@ -20,14 +21,13 @@ export {
   type LegalReturnLabels,
 }
 
-const DEFAULT_LABELS: LegalReturnLabels = {
+type ReturnToAppLabels = LegalReturnLabels & Record<"home" | "closeTab" | "closeHint", string>
+
+const DEFAULT_LABELS: ReturnToAppLabels = {
+  ...LEGAL_COPY.en.returnTo,
   login: "← Back to log in",
   register: "← Back to sign up",
   forgot: "← Back to password recovery",
-  onboarding: "Return to onboarding →",
-  settings: "Return to settings →",
-  billing: "Return to billing →",
-  "data-transfer": "Return to data transfer →",
   booking: "← Back to booking",
 }
 
@@ -35,7 +35,7 @@ const DEFAULT_LABELS: LegalReturnLabels = {
 export function ReturnToApp({
   labels = DEFAULT_LABELS,
   ...input
-}: LegalReturnInput & { labels?: Partial<LegalReturnLabels> }) {
+}: LegalReturnInput & { labels?: Partial<ReturnToAppLabels> }) {
   const destination = buildLegalReturnDestination(input)
   const resolvedLabels = { ...DEFAULT_LABELS, ...labels }
   const fallbackHref = input.locale === "en" ? "/" : `/${input.locale}`
@@ -59,9 +59,9 @@ export function ReturnToApp({
           href={fallbackHref}
           className="inline-flex items-center gap-2 text-[14px] font-semibold text-brand-600 transition-colors hover:text-brand-700"
         >
-          Back to Perelai →
+          {resolvedLabels.home}
         </a>
-        <span className="text-[13px] text-muted-foreground">Close this tab to return to Perelai.</span>
+        <span className="text-[13px] text-muted-foreground">{resolvedLabels.closeTab}</span>
       </div>
     )
   }
@@ -86,7 +86,7 @@ export function ReturnToApp({
       </a>
       {destination.showCloseInstruction && (
         <span className="text-[13px] text-muted-foreground">
-          (or close this tab to return to Perelai)
+          {resolvedLabels.closeHint}
         </span>
       )}
     </div>
@@ -100,7 +100,7 @@ export function LegalReturnToApp({
   version,
   labels,
 }: Pick<LegalReturnInput, "page" | "locale" | "version"> & {
-  labels?: Partial<LegalReturnLabels>
+  labels?: Partial<ReturnToAppLabels>
 }) {
   const searchParams = useSearchParams()
   const from = validReturnFrom(searchParams.get("from"))

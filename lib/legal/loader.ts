@@ -1,19 +1,21 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { validateLegalIdentityEnv } from "./env"
-import { computeDocumentHash, verifyDocumentApproval } from "./hash"
+import { verifyDocumentApproval } from "./hash"
 import { interpolateLegalTokens } from "./interpolate"
 import { parseAndValidateLegalMarkdown } from "./schema"
 import {
   LEGAL_DOCUMENT_SLUGS,
+  slugToManifestKey,
   type LegalApprovalManifest,
   type LegalDocumentSlug,
   type LegalIdentity,
+  type LegalLanguage,
   type LoadedLegalDocument,
 } from "./types"
 
 export interface LoadLegalDocumentOptions {
-  locale?: string
+  language?: LegalLanguage
   contentDir?: string
   identity?: LegalIdentity
   envSource?: Record<string, string | undefined>
@@ -48,9 +50,19 @@ export function isLegalDraftPreviewEnabled(
   return env.LEGAL_DRAFT_PREVIEW === "true"
 }
 
-export function loadApprovalManifest(contentDir = getDefaultLegalContentDir()): LegalApprovalManifest {
-  const manifestPath = path.join(contentDir, "versions.json")
+/** `versions.json` approves the English texts, `uk/versions.json` the Ukrainian ones. */
+export function getApprovalManifestPath(contentDir: string, language: LegalLanguage = "en"): string {
+  return path.join(contentDir, language === "en" ? "" : language, "versions.json")
+}
+
+export function loadApprovalManifest(
+  contentDir = getDefaultLegalContentDir(),
+  language: LegalLanguage = "en"
+): LegalApprovalManifest {
+  const manifestPath = getApprovalManifestPath(contentDir, language)
   if (!existsSync(manifestPath)) {
+    // A translation is optional. Without a manifest none of its texts is approved.
+    if (language !== "en") return {} as LegalApprovalManifest
     throw new Error(`Approval manifest file not found at: ${manifestPath}`)
   }
 
@@ -63,6 +75,22 @@ export function loadApprovalManifest(contentDir = getDefaultLegalContentDir()): 
 }
 
 /**
+ * The language a site locale reads a document in. A translation counts as soon
+ * as its text or its approval exists, so a half-installed or unapproved one
+ * stops the production build instead of quietly falling back to English.
+ */
+export function resolveLegalLanguage(
+  slug: LegalDocumentSlug,
+  siteLocale: string,
+  contentDir = getDefaultLegalContentDir()
+): LegalLanguage {
+  if (siteLocale !== "uk") return "en"
+  const hasText = existsSync(path.join(contentDir, "uk", `${slug}.md`))
+  const hasApproval = Boolean(loadApprovalManifest(contentDir, "uk")[slugToManifestKey(slug)])
+  return hasText || hasApproval ? "uk" : "en"
+}
+
+/**
  * Loads, parses, interpolates and verifies a canonical legal document.
  * 
  * In production mode (`isProduction: true`), rejects if any production gate fails:
@@ -70,6 +98,7 @@ export function loadApprovalManifest(contentDir = getDefaultLegalContentDir()): 
  * - unresolved [TBD]
  * - unresolved tokens
  * - manifest unpopulated or hash mismatch
+ * - a translation whose version or effective date differs from the English text
  */
 export function loadLegalDocument(
   slug: LegalDocumentSlug,
@@ -79,17 +108,19 @@ export function loadLegalDocument(
     throw new Error(`Unknown legal document slug: '${slug}'. Allowed: ${LEGAL_DOCUMENT_SLUGS.join(", ")}`)
   }
 
-  const locale = options.locale ?? "en"
+  const language = options.language ?? "en"
   const contentDir = options.contentDir ?? getDefaultLegalContentDir()
   const isProduction = options.isProduction ?? (process.env.NODE_ENV === "production")
 
-  const filePath = path.join(contentDir, locale, `${slug}.md`)
-  if (!existsSync(filePath)) {
-    throw new Error(`Legal document file not found: ${filePath}`)
+  const readDocument = (from: LegalLanguage) => {
+    const filePath = path.join(contentDir, from, `${slug}.md`)
+    if (!existsSync(filePath)) {
+      throw new Error(`Legal document file not found: ${filePath}`)
+    }
+    const rawContent = readFileSync(filePath, "utf-8")
+    return { rawContent, ...parseAndValidateLegalMarkdown(rawContent, slug) }
   }
-
-  const rawContent = readFileSync(filePath, "utf-8")
-  const { frontMatter, body } = parseAndValidateLegalMarkdown(rawContent, slug)
+  const { rawContent, frontMatter, body } = readDocument(language)
 
   // Resolve identity
   const identity =
@@ -100,7 +131,7 @@ export function loadLegalDocument(
   const interpolatedMarkdown = interpolateLegalTokens(body, identity)
 
   // Load manifest (or use provided)
-  const manifest = options.manifest ?? loadApprovalManifest(contentDir)
+  const manifest = options.manifest ?? loadApprovalManifest(contentDir, language)
 
   // Verify approval and compute immutable hash
   const verification = verifyDocumentApproval({
@@ -110,14 +141,26 @@ export function loadLegalDocument(
     manifest,
   })
 
+  if (language !== "en") {
+    const { frontMatter: source } = readDocument("en")
+    if (source.version !== frontMatter.version || source.effectiveDate !== frontMatter.effectiveDate) {
+      verification.blockedReasons.push({
+        code: "TRANSLATION_OUTDATED",
+        message: `The '${language}' text of '${slug}' is ${frontMatter.version} (${frontMatter.effectiveDate}), the English one is ${source.version} (${source.effectiveDate}).`,
+      })
+      verification.validForProduction = false
+    }
+  }
+
   if (isProduction && !verification.validForProduction) {
     const reasonList = verification.blockedReasons.map((r) => `- [${r.code}] ${r.message}`).join("\n")
     throw new Error(
-      `Production validation failed for legal document '${slug}':\n${reasonList}`
+      `Production validation failed for legal document '${slug}' (${language}):\n${reasonList}`
     )
   }
 
   return {
+    language,
     slug,
     frontMatter,
     rawMarkdown: rawContent,

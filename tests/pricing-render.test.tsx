@@ -3,6 +3,7 @@ import {renderToStaticMarkup} from "react-dom/server"
 import {NextIntlClientProvider} from "next-intl"
 import {afterEach, describe, expect, it, vi} from "vitest"
 import {PricingPage} from "@/components/pricing/pricing-page"
+import prices from "@/data/regional-prices.v1.json"
 import {messagesByLocale} from "@/i18n/messages"
 import {PUBLISHED_LOCALES} from "@/i18n/locales"
 
@@ -88,13 +89,14 @@ describe("Pricing publication composition", () => {
     expect(html).toContain("<noscript><style>[data-price-pending]{visibility:visible}</style></noscript>")
   })
 
-  it.each(PUBLISHED_LOCALES)("names the country and its tax without a rate in %s", locale => {
+  it.each(PUBLISHED_LOCALES)("names the country and the tax mode of the price table without a rate in %s", locale => {
+    const html = renderPricing(locale)
     const {market} = messagesByLocale[locale].pricing
-    expect(new Set(Object.values(market)).size).toBe(5)
+    expect(new Set(Object.values(market)).size).toBe(7)
     expect(Object.values(market).join(" ")).not.toMatch(/\d|%/)
-    // Confirmed by Paddle Sandbox on 2026-12-24: added in US and CA, included in UA and AU.
-    for (const code of ["US", "CA"] as const) expect(market[code]).toContain("Paddle")
-    for (const code of ["UA", "AU"] as const) expect(market[code]).not.toContain("Paddle")
+    for (const [code, {taxMode}] of Object.entries(prices.markets)) {
+      expect(html).toContain(`${market[code as "US"]} ${market[taxMode as "ADDED"]} ${market.billingCountry}`)
+    }
   })
 
   it.each(["false", "true"])("shows only generic signup when checkout is live and TEAM release is %s", team => {

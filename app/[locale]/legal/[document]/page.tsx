@@ -4,9 +4,11 @@ import { LegalDocumentPage } from "@/components/legal/legal-document-page"
 import { isPublishedLocale, PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { getLocalizedAlternates, localizePath } from "@/i18n/paths"
 import {
+  LEGAL_COPY,
   LEGAL_DOCUMENT_SLUGS,
   isLegalProductionGateEnabled,
   loadLegalDocument,
+  resolveLegalLanguage,
   type LegalDocumentSlug,
 } from "@/lib/legal"
 import { toAbsoluteLandingUrl } from "@/lib/seo"
@@ -23,35 +25,12 @@ export function generateStaticParams() {
   )
 }
 
-const DOCUMENT_TITLES: Record<LegalDocumentSlug, { title: string; description: string }> = {
-  terms: {
-    title: "Terms of Service",
-    description: "Terms of Service and legal conditions for using Perelai.",
-  },
-  privacy: {
-    title: "Privacy Notice",
-    description: "Privacy Notice explaining how personal data is handled by Perelai.",
-  },
-  dpa: {
-    title: "Data Processing Addendum",
-    description: "Data Processing Addendum (DPA) governing Customer Personal Data processing.",
-  },
-  "booking-terms": {
-    title: "Public Booking Terms",
-    description: "Public Booking Terms for end clients booking through Perelai pages.",
-  },
-  cookies: {
-    title: "Cookie Policy",
-    description: "Policy covering cookies, local storage, and similar technologies on Perelai surfaces.",
-  },
-  subprocessors: {
-    title: "Subprocessor List",
-    description: "Approved third-party subprocessors handling data for Perelai.",
-  },
-  billing: {
-    title: "Refund & Cancellation Policy",
-    description: "SaaS subscription billing, cancellation, and refund policy for Perelai.",
-  },
+/** `/uk` reads the approved Ukrainian text; every other locale reads English. */
+function loadPageDocument(slug: LegalDocumentSlug, locale: PublishedLocale) {
+  return loadLegalDocument(slug, {
+    language: resolveLegalLanguage(slug, locale),
+    isProduction: isLegalProductionGateEnabled(),
+  })
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -61,10 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const slug = document as LegalDocumentSlug
-  const meta = DOCUMENT_TITLES[slug]
-  const doc = loadLegalDocument(slug, {
-    isProduction: isLegalProductionGateEnabled(),
-  })
+  const doc = loadPageDocument(slug, locale)
+  const meta = LEGAL_COPY[doc.language].documents[slug]
   const canonicalUrl = toAbsoluteLandingUrl(localizePath(locale as PublishedLocale, `/legal/${slug}`))
   const isDraft = doc.frontMatter.status === "draft"
 
@@ -101,9 +78,7 @@ export default async function LegalCanonicalPage({ params }: PageProps) {
 
   const slug = document as LegalDocumentSlug
   const canonicalUrl = toAbsoluteLandingUrl(localizePath(locale as PublishedLocale, `/legal/${slug}`))
-  const doc = loadLegalDocument(slug, {
-    isProduction: isLegalProductionGateEnabled(),
-  })
+  const doc = loadPageDocument(slug, locale)
 
   return <LegalDocumentPage document={doc} locale={locale as PublishedLocale} canonicalUrl={canonicalUrl} />
 }

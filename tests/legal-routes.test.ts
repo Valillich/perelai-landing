@@ -5,8 +5,8 @@ import nextConfig from "@/next.config.mjs"
 import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { getLocalizedAlternates, localizePath } from "@/i18n/paths"
 import {
+  LEGAL_COPY,
   LEGAL_DOCUMENT_SLUGS,
-  LEGAL_NAV_ITEMS,
   buildLegalReturnDestination,
   loadLegalDocument,
   type LegalDocumentSlug,
@@ -37,8 +37,8 @@ describe("Canonical Legal Routes and Pages (Source Level Contract)", () => {
   it("renders LegalDocumentPage with WebPage structured data", () => {
     const pageComp = source("components/legal/legal-document-page.tsx")
 
-    expect(pageComp).toContain("<LegalMarkdownRenderer content={interpolatedMarkdown} />")
-    expect(pageComp).toContain("<LegalNav currentSlug={slug} />")
+    expect(pageComp).toContain("<LegalMarkdownRenderer content={interpolatedMarkdown} language={language} />")
+    expect(pageComp).toContain("<LegalNav currentSlug={slug} language={language} />")
     expect(pageComp).toContain("<LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} labels={returnLabels} />")
     expect(pageComp).toContain("DRAFT — NOT FOR PRODUCTION OR RELIANCE")
     expect(pageComp).toContain('"@type": "WebPage"')
@@ -61,7 +61,7 @@ describe("Canonical Legal Routes and Pages (Source Level Contract)", () => {
     const pageComp = source("components/legal/legal-document-page.tsx")
     const printComp = source("components/legal/legal-print-button.tsx")
 
-    expect(pageComp).toContain("<LegalPrintButton />")
+    expect(pageComp).toContain("<LegalPrintButton label={copy.print} />")
     expect(pageComp).not.toContain("onClick=")
     expect(printComp).toContain('"use client"')
     expect(printComp).toContain("onClick=")
@@ -157,7 +157,7 @@ describe("Canonical Metadata", () => {
 
 describe("Legal Navigation and Footer", () => {
   it("lists all 7 canonical legal documents with Refund Policy prominent in LegalNav", () => {
-    const slugs = LEGAL_NAV_ITEMS.map((item) => item.slug)
+    const slugs = Object.keys(LEGAL_COPY.en.documents)
     expect(slugs).toEqual([
       "terms",
       "privacy",
@@ -168,8 +168,8 @@ describe("Legal Navigation and Footer", () => {
       "billing",
     ])
 
-    const billingItem = LEGAL_NAV_ITEMS.find((item) => item.slug === "billing")
-    expect(billingItem?.shortTitle).toBe("Refund Policy")
+    expect(slugs).toEqual([...LEGAL_DOCUMENT_SLUGS])
+    expect(LEGAL_COPY.en.documents.billing.shortTitle).toBe("Refund Policy")
   })
 
   it("ensures LandingFooter links to canonical legal routes with prominent Refund Policy", () => {

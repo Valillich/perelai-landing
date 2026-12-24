@@ -2,9 +2,29 @@
   "revision": "regional-20261224.1",
   "baseRevision": "launch-20260906.1",
   "markets": {
-    "US": { "currency": "USD", "SOLO_MONTHLY": 1900, "STUDIO_MONTHLY": 2900 },
-    "UA": { "currency": "UAH", "SOLO_MONTHLY": 29900, "STUDIO_MONTHLY": 49900 },
-    "CA": { "currency": "CAD", "SOLO_MONTHLY": 2200, "STUDIO_MONTHLY": 3400 },
-    "AU": { "currency": "AUD", "SOLO_MONTHLY": 2600, "STUDIO_MONTHLY": 3900 }
+    "US": {
+      "currency": "USD",
+      "taxMode": "ADDED",
+      "SOLO_MONTHLY": 1900,
+      "STUDIO_MONTHLY": 2900
+    },
+    "UA": {
+      "currency": "UAH",
+      "taxMode": "INCLUDED",
+      "SOLO_MONTHLY": 29900,
+      "STUDIO_MONTHLY": 49900
+    },
+    "CA": {
+      "currency": "CAD",
+      "taxMode": "ADDED",
+      "SOLO_MONTHLY": 2200,
+      "STUDIO_MONTHLY": 3400
+    },
+    "AU": {
+      "currency": "AUD",
+      "taxMode": "INCLUDED",
+      "SOLO_MONTHLY": 2600,
+      "STUDIO_MONTHLY": 3900
+    }
   }
 }

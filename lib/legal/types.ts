@@ -10,6 +10,11 @@ export const LEGAL_DOCUMENT_SLUGS = [
 
 export type LegalDocumentSlug = (typeof LEGAL_DOCUMENT_SLUGS)[number]
 
+/** Languages a document can be approved in. English is the source of every other text. */
+export const LEGAL_LANGUAGES = ["en", "uk"] as const
+
+export type LegalLanguage = (typeof LEGAL_LANGUAGES)[number]
+
 /**
  * Manifest document keys per 01_legal_facts_env_contract.md §10.
  * bookingTerms in manifest maps to booking-terms document slug.
@@ -105,6 +110,7 @@ export interface ProductionBlockReason {
     | "MANIFEST_UNPOPULATED"
     | "DATE_INVALID"
     | "VERSION_MISMATCH"
+    | "TRANSLATION_OUTDATED"
   message: string
 }
 
@@ -116,6 +122,7 @@ export interface VerificationResult {
 }
 
 export interface LoadedLegalDocument {
+  language: LegalLanguage
   slug: LegalDocumentSlug
   frontMatter: LegalDocumentFrontMatter
   rawMarkdown: string

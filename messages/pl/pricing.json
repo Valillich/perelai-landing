@@ -9,10 +9,12 @@
     "body": "21 dni bez karty płatniczej. Potem wybierz SOLO lub STUDIO, jeśli chcesz kontynuować."
   },
   "market": {
-    "US": "Ceny dla Stanów Zjednoczonych. Paddle doliczy należny podatek przy płatności.",
-    "UA": "Ceny dla Ukrainy. Zawierają podatek.",
-    "CA": "Ceny dla Kanady. Paddle doliczy należny podatek przy płatności.",
-    "AU": "Ceny dla Australii. Zawierają podatek.",
+    "US": "Ceny dla Stanów Zjednoczonych.",
+    "UA": "Ceny dla Ukrainy.",
+    "CA": "Ceny dla Kanady.",
+    "AU": "Ceny dla Australii.",
+    "ADDED": "Paddle doliczy należny podatek przy płatności.",
+    "INCLUDED": "Zawierają podatek.",
     "billingCountry": "Ostateczna cena zależy od kraju rozliczenia."
   },
   "plans": {

@@ -9,10 +9,12 @@
     "body": "21 Tage ohne Zahlungskarte. Wählen Sie danach SOLO oder STUDIO, wenn Sie weitermachen möchten."
   },
   "market": {
-    "US": "Preise für die USA. Paddle rechnet beim Bezahlen anfallende Steuern hinzu.",
-    "UA": "Preise für die Ukraine, inklusive Steuern.",
-    "CA": "Preise für Kanada. Paddle rechnet beim Bezahlen anfallende Steuern hinzu.",
-    "AU": "Preise für Australien, inklusive Steuern.",
+    "US": "Preise für die USA.",
+    "UA": "Preise für die Ukraine.",
+    "CA": "Preise für Kanada.",
+    "AU": "Preise für Australien.",
+    "ADDED": "Paddle rechnet beim Bezahlen anfallende Steuern hinzu.",
+    "INCLUDED": "Steuern sind enthalten.",
     "billingCountry": "Der endgültige Preis hängt von Ihrem Rechnungsland ab."
   },
   "plans": {
