@@ -78,9 +78,10 @@ permissions or workspace configuration.
 
 ## 4. Prices, taxes and purchase confirmation
 
-The [pricing page](/pricing#plans) shows standard monthly prices for one workspace. SOLO
-covers 1 active service performer and STUDIO covers up to 5. Choose a country to see prices
-for new web subscriptions in that market.
+The [pricing page](/pricing#plans) shows the standard monthly price for one workspace in the country
+our website estimates on your device. If that country is not in the table below, it shows the United
+States price. SOLO covers 1 active service performer and STUDIO covers up to 5. We set prices for
+new web subscriptions in these countries.
 
 | Billing country | Currency |
 |---|---|
@@ -88,6 +89,9 @@ for new web subscriptions in that market.
 | Ukraine | Ukrainian hryvnia (UAH) |
 | Canada | Canadian dollar (CAD) |
 | Australia | Australian dollar (AUD) |
+
+At present, you can buy a web subscription only if your billing country is in this table. If it is
+another country, contact {{SUPPORT_EMAIL}}.
 
 There are no annual plans or lifetime price locks. STUDIO+ is contact-only: asking about it does not
 purchase a subscription, reserve a price or capacity, or grant access.
@@ -98,12 +102,19 @@ and Paddle Checkout accepts it before you confirm purchase; unapplied codes are 
 retroactively to completed charges. Promotional codes have no cash value, cannot be combined (at most
 one code per subscription), and apply only to the single workspace subscription where redeemed.
 
-Before checkout, Perelai shows the workspace, plan, country used for the price preview, monthly
-price, currency, billing interval and cancellation terms. The preview may change if the billing
-location or tax details you give Paddle differ. Paddle applies the price for your billing country
-and calculates applicable tax, which may be included in the price or added to it. Check the
-updated amounts if you change your details. If the terms do not suit you, leave checkout
-without confirming the purchase.
+Before checkout, you select your billing country in the app, and we ask Paddle for a price preview.
+The app shows the workspace, plan, billing country, price, currency, tax or a note that it will be
+determined at checkout, amount due now, recurring amount, billing interval and cancellation terms.
+The preview does not include a promotional discount because you enter the code in Paddle Checkout.
+
+Any applicable tax is included in the price for Ukraine and Australia. For the United States and
+Canada, it is added to the price. If the tax depends on the address you give Paddle, Paddle Checkout
+shows the final tax and total before you pay.
+
+Your agreement in the app covers the country and amounts shown in the preview. Changing the billing
+country in Paddle Checkout requires a new preview and your new agreement. In that case, do not
+confirm the payment. Return to the app and select the country there. If the terms do not suit you,
+leave checkout without confirming the purchase.
 
 Before you pay, the order summary in Paddle Checkout shows the billing currency, any applied
 discount, applicable tax, amount due now, recurring amount and next billing date. If the summary is
@@ -135,9 +146,11 @@ not a price change. If we change the standard plan price or other material subsc
 notify you by email at least 30 days before the change applies to your next renewal, and you can
 cancel before it applies.
 
-Where plan changes are available in the app, they apply to the existing subscription for the selected
-workspace. Changing plans, or cancelling and purchasing again later, does not carry over or reinstate
-a promotional discount unless Paddle Checkout expressly shows that it continues to apply:
+Changing a paid subscription between SOLO and STUDIO is not currently available in the app. Changing
+plans, or cancelling and purchasing again later, does not carry over or reinstate a promotional
+discount unless Paddle Checkout expressly shows that it continues to apply. If we make plan changes
+available, they will apply to the existing subscription for the selected workspace under these
+rules:
 
 - **STUDIO to SOLO:** prepare the workspace first. It must have at most one active performer,
   including any reserved new-performer place, no active non-owner members and no live team
@@ -187,8 +200,9 @@ renewal and notify the workspace owners. The workspace keeps its remaining paid 
 
 ## 8. Refunds
 
-Cancelling renewal, downgrading or deleting your account does not automatically issue a refund for unused
-subscription time, and Perelai does not offer a separate money-back guarantee.
+Cancelling renewal, deleting your account or, if it becomes available, downgrading does not
+automatically issue a refund for unused subscription time, and Perelai does not offer a separate
+money-back guarantee.
 
 None of these steps waives any right under applicable law, Paddle's terms or our agreement, including the
 refunds described in section 17.5 of the Terms and section 6 of the DPA. You can request a refund through
