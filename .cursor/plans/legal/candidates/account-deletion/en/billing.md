@@ -166,11 +166,10 @@ when to contact us and how the price or billing currency may change. Any such ch
 payer's confirmation and does not affect a period already paid for. It does not replace or shorten
 the email notice described above.
 
-Changing a paid subscription between SOLO and STUDIO is not currently available in the app. Changing
-plans, or cancelling and purchasing again later, does not carry over or reinstate a promotional
-discount unless Paddle Checkout expressly shows that it continues to apply. If we make plan changes
-available, they will apply to the existing subscription for the selected workspace under these
-rules:
+Changing a paid subscription between SOLO and STUDIO is not currently available in the app.
+Cancelling and purchasing again later does not carry over or reinstate a promotional discount unless
+Paddle Checkout expressly shows that it applies. If we make plan changes available, they will apply
+to the existing subscription for the selected workspace under these rules:
 
 - **STUDIO to SOLO:** prepare the workspace first. It must have at most one active performer,
   including any reserved new-performer place, no active non-owner members and no live team
@@ -179,9 +178,11 @@ rules:
   erase history. Once the downgrade is scheduled, new team access and growth beyond SOLO are prevented.
   Your paid STUDIO period continues until the next renewal, when SOLO and its recurring amount take
   effect. There is no prorated credit, refund or downgrade fee.
-- **SOLO to STUDIO:** review and accept the prorated charge calculated by Paddle and the new recurring
-  total. The upgrade takes effect after Paddle confirms payment and keeps your billing date. If payment
-  fails or the result is uncertain, the app shows the prior confirmed plan and recovery status.
+- **SOLO to STUDIO:** review and accept the prorated charge and the new recurring total. Paddle
+  calculates them, and the app shows them before you confirm. If a promotional discount applies to
+  your current paid period, it also applies to this charge. The upgrade takes effect after Paddle
+  confirms payment and keeps your billing date. If payment fails or the result is uncertain, the app
+  shows the prior confirmed plan and recovery status.
 
 Choosing SOLO after the trial requires the same SOLO readiness checks; its first paid period begins with
 the purchase. Ordinary cancellation requires no SOLO preparation. Exceeding capacity never triggers an
@@ -269,10 +270,12 @@ A full refund of a subscription payment normally ends the paid access it covered
 shows the result. A partial or tax-only refund does not by itself cancel the subscription. A refund does
 not delete workspace data and does not affect another workspace's subscription, price or trial.
 
-If a renewal payment fails, Paddle may retry the payment and notify you. While payment is outstanding,
-the workspace may be placed in restricted mode; the app shows the status and how to update your payment
-method. If the subscription ends because payment is not recovered, the workspace remains in restricted
-mode as described in section 3.
+If a renewal payment fails, the workspace keeps the full access of its plan for 7 days from the
+first failed attempt, unless the subscription ends sooner. Later failed attempts do not extend this
+period. If the payment is still outstanding after the 7 days, the workspace enters restricted mode.
+Paddle may retry the payment during and after the 7 days, and a successful payment restores full
+access. The app shows the status and how to update your payment method. If the subscription ends
+because the payment is not recovered, the workspace is in restricted mode as described in section 3.
 
 ## 12. Data, closure and support
 

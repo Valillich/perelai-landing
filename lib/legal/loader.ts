@@ -3,6 +3,7 @@ import path from "node:path"
 import { validateLegalIdentityEnv } from "./env"
 import { verifyDocumentApproval } from "./hash"
 import { interpolateLegalTokens } from "./interpolate"
+import { localizeLegalIdentity } from "./production-identity"
 import { parseAndValidateLegalMarkdown } from "./schema"
 import {
   LEGAL_DOCUMENT_SLUGS,
@@ -128,7 +129,7 @@ export function loadLegalDocument(
     validateLegalIdentityEnv(options.envSource ?? process.env, { isProduction })
 
   // Interpolate tokens & optional blocks into the markdown body
-  const interpolatedMarkdown = interpolateLegalTokens(body, identity)
+  const interpolatedMarkdown = interpolateLegalTokens(body, localizeLegalIdentity(identity, language))
 
   // Load manifest (or use provided)
   const manifest = options.manifest ?? loadApprovalManifest(contentDir, language)

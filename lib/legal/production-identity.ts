@@ -1,4 +1,4 @@
-import type { LegalIdentity } from "./types"
+import type { LegalIdentity, LegalLanguage } from "./types"
 
 /**
  * Public operator identity snapshot that the approved documents in
@@ -38,4 +38,30 @@ export const PRODUCTION_LEGAL_IDENTITY: LegalIdentity = {
   euRep: null,
   ukRep: null,
   dpo: null,
+}
+
+/**
+ * The same operator in Ukrainian, worded as in the approved Ukrainian business
+ * notice of the app (`business-booking-UA-uk-v2`).
+ */
+const UKRAINIAN_IDENTITY = {
+  providerFullName: "ІЛЛІЧОВ ВАЛЕРІЙ ВАЛЕРІЙОВИЧ",
+  providerForm: "фізична особа-підприємець (ФОП)",
+  countryOfRegistration: "Україна",
+  businessAddress: "Україна, 79068, Львівська обл., місто Львів, вул. Замарстинівська, будинок 170Е, квартира 68",
+} as const satisfies Partial<LegalIdentity>
+
+/**
+ * Identity values in the language of the document. A value is translated only while
+ * it equals the snapshot above. After a change of, say, the address, the Ukrainian
+ * text shows the new value, no longer matches its approved hash and stops the build,
+ * instead of quietly keeping the old address.
+ */
+export function localizeLegalIdentity(identity: LegalIdentity, language: LegalLanguage): LegalIdentity {
+  if (language !== "uk") return identity
+  const localized = { ...identity }
+  for (const key of Object.keys(UKRAINIAN_IDENTITY) as (keyof typeof UKRAINIAN_IDENTITY)[]) {
+    if (identity[key] === PRODUCTION_LEGAL_IDENTITY[key]) localized[key] = UKRAINIAN_IDENTITY[key]
+  }
+  return localized
 }

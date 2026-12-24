@@ -481,20 +481,23 @@ for incorrect charges, defects or non-delivery. You can request a refund through
 explains promotional code rules, requests, confirmations and data and access consequences. Signup or a
 free trial is not a recurring-payment authorisation.
 
-If a renewal payment fails, Paddle may retry collection and notify you. While payment is outstanding,
-the workspace may be placed in restricted mode; the app shows the status and how to recover it.
-Restriction for non-payment does not delete data.
+If a renewal payment fails, the workspace keeps the full access of its plan for 7 days from the
+first failed attempt, unless the subscription ends sooner. Later failed attempts do not extend this
+period. If the payment is still outstanding after the 7 days, the workspace enters the restricted
+mode described in section 16. Paddle may retry the payment during and after the 7 days. A successful
+payment restores full access. The app shows the status and how to pay. Restriction for non-payment
+does not delete data.
 
 Changing a paid subscription between SOLO and STUDIO is not currently available in the app. If we
 make it available, these rules will apply. A paid SOLO to STUDIO upgrade takes effect after
-successful payment of the prorated amount calculated by Paddle and shown to you for confirmation. A
-paid STUDIO to SOLO downgrade takes effect at the next renewal without proration or refund, and the
-workspace must first fit SOLO: at most one active performer, no active non-owner memberships and no
-live team invitations, including administrative invitations. Scheduling the downgrade immediately
-prevents new team admission and growth beyond SOLO while the current paid STUDIO period continues.
-An authorised person handles affected work and cash custody; Perelai does not choose staff to delete
-or revoke. Plan changes keep the same subscription and billing date and leave other Companies
-unchanged. Ordinary cancellation requires no SOLO preparation.
+successful payment of the prorated amount calculated by Paddle and shown to you in the app for
+confirmation. A paid STUDIO to SOLO downgrade takes effect at the next renewal without proration or
+refund, and the workspace must first fit SOLO: at most one active performer, no active non-owner
+memberships and no live team invitations, including administrative invitations. Scheduling the
+downgrade immediately prevents new team admission and growth beyond SOLO while the current paid
+STUDIO period continues. An authorised person handles affected work and cash custody; Perelai does
+not choose staff to delete or revoke. Plan changes keep the same subscription and billing date and
+leave other Companies unchanged. Ordinary cancellation requires no SOLO preparation.
 
 ## 14. Intellectual property and feedback
 
@@ -532,19 +535,20 @@ We may suspend all or part of the Service when reasonably necessary because of:
 - unlawful use or a material Acceptable Use breach;
 - risk to other customers, End Clients or infrastructure;
 - sanctions or a binding legal requirement;
-- non-payment; or
+- non-payment, after the 7-day period described in section 13.4; or
 - a material breach that remains uncured after notice where cure is possible.
 
 We will give advance or prompt notice where reasonably possible, limit the suspension to what is
 necessary, and provide a support route. Emergency action may occur without advance notice. Suspension
 does not authorise us to use Customer Data for unrelated purposes.
 
-**Restricted mode** applies after a trial ends without a purchase, after a paid period ends without
-renewal, or while a payment is outstanding. It is not termination or deletion. In restricted mode you
-can still sign in, view existing data, purchase or recover a subscription, cancel, contact support,
-obtain a copy of your data and request closure, while new business activity, such as new clients,
-bookings, requests, orders and imports, may be unavailable. The app shows what is available. New
-public booking submissions fail neutrally without revealing the workspace's billing status.
+**Restricted mode** applies after a trial ends without a purchase, after a subscription ends, or
+when a renewal payment is still outstanding after the 7-day period described in section 13.4. It is
+not termination or deletion. In restricted mode you can still sign in, view existing data, purchase
+or recover a subscription, cancel, contact support, obtain a copy of your data and request closure,
+while new business activity, such as new clients, bookings, requests, orders and imports, may be
+unavailable. The app shows what is available. New public booking submissions fail neutrally without
+revealing the workspace's billing status.
 
 ## 17. Cancellation, closure, data return and termination
 
