@@ -70,6 +70,6 @@ the [Data Processing Addendum](/legal/dpa). No changes are currently announced.
 
 | Effective date | Version | Change |
 |---|---|---|
-| [TBD: publication day] | [TBD: version] | Described the restricted Zoho Mail mailbox that keeps minimal records of account deletion requests. Added Paddle price previews in the app. No new provider. |
+| [TBD: publication day] | [TBD: version] | Described the restricted Zoho Mail mailbox that keeps minimal records of account deletion requests. Added Paddle price previews in the app and the transfer of the payer's email address, billing country and any requested postal code before checkout opens. No new provider. |
 | 2026-12-19 | 2026-12-19.1 | Described how our existing email providers Resend and Zoho Mail handle in-app support requests where available, including US storage of messages and logs and EU mailbox hosting. Added information about optional enquiries on Instagram and Threads. |
 | 2026-11-01 | 2026-11-01.2 | initial publication on 1 November 2026; Zoho Mail EU (`zoho.eu`) as the support mailbox hosting region; uploaded files stored in Cloudflare R2 (EU) rather than on Hetzner |

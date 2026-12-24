@@ -148,15 +148,21 @@ We store passwords only as salted hashes, never in plain text.
 
 ### Subscriptions and billing
 
-For a price preview in the app, we send Paddle the plan's price identifier, a quantity of one and
-the code of the billing country you select. When you accept an offer, we keep a record of the
-country, price, currency, tax information, amount due now and recurring amount shown in the preview,
-and the applicable price list version. We keep this separately from the actual amounts and currency
-reported by Paddle. The subscription and claims evidence period in section 12 applies to this price
-record.
+For a price preview in the app, we send Paddle the plan's price identifier, a quantity of one, the
+code of the billing country you select and, for the United States, Canada and Australia, the billing
+postal code you enter. We do not send your email address for the preview.
 
-Subscriptions are purchased through Paddle. Paddle collects the buyer's name, email, billing address,
-tax or business identifiers and payment details under its own
+When you accept the offer and continue, we send Paddle your account email address, billing country
+and any postal code we asked for. Paddle uses them for your customer and address records, and Paddle
+Checkout then opens with these details. We do not store the postal code.
+
+When you accept an offer, we keep a record of the country, price, currency, tax information, amount
+due now and recurring amount shown in the preview, and the applicable price list version. We keep
+this separately from the actual amounts and currency reported by Paddle. The subscription and claims
+evidence period in section 12 applies to this price record.
+
+Subscriptions are purchased through Paddle. In Paddle Checkout, Paddle also collects the buyer's
+name, email, billing address, tax or business identifiers and payment details under its own
 [Privacy Notice](https://www.paddle.com/legal/privacy) and
 [Buyer Terms](https://www.paddle.com/legal/buyer-terms). We do not receive or store full card
 details. We receive and keep the information needed to administer access and records: the payer's
@@ -307,7 +313,7 @@ legal bases for Customer Personal Data.
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
 | show a subscription price for an estimated country and remember display choices | browser time zone and language, saved language and theme, and a country specified in a page link for examples | legitimate interests; storage necessary for the service you request |
-| preview prices and administer trials, subscriptions and access | payer, trial, plan, billing country, price, currency, tax information, price list version and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
+| preview prices, open checkout and administer trials, subscriptions and access | payer, account email address, trial, plan, billing country, billing postal code where requested, price, currency, tax information, price list version and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
 | notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
@@ -364,7 +370,8 @@ We disclose personal data only as needed for the purposes above to:
   relevant dates, the billing or access status and any action the recipient needs to take;
 - Meta Platforms, when you message us on Instagram or Threads and we reply on that platform;
 - Google, when you choose Google sign-in or connect Google Calendar;
-- Paddle for price previews and as Merchant of Record for subscription purchases;
+- Paddle for price previews, to open checkout with the details described in section 4, and as Merchant
+  of Record for subscription purchases;
 - your browser vendor's push service, which relays encrypted notifications if you enable them;
 - people authorised by a business to access its workspace, according to their role;
 - professional advisers, insurers and auditors under confidentiality;
