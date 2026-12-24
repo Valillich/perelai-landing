@@ -19,4 +19,5 @@ node_modules
 .vercel
 .pnpm-store/
 *.tsbuildinfo
+.agents/skills/design-taste-frontend/assets/
 .claude/settings.local.json
