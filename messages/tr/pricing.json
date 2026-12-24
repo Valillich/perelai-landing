@@ -9,10 +9,12 @@
     "body": "Banka kartı olmadan 21 gün. Devam etmek isterseniz ardından SOLO veya STUDIO’yu seçin."
   },
   "market": {
-    "US": "Fiyatlar ABD için geçerlidir. Paddle, ödeme sırasında geçerli vergileri ekler.",
-    "UA": "Fiyatlar Ukrayna için geçerlidir ve vergi dahildir.",
-    "CA": "Fiyatlar Kanada için geçerlidir. Paddle, ödeme sırasında geçerli vergileri ekler.",
-    "AU": "Fiyatlar Avustralya için geçerlidir ve vergi dahildir.",
+    "US": "Fiyatlar ABD için geçerlidir.",
+    "UA": "Fiyatlar Ukrayna için geçerlidir.",
+    "CA": "Fiyatlar Kanada için geçerlidir.",
+    "AU": "Fiyatlar Avustralya için geçerlidir.",
+    "ADDED": "Paddle, ödeme sırasında geçerli vergileri ekler.",
+    "INCLUDED": "Vergi dahildir.",
     "billingCountry": "Nihai fiyat, fatura adresinizin bulunduğu ülkeye bağlıdır."
   },
   "plans": {

@@ -11,7 +11,8 @@ import { LegalNav, LegalNavFallback } from "@/components/legal/legal-nav"
 import { LegalPrintButton } from "@/components/legal/legal-print-button"
 import { LegalReturnToApp } from "@/components/legal/return-to-app"
 import type { PublishedLocale } from "@/i18n/locales"
-import type { LoadedLegalDocument } from "@/lib/legal"
+import { LEGAL_COPY } from "@/lib/legal/copy"
+import type { LoadedLegalDocument } from "@/lib/legal/types"
 
 export function LegalDocumentPage({
   document,
@@ -23,10 +24,13 @@ export function LegalDocumentPage({
   canonicalUrl: string
 }) {
   const t = useTranslations("legal")
-  const { slug, frontMatter, interpolatedMarkdown } = document
+  const { slug, language, frontMatter, interpolatedMarkdown } = document
+  const copy = LEGAL_COPY[language]
+  const documentName = language === "en" ? frontMatter.document : copy.documents[slug].title
   const isDraft = frontMatter.status === "draft"
   const canonicalPath = `/legal/${slug}`
   const returnLabels = {
+    ...copy.returnTo,
     login: `← ${t("returnTo.login")}`,
     register: `← ${t("returnTo.register")}`,
     forgot: `← ${t("returnTo.forgot")}`,
@@ -44,8 +48,8 @@ export function LegalDocumentPage({
               <Suspense fallback={null}>
                 <LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} labels={returnLabels} />
               </Suspense>
-              <Suspense fallback={<LegalNavFallback currentSlug={slug} />}>
-                <LegalNav currentSlug={slug} />
+              <Suspense fallback={<LegalNavFallback currentSlug={slug} language={language} />}>
+                <LegalNav currentSlug={slug} language={language} />
               </Suspense>
             </div>
 
@@ -74,20 +78,20 @@ export function LegalDocumentPage({
           {/* Document Header & Versioning Details */}
           <header className="border-b border-border pb-6 pt-2 print:border-b-2 print:border-black">
             <p className="text-[13px] font-semibold uppercase tracking-wider text-brand-600 print:text-black">
-              Legal Centre · {frontMatter.document}
+              {copy.centre} · {documentName}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-muted-foreground print:text-black">
               <div>
-                <strong className="font-semibold text-foreground print:text-black">Version:</strong>{" "}
+                <strong className="font-semibold text-foreground print:text-black">{copy.version}</strong>{" "}
                 <span className="font-mono">{frontMatter.version}</span>
               </div>
               <div>
-                <strong className="font-semibold text-foreground print:text-black">Effective:</strong>{" "}
+                <strong className="font-semibold text-foreground print:text-black">{copy.effective}</strong>{" "}
                 <span>{frontMatter.effectiveDate}</span>
               </div>
               {frontMatter.lastReviewedDate && (
                 <div>
-                  <strong className="font-semibold text-foreground print:text-black">Last reviewed:</strong>{" "}
+                  <strong className="font-semibold text-foreground print:text-black">{copy.lastReviewed}</strong>{" "}
                   <span>{frontMatter.lastReviewedDate}</span>
                 </div>
               )}
@@ -95,15 +99,15 @@ export function LegalDocumentPage({
 
             {/* Archive link */}
             <div className="mt-3 text-[13px] text-muted-foreground print:hidden">
-              <span>Prior versions: </span>
+              <span>{copy.priorVersions} </span>
               <span className="text-subtle-text">
-                Prior versions are archived and available on request from support@perelai.app.
+                {copy.priorVersionsNote}
               </span>
             </div>
           </header>
 
-          {/* Canonical Language Notice for non-English locales */}
-          {locale !== "en" && (
+          {/* The page language has no approved text of its own */}
+          {locale !== language && (
             <div className="my-6 rounded-xl border border-border bg-muted/30 p-4 text-[14px] text-muted-foreground print:hidden">
               <p>
                 <strong>{t("englishNoticeTitle")}</strong> {t("englishNoticeText")}
@@ -112,14 +116,14 @@ export function LegalDocumentPage({
           )}
 
           {/* Rendered Prose */}
-          <div className="mt-8 prose prose-slate max-w-none dark:prose-invert print:prose-neutral" lang="en">
-            <LegalMarkdownRenderer content={interpolatedMarkdown} />
+          <div className="mt-8 prose prose-slate max-w-none dark:prose-invert print:prose-neutral" lang={language}>
+            <LegalMarkdownRenderer content={interpolatedMarkdown} language={language} />
           </div>
 
           {/* Return Home Footer Navigation */}
           <div className="mt-14 flex items-center justify-between border-t border-border pt-8 print:hidden">
             <LegalBackHomeLink label={t("backHome")} />
-            <LegalPrintButton />
+            <LegalPrintButton label={copy.print} />
           </div>
         </div>
       </article>
@@ -132,7 +136,7 @@ export function LegalDocumentPage({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: `${frontMatter.document} — Perelai`,
+            name: `${documentName} — Perelai`,
             url: canonicalUrl,
             inLanguage: locale,
           }),

@@ -9,10 +9,12 @@
     "body": "21 jours sans carte bancaire. Choisissez ensuite SOLO ou STUDIO si vous souhaitez continuer."
   },
   "market": {
-    "US": "Tarifs pour les États-Unis. Paddle ajoute les taxes applicables lors du paiement.",
-    "UA": "Tarifs pour l’Ukraine, taxes comprises.",
-    "CA": "Tarifs pour le Canada. Paddle ajoute les taxes applicables lors du paiement.",
-    "AU": "Tarifs pour l’Australie, taxes comprises.",
+    "US": "Tarifs pour les États-Unis.",
+    "UA": "Tarifs pour l’Ukraine.",
+    "CA": "Tarifs pour le Canada.",
+    "AU": "Tarifs pour l’Australie.",
+    "ADDED": "Paddle ajoute les taxes applicables lors du paiement.",
+    "INCLUDED": "Les taxes sont comprises.",
     "billingCountry": "Le prix final dépend du pays de facturation."
   },
   "plans": {

@@ -9,10 +9,12 @@
     "body": "21 days, no card required. Then choose SOLO or STUDIO if you’d like to continue."
   },
   "market": {
-    "US": "Prices for the United States. Paddle adds any applicable tax at checkout.",
-    "UA": "Prices for Ukraine, tax included.",
-    "CA": "Prices for Canada. Paddle adds any applicable tax at checkout.",
-    "AU": "Prices for Australia, tax included.",
+    "US": "Prices for the United States.",
+    "UA": "Prices for Ukraine.",
+    "CA": "Prices for Canada.",
+    "AU": "Prices for Australia.",
+    "ADDED": "Paddle adds any applicable tax at checkout.",
+    "INCLUDED": "Tax is included.",
     "billingCountry": "The final price depends on your billing country."
   },
   "plans": {

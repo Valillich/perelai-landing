@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
-import { PRICING_MARKETS, PRICING_REVISION, monthlyPrice, type PricingMarket, type PRICING_PLANS } from "@/content/pricing"
+import { PRICING_MARKETS, PRICING_REVISION, monthlyPrice, pricingTaxMode, type PricingMarket, type PRICING_PLANS } from "@/content/pricing"
 import { detectBrowserPricingMarket } from "@/lib/pricing-market"
 
 /** `null` until the browser has detected the country. */
@@ -36,7 +36,7 @@ export function PricingMarketProvider({ children }: { children: ReactNode }) {
             data-price-pending={!market && code === "US" ? "" : undefined}
             className={`col-start-1 row-start-1 text-balance ${code === market ? "" : "invisible"}`}
           >
-            {t(code)} {t("billingCountry")}
+            {t(code)} {t(pricingTaxMode(code))} {t("billingCountry")}
           </p>
         ))}
       </div>

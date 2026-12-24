@@ -1,10 +1,14 @@
 import React from "react"
+import { localizePath } from "@/i18n/paths"
+import type { LegalLanguage } from "@/lib/legal/types"
 
 interface MarkdownRendererProps {
   content: string
+  /** Site links in the text, such as `/legal/privacy`, open in this language. */
+  language?: LegalLanguage
 }
 
-function renderInline(text: string): React.ReactNode[] {
+function renderInlineIn(language: LegalLanguage, text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = []
   // Matches: links [text](url), bold **bold**, code `code`, italic *italic*
   const inlineRegex =
@@ -24,7 +28,7 @@ function renderInline(text: string): React.ReactNode[] {
       nodes.push(
         <a
           key={`link-${match.index}`}
-          href={match[3]}
+          href={isExternal ? match[3] : localizePath(language, match[3])}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
           className="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700"
@@ -68,7 +72,8 @@ function renderInline(text: string): React.ReactNode[] {
   return nodes
 }
 
-export function LegalMarkdownRenderer({ content }: MarkdownRendererProps) {
+export function LegalMarkdownRenderer({ content, language = "en" }: MarkdownRendererProps) {
+  const renderInline = (text: string) => renderInlineIn(language, text)
   const lines = content.split(/\r?\n/)
   const elements: React.ReactNode[] = []
 

@@ -3,33 +3,36 @@
 import { Link } from "@/i18n/navigation"
 import { useSearchParams } from "next/navigation"
 import { ScrollEdges } from "@/components/scroll-edges"
-import { LEGAL_NAV_ITEMS } from "@/lib/legal/nav"
+import { LEGAL_COPY } from "@/lib/legal/copy"
 import { legalReturnQuery } from "@/lib/legal/return"
-import type { LegalDocumentSlug } from "@/lib/legal/types"
+import { LEGAL_DOCUMENT_SLUGS, type LegalDocumentSlug, type LegalLanguage } from "@/lib/legal/types"
 
-export { LEGAL_NAV_ITEMS }
+interface LegalNavProps {
+  currentSlug: LegalDocumentSlug
+  language?: LegalLanguage
+}
 
 function LegalNavContent({
   currentSlug,
+  language = "en",
   returnQuery = "",
-}: {
-  currentSlug: LegalDocumentSlug
-  returnQuery?: string
-}) {
+}: LegalNavProps & { returnQuery?: string }) {
+  const copy = LEGAL_COPY[language]
+
   return (
     <nav
-      aria-label="Legal documents"
+      aria-label={copy.nav}
       className="my-6 border-b border-border print:hidden"
     >
       <ScrollEdges className="flex gap-1 overflow-x-auto pb-2 sm:flex-wrap">
-        {LEGAL_NAV_ITEMS.map((item) => {
-          const isActive = item.slug === currentSlug
-          const isRefundPolicy = item.slug === "billing"
+        {LEGAL_DOCUMENT_SLUGS.map((slug) => {
+          const isActive = slug === currentSlug
+          const isRefundPolicy = slug === "billing"
 
           return (
             <Link
-              key={item.slug}
-              href={`/legal/${item.slug}${returnQuery}`}
+              key={slug}
+              href={`/legal/${slug}${returnQuery}`}
               className={`inline-flex shrink-0 items-center rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
                 isActive
                   ? "bg-brand-600 text-white shadow-sm"
@@ -38,7 +41,7 @@ function LegalNavContent({
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
-              {item.shortTitle}
+              {copy.documents[slug].shortTitle}
             </Link>
           )
         })}
@@ -48,13 +51,13 @@ function LegalNavContent({
 }
 
 /** Server-rendered navigation used while the client URL context hydrates. */
-export function LegalNavFallback({ currentSlug }: { currentSlug: LegalDocumentSlug }) {
-  return <LegalNavContent currentSlug={currentSlug} />
+export function LegalNavFallback(props: LegalNavProps) {
+  return <LegalNavContent {...props} />
 }
 
 /** Adds only the validated app return context after the legal page hydrates. */
-export function LegalNav({ currentSlug }: { currentSlug: LegalDocumentSlug }) {
+export function LegalNav(props: LegalNavProps) {
   const searchParams = useSearchParams()
 
-  return <LegalNavContent currentSlug={currentSlug} returnQuery={legalReturnQuery(searchParams)} />
+  return <LegalNavContent {...props} returnQuery={legalReturnQuery(searchParams)} />
 }

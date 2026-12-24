@@ -7,6 +7,7 @@ import {
   LEGAL_DOCUMENT_SLUGS,
   isLegalDraftPreviewEnabled,
   loadLegalDocument,
+  resolveLegalLanguage,
   type LegalDocumentSlug,
 } from "@/lib/legal"
 import { toAbsoluteLandingUrl } from "@/lib/seo"
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const slug = document as LegalDocumentSlug
   // Load (without the production gate) so a missing/broken draft fails the
   // preview too instead of emitting metadata for a non-existent document.
-  loadLegalDocument(slug, { isProduction: false })
+  loadLegalDocument(slug, { language: resolveLegalLanguage(slug, locale), isProduction: false })
   const canonicalUrl = toAbsoluteLandingUrl(
     localizePath(locale as PublishedLocale, `/legal-preview/${slug}`)
   )
@@ -76,7 +77,7 @@ export default async function LegalDraftPreviewPage({ params }: PageProps) {
   )
   // isProduction: false is safe here — this route is the isolated preview
   // surface; the canonical /legal/* routes run the production gate.
-  const doc = loadLegalDocument(slug, { isProduction: false })
+  const doc = loadLegalDocument(slug, { language: resolveLegalLanguage(slug, locale), isProduction: false })
 
   return (
     <LegalDocumentPage
