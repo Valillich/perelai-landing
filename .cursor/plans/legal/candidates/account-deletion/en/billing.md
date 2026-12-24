@@ -168,9 +168,9 @@ the email notice described above.
 
 Changing a paid subscription between SOLO and STUDIO is not currently available in the app. Changing
 plans, or cancelling and purchasing again later, does not carry over or reinstate a promotional
-discount unless Paddle Checkout expressly shows that it continues to apply. If we make plan changes
-available, they will apply to the existing subscription for the selected workspace under these
-rules:
+discount unless the amounts shown for your confirmation in the app or in Paddle Checkout include it.
+If we make plan changes available, they will apply to the existing subscription for the selected
+workspace under these rules:
 
 - **STUDIO to SOLO:** prepare the workspace first. It must have at most one active performer,
   including any reserved new-performer place, no active non-owner members and no live team

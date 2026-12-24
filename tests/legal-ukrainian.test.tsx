@@ -96,6 +96,28 @@ describe("Ukrainian legal documents", () => {
     expect(manifest(archive).output.match(/^(en|uk)\/\S+ +2030-01-01\.1 2030-01-01 [a-f0-9]{64}$/gm)).toHaveLength(14)
   })
 
+  it("names the operator in the language of the document", () => {
+    const tokens = "\n{{LEGAL_PROVIDER_FULL_NAME}} | {{LEGAL_PROVIDER_FORM}} | {{COUNTRY_OF_REGISTRATION}} | {{BUSINESS_ADDRESS}} | {{TAX_NUMBER}}\n"
+    for (const language of ["en", "uk"] as const) put(language, "terms", text("terms", language) + tokens)
+    const { providerFullName, providerForm, countryOfRegistration, businessAddress, taxNumber } = PRODUCTION_LEGAL_IDENTITY
+    expect(load("terms", "en", false).interpolatedMarkdown).toContain(
+      [providerFullName, providerForm, countryOfRegistration, businessAddress, taxNumber].join(" | "))
+    expect(load("terms", "uk", false).interpolatedMarkdown).toContain([
+      "ІЛЛІЧОВ ВАЛЕРІЙ ВАЛЕРІЙОВИЧ", "фізична особа-підприємець (ФОП)", "Україна",
+      "Україна, 79068, Львівська обл., місто Львів, вул. Замарстинівська, будинок 170Е, квартира 68", taxNumber,
+    ].join(" | "))
+  })
+
+  it("never keeps the old Ukrainian address after the operator moves", () => {
+    put("uk", "terms", `${text("terms", "uk")}\n{{BUSINESS_ADDRESS}}\n`)
+    const moved = loadLegalDocument("terms", {
+      language: "uk", contentDir: dir, isProduction: false,
+      identity: { ...PRODUCTION_LEGAL_IDENTITY, businessAddress: "1 New Street, Kyiv, Ukraine" },
+    })
+    expect(moved.interpolatedMarkdown).toContain("1 New Street, Kyiv, Ukraine")
+    expect(moved.interpolatedMarkdown).not.toContain("Замарстинівська")
+  })
+
   it.each<[string, () => void, RegExp]>([
     ["a draft", () => put("uk", "terms", text("terms", "uk", { status: "draft" })), /STATUS_DRAFT/],
     ["an edited text", () => put("uk", "terms", `${text("terms", "uk")}\nДодано.\n`), /APPROVAL_HASH_MISMATCH/],

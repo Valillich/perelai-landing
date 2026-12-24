@@ -160,6 +160,11 @@ When you accept the offer and continue, we send Paddle your account email addres
 and any postal code we asked for. Paddle uses them for your customer and address records, and Paddle
 Checkout then opens with these details. We do not store the postal code.
 
+We also send Paddle the selected plan and internal identifiers of your workspace, payer record,
+billing account and purchase attempt. We use them to match your subscription and its payments to the
+right workspace. They do not contain your name or email address, but we treat them as personal data
+while they can be linked to you.
+
 When you accept an offer, we keep a record of the country, price, currency, tax information, amount
 due now and recurring amount shown in the preview, and the applicable price list version. We keep
 this separately from the actual amounts and currency reported by Paddle. The subscription and claims
@@ -318,7 +323,7 @@ legal bases for Customer Personal Data.
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
 | show a subscription price for an estimated country and remember display choices | browser time zone and language, saved language and theme, and a country specified in a page link for examples | legitimate interests; storage necessary for the service you request |
-| check the billing country, preview prices, open checkout and administer trials, subscriptions and access | payer, account email address, trial, plan, billing country, billing postal code where requested, price, currency, tax information, price list version and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
+| check the billing country, preview prices, open checkout and administer trials, subscriptions and access | payer, account email address, trial, plan, billing country, billing postal code where requested, price, currency, tax information, price list version, internal identifiers of the workspace, payer record, billing account and purchase attempt, and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
 | notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
