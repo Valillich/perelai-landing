@@ -46,7 +46,7 @@ for (const [index, offer] of catalog.offers.entries()) {
 }
 for (const locale of ["en", "uk", "pl", "ru", "es", "fr", "de", "pt", "tr"]) {
   const messages = {pricing: JSON.parse(readFileSync(resolve(root, `messages/${locale}/pricing.json`), "utf8"))}
-  for (const key of ["label", "choose", "auto", ...Object.keys(schedule.markets)]) {
+  for (const key of [...Object.keys(schedule.markets), "billingCountry"]) {
     if (!messages.pricing.market?.[key]?.trim()) throw new Error(`Missing market copy: ${locale}/${key}`)
   }
   for (const offer of catalog.offers) {

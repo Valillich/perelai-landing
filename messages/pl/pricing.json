@@ -9,13 +9,11 @@
     "body": "21 dni bez karty płatniczej. Potem wybierz SOLO lub STUDIO, jeśli chcesz kontynuować."
   },
   "market": {
-    "label": "Ceny dla kraju",
-    "choose": "Wybierz kraj",
-    "auto": "Wykryj automatycznie",
-    "US": "Stany Zjednoczone",
-    "UA": "Ukraina",
-    "CA": "Kanada",
-    "AU": "Australia"
+    "US": "Ceny dla Stanów Zjednoczonych. Paddle doliczy należny podatek przy płatności.",
+    "UA": "Ceny dla Ukrainy. Zawierają podatek.",
+    "CA": "Ceny dla Kanady. Paddle doliczy należny podatek przy płatności.",
+    "AU": "Ceny dla Australii. Zawierają podatek.",
+    "billingCountry": "Ostateczna cena zależy od kraju rozliczenia."
   },
   "plans": {
     "monthly": "Miesięcznie",
@@ -33,7 +31,7 @@
       "admin": "Administratorzy nie zajmują miejsc specjalistów"
     },
     "sharedBenefit": "Odlicz zaliczkę · Sprawdź kwotę do dopłaty · Znajdź niezamknięte wizyty",
-    "currency": "Ceny dotyczą wybranego kraju. Cena i waluta mogą się zmienić w zależności od kraju rozliczenia. Przed płatnością sprawdź podatki, kwotę do zapłaty i koszt miesięcznego odnowienia.",
+    "currency": "Przed płatnością sprawdź podatki, kwotę do zapłaty i koszt miesięcznego odnowienia.",
     "availability": "Zakup subskrypcji nie jest jeszcze dostępny.",
     "perBusiness": "Za jedną firmę w Perelai"
   },

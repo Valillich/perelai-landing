@@ -52,12 +52,10 @@ describe("Pricing publication composition", () => {
     vi.stubEnv("NEXT_PUBLIC_TEAM_RELEASED", "false")
     const html = renderPricing(locale)
     expect(html).toContain('data-price-revision="regional-20261224.1"')
-    for (const market of ["UA", "US", "CA", "AU"] as const) {
-      expect(html).toContain(messagesByLocale[locale].pricing.market[market])
-    }
-    expect(html).toContain(locale === "uk" ? "299 ₴" : "$19")
-    expect(html).toContain(locale === "uk" ? "499 ₴" : "$29")
-    if (locale === "uk") expect(html).not.toMatch(/\$19|\$29/)
+    // The page language never selects a price: the server renders the US one for everybody.
+    expect(html).toContain("$19")
+    expect(html).toContain("$29")
+    expect(html).not.toMatch(/₴|CA\$|A\$/)
     expect(html).not.toMatch(/href="[^"]*\/register\?[^"]*(?:market|currency|country|amount|price)=/)
     expect(html).toContain(messagesByLocale[locale].pricing.plans.availability)
     expect(html.match(/href="[^"]*\/register\?[^" ]*"/g)).toHaveLength(2)
@@ -73,12 +71,30 @@ describe("Pricing publication composition", () => {
     expect(html).not.toMatch(/(?:pri|pro|ctm)_[a-z0-9]+|paddle\.js|\{limit\}/)
   })
 
-  it("lists the four real markets when the locale has no country price", () => {
-    const html = renderPricing("pl")
-    for (const amount of ["$19", "$29", "299 ₴", "499 ₴", "CA$22", "CA$34", "A$26", "A$39"]) {
-      expect(html).toContain(amount)
-    }
-    expect(html).not.toContain("PLN")
+  it.each(PUBLISHED_LOCALES)("has no country picker and keeps the US price hidden only until detection in %s", locale => {
+    const html = renderPricing(locale)
+    const {market} = messagesByLocale[locale].pricing
+    const plans = html.slice(html.indexOf('id="plans"'), html.lastIndexOf("</article>"))
+    expect(plans).toContain("$19")
+    expect(plans).not.toMatch(/<(?:select|option|button|input)\b/)
+    // Two amounts and the US note wait for detection. Without JavaScript they are visible.
+    const pending = html.match(/<(\w+)[^>]*data-price-pending[^>]*>.*?<\/\1>/g) ?? []
+    expect(pending).toHaveLength(3)
+    for (const element of pending) expect(element).toMatch(/class="[^"]*\binvisible\b/)
+    expect(pending[0]).toContain(market.US)
+    expect(pending[0]).toContain(market.billingCountry)
+    expect(pending[1]).toContain("$19")
+    expect(pending[2]).toContain("$29")
+    expect(html).toContain("<noscript><style>[data-price-pending]{visibility:visible}</style></noscript>")
+  })
+
+  it.each(PUBLISHED_LOCALES)("names the country and its tax without a rate in %s", locale => {
+    const {market} = messagesByLocale[locale].pricing
+    expect(new Set(Object.values(market)).size).toBe(5)
+    expect(Object.values(market).join(" ")).not.toMatch(/\d|%/)
+    // Confirmed by Paddle Sandbox on 2026-12-24: added in US and CA, included in UA and AU.
+    for (const code of ["US", "CA"] as const) expect(market[code]).toContain("Paddle")
+    for (const code of ["UA", "AU"] as const) expect(market[code]).not.toContain("Paddle")
   })
 
   it.each(["false", "true"])("shows only generic signup when checkout is live and TEAM release is %s", team => {

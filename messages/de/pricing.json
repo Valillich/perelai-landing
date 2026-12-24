@@ -9,13 +9,11 @@
     "body": "21 Tage ohne Zahlungskarte. Wählen Sie danach SOLO oder STUDIO, wenn Sie weitermachen möchten."
   },
   "market": {
-    "label": "Preise anzeigen für",
-    "choose": "Land auswählen",
-    "auto": "Automatisch erkennen",
-    "US": "USA",
-    "UA": "Ukraine",
-    "CA": "Kanada",
-    "AU": "Australien"
+    "US": "Preise für die USA. Paddle rechnet beim Bezahlen anfallende Steuern hinzu.",
+    "UA": "Preise für die Ukraine, inklusive Steuern.",
+    "CA": "Preise für Kanada. Paddle rechnet beim Bezahlen anfallende Steuern hinzu.",
+    "AU": "Preise für Australien, inklusive Steuern.",
+    "billingCountry": "Der endgültige Preis hängt von Ihrem Rechnungsland ab."
   },
   "plans": {
     "monthly": "Monatlich",
@@ -33,7 +31,7 @@
       "admin": "Administratoren belegen keine Plätze für Fachkräfte"
     },
     "sharedBenefit": "Anzahlung anrechnen · Offenen Betrag sehen · Nicht abgeschlossene Termine finden",
-    "currency": "Die Preise gelten für das ausgewählte Land. Je nach Rechnungsland können Preis und Währung abweichen. Prüfen Sie vor der Zahlung die Steuern, den Gesamtbetrag und den monatlichen Verlängerungspreis.",
+    "currency": "Prüfen Sie vor der Zahlung die Steuern, den Gesamtbetrag und den monatlichen Verlängerungspreis.",
     "availability": "Der Kauf von Abonnements ist noch nicht verfügbar.",
     "perBusiness": "Für ein Unternehmen in Perelai"
   },

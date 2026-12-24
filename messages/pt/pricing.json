@@ -9,13 +9,11 @@
     "body": "21 dias sem cartão bancário. Depois, escolha SOLO ou STUDIO se quiser continuar."
   },
   "market": {
-    "label": "Preços por país",
-    "choose": "Escolha o país",
-    "auto": "Detectar automaticamente",
-    "US": "Estados Unidos",
-    "UA": "Ucrânia",
-    "CA": "Canadá",
-    "AU": "Austrália"
+    "US": "Preços para os Estados Unidos. O Paddle adiciona os impostos aplicáveis no pagamento.",
+    "UA": "Preços para a Ucrânia, com impostos incluídos.",
+    "CA": "Preços para o Canadá. O Paddle adiciona os impostos aplicáveis no pagamento.",
+    "AU": "Preços para a Austrália, com impostos incluídos.",
+    "billingCountry": "O preço final depende do país de cobrança."
   },
   "plans": {
     "monthly": "Mensal",
@@ -33,7 +31,7 @@
       "admin": "Administradores não ocupam vagas de profissionais"
     },
     "sharedBenefit": "Desconte o adiantamento · Veja o saldo a pagar · Encontre atendimentos em aberto",
-    "currency": "Os preços são para o país selecionado. O preço e a moeda podem variar conforme o país de cobrança. Antes de pagar, confira os impostos, o total a pagar e o valor da renovação mensal.",
+    "currency": "Antes de pagar, confira os impostos, o total a pagar e o valor da renovação mensal.",
     "availability": "A compra de assinaturas ainda não está disponível.",
     "perBusiness": "Por um negócio no Perelai"
   },

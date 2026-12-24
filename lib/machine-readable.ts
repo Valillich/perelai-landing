@@ -5,6 +5,7 @@ import devicesEn from "@/messages/en/devices.json"
 import homeEn from "@/messages/en/home.json"
 import pricingEn from "@/messages/en/pricing.json"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
+import { SUPPORTED_MARKETS } from "@/lib/market"
 import { isPaidSubscriptionsLive } from "@/lib/pricing-release"
 import { toAbsoluteLandingUrl } from "@/lib/seo"
 
@@ -19,7 +20,7 @@ function monthlyPlans(): string[] {
       const plans = PRICING_PLANS.map(plan =>
         `${plan.name}: ${monthlyPrice(code, plan.offerCode)}${pricingEn.plans.perMonth}`
       )
-      return `${pricingEn.market[code]} (${pricingCurrency(code)}): ${plans.join(", ")}; ${pricingEn.plans.perBusiness}`
+      return `${SUPPORTED_MARKETS[code].name} (${pricingCurrency(code)}): ${plans.join(", ")}; ${pricingEn.plans.perBusiness}`
     }),
     ...PRICING_PLANS.map(plan => {
       const capacity = pricingEn.plans[plan.code].capacity.replace("{limit}", String(plan.performerLimit))
@@ -84,6 +85,7 @@ export function buildLlmsTxt(): string {
       pricingEn.billing.body,
       ...monthlyPlans(),
       ...supportDetails(),
+      pricingEn.market.billingCountry,
       pricingEn.plans.currency,
       ...(!isPaidSubscriptionsLive() ? [pricingEn.plans.availability] : []),
     ]),
@@ -140,6 +142,7 @@ export function buildPricingMarkdown(): string {
       pricingEn.cta.micro,
       ...monthlyPlans(),
       ...supportDetails(),
+      pricingEn.market.billingCountry,
       pricingEn.plans.currency,
       ...(!isPaidSubscriptionsLive() ? [pricingEn.plans.availability] : []),
       pricingEn.billing.body,

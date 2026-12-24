@@ -223,6 +223,7 @@ describe("machine-readable files & answer-engine contract", () => {
         "Canada (CAD): SOLO: CA$22/month, STUDIO: CA$34/month",
         "Australia (AUD): SOLO: A$26/month, STUDIO: A$39/month",
       ]) expect(text).toContain(`${line}; ${pricingEn.plans.perBusiness}`)
+      expect(text).toContain(pricingEn.market.billingCountry)
     }
     expect(pricing).toContain(pricingEn.plans.studio.admin)
     expect(pricing).toContain(pricingEn.plans.studio.adminNote)

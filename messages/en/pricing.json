@@ -9,13 +9,11 @@
     "body": "21 days, no card required. Then choose SOLO or STUDIO if you’d like to continue."
   },
   "market": {
-    "label": "Show prices for",
-    "choose": "Choose country",
-    "auto": "Detect automatically",
-    "US": "United States",
-    "UA": "Ukraine",
-    "CA": "Canada",
-    "AU": "Australia"
+    "US": "Prices for the United States. Paddle adds any applicable tax at checkout.",
+    "UA": "Prices for Ukraine, tax included.",
+    "CA": "Prices for Canada. Paddle adds any applicable tax at checkout.",
+    "AU": "Prices for Australia, tax included.",
+    "billingCountry": "The final price depends on your billing country."
   },
   "plans": {
     "monthly": "Monthly",
@@ -33,7 +31,7 @@
       "admin": "Administrators don’t count toward the professional limit"
     },
     "sharedBenefit": "Apply the prepayment · See the balance due · Find visits not yet closed",
-    "currency": "Prices are for the selected country. Your billing country may change the price and currency. Check taxes, the total due and the monthly renewal amount before paying.",
+    "currency": "Check taxes, the total due and the monthly renewal amount before paying.",
     "availability": "Subscription checkout is not available yet.",
     "perBusiness": "For one business in Perelai"
   },

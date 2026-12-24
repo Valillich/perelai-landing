@@ -12,23 +12,136 @@ import {
 export { formatCurrency, localePrimaryMarket, SUPPORTED_MARKETS }
 export type { MarketInfo, SupportedMarket }
 
-const TIMEZONE_MARKET_MAP: Record<string, SupportedMarket> = {
-  // US & Possessions
-  "America/New_York": "US",
+/**
+ * US, UA, CA and AU follow IANA zone.tab 2026f in full, plus the older names
+ * (tzdata "backward") that browsers still report, such as Europe/Kiev.
+ */
+export const TIMEZONE_MARKET_MAP: Record<string, SupportedMarket> = {
+  // United States
+  "America/Adak": "US",
+  "America/Anchorage": "US",
+  "America/Boise": "US",
   "America/Chicago": "US",
   "America/Denver": "US",
-  "America/Los_Angeles": "US",
-  "America/Phoenix": "US",
-  "America/Anchorage": "US",
-  "Pacific/Honolulu": "US",
   "America/Detroit": "US",
   "America/Indiana/Indianapolis": "US",
+  "America/Indiana/Knox": "US",
+  "America/Indiana/Marengo": "US",
+  "America/Indiana/Petersburg": "US",
+  "America/Indiana/Tell_City": "US",
+  "America/Indiana/Vevay": "US",
+  "America/Indiana/Vincennes": "US",
+  "America/Indiana/Winamac": "US",
+  "America/Juneau": "US",
+  "America/Kentucky/Louisville": "US",
+  "America/Kentucky/Monticello": "US",
+  "America/Los_Angeles": "US",
+  "America/Menominee": "US",
+  "America/Metlakatla": "US",
+  "America/New_York": "US",
+  "America/Nome": "US",
+  "America/North_Dakota/Beulah": "US",
+  "America/North_Dakota/Center": "US",
+  "America/North_Dakota/New_Salem": "US",
+  "America/Phoenix": "US",
+  "America/Sitka": "US",
+  "America/Yakutat": "US",
+  "Pacific/Honolulu": "US",
+  // United States, older names
+  "America/Atka": "US",
+  "America/Fort_Wayne": "US",
+  "America/Indianapolis": "US",
+  "America/Knox_IN": "US",
+  "America/Louisville": "US",
+  "America/Shiprock": "US",
+  "Navajo": "US",
+  "US/Alaska": "US",
+  "US/Aleutian": "US",
+  "US/Arizona": "US",
+  "US/Central": "US",
+  "US/East-Indiana": "US",
+  "US/Eastern": "US",
+  "US/Hawaii": "US",
+  "US/Indiana-Starke": "US",
+  "US/Michigan": "US",
+  "US/Mountain": "US",
+  "US/Pacific": "US",
 
   // Ukraine
   "Europe/Kyiv": "UA",
+  "Europe/Simferopol": "UA",
+  // Ukraine, older names
   "Europe/Kiev": "UA",
   "Europe/Uzhgorod": "UA",
   "Europe/Zaporozhye": "UA",
+
+  // Canada
+  "America/Atikokan": "CA",
+  "America/Blanc-Sablon": "CA",
+  "America/Cambridge_Bay": "CA",
+  "America/Creston": "CA",
+  "America/Dawson": "CA",
+  "America/Dawson_Creek": "CA",
+  "America/Edmonton": "CA",
+  "America/Fort_Nelson": "CA",
+  "America/Glace_Bay": "CA",
+  "America/Goose_Bay": "CA",
+  "America/Halifax": "CA",
+  "America/Inuvik": "CA",
+  "America/Iqaluit": "CA",
+  "America/Moncton": "CA",
+  "America/Rankin_Inlet": "CA",
+  "America/Regina": "CA",
+  "America/Resolute": "CA",
+  "America/St_Johns": "CA",
+  "America/Swift_Current": "CA",
+  "America/Toronto": "CA",
+  "America/Vancouver": "CA",
+  "America/Whitehorse": "CA",
+  "America/Winnipeg": "CA",
+  // Canada, older names
+  "America/Coral_Harbour": "CA",
+  "America/Montreal": "CA",
+  "America/Nipigon": "CA",
+  "America/Pangnirtung": "CA",
+  "America/Rainy_River": "CA",
+  "America/Thunder_Bay": "CA",
+  "America/Yellowknife": "CA",
+  "Canada/Atlantic": "CA",
+  "Canada/Central": "CA",
+  "Canada/Eastern": "CA",
+  "Canada/Mountain": "CA",
+  "Canada/Newfoundland": "CA",
+  "Canada/Pacific": "CA",
+  "Canada/Saskatchewan": "CA",
+  "Canada/Yukon": "CA",
+
+  // Australia
+  "Antarctica/Macquarie": "AU",
+  "Australia/Adelaide": "AU",
+  "Australia/Brisbane": "AU",
+  "Australia/Broken_Hill": "AU",
+  "Australia/Darwin": "AU",
+  "Australia/Eucla": "AU",
+  "Australia/Hobart": "AU",
+  "Australia/Lindeman": "AU",
+  "Australia/Lord_Howe": "AU",
+  "Australia/Melbourne": "AU",
+  "Australia/Perth": "AU",
+  "Australia/Sydney": "AU",
+  // Australia, older names
+  "Australia/ACT": "AU",
+  "Australia/Canberra": "AU",
+  "Australia/Currie": "AU",
+  "Australia/LHI": "AU",
+  "Australia/NSW": "AU",
+  "Australia/North": "AU",
+  "Australia/Queensland": "AU",
+  "Australia/South": "AU",
+  "Australia/Tasmania": "AU",
+  "Australia/Victoria": "AU",
+  "Australia/West": "AU",
+  "Australia/Yancowinna": "AU",
 
   // Poland
   "Europe/Warsaw": "PL",
@@ -36,22 +149,6 @@ const TIMEZONE_MARKET_MAP: Record<string, SupportedMarket> = {
   // United Kingdom
   "Europe/London": "GB",
   "Europe/Belfast": "GB",
-
-  // Canada
-  "America/Toronto": "CA",
-  "America/Vancouver": "CA",
-  "America/Edmonton": "CA",
-  "America/Winnipeg": "CA",
-  "America/Halifax": "CA",
-  "America/St_Johns": "CA",
-
-  // Australia
-  "Australia/Sydney": "AU",
-  "Australia/Melbourne": "AU",
-  "Australia/Brisbane": "AU",
-  "Australia/Perth": "AU",
-  "Australia/Adelaide": "AU",
-  "Australia/Hobart": "AU",
 
   // Germany
   "Europe/Berlin": "DE",
@@ -108,7 +205,7 @@ function isValidMarket(code: unknown): code is SupportedMarket {
   return typeof code === "string" && code in SUPPORTED_MARKETS
 }
 
-function normalizedMarket(value: unknown): SupportedMarket | undefined {
+export function marketFromCode(value: unknown): SupportedMarket | undefined {
   if (typeof value !== "string") return undefined
 
   const candidate = value.trim().toUpperCase()
@@ -141,7 +238,7 @@ export function resolveMarketOverride({
       return undefined
     }
 
-    const market = normalizedMarket(requested)
+    const market = marketFromCode(requested)
     if (market) {
       try {
         storage?.setItem(MARKET_STORAGE_KEY, market)
@@ -153,7 +250,7 @@ export function resolveMarketOverride({
   }
 
   try {
-    return normalizedMarket(storage?.getItem(MARKET_STORAGE_KEY))
+    return marketFromCode(storage?.getItem(MARKET_STORAGE_KEY))
   } catch {
     return undefined
   }
@@ -169,7 +266,7 @@ export function resolveMarketOverride({
  */
 export function detectMarket(locale?: string, options: DetectionOptions = {}): SupportedMarket {
   // 1. Explicit override
-  const override = normalizedMarket(options.override)
+  const override = marketFromCode(options.override)
   if (override) return override
 
   // 2. Timezone -> Country
@@ -214,20 +311,6 @@ export function detectBrowserMarket(locale?: string): SupportedMarket {
   return detectMarket(locale, {
     override: resolveMarketOverride({ search: window.location.search, storage: browserStorage() }),
   })
-}
-
-/** A new manual choice must also supersede a previously pinned URL on reload. */
-export function chooseDisplayMarket(code: SupportedMarket | "auto", locale: string): SupportedMarket {
-  const url = new URL(window.location.href)
-  if (url.searchParams.has(MARKET_QUERY_PARAM)) {
-    url.searchParams.delete(MARKET_QUERY_PARAM)
-    window.history.replaceState(window.history.state, "", url)
-  }
-  const override = resolveMarketOverride({
-    search: new URLSearchParams({ [MARKET_QUERY_PARAM]: code }).toString(),
-    storage: browserStorage(),
-  })
-  return detectMarket(locale, { override })
 }
 
 export interface UseMarketResult {
