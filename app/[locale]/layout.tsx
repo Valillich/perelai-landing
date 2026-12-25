@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld"
 import { LegacyAttributionCleanup } from "@/lib/attribution"
 import { isPublishedLocale, PUBLISHED_LOCALES } from "@/i18n/locales"
 import { clientMessages } from "@/i18n/messages"
+import { ukrainianVisitorInlineScript } from "@/i18n/ukrainian-visitor"
 import { env } from "@/lib/env"
 import {
   getOrganizationJsonLd,
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: ukrainianVisitorInlineScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeInlineScript }} />
         <script dangerouslySetInnerHTML={{ __html: legalChromeInlineScript }} />
       </head>

@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server"
 import { isAppLocale, isPublishedLocale, type PublishedLocale } from "@/i18n/locales"
 import { negotiatePublishedLocale } from "@/i18n/negotiation"
 import { routing } from "@/i18n/routing"
+import { AUTO_LOCALE_PREFIX, AUTO_LOCALE_SECONDS, LOCALE_COOKIE } from "@/i18n/saved-locale"
 
 const handleI18nRouting = createMiddleware(routing)
 function explicitLocale(pathname: string): string | undefined {
@@ -46,20 +47,31 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname === "/") {
+    const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value
+    // A click inside the site is not an entry: the reader keeps the language of the page.
+    const isInside = request.headers.get("sec-fetch-site") === "same-origin"
     const locale = negotiatePublishedLocale({
-      cookieLocale: request.cookies.get("NEXT_LOCALE")?.value,
-      acceptLanguage: request.headers.get("accept-language"),
+      cookieLocale,
+      acceptLanguage: isInside ? null : request.headers.get("accept-language"),
     })
 
     if (locale !== "en") {
       const url = request.nextUrl.clone()
       url.pathname = `/${locale}`
       const response = NextResponse.redirect(url, 307)
-      response.cookies.set("NEXT_LOCALE", locale, {
-        path: "/",
-        maxAge: 60 * 60 * 24 * 365,
-        sameSite: "lax",
-      })
+      // Lets the head script tell this visit from someone who opened /ru directly.
+      // Only a real page load runs that script; a prefetch must leave no mark.
+      if (
+        cookieLocale !== locale &&
+        locale !== "uk" &&
+        request.headers.get("sec-fetch-dest") === "document"
+      ) {
+        response.cookies.set(LOCALE_COOKIE, `${AUTO_LOCALE_PREFIX}${locale}`, {
+          path: "/",
+          maxAge: AUTO_LOCALE_SECONDS,
+          sameSite: "lax",
+        })
+      }
       return response
     }
   }

@@ -6,11 +6,10 @@ import { useTranslations } from "next-intl"
 import { analytics } from "@/lib/analytics"
 import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { localizePath } from "@/i18n/paths"
+import { saveLocaleChoice } from "@/i18n/saved-locale"
 import { cn } from "@/lib/cn"
 import { useDetailsDismiss } from "@/lib/use-details-dismiss"
 import { getNichePageByPath, isNichePagePublishedIn } from "@/config/niche-pages"
-
-const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365
 
 function unprefixedPath(pathname: string): string {
   const parts = pathname.split("/")
@@ -54,7 +53,7 @@ export function LanguageSwitcher({
   }
 
   const selectLocale = (target: PublishedLocale) => {
-    document.cookie = `NEXT_LOCALE=${target}; Path=/; Max-Age=${ONE_YEAR_SECONDS}; SameSite=Lax`
+    saveLocaleChoice(target)
     if (target !== locale) {
       analytics.track({
         name: "language_switched",
