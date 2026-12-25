@@ -132,9 +132,9 @@
 
 1. Резервная копия, миграции остальных тем, worker, затем API.
 2. Веб, документы и лендинг вместе. Удаление аккаунта включается в тот же день, до этого задать `SENSITIVE_ACTION_OTP_PEPPER`: без ключа API не запустится.
-3. Цены в Paddle Live, выключенная автоконвертация, проверка каталога без списания.
+3. `BILLING_PURCHASE_COUNTRIES` вместе с `BILLING_REGIONAL_PRICING_ENABLED=true`, без списка API и воркер не запустятся. Украину добавить после ответа юриста про окно Paddle. Цены в Paddle Live, выключенная автоконвертация, проверка каталога без списания.
 4. Письмо о покупке: `BILLING_PURCHASE_CONFIRMATIONS_ENABLED=true` до первой оплаты. Доступ и льготный срок: `BILLING_MODE=enforce`, `BILLING_GRACE_DAYS=7`, `BILLING_SERVICE_NOTICES_ENABLED=true`. Сверка на воркере: `WORKER_BILLING_CONSUMER_ENABLED=true`, `WORKER_BILLING_RECOVERY_ENABLED=true`, иначе потерянное событие Paddle через сутки закроет доступ плательщику. Проверить, что старые шаблоны писем в рабочей базе не перекрывают новые тексты.
-   Без этих настроек воркер с письмами об оплате не запустится: `WORKER_PROFILE=all`, `WORKER_NOTIFICATIONS_CONSUMER_ENABLED=true`, `WORKER_NOTIFICATIONS_EVENT_PROJECTION_ENABLED=true`. В `WORKER_NOTIFICATIONS_PROJECTED_EVENT_TYPES` к полному списку добавить `billing.service_notice` и `billing.purchase_confirmation`, одинаково у API и воркера.
+   Без этих настроек воркер с письмами об оплате не запустится: `WORKER_PROFILE=all`, `WORKER_NOTIFICATIONS_CONSUMER_ENABLED=true`, `WORKER_NOTIFICATIONS_EVENT_PROJECTION_ENABLED=true`, `NOTIFICATION_SECRET_REFERENCES_ENABLED=true` с `NOTIFICATION_SECRET_KEYS` и `NOTIFICATION_SECRET_ACTIVE_KEY_ID`, одинаковыми у API и воркера. В `WORKER_NOTIFICATIONS_PROJECTED_EVENT_TYPES` к полному списку добавить `billing.service_notice` и `billing.purchase_confirmation`, одинаково у API и воркера.
 5. Портал Paddle: право ключа, флаги и проверка смены карты. Без него должник не сможет заменить карту.
 6. Одна контрольная покупка по порядку пилота, квитанция и запись в базе.
 7. Открыть покупки. Флаги лендинга включать по фактической готовности и собирать его заново.
