@@ -2,6 +2,7 @@
 document: subprocessors
 version: "2026-12-25.1"
 effectiveDate: "2026-12-25"
+existingCustomersFrom: "2027-01-25"
 lastReviewedDate: "2026-12-25"
 status: approved
 sourceLocale: en

@@ -2,18 +2,21 @@
   "terms": {
     "version": "2026-12-25.1",
     "effectiveDate": "2026-12-25",
+    "existingCustomersFrom": "2027-01-25",
     "sha256": "c6fbae22f7268be7e5f0baee3cd4dd94ba61de8d656f797ece8610856acaca60",
     "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "privacy": {
     "version": "2026-12-25.1",
     "effectiveDate": "2026-12-25",
+    "existingCustomersFrom": "2027-01-25",
     "sha256": "5ae8913dff3eaefb2329cad45397f04249c5f46fcea2d46b188cc6087624773b",
     "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "dpa": {
     "version": "2026-12-25.1",
     "effectiveDate": "2026-12-25",
+    "existingCustomersFrom": "2027-01-25",
     "sha256": "c4f1529e9ae3551201ec72bcd47147d3ef2e04d9e913bfb329c12d9264e2e2b3",
     "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
@@ -32,12 +35,14 @@
   "subprocessors": {
     "version": "2026-12-25.1",
     "effectiveDate": "2026-12-25",
+    "existingCustomersFrom": "2027-01-25",
     "sha256": "31bb591119868b1b17ffcf4e8cc5e21f08b803bd979a9953df1ffcca9f91fc25",
     "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "billing": {
     "version": "2026-12-25.1",
     "effectiveDate": "2026-12-25",
+    "existingCustomersFrom": "2027-01-25",
     "sha256": "253afd66ca6b93d8e7acddf2dd9a6031ee5a2c9008aa6623db8e4876502cfbe6",
     "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   }
