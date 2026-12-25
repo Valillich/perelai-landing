@@ -1,11 +1,11 @@
 ---
 document: booking-terms
-version: "2026-11-24.1"
-effectiveDate: "2026-11-24"
-lastReviewedDate: "2026-11-24"
+version: "2026-12-25.1"
+effectiveDate: "2026-12-25"
+lastReviewedDate: "2026-12-25"
 status: approved
 sourceLocale: en
-approvedBy: "owner-visit-deposit-release-b-20261124"
+approvedBy: "owner-waitlist-sign-in-deletion-prices-20261225"
 ---
 
 # Perelai Public Booking Terms
@@ -96,6 +96,8 @@ In general:
 
 - an **Appointment** may be immediately booked or may await confirmation as shown;
 - a **Request** is not a confirmed appointment merely because it was sent;
+- a **Waitlist request** asks the Business to contact you if a suitable time opens up. It is not a
+  booking, does not hold a time and does not oblige the Business to offer one;
 - an **Order** records a request for goods/services but does not itself prove acceptance, payment,
   dispatch or delivery;
 - a **Reservation** may remain pending until the Business confirms availability; and
@@ -122,13 +124,16 @@ Business's disclosed terms and applicable law allow.
 Provide current contact information so the Business can confirm or update your request. Review the
 details before submitting and promptly contact the Business about errors.
 
-In the current release, messages and links shared with you in connection with the Booking Service
-are limited to handling your booking, such as confirmations, proposed times, prepayment requests
-and payment or refund status updates, changes, reminders and cancellations, including direct
-delivery by the Business of a protected link to a prepayment request page through a communication
-channel agreed with you. These
-messages must not be used to deliver promotional offers or advertising. Applicable communication
-rules still govern them; a booking-related label alone does not establish a legal exemption.
+Messages and links sent through the Booking Service are limited to handling your requests,
+appointments, reservations, orders and waitlist requests, including any related prepayments,
+payments, refunds, receipts and service packages. They may include email verification, personal
+links to appointments, confirmations, proposed times, status updates, changes, reminders,
+cancellations, copies of accepted prepayment terms and notices that the Business has kept a
+prepayment. If you enter an email address for a waitlist request, Perelai sends a verification
+email. The Business may contact you directly about an opening. The Business may also send you a
+protected link to a prepayment request through a channel you have agreed to use. These messages must
+not contain promotional offers or advertising. Calling a message a booking update does not by itself
+exempt it from applicable communication rules.
 
 Submitting a booking, providing contact details or accepting these Booking Terms does not give
 permission to send you advertising. Perelai does not provide a feature to collect or verify marketing
@@ -195,13 +200,17 @@ prepayment request, received in an incorrect amount, or made where the Business 
 slot do not confirm or reinstate an appointment; instead, they are recorded as unapplied payments
 for a full refund by the Business after reconciliation.
 
-A Perelai page may display operational amounts and business-recorded statuses — such as "Business
-is checking your payment", "Business confirmed receipt", "Refund due" or "Business recorded a
-refund". These labels reflect operational entries recorded by the Business in Perelai, not bank
-settlement confirmations, fiscal receipts, tax invoices or a guarantee that a refund has already
-posted to your bank or card account. A Perelai **Public Receipt** or payment confirmation is
-likewise an operational record only; ask the Business for legally required payment or tax
-documentation.
+A Perelai page may display operational amounts and business-recorded statuses — such as "Business is
+checking your payment", "Prepayment confirmed", "Refund due" or "Business recorded a refund". These
+labels reflect operational entries recorded by the Business in Perelai, not bank settlement
+confirmations, fiscal receipts, tax invoices or a guarantee that a refund has already posted to your
+bank or card account. A Perelai **Public Receipt** or payment confirmation is likewise an
+operational record only; ask the Business for legally required payment or tax documentation.
+
+Public booking pages close when workspace closure is confirmed. Existing receipt links may remain
+accessible to anyone with the link until we disable it or delete the workspace, whichever happens first.
+Unless the closure request is withdrawn, we disable all remaining links no later than 30 calendar days
+after confirmation. Contact the Business or {{PRIVACY_EMAIL}} to request earlier deactivation.
 
 Prepaid Packages and instalment schedules displayed through Perelai are arrangements with the
 Business. Cancelling a Package stops future redemption; it does not by itself issue a refund or
@@ -296,6 +305,13 @@ the public page or relevant communication as appropriate. The version presented 
 be recorded with it. Prior versions are available on request from {{SUPPORT_EMAIL}}.
 
 A change to these Booking Terms does not silently change the Business terms version you accepted.
+
+**Language.** These Booking Terms are published in English and Ukrainian. If you accept the Ukrainian
+version, it governs in case of a discrepancy. In other cases the English version governs, and a
+translation into any other language is for convenience only. The version you accept is the one
+presented to you at that time. It does not depend on your country. All of this is subject to mandatory
+law, including consumer law that applies to you. This clause does not determine the language of the
+Business terms.
 
 ## 15. Contact
 

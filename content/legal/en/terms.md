@@ -1,11 +1,11 @@
 ---
 document: terms
-version: "2026-12-05.1"
-effectiveDate: "2026-12-05"
-lastReviewedDate: "2026-12-05"
+version: "2026-12-25.1"
+effectiveDate: "2026-12-25"
+lastReviewedDate: "2026-12-25"
 status: approved
 sourceLocale: en
-approvedBy: "owner-paddle-promo-codes-20261205"
+approvedBy: "owner-waitlist-sign-in-deletion-prices-20261225"
 ---
 
 # Perelai Terms of Service
@@ -22,10 +22,13 @@ record system or the provider of services offered by a Perelai customer.
 - Each eligible payer relationship receives one 21-day STUDIO trial without a payment card.
   Eligible workspaces added during that trial share its original end date. After the trial you choose
   and buy a monthly subscription; nothing is charged automatically at the end of the trial.
-- Subscriptions are sold through Paddle, our Merchant of Record. You can cancel at any time; access
-  continues until the end of the paid month.
+- Subscriptions are sold through Paddle, our Merchant of Record. You can cancel at any time. If you
+  cancel renewal only, access continues until the end of the paid period. If you confirm account
+  deletion, access closes immediately, including for workspaces you solely own.
 - Your business data remains yours. We process your clients' data on your instructions under our
-  [Data Processing Addendum](/legal/dpa), and you can get a copy of it and ask us to delete it.
+  [Data Processing Addendum](/legal/dpa). You can get a copy of it, and you can delete your account in
+  the app or by writing to us. To delete just one workspace and keep your account, contact
+  {{SUPPORT_EMAIL}}.
 
 The detailed clauses below control if this summary conflicts with them.
 
@@ -75,8 +78,10 @@ do not currently accept new workspaces for businesses in the European Economic A
 Kingdom or other countries not offered at setup. Changing the country of an existing workspace
 requires contacting support.
 
-We may request reasonable verification of identity, authority or business information. We may refuse
-or suspend access where verification is not completed or lawful use cannot be established.
+We may request reasonable verification of identity, authority or business information and ask you to
+correct it, including the country where your business operates. Section 13.3 explains what this
+means for a regional price. We may refuse or suspend access where verification is not completed or
+lawful use cannot be established.
 
 ## 3. Accounts, workspaces and staff
 
@@ -293,19 +298,22 @@ appropriate.
 ### 12.1 Service communications
 
 We may send communications needed for account verification, authentication, security, support,
-billing, legal notices and Service administration. In the current release, messages sent through
-Perelai to End Clients are limited to handling their bookings, including confirmations, proposed
-times, changes, reminders and cancellations. Promotional campaigns, advertising and automated
-marketing journeys are outside the current Service. You must not insert promotional offers or
-advertising into booking notifications or use their templates, links or sending functions to run
-marketing campaigns.
+billing, legal notices and Service administration. On the Customer's instructions, we may send End
+Clients service messages about their requests, appointments, reservations, orders, waitlist
+requests, prepayments, payments, refunds, receipts and service packages. These messages may include
+email verification, personal links to appointments, confirmations, proposed times, status updates,
+changes, reminders, cancellations, copies of accepted prepayment terms and notices that the Customer
+has kept a prepayment. The Service does not support promotional campaigns, advertising or automated
+marketing. You must not include advertising or promotional offers in service messages or use their
+templates, links or sending functions for marketing.
 
 ### 12.2 A booking does not grant marketing permission
 
-Providing contact details, submitting a booking, accepting these Terms or the Public Booking Terms,
-or receiving a booking notification does not grant marketing consent. The current Service does not
-provide a feature to collect or verify marketing consent. A contact record, import, export or record
-of acceptance of booking terms is not evidence of permission to send advertising.
+Providing contact details, submitting a booking or a waitlist request, accepting these Terms or the
+Public Booking Terms, or receiving a booking notification does not grant marketing consent. The
+current Service does not provide a feature to collect or verify marketing consent. A contact record,
+import, export or record of acceptance of booking terms is not evidence of permission to send
+advertising.
 
 ### 12.3 Marketing outside Perelai
 
@@ -352,8 +360,14 @@ additional tier, sibling discount or paid-subscription count cap. Purchasing, ch
 or refunding one does not change another's price or grant access to its data. This does not promise
 combined invoices.
 
-The monthly plans are SOLO at a USD base price of $19 for 1 active service performer and STUDIO at
-$29 for up to 5 active service performers. There is no annual plan or lifetime price lock. Perelai
+SOLO covers 1 active service performer and STUDIO covers up to 5. Each subscription is billed
+monthly for one Company. The [pricing page](/pricing#plans) shows the standard price of a new web
+subscription for the country our website estimates on your device, or the United States price if
+that country is not one of the four listed in section 13.3. The estimate does not establish
+eligibility, change an existing subscription or set your billing country. Section 13.3 explains
+which country's price applies when you buy.
+
+There is no annual plan or lifetime price lock. Perelai
 may from time to time offer limited promotional discount codes subject to stated eligibility,
 duration, expiry and redemption limits; a code applies only when entered and accepted in Paddle
 Checkout before purchase for a single Company subscription, cannot be combined or applied
@@ -400,10 +414,67 @@ purchase and charges the buyer under the [Paddle Buyer Terms](https://www.paddle
 This does not make Paddle the operator of the Service and does not make Perelai or Paddle the seller
 of a Customer's End Client services.
 
-Each Offer has a USD base price. Paddle Checkout may present and charge a supported local currency
-based on the transaction location, and tax may be included in or added to the displayed price
-depending on the country. The final currency, subtotal, discount, tax and total are those shown in
-Paddle Checkout before you confirm, not a Company accounting currency, locale or marketing display.
+We set country prices for the United States (USD), Ukraine (UAH), Canada (CAD) and Australia (AUD).
+These prices may differ from a currency conversion. At present, you can buy a web subscription only
+if your billing country is one of these four. If it is another country, contact {{SUPPORT_EMAIL}}.
+We open purchases in these countries at different times. If they are not open yet for your billing
+country, the app tells you before payment and nothing is charged.
+
+Country prices are intended for businesses that operate in the relevant country. By default, your
+billing country is the country where your business operates, as recorded for the Company. If your
+billing address is in a different country, contact {{SUPPORT_EMAIL}} before you buy. We may ask for
+additional information. If we approve that billing country for the Company, the price for that
+country applies.
+
+You must provide accurate business and billing information and keep it up to date. You must not
+misrepresent where your business operates or your billing address to obtain a lower subscription
+price. An owner or payer may live in or pay from a different country from the one where the business
+operates. That alone does not breach these Terms.
+
+If we cannot verify that you are eligible for a regional price, we may ask you to correct the
+information and decline a new purchase at that price. We do not charge a price difference for an
+earlier period. An unconfirmed right to a regional price does not by itself end access for a period
+already paid for. Our rights under section 16 are not affected.
+
+If your business moves to another country, contact {{SUPPORT_EMAIL}} before your next renewal. A
+temporary trip or a payment card from another country is not a move. A move does not by itself
+change the agreed price or currency, but the taxes that apply to later renewals may change. It does
+not change the price of a period already paid for.
+
+If a different price or billing currency is available for the new country, we will show it to the
+payer for confirmation. It applies only from the first renewal after both of these: the payer has
+confirmed it, and the 30-day notice period in section 6 of the [Refund & Cancellation
+Policy](/legal/billing) has ended. The payer's confirmation does not shorten that period. If the
+payer does not confirm it, the agreed price and currency stay the same, and the payer can cancel
+renewal at any time.
+
+If we cannot continue the subscription in the new country, we will notify the payer and the
+workspace owner of the end date and the available options in accordance with section 17.5.
+
+For the United States, Canada and Australia, we also ask for your billing postal code. Your language
+and the currency your Company uses for bookkeeping do not determine the subscription price. We use
+the country and any postal code to ask Paddle for a price preview. Before you agree, the app shows
+the price, the tax calculated for these details, the amount due now and the recurring amount. Any
+applicable tax is included in the price for Ukraine and Australia and added to the price for the
+United States and Canada.
+
+After you agree and continue, we send Paddle your account email address, billing country and any
+postal code we asked for, and Paddle Checkout opens with these details. Section 4 of the
+[Privacy Notice](/legal/privacy) explains this. If you change your address within the same country in Paddle
+Checkout, the tax and total may change.
+
+Your agreement in the app covers the country and amounts shown in the preview. Paddle Checkout may
+let you enter a different billing country, which can change the currency and price. The app tries to
+close Paddle Checkout before payment, but it may not always be able to do so. If the window stays
+open, do not confirm the payment. Return to the app. If we have not approved the different billing
+country for the Company, contact {{SUPPORT_EMAIL}} first. You will then need a new preview and must
+agree to it before buying.
+
+Check the order summary in Paddle Checkout before confirming. The purchase terms include the plan,
+currency, subtotal, any discount, tax, total due and recurring amount shown there when you confirm.
+A later change to the pricing page alone does not change your agreed renewal price. Section 6 of the
+[Refund & Cancellation Policy](/legal/billing) explains notice of changes to the standard price and
+your right to cancel.
 
 ### 13.4 Activation, renewal, cancellation, failed payment and refunds
 
@@ -414,26 +485,34 @@ app shows the pending status and a support route; do not pay again because a pag
 Subscriptions renew monthly after your affirmative purchase until cancelled. Where a promotional
 discount applies for a limited number of billing periods, renewals after that promotional period ends
 are charged at the standard recurring plan amount shown in Paddle Checkout before purchase unless you
-cancel beforehand. You may cancel renewal at any time; cancellation takes effect at the end of the
-paid period, with access until then. There is no voluntary prorated refund for unused time and no
-separate money-back guarantee. Mandatory rights and Paddle's applicable remedies remain, including for
-incorrect charges, defects or non-delivery. The [Refund & Cancellation Policy](/legal/billing)
+cancel beforehand.
+
+You may cancel renewal at any time. Cancelling renewal keeps your access until the end of the paid
+period. Confirming account deletion closes your access immediately, as described in section 17.3.
+Neither automatically issues a refund for unused time, and we do not offer a separate money-back
+guarantee. Neither waives any right under applicable law, Paddle's terms or our agreement, including
+for incorrect charges, defects or non-delivery. You can request a refund through Paddle or
+{{SUPPORT_EMAIL}} even after access closes. The [Refund & Cancellation Policy](/legal/billing)
 explains promotional code rules, requests, confirmations and data and access consequences. Signup or a
 free trial is not a recurring-payment authorisation.
 
-If a renewal payment fails, Paddle may retry collection and notify you. While payment is outstanding,
-the workspace may be placed in restricted mode; the app shows the status and how to recover it.
-Restriction for non-payment does not delete data.
+If a renewal payment fails, the workspace keeps the full access of its plan for 7 days from the
+first failed attempt, unless the subscription ends sooner. Later failed attempts do not extend this
+period. If the payment is still outstanding after the 7 days, the workspace enters the restricted
+mode described in section 16. Paddle may retry the payment during and after the 7 days. A successful
+payment restores full access. The app shows the status and how to pay. Restriction for non-payment
+does not delete data.
 
-Where plan changes are available in the app, a paid SOLO to STUDIO upgrade takes effect after
-successful payment of the prorated amount calculated by Paddle and shown to you for confirmation. A
-paid STUDIO to SOLO downgrade takes effect at the next renewal without proration or refund, and the
-workspace must first fit SOLO: at most one active performer, no active non-owner memberships and no
-live team invitations, including administrative invitations. Scheduling the downgrade immediately
-prevents new team admission and growth beyond SOLO while the current paid STUDIO period continues.
-An authorised person handles affected work and cash custody; Perelai does not choose staff to delete
-or revoke. Ordinary cancellation requires no SOLO preparation. Plan changes keep the same subscription
-and billing date and leave other Companies unchanged.
+Changing a paid subscription between SOLO and STUDIO is not currently available in the app. If we
+make it available, these rules will apply. A paid SOLO to STUDIO upgrade takes effect after
+successful payment of the prorated amount calculated by Paddle and shown to you in the app for
+confirmation. A paid STUDIO to SOLO downgrade takes effect at the next renewal without proration or
+refund, and the workspace must first fit SOLO: at most one active performer, no active non-owner
+memberships and no live team invitations, including administrative invitations. Scheduling the
+downgrade immediately prevents new team admission and growth beyond SOLO while the current paid
+STUDIO period continues. An authorised person handles affected work and cash custody; Perelai does
+not choose staff to delete or revoke. Plan changes keep the same subscription and billing date and
+leave other Companies unchanged. Ordinary cancellation requires no SOLO preparation.
 
 ## 14. Intellectual property and feedback
 
@@ -471,26 +550,28 @@ We may suspend all or part of the Service when reasonably necessary because of:
 - unlawful use or a material Acceptable Use breach;
 - risk to other customers, End Clients or infrastructure;
 - sanctions or a binding legal requirement;
-- non-payment; or
+- non-payment, after the 7-day period described in section 13.4; or
 - a material breach that remains uncured after notice where cure is possible.
 
 We will give advance or prompt notice where reasonably possible, limit the suspension to what is
 necessary, and provide a support route. Emergency action may occur without advance notice. Suspension
 does not authorise us to use Customer Data for unrelated purposes.
 
-**Restricted mode** applies after a trial ends without a purchase, after a paid period ends without
-renewal, or while a payment is outstanding. It is not termination or deletion. In restricted mode you
-can still sign in, view existing data, purchase or recover a subscription, cancel, contact support,
-obtain a copy of your data and request closure, while new business activity, such as new clients,
-bookings, requests, orders and imports, may be unavailable. The app shows what is available. New
-public booking submissions fail neutrally without revealing the workspace's billing status.
+**Restricted mode** applies after a trial ends without a purchase, after a subscription ends, or
+when a renewal payment is still outstanding after the 7-day period described in section 13.4. It is
+not termination or deletion. In restricted mode you can still sign in, view existing data, purchase
+or recover a subscription, cancel, contact support, obtain a copy of your data and request closure,
+while new business activity, such as new clients, bookings, requests, orders and imports, may be
+unavailable. The app shows what is available. New public booking submissions fail neutrally without
+revealing the workspace's billing status.
 
 ## 17. Cancellation, closure, data return and termination
 
 ### 17.1 Cancelling a subscription
 
 Cancelling a subscription stops future renewals. It does not delete the workspace or its data. See the
-[Refund & Cancellation Policy](/legal/billing) for how to cancel.
+[Refund & Cancellation Policy](/legal/billing) for how to cancel. What deleting your account does to a
+subscription is described in section 17.3.
 
 ### 17.2 Getting a copy of your data
 
@@ -504,27 +585,110 @@ a commonly used machine-readable format. We provide it within 30 days of a verif
 during restricted mode and after cancellation, until the data is deleted. We do not charge for data
 export, data return or switching to another provider.
 
+Once you confirm deletion of your account, you can no longer generate an archive in the app, so download
+it first. The in-app archive does not include all waitlist records. Contact {{SUPPORT_EMAIL}} for a
+separate return of eligible data. Until the data is deleted, you can still ask for a copy. If we receive a
+valid return request before active deletion, we arrange secure return before erasing the requested data,
+subject to applicable law and the deletion deadline.
+
 ### 17.3 Closing a workspace and deletion
 
-Full workspace deletion is handled by the Perelai operator on request to {{SUPPORT_EMAIL}} from the
-account email registered as Company owner. The workspace control in the app archives the workspace;
-it does not permanently erase its data or submit a full deletion request. We verify authority,
-tell you about any active subscription and how to stop future charges, and offer a copy of the data
-before deletion. Verification is limited to what is reasonably necessary and is not used to delay
-an applicable legal deadline.
+**Deleting your account.** You can delete your account in the app, under **My profile**, or by writing to
+{{SUPPORT_EMAIL}} from the account email. This deletes your account and every workspace of which you are
+the only owner. In workspaces owned by someone else, you only lose access.
 
-After we receive the owner's confirmed deletion instruction, we disable the workspace's public pages
-and links. The operator deletes its Customer Data from active systems through a controlled cleanup
-process without undue delay and no later than 30 calendar days after that instruction. Deletion is
-not an instant self-service operation. An earlier deadline required by applicable law takes priority.
+Before you confirm in the app, we show which workspaces will be deleted, how many other people will lose
+access, what is kept, where to get a copy of the data and, for each affected subscription, the date it is
+paid until where there is one. We also show how to turn off renewal only and keep access. You confirm with
+a single-use code sent to the account email.
+
+**Your clients.** Before you confirm, review upcoming appointments, active waitlist requests, prepayments
+and outstanding refunds. Please contact affected clients before confirming and tell them how to reach you.
+You remain responsible for appointments, prepayments and refunds. Closing your workspace stops booking
+reminders. Perelai does not send a closure notice to your clients on your behalf. Perelai continues to
+handle its own legal obligations and to assist you under the DPA. Deletion does not depend on whether you
+have contacted your clients.
+
+**What happens when you confirm.** We sign you out and close the deleted workspaces to everyone who
+uses them. Their public booking pages close, and visit reminders to their clients stop. We end your
+access to other owners' workspaces. We begin disconnecting your Google Calendar connections and ask
+Paddle to stop renewal of the subscriptions you pay for, except as stated below for an overdue
+renewal. Provider confirmation can take longer. We retry unsuccessful requests while your deletion
+request is open and follow up as needed.
+
+**Payments.** Account deletion does not automatically issue a refund or waive any right under applicable
+law, Paddle's terms or our agreement. A renewal payment may still go through before Paddle confirms
+cancellation. We review charges for periods when the workspace was closed and arrange any refund due
+through Paddle. You can request a refund through Paddle or {{SUPPORT_EMAIL}} even after access closes.
+
+**If a renewal is overdue.** If you pay for a workspace that closes with your account and Paddle
+confirms, when we check, that its renewal payment is still overdue, we ask Paddle to cancel that
+subscription immediately, even during the withdrawal and review periods. If the renewal has been
+paid by then, the usual rules apply and we ask Paddle only to stop the next renewal. This exception
+does not apply to a workspace that someone else pays for or that stays with another owner. It does
+not shorten the time you have to withdraw your deletion request or change when we permanently delete
+your data. If Paddle has already cancelled the subscription, withdrawing your request does not
+restore it. You will need a new subscription to resume paid access.
+
+**Changing your mind.** For 7 days after the request you can withdraw it: sign in and choose **Keep
+my account**, or write to {{SUPPORT_EMAIL}} from the account email. Signing in alone does not
+withdraw it. We then restore the previous workspace and booking-page settings, subject to your
+current plan and access rights. We do not automatically restore membership in other workspaces,
+reconnect Google Calendar, re-enable device notifications, restart renewal that was turned off or
+restore a subscription that Paddle has already cancelled. We also stop asking Paddle to turn renewal
+off, so check your subscription: we tell you if we could not confirm that renewal is off.
+
+A withdrawal received at {{SUPPORT_EMAIL}} before the stated deadline is timely even if we verify it
+later. For 3 days after the withdrawal deadline we check for emails received in time and verify your
+authority. During those 3 days we do not permanently delete your account or its workspaces. We do
+not ask Paddle to end their subscriptions immediately either, unless a renewal is overdue as
+described above. We continue trying to stop renewal of the subscriptions you pay for while the
+request is open.
+
+**After those 7 days** you can no longer withdraw the deletion. Once the 3 further days have passed,
+we ask Paddle to end the subscriptions you pay for in the workspaces being deleted that are still in
+force, even if paid time is left. The [Refund & Cancellation Policy](/legal/billing) explains what
+this means for refunds.
+
+**When the owner and the payer are different people.** We notify the authorised owners and the payer of
+changes affecting workspace access, billing or renewal. If someone else pays for your workspace, we
+coordinate billing closure with them and Paddle. Closing a workspace does not give you authority to manage
+another person's payment account. If you pay for a workspace that someone else owns, we ask Paddle to stop
+renewal and notify the workspace owners. The workspace keeps its remaining paid time.
+
+**Deleting a workspace and keeping your account.** The Company owner can request this by writing to
+{{SUPPORT_EMAIL}} from the account email. Archiving a workspace in the app does not erase its data and is
+not a deletion request.
+
+For a request by email, we verify authority, tell you about any active subscription and how to stop
+future charges, and offer a copy of the data before deletion. Verification is limited to what is
+reasonably necessary and is not used to delay an applicable legal deadline.
+
+**Time limit.** A deletion request confirmed in the app, or the owner's confirmed request by email, is a
+confirmed deletion instruction. The operator deletes the workspace's Customer Data from active systems
+through a controlled cleanup process without undue delay and no later than 30 calendar days after that
+instruction. The 7 days for changing your mind apply to account deletion. They and the 3 days after them
+are part of those 30 days. Deletion is not instant. When your account has been deleted, we confirm it by
+email. Publicly accessible images stop working by the time the workspace is deleted.
+
+**Receipt links.** Existing receipt links may remain accessible to anyone with the link until we disable it
+or delete the workspace, whichever happens first. Unless the closure request is withdrawn, we disable all
+remaining links no later than 30 calendar days after confirmation. This applies both to account deletion
+and to deleting one workspace. Contact the Business or {{PRIVACY_EMAIL}} to request earlier deactivation.
+
 Residual copies in backups are kept out of ordinary use and deleted within the following 30 days, so
 ordinarily no later than 60 days after the confirmed instruction. If a backup is ever restored, earlier
 deletion instructions are applied again before the data returns to use.
 
+These periods cover routine closure and isolated backups. We handle statutory privacy requests separately
+and comply with any earlier applicable deadline.
+
 We keep only the limited records described in the DPA and Privacy Notice, such as evidence of
 acceptance of these Terms, a minimal record of the deletion request and accounting records, for the
-periods stated there, with restricted access. Cancelling, not paying, a trial ending, deleting an
-individual login or deactivating a performer is not a deletion instruction.
+periods stated there, with restricted access. Other businesses continue to control records of your work in
+their workspaces, including a performer profile there, and of bookings you made as a client, subject to
+your rights under applicable law. Cancelling, not paying, a trial ending, removing a person's workspace access or
+deactivating a performer is not a deletion instruction.
 
 ### 17.4 Inactive restricted workspaces
 
@@ -691,9 +855,17 @@ agreement about the Service and replace prior statements on that subject. A sign
 only where it expressly identifies a conflicting clause. No Customer purchase-order terms change the
 agreement unless signed by both parties.
 
-These Terms are written in English. A translation may be provided for convenience; the English version
-prevails unless mandatory law requires otherwise. Electronic notices and acceptance may be used where
-legally valid. Headings and summaries aid reading but do not change the clauses.
+**Language.** These Terms, the DPA and the Refund & Cancellation Policy are published in English and
+Ukrainian. If the agreement with us is concluded in Ukrainian, the Ukrainian version governs in case
+of a discrepancy. In other cases the English version governs, and a translation into any other
+language is for convenience only. The language of the agreement is the language of the version
+presented to you when you accept it. It does not depend on your country. If you ask to conclude the
+agreement in the other of these two languages and we agree, the version we agree on governs. All of
+this is subject to mandatory law. This clause does not determine the language of your separate
+agreement with Paddle.
+
+Electronic notices and acceptance may be used where legally valid. Headings and summaries aid
+reading but do not change the clauses.
 
 ## 25. Contact and legal notices
 

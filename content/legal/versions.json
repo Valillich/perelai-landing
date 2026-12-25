@@ -1,44 +1,44 @@
 {
   "terms": {
-    "version": "2026-12-05.1",
-    "effectiveDate": "2026-12-05",
-    "sha256": "8e362694a74e487450cd46ef0b8fb6d1f8954532e8ed0c9da584811a8cf9974d",
-    "approvalRef": "owner-paddle-promo-codes-20261205"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "1ac49c7a82011eec34c015150d3c467ecf79208560aeca268a3f1c2bdbb7b9c2",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "privacy": {
-    "version": "2026-12-19.1",
-    "effectiveDate": "2026-12-19",
-    "sha256": "c68f2ae1e3fb04604ad471e49eaa1d84c69b32587ddf6ea11568a2ae12994a81",
-    "approvalRef": "owner-support-channels-20261219"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "86b762b0034a9776d2aa71bdbfd6dea78182c2b9a449fb22f82814eb80972585",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "dpa": {
-    "version": "2026-11-24.1",
-    "effectiveDate": "2026-11-24",
-    "sha256": "9bb58f2cb884b7c9164edf69a05c6819b4d019f2609467fa9ed85d226f42d91b",
-    "approvalRef": "owner-visit-deposit-release-b-20261124"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "ff423f3abd4c23aea9743d231e0328dbbdd334f1ac0d8517cce93b2e4ae438af",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "bookingTerms": {
-    "version": "2026-11-24.1",
-    "effectiveDate": "2026-11-24",
-    "sha256": "5386e60323c8c92f383367396e7b60aae09c351c290e6580b6ad13389abe404b",
-    "approvalRef": "owner-visit-deposit-release-b-20261124"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "5d5f86dd38135cb444975dd68546ceb2b6034b50c4c4d253d18d9cd1b8b3d4e9",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "cookies": {
-    "version": "2026-11-01.2",
-    "effectiveDate": "2026-11-01",
-    "sha256": "026a87028500c527ebe2640cd047cc29011380ccb75385fa36c9b55d1b4ed38c",
-    "approvalRef": "owner-platform-legal-evidence-20261017"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "e7e93d50422387fef8c0a60d0e254953aacfd7ee40c366e5d073f7213b37957a",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "subprocessors": {
-    "version": "2026-12-19.1",
-    "effectiveDate": "2026-12-19",
-    "sha256": "27d0c50ab9db32fcb1ad02e8cf4ae2ee4a0f555acb07f2fe05799c56246e31c1",
-    "approvalRef": "owner-support-channels-20261219"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "b18fbca793cac151bc3eb7e426739bf65e258cb7bb516a562c5b989bef3e582c",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   },
   "billing": {
-    "version": "2026-12-05.1",
-    "effectiveDate": "2026-12-05",
-    "sha256": "69badf5d04634e2e65193c77fbfc227863f5f9aa5d868ab25c936094a597d1af",
-    "approvalRef": "owner-paddle-promo-codes-20261205"
+    "version": "2026-12-25.1",
+    "effectiveDate": "2026-12-25",
+    "sha256": "be21992c0e895c5cf38e736bff891500263f6122b21dee9144e2a93faa5f6ec4",
+    "approvalRef": "owner-waitlist-sign-in-deletion-prices-20261225"
   }
 }

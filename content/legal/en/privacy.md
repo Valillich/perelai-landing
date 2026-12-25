@@ -1,11 +1,11 @@
 ---
 document: privacy
-version: "2026-12-19.1"
-effectiveDate: "2026-12-19"
-lastReviewedDate: "2026-12-19"
+version: "2026-12-25.1"
+effectiveDate: "2026-12-25"
+lastReviewedDate: "2026-12-25"
 status: approved
 sourceLocale: en
-approvedBy: "owner-support-channels-20261219"
+approvedBy: "owner-waitlist-sign-in-deletion-prices-20261225"
 ---
 
 # Perelai Privacy Notice
@@ -119,8 +119,20 @@ The actual data depends on the features used.
 
 - IP address, approximate location derived from it, browser, device and request data processed by
   our hosting and network providers to deliver and protect pages;
-- your language, theme and display preferences stored in your browser (see the
-  [Cookie Policy](/legal/cookies)).
+- your language and theme preferences, and a country specified in a page link and used to show
+  examples, stored in your browser (see the [Cookie Policy](/legal/cookies)).
+
+To decide which country's subscription price to show, our website checks your browser's time zone
+and language on your device. If they do not indicate Ukraine, Canada or Australia, it shows the
+United States price. We do not save this result or send it to our servers or Paddle. It does not set
+your billing country.
+
+Until you choose a language, our home page opens in the language your browser requests, if we offer it,
+or in English. If the time zone on your device belongs to Ukraine, the home page opens in Ukrainian
+instead, and some pages in English offer their Ukrainian version. The time zone is checked on your
+device. Our website does not save it or send it to our servers. We do not use your IP address to choose
+the website language or the country for the price. If you choose a language yourself, your browser
+remembers it (see the [Cookie Policy](/legal/cookies)).
 
 Our website does not use analytics, advertising pixels or marketing cookies. Campaign parameters in a
 link you open are not stored in your browser or passed to the app.
@@ -134,6 +146,8 @@ link you open are not stored in your browser or passed to the app.
 - role, permissions, invitations, workspace memberships and any linked performer profile;
 - language and preference settings;
 - sign-in, verification, security and audit events;
+- account deletion requests: their dates and status and, while a request is open, the earlier settings of
+  the workspaces it closes;
 - evidence of accepting our Terms, Data Processing Addendum and other documents, including the
   version, time, language and method.
 
@@ -141,14 +155,39 @@ We store passwords only as salted hashes, never in plain text.
 
 ### Subscriptions and billing
 
-Subscriptions are purchased through Paddle. Paddle collects the buyer's name, email, billing address,
-tax or business identifiers and payment details under its own
-[Privacy Notice](https://www.paddle.com/legal/privacy) and
-[Buyer Terms](https://www.paddle.com/legal/buyer-terms). We do not receive or store full card
-details. We receive and keep the information needed to administer access and records: the payer's
-account, Paddle customer, subscription and transaction identifiers, plan, amounts, currency, tax,
-billing period, status, refund and cancellation information, and limited payment-method details
-such as the card brand where Paddle provides them. We also keep trial eligibility and trial dates.
+By default, your billing country is the country recorded for your workspace. If you tell us that
+your billing address is in a different country, we use the information you give us to decide whether
+to approve that country for the workspace.
+
+For a price preview in the app, we send Paddle the plan's price identifier, a quantity of one, the
+code of your billing country and, for the United States, Canada and Australia, the billing postal
+code you enter. We do not send your email address for the preview.
+
+When you accept the offer and continue, we send Paddle your account email address, billing country
+and any postal code we asked for. Paddle uses them for your customer and address records, and Paddle
+Checkout then opens with these details. We do not store the postal code.
+
+We also send Paddle the selected plan and internal identifiers of your workspace, payer record,
+billing account and purchase attempt. We use them to match your subscription and its payments to the
+right workspace. They do not contain your name or email address, but we treat them as personal data
+while they can be linked to you. Paddle copies them from the first transaction to the subscription
+and its later transactions, including renewals, and keeps its own records under its [Privacy
+Notice](https://www.paddle.com/legal/privacy) and applicable law.
+
+When you accept an offer, we keep a record of the country, price, currency, tax information, amount
+due now and recurring amount shown in the preview, and the applicable price list version. We keep
+this separately from the actual amounts and currency reported by Paddle. The subscription and claims
+evidence period in section 12 applies to this price record. After payment, we compare the accepted
+plan, currency and price with those reported by Paddle and record any difference for manual review.
+
+Subscriptions are purchased through Paddle. In Paddle Checkout, Paddle also collects the buyer's
+name, email, billing address, tax or business identifiers and payment details under its own [Privacy
+Notice](https://www.paddle.com/legal/privacy) and [Buyer
+Terms](https://www.paddle.com/legal/buyer-terms). We do not receive or store full card details. We
+receive and keep the information needed to administer access and records: the payer's account,
+Paddle customer, subscription and transaction identifiers, plan, amounts, currency, tax, billing
+period, status, refund and cancellation information, and limited payment-method details such as the
+card brand where Paddle provides them. We also keep trial eligibility and trial dates.
 
 ### Support and enquiries
 
@@ -181,6 +220,11 @@ card details. Contacting support does not sign you up for marketing.
 - services, appointments, visits and service history;
 - requests, orders, reservations and public booking submissions, including the versions of business
   and Perelai terms presented and any acceptance recorded;
+- waitlist requests left on a public booking page or recorded by the business: the contact details and
+  contact method, service, preferred performer, days and hours, the existing appointment where the End
+  Client asks to come earlier, and the time the permission to be contacted was recorded; for requests
+  left on the booking page, also whether the email address was confirmed and the version of the
+  permission wording shown; for requests recorded by the business, also who recorded them;
 - prepayment request records (requested amount, currency, agreed total and remaining balance, payment
   deadline and status), End Client payment-report marks (such as selecting "I have paid"), business
   reconciliation and refund status entries (including applied and unapplied prepayment records), and
@@ -287,10 +331,12 @@ legal bases for Customer Personal Data.
 | answer general enquiries, assist people acting for a business and use optional details to troubleshoot a question | contact details, messages, relevant email attachments, visible social profile details where applicable, topic, request reference and any support context you choose to send | our legitimate interests in responding to requests and helping people use the Service |
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
-| remember language, theme and display choices | browser preferences | legitimate interests; storage necessary for the service you request |
-| administer trials, subscriptions and access | payer, trial, plan, Paddle status | performance of a contract; legitimate interests in reliable access control |
+| show a subscription price for an estimated country, choose the website language and remember display choices | browser time zone and language, saved language and theme, and a country specified in a page link for examples | legitimate interests; storage necessary for the service you request |
+| check the billing country, preview prices, open checkout and administer trials, subscriptions and access | payer, account email address, trial, plan, billing country, billing postal code where requested, price, currency, tax information, price list version, internal identifiers of the workspace, payer record, billing account and purchase attempt, and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
+| notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |
 | keep evidence of acceptance and resolve disputes | acceptance records, relevant account and billing records | legitimate interests in establishing, exercising or defending legal claims |
+| record, carry out and withdraw account deletion instructions, reconcile restored backups and establish or defend specific claims | internal account and workspace identifiers, request dates and status | our legitimate interests in carrying out the instruction correctly and showing that we did; legal obligation where a specific law requires the record |
 | secure Workspace Data Export | requester, Company, action, status, timestamps | legitimate interests in security |
 | comply with law and valid requests from authorities | relevant records | legal obligation |
 
@@ -308,11 +354,17 @@ transfers, deletion, return and audits.
 
 ## 8. Communications
 
-We send service messages such as email verification, password reset, security alerts, invitations,
-trial and subscription notices, support replies and legal notices. On a business's instructions we
-send its End Clients booking messages such as confirmations, proposed times, changes, reminders and
-cancellations. End Clients can manage booking reminders through the preference link in those
-messages.
+We may send service messages such as email verification, password reset, one-time security codes,
+workspace export results, trial and subscription notices, purchase confirmations, account deletion
+notices, support replies, and security and legal notices.
+On a business's instructions, we may send its End Clients service messages about their requests,
+appointments, reservations, orders, waitlist requests, prepayments, payments, refunds, receipts and
+service packages. These messages may include email verification, personal links to appointments,
+confirmations, proposed times, status updates, changes, reminders, cancellations, copies of accepted
+prepayment terms and notices that the business has kept a prepayment. When an End Client enters an
+email address for a waitlist request, we send a verification email. The business decides whether to
+contact the End Client about an opening and sends that message itself.
+End Clients can manage booking reminders using the preferences link in emails that include it.
 
 Perelai does not currently send marketing emails. If we introduce them, we will ask for any required
 consent first and include an unsubscribe link.
@@ -330,10 +382,15 @@ We disclose personal data only as needed for the purposes above to:
 - our infrastructure and service providers, listed with their functions and locations on our
   [Subprocessor List](/legal/subprocessors): Hetzner (application hosting and database), Cloudflare
   (network delivery, security, file storage and backup storage), Resend (email delivery, temporary
-  storage and delivery troubleshooting) and Zoho (support mailbox);
+  storage and delivery troubleshooting) and Zoho (support mailbox and a restricted mailbox with minimal
+  records of account deletion requests, used to apply them again after a backup is restored);
+- the authorised owners and the payer of a workspace, if they are different people. We notify them of
+  changes affecting workspace access, billing or renewal and limit each notice to the workspace, the
+  relevant dates, the billing or access status and any action the recipient needs to take;
 - Meta Platforms, when you message us on Instagram or Threads and we reply on that platform;
 - Google, when you choose Google sign-in or connect Google Calendar;
-- Paddle, as Merchant of Record for subscription purchases;
+- Paddle for price previews, to open checkout with the details described in section 4, and as Merchant
+  of Record for subscription purchases;
 - your browser vendor's push service, which relays encrypted notifications if you enable them;
 - people authorised by a business to access its workspace, according to their role;
 - professional advisers, insurers and auditors under confidentiality;
@@ -358,8 +415,9 @@ is collected:
   and any optional context you share. API logs can contain the full request, even if delivery fails.
   Resend delivers the message to our support mailbox hosted by Zoho Mail in the EU (`zoho.eu`).
   You can email {{SUPPORT_EMAIL}} directly instead of using the form;
-- Zoho Mail hosts our support mailbox in its EU service (`zoho.eu`). Its support and onward
-  processing may also take place outside the EU;
+- Zoho Mail hosts two of our mailboxes in its EU service (`zoho.eu`): the support mailbox and the
+  restricted mailbox with minimal records of account deletion requests, kept for backup recovery. Its
+  support and onward processing may also take place outside the EU;
 - Cloudflare's network delivers and protects web traffic in many countries;
 - Paddle and Google, and Meta if you contact us on Instagram or Threads, process data in their own
   international infrastructure; and
@@ -390,37 +448,68 @@ anonymise it. Routine cleanup is performed in cycles and may require the operato
 the maximum cleanup windows below are not an instant expiry function. Deleted database data can
 remain in restricted backups until the rotation described below removes it.
 
-The workspace control in the app archives a workspace; it does not erase its data. To request full
-workspace or account deletion, write to {{SUPPORT_EMAIL}}. We verify the requester's authority and
-coordinate the scope, any data return and the deletion. Some individual records can be deleted through
+You can delete your account in the app, under **My profile**, or by writing to {{SUPPORT_EMAIL}}
+from the account email. This also deletes every workspace of which you are the only owner. Access
+closes when you confirm. For 7 days you can withdraw the request by signing in and choosing **Keep
+my account**, or by writing to {{SUPPORT_EMAIL}} from the account email. A withdrawal received at
+{{SUPPORT_EMAIL}} before the stated deadline is timely even if we verify it later. When we accept
+your request, we begin disconnecting your Google Calendar connections and ask Paddle to stop renewal
+of the subscriptions you pay for. For 3 days after the withdrawal deadline we check for timely
+withdrawals. During those 3 days we do not permanently delete your account or its workspaces. We
+continue trying to stop renewal of the subscriptions you pay for while the request is open. The
+separate billing rules in [section 17.3 of the Terms](/legal/terms), including the exception for an
+overdue renewal, do not shorten this review period.
+
+If you only work in someone else's workspace, we delete your account and access. That business continues to
+control the records of your work there, including your performer profile, subject to your rights under
+applicable law.
+
+**What remains of the account.** We remove your sign-in details, name and language and replace your email
+address with a non-deliverable placeholder. We retain a disabled account identifier and limited technical
+metadata only while needed for records we may lawfully keep: billing, acceptance and deletion records and
+work recorded in another business's workspace. We treat them as personal data while they can be linked to
+you. Each kind of record follows its own period in the table below, and records in another business's
+workspace follow that business's instructions. You can ask {{PRIVACY_EMAIL}} to review whether the
+identifier is still needed.
+
+**If someone else is involved.** If different people own and pay for a workspace, we notify the authorised
+owners and the payer of changes affecting workspace access, billing or renewal, as described in section 10.
+
+To delete a workspace and keep your account, write to {{SUPPORT_EMAIL}} from the account email. We verify
+the requester's authority and coordinate the scope, any data return and the deletion. The workspace
+control in the app archives a workspace; it does not erase its data. Some individual records can be deleted through
 available controls; where related records prevent this, contact us for assistance. Archiving a client
-or workspace, cancelling a subscription or removing a login is not a full erasure request.
+or workspace, cancelling a subscription or removing a person's access is not a full erasure request.
 
 | Category | Retention |
 |---|---|
-| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose |
-| sign-in and security tokens | app sign-in tokens are valid for 1 day; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
+| account and profile | while the account exists; deleted within 30 days after a confirmed account deletion request, except the records below that have their own purpose. The 30 days include the 7 days for withdrawal and the following 3 days for checking timely withdrawals. The copy of your address used to send our final confirmation is scheduled for removal from the application's mail queue 3 days after active deletion; the email itself follows the Resend period in this table |
+| sign-in and security tokens | app sign-in tokens are valid for 1 day and are renewed while you stay signed in; a sign-in session ends within 30 days after its last renewal and no later than 180 days after you signed in; signing out ends it for that browser, and a password reset ends it in every browser; when we accept an account deletion request, we end all renewal sessions for that account and block access while the request is pending; after a sign-out or password reset, a sign-in token already issued may remain valid until its 1 day ends; Google sign-in state for 10 minutes; verification, reset and invitation tokens expire automatically and are removed by scheduled cleanup |
 | Perelai server, security and access logs | normally no longer than 90 days, unless needed to investigate a specific incident |
 | support conversations | in our active support mailbox and in the Instagram or Threads inboxes we control, up to 24 months after the last message in each conversation, longer only while an issue or claim is open; Meta keeps the copies it controls under its own policies |
-| support mailbox recovery and logs (Zoho Mail) | Deleted messages may remain in Trash for up to 180 days, depending on settings and message age. After removal from Trash, Zoho allows recovery for another 30 days. Zoho removes deleted data from backups after 3 months and keeps email logs for 6 months. |
+| recovery and logs of our support mailbox and of the restricted mailbox for account deletion records (Zoho Mail) | How long messages stay in the active mailboxes is stated in the separate rows about support conversations and account deletion records. Deleted messages may remain in Trash for up to 180 days, depending on settings and message age. After removal from Trash, Zoho allows recovery for another 30 days. Zoho removes deleted data from backups after 3 months and keeps email logs for 6 months. |
 | email requests sent to the Resend API, including in-app support requests | While our Resend account is active, Resend normally keeps message content and logs for 30 days in the United States. It keeps backup copies for 7 days on a separate schedule. If we terminate the service, the provider agreement allows up to 90 days for deletion of remaining customer data, subject to applicable law. |
 | evidence of acceptance of our Terms and other documents | 1095 calendar days after active deletion of the relevant account or workspace, covering minimal evidence of acceptance of Perelai documents and of platform-presented disclosures regarding Perelai's role, the recipient business identity and accepted booking/prepayment terms (`PERELAI_TERMS_ACCEPTANCE`, `PERELAI_TERMS_REFERENCE`, `BOOKING_AGREEMENT`, `VISIT_DEPOSIT_AGREEMENT`), restricted to acceptance and claims evidence and excluding external payment links and full client records (`MARKETING_OPT_IN` is not retained on this basis) |
 | trial, subscription and access records | while the subscription relationship exists; necessary subscription and claims evidence for 1095 calendar days after that relationship ends, subject to the separate accounting duties below |
 | Paddle transaction, invoice and payout records | for the statutory period applicable to each tax or accounting document, counted from the legally required reporting or other starting point and extended where an audit, dispute or law requires; workspace deletion does not restart or shorten that period |
 | uncompleted booking requests and contacts with no completed visit | eligible for cleanup 90 calendar days after closure (or creation if unanswered and not closed), including where a prepayment request was issued or reported as paid but no funds were actually received and no visit took place; removed within the following 30 calendar days, no later than 120 calendar days, subject to the shorter booking-notice limits below. Actual receipt or refund does not extend the ordinary client-record or booking-request-content periods; necessary operational settlement records follow their separate schedule below |
+| waitlist requests | a request left with a typed name and email address expires after 24 hours if it is not confirmed by email, and the next hourly cleanup removes it with that name and address; a request added to a client record — after that confirmation, directly from the End Client's personal booking link, or by the business's own staff — is removed by the first hourly cleanup once 30 calendar days have passed since it was withdrawn, closed or fulfilled, or its dates passed. A client record created on confirmation is removed with its last waitlist request if the business has not used or changed it since; otherwise it follows the period for contacts with no completed visit above or for ordinary client data below. Keyed digests of the IP address and of the email address or client record, used only to limit repeated requests to the same business, are erased by the first hourly cleanup after 24 hours. These periods apply to our application; the confirmation email itself, with the recipient address and delivery data, follows the longer Resend period in this table |
 | ordinary client contact data and visit history | eligible for cleanup 24 calendar months after the last completed visit; deleted or irreversibly anonymised within the following 30 calendar days, subject to the shorter booking-notice limits below and specific continuing purposes |
 | necessary operational prepayment and refund settlement records | where money was actually received or refunded, only the receipt/refund identifiers, amounts, reconciliation statuses and necessary request references are eligible for cleanup 24 calendar months after the last completed visit or completion of settlement or refund (whichever is later), and deleted or irreversibly anonymised within the following 30 calendar days, unless needed for an identified dispute or legal duty; this separate schedule does not extend retention of the full booking request or client profile |
-| workspace after a confirmed deletion instruction | operator-led deletion from active systems without undue delay and no later than 30 calendar days; residual backup copies removed within the following 30 calendar days; an earlier applicable legal deadline takes priority |
+| workspace after a confirmed deletion instruction | operator-led deletion from active systems without undue delay and no later than 30 calendar days; residual backup copies removed within the following 30 calendar days. These periods cover routine closure and isolated backups. We handle statutory privacy requests separately and comply with any earlier applicable deadline |
 | inactive workspace without a paid subscription or other valid access | may be closed after 6 consecutive months in restricted mode and at least 30 days' email notice to the owner; this is discretionary, not automatic deletion at 6 months. Ordinary retention still applies until closure, which starts the deletion schedule above |
 | minimal record of a workspace deletion | 1095 calendar days after completion, without the deleted workspace content |
+| minimal record of an account deletion request | internal account and workspace identifiers, dates and status, without your name, email address or workspace content. We keep a minimal record of a withdrawal to prevent an incorrect deletion after a restore. We keep a minimal record of a completed deletion to demonstrate that we carried out the instruction and to resolve related claims. A withdrawn request is removed by the first hourly cleanup once 30 calendar days have passed since you withdrew it, and a completed one once 1095 calendar days have passed since active deletion. The earlier settings of your workspaces are removed as soon as the request is withdrawn or completed. We keep a record longer only while a specific legal duty or dispute requires it |
+| copy of an account deletion request kept for backup recovery | internal identifiers, dates and status in a restricted mailbox outside our application server, hosted by Zoho Mail in the EU. We use it to apply deletions and withdrawals again if a backup is restored. We delete these messages once no backup made before the request was closed remains, normally about 30 days after it was closed; the Zoho recovery periods above then apply |
 | import files and previews | deleted when the import finishes or after 24 hours without activity; import issue reports expire after 7 days |
 | Workspace Data Export | each archive is available for 24 hours; action approvals expire after 10 minutes; export security records are kept for 12 months |
-| Google Calendar tokens and synchronisation state | until Calendar is disconnected or the workspace is deleted |
+| Google Calendar tokens and synchronisation state | until disconnection is completed or the relevant workspace is deleted. We initiate disconnection when we accept your account deletion request |
 | Perelai notification delivery logs | 180 days; read in-app notifications 90 days; archived in-app notifications 30 days; revoked push subscriptions 30 days |
 | public booking, prepayment request, status and confirmation links | expire automatically and are removed by scheduled cleanup after expiry |
+| receipt links | have no expiry date of their own. Public booking pages close when workspace closure is confirmed. Existing receipt links may remain accessible to anyone with the link until we disable it or delete the workspace, whichever happens first. Unless the closure request is withdrawn, we disable all remaining links no later than 30 calendar days after confirmation. Contact the business or {{PRIVACY_EMAIL}} to request earlier deactivation |
 | database backups | made daily; kept for up to 7 days in off-site storage and up to 10 days on the hosting server |
 
-Where a Business uses a Booking Privacy Notice v2, including with a refundable-prepayment
+Where a Business uses a Booking Privacy Notice v2 or v3, including with a refundable-prepayment
 policy, its shorter ordinary limits apply: ordinary contents of closed requests without a completed visit and related contacts are deleted
 no later than 90 calendar days after closure, and ordinary client records and service history are
 kept for no more than 24 calendar months after the last completed visit. For unanswered requests
@@ -460,7 +549,8 @@ Depending on where you live and the processing, you may have the right to:
 - withdraw consent where processing is based on consent; and
 - complain to a data protection authority.
 
-For Perelai controller data, contact {{PRIVACY_EMAIL}}. For Customer Personal Data, first contact the
+You can delete your account in the app, under **My profile** (section 12). For any other request about
+Perelai controller data, contact {{PRIVACY_EMAIL}}. For Customer Personal Data, first contact the
 business you dealt with; we will assist it. We may ask for information needed to verify your identity
 and protect others. We respond within the time required by applicable law, and in any case aim to
 respond within 30 days. Exercising your rights is free.
@@ -556,9 +646,10 @@ Some outcomes are determined automatically by fixed rules: public booking pages 
 booking lead time, required fields, email confirmation and anti-abuse limits, and, depending on the
 business's settings, may accept a valid request automatically; our trial rules allow one trial per
 payer; and a workspace is restricted automatically when a trial or paid period ends without a
-subscription. These rules implement the business's settings or our contract terms. If an automated
-outcome affects you, you can ask for a person to review it: contact the business for booking outcomes
-or {{SUPPORT_EMAIL}} for account and subscription outcomes.
+subscription, or when a renewal payment is still outstanding 7 days after the first failed attempt.
+These rules implement the business's settings or our contract terms. If an automated outcome affects
+you, you can ask for a person to review it: contact the business for booking outcomes or
+{{SUPPORT_EMAIL}} for account and subscription outcomes.
 
 ## 19. Changes to this notice
 
