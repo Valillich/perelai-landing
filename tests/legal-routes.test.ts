@@ -37,7 +37,7 @@ describe("Canonical Legal Routes and Pages (Source Level Contract)", () => {
   it("renders LegalDocumentPage with WebPage structured data", () => {
     const pageComp = source("components/legal/legal-document-page.tsx")
 
-    expect(pageComp).toContain("<LegalMarkdownRenderer content={interpolatedMarkdown} language={language} />")
+    expect(pageComp).toContain("<LegalMarkdownRenderer content={interpolatedMarkdown} locale={locale} />")
     expect(pageComp).toContain("<LegalNav currentSlug={slug} language={language} />")
     expect(pageComp).toContain("<LegalReturnToApp page={slug} locale={locale} version={frontMatter.version} labels={returnLabels} />")
     expect(pageComp).toContain("DRAFT — NOT FOR PRODUCTION OR RELIANCE")

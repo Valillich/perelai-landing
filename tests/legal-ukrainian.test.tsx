@@ -167,9 +167,11 @@ describe("Ukrainian legal documents", () => {
     for (const locale of ["uk", "pl"] as const) {
       const html = page("terms", locale)
       expect(html).toContain('lang="en"')
-      expect(html).toContain('href="/legal/privacy"')
+      expect(html).toContain(`href="/${locale}/legal/privacy"`)
+      // Only the text: the navigation above it uses the mocked Link.
+      expect(html.slice(html.indexOf("prose "))).not.toContain('href="/legal/')
       expect(html).toContain(messagesByLocale[locale].legal.englishNoticeText)
-      expect(html).toContain("Legal Centre · terms")
+      expect(html).toContain("Legal Centre · Terms of Service")
     }
   })
 })

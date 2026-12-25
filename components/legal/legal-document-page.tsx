@@ -26,7 +26,7 @@ export function LegalDocumentPage({
   const t = useTranslations("legal")
   const { slug, language, frontMatter, interpolatedMarkdown } = document
   const copy = LEGAL_COPY[language]
-  const documentName = language === "en" ? frontMatter.document : copy.documents[slug].title
+  const documentName = copy.documents[slug].title
   const isDraft = frontMatter.status === "draft"
   const canonicalPath = `/legal/${slug}`
   const returnLabels = {
@@ -117,7 +117,7 @@ export function LegalDocumentPage({
 
           {/* Rendered Prose */}
           <div className="mt-8 prose prose-slate max-w-none dark:prose-invert print:prose-neutral" lang={language}>
-            <LegalMarkdownRenderer content={interpolatedMarkdown} language={language} />
+            <LegalMarkdownRenderer content={interpolatedMarkdown} locale={locale} />
           </div>
 
           {/* Return Home Footer Navigation */}
