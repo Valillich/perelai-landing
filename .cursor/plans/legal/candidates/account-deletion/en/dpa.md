@@ -220,9 +220,11 @@ deadline shown by signing in and selecting "Keep my account" or by a verified re
 {{SUPPORT_EMAIL}}. Signing in alone does not withdraw it. A withdrawal received at {{SUPPORT_EMAIL}} before
 the stated deadline is timely even if Perelai verifies it later.
 For 3 days after the withdrawal deadline Perelai checks for timely withdrawals and verifies the
-owner's authority. During those 3 days Perelai does not permanently delete the account or its workspaces
-or ask Paddle to end their subscriptions immediately. While the request is open, Perelai continues
-trying to stop automatic renewal of subscriptions paid for by the person who requested deletion.
+owner's authority. During those 3 days Perelai does not permanently delete the account or its
+workspaces. While the request is open, Perelai continues trying to stop automatic renewal of
+subscriptions paid for by the person who requested deletion. The separate billing rules in section
+17.3 of the Terms, including the exception for an overdue renewal, do not shorten this review
+period.
 The withdrawal and review periods do not apply to a request to delete one workspace and keep
 the account. Neither period delays any earlier deadline required by law.
 
@@ -348,6 +350,9 @@ the powers of a Supervisory Authority.
 
 If documents conflict concerning Customer Personal Data, the order of precedence is: (1) the SCCs and
 UK Addendum, solely for the relevant Restricted Transfer; (2) this DPA; (3) the Agreement.
+
+The language rule in section 24 of the Terms also applies to this DPA. It does not change the text
+of the SCCs or the UK Addendum.
 
 ## 16. Regional terms
 

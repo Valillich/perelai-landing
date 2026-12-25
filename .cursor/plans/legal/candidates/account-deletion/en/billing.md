@@ -162,9 +162,10 @@ notify you by email at least 30 days before the change applies to your next rene
 cancel before it applies.
 
 **If your business moves to another country.** Section 13.3 of the [Terms](/legal/terms) explains
-when to contact us and how the price or billing currency may change. Any such change needs the
-payer's confirmation and does not affect a period already paid for. It does not replace or shorten
-the email notice described above.
+when to contact us and how the price or billing currency may change. The agreed price and currency
+stay the same unless the payer confirms a change, but taxes may change at a later renewal. A period
+already paid for is not affected. The 30-day email notice described above applies even if the payer
+confirms the new price earlier.
 
 Changing a paid subscription between SOLO and STUDIO is not currently available in the app.
 Cancelling and purchasing again later does not carry over or reinstate a promotional discount unless
@@ -199,19 +200,27 @@ does not renew. The confirmation shows the effective date. Closing a browser, un
 stopping use does not cancel a subscription. Cancelling renewal is different from requesting a refund or
 deleting a workspace.
 
-**If you delete your account.** Cancelling renewal keeps your access until the end of the paid period.
-Confirming account deletion closes your access immediately, even if paid time remains. We ask Paddle to
-stop renewal of each subscription you pay for, and retry while the deletion request is open.
+**If you delete your account.** Cancelling renewal keeps your access until the end of the paid
+period. Confirming account deletion closes your access immediately, even if paid time remains. We
+ask Paddle to stop renewal of each subscription you pay for, except as stated below for an overdue
+renewal, and retry while the deletion request is open.
+
+If you pay for a workspace that closes with your account and Paddle confirms, when we check, that
+its renewal payment is still overdue, we ask Paddle to cancel that subscription immediately, even
+during the withdrawal and review periods. If Paddle has already cancelled it, withdrawing your
+deletion request does not restore it, and you will need a new subscription to resume paid access. If
+the renewal has been paid by then, the usual rules in this section apply.
 
 A renewal payment may still go through before Paddle confirms cancellation. We review charges for periods
 when the workspace was closed and arrange any refund due through Paddle. If you see such a charge, you can
 report it as described in section 10, even after your account closes.
 
-If you do not withdraw the request in time, we then ask Paddle to end any subscription you pay for in the
-workspaces being deleted that is still in force. [Terms section 17.3](/legal/terms) gives the dates. If you
-withdraw, check your billing status. We do not
-automatically restart renewal that was turned off. If Paddle had not confirmed the change by then, we stop
-asking, renewal may still be on, and we tell you so that you can turn it off yourself.
+If you do not withdraw the request in time, we then ask Paddle to end any subscription you pay for
+in the workspaces being deleted that is still in force. [Terms section 17.3](/legal/terms) gives the
+dates. If you withdraw, check your billing status. We do not automatically restart renewal that was
+turned off or restore a subscription that Paddle has already cancelled. If Paddle had not confirmed
+the change by then, we stop asking, renewal may still be on, and we tell you so that you can turn it
+off yourself.
 
 **If the owner and the payer are different people.** We notify the authorised owners and the payer of changes
 affecting workspace access, billing or renewal. If someone else pays for your workspace, we coordinate
@@ -296,5 +305,6 @@ not require a paid plan.
 ## 13. Changes and records
 
 We show this Policy's version and effective date at the top. Prior versions are available on request
-from {{SUPPORT_EMAIL}}. Changes do not apply retroactively to a completed purchase, and material changes
-follow the notice process in the Terms. Keep your purchase confirmation for your records.
+from {{SUPPORT_EMAIL}}. Changes do not apply retroactively to a completed purchase, and material
+changes follow the notice process in the Terms. The language rule in section 24 of the Terms also
+applies to this Policy. Keep your purchase confirmation for your records.
