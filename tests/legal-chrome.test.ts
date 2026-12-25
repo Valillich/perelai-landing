@@ -66,7 +66,6 @@ describe("Legal Chrome Context and Parameter Allowlist", () => {
   it("runs the allowlisted app-context check from the document head before legal chrome can be parsed", () => {
     const layout = source("app/[locale]/layout.tsx")
     const documentPage = source("components/legal/legal-document-page.tsx")
-    const legacyPage = source("components/legal/legal-page.tsx")
 
     expect(layout).toContain("const legalChromeInlineScript")
     expect(layout).toContain('new URLSearchParams(window.location.search).get("from")')
@@ -83,7 +82,6 @@ describe("Legal Chrome Context and Parameter Allowlist", () => {
     expect(headScript).toBeLessThan(layout.indexOf("<body>"))
 
     expect(documentPage).not.toContain("legal-from-app")
-    expect(legacyPage).not.toContain("legal-from-app")
   })
 })
 

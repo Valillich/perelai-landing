@@ -176,6 +176,17 @@ describe("Ukrainian legal documents", () => {
   })
 })
 
+describe("the notice about a missing translation", () => {
+  // Which version prevails is a term of the contract, so the page must not state it.
+  it.each(readdirSync("messages"))("says nothing about the prevailing version in %s", (locale) => {
+    const legal = JSON.parse(readFileSync(join("messages", locale, "legal.json"), "utf8"))
+    expect(legal.englishNoticeText).toBeTruthy()
+    expect(JSON.stringify(legal)).not.toMatch(
+      /authoritative|binding|prevail|обязывающ|обязательн|юридическую силу|визначальн|обов.язков|wiążąc|bindend|verbindlich|vincula|vincolant|foi|bağlayıcı/i,
+    )
+  })
+})
+
 describe("published Ukrainian documents", () => {
   const installed = LEGAL_DOCUMENT_SLUGS.filter(slug => resolveLegalLanguage(slug, "uk") === "uk")
 
