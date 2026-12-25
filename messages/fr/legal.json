@@ -1,11 +1,4 @@
 {
-  "eyebrow": "Projet juridique — Founding Beta",
-  "lastUpdated": "Dernière mise à jour : {date}",
-  "draftTitle": "Brouillon.",
-  "draftBody": "Cette page est en cours de finalisation pendant la phase Founding Beta de Perelai. La version actuelle est en vigueur au {date} ; nous informerons les utilisateurs inscrits par e-mail avant toute modification majeure.",
-  "questions": "Questions :",
-  "bindingNotice": "La version anglaise fait foi juridiquement. Le texte définitif approuvé doit remplacer ce projet avant l'ouverture des inscriptions publiques.",
-  "englishOnlyNotice": "Ce projet n'est disponible qu'en anglais. Le texte définitif sera publié dans toutes les langues prises en charge.",
   "backHome": "Retour à Perelai",
   "returnTo": {
     "login": "Retour à la connexion",
@@ -14,5 +7,5 @@
     "booking": "Retour à la réservation"
   },
   "englishNoticeTitle": "Avis :",
-  "englishNoticeText": "Ce document est disponible en anglais. Le texte en anglais ci-dessous est la version faisant foi."
+  "englishNoticeText": "Ce document n'est pas publié en français. Le texte en anglais figure ci-dessous."
 }

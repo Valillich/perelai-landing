@@ -8,6 +8,7 @@ import catalog from "../data/niche-catalog.generated.json"
 import { APP_LOCALES, PUBLISHED_LOCALES } from "../i18n/locales"
 import { getLocalizedAlternates, localizePath } from "../i18n/paths"
 import { negotiatePublishedLocale } from "../i18n/negotiation"
+import { routing } from "../i18n/routing"
 import { proxy } from "../proxy"
 
 describe("the locale contract", () => {
@@ -40,17 +41,43 @@ describe("locale negotiation", () => {
 })
 
 describe("proxy", () => {
-  test("redirects an unprefixed root request to Polish once and persists it for a year", () => {
-    const response = proxy(
-      new NextRequest("https://perelai.com/", {
-        headers: { "accept-language": "pl-PL,pl;q=0.9" },
-      }),
-    )
+  const root = (headers: Record<string, string>) => proxy(new NextRequest("https://perelai.com/", { headers }))
+
+  test("sends the entry page to the browser language without saving it as a choice", () => {
+    const response = root({ "accept-language": "pl-PL,pl;q=0.9", "sec-fetch-dest": "document" })
 
     expect(response.status).toBe(307)
     expect(response.headers.get("location")).toBe("https://perelai.com/pl")
-    expect(response.cookies.get("NEXT_LOCALE")?.value).toBe("pl")
-    expect(response.cookies.get("NEXT_LOCALE")?.maxAge).toBe(60 * 60 * 24 * 365)
+    // A one-minute mark for the head script, which removes it at once.
+    expect(response.cookies.get("NEXT_LOCALE")?.value).toBe("auto-pl")
+    expect(response.cookies.get("NEXT_LOCALE")?.maxAge).toBe(60)
+  })
+
+  test("leaves no mark for crawlers, prefetches, Ukrainian browsers and saved choices", () => {
+    for (const headers of [
+      { "accept-language": "ru" },
+      { "accept-language": "ru", "sec-fetch-dest": "empty" },
+      { "accept-language": "uk", "sec-fetch-dest": "document" },
+      { "accept-language": "en", "sec-fetch-dest": "document", cookie: "NEXT_LOCALE=ru" },
+    ]) {
+      const response = root(headers as Record<string, string>)
+      expect(response.status).toBe(307)
+      expect(response.cookies.get("NEXT_LOCALE")).toBeUndefined()
+    }
+  })
+
+  test("a mark left behind is not a saved choice", () => {
+    expect(root({ "accept-language": "de", cookie: "NEXT_LOCALE=auto-ru" }).headers.get("location")).toBe("https://perelai.com/de")
+  })
+
+  test("keeps the language when the visitor comes to the home page from the site itself", () => {
+    const inside = { "accept-language": "ru", "sec-fetch-site": "same-origin", "sec-fetch-dest": "document" }
+    expect(root(inside).headers.get("location")).toBeNull()
+    expect(root({ ...inside, cookie: "NEXT_LOCALE=uk" }).headers.get("location")).toBe("https://perelai.com/uk")
+  })
+
+  test("next-intl does not save a language just because a page was opened", () => {
+    expect(routing.localeCookie).toBe(false)
   })
 
   test.each(["uk", "pl"])("does not redirect a path that already has the explicit %s locale prefix", (locale) => {

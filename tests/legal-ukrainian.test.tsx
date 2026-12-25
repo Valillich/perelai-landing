@@ -167,10 +167,23 @@ describe("Ukrainian legal documents", () => {
     for (const locale of ["uk", "pl"] as const) {
       const html = page("terms", locale)
       expect(html).toContain('lang="en"')
-      expect(html).toContain('href="/legal/privacy"')
+      expect(html).toContain(`href="/${locale}/legal/privacy"`)
+      // Only the text: the navigation above it uses the mocked Link.
+      expect(html.slice(html.indexOf("prose "))).not.toContain('href="/legal/')
       expect(html).toContain(messagesByLocale[locale].legal.englishNoticeText)
-      expect(html).toContain("Legal Centre · terms")
+      expect(html).toContain("Legal Centre · Terms of Service")
     }
+  })
+})
+
+describe("the notice about a missing translation", () => {
+  // Which version prevails is a term of the contract, so the page must not state it.
+  it.each(readdirSync("messages"))("says nothing about the prevailing version in %s", (locale) => {
+    const legal = JSON.parse(readFileSync(join("messages", locale, "legal.json"), "utf8"))
+    expect(legal.englishNoticeText).toBeTruthy()
+    expect(JSON.stringify(legal)).not.toMatch(
+      /authoritative|binding|prevail|обязывающ|обязательн|юридическую силу|визначальн|обов.язков|wiążąc|bindend|verbindlich|vincula|vincolant|foi|bağlayıcı/i,
+    )
   })
 })
 

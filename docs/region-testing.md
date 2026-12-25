@@ -75,3 +75,25 @@ To exercise the real detection path, change the signal detection actually reads:
   the tab (`navigator.language` is read at page load).
 
 Clear `localStorage['perelai-market']` first, or the pin will win in the mocks.
+
+## Ukrainian by default
+
+A visitor whose timezone belongs to Ukraine (the same table as for the price) and who has not chosen a
+language gets Ukrainian. The IP address is never used. The script is `i18n/ukrainian-visitor.ts`; it runs
+in the document head, before the first paint.
+
+| The visitor opens | Result |
+|---|---|
+| `/` | `/uk`, with the query and the hash kept |
+| `/` with a Russian, Polish, … browser | the server answers with `/ru`, `/pl`, …, then the script opens `/uk` |
+| `/ru`, `/pl/pricing` or any other address that names its language, and `/en` with an English browser | stays |
+| `/pricing`, `/legal/*` | stays, with a link to the Ukrainian version |
+| any page after choosing a language in the menu or using that link | the chosen language wins |
+
+`NEXT_LOCALE` holds a language for a year only when the visitor chose it. When the server picks the
+language of the entry page from the browser, it writes `auto-ru` there for a minute, so that the script can
+tell this visit from someone who opened `/ru` directly; the script removes it at once. Crawlers and
+visitors without JavaScript get the page they got before. Cookies set by older builds look like a choice
+and are treated as one until they expire.
+
+To test it, override the timezone with `Europe/Kyiv` as described above and clear the cookie `NEXT_LOCALE`.

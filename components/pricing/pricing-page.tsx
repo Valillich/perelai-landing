@@ -17,6 +17,7 @@ import {
   PricingPageViewTracker,
   PricingSectionViewTracker,
 } from "@/components/analytics/page-view-tracker"
+import { UkrainianVersionLink } from "@/components/ukrainian-version-link"
 import type { PublishedLocale } from "@/i18n/locales"
 
 export function PricingPage({ locale }: { locale: PublishedLocale }) {
@@ -30,6 +31,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
       <PageViewTracker landingPath="/pricing" locale={locale} pageType="pricing" />
       <PricingPageViewTracker />
       <LandingHeader locale={locale} canonicalPath="/pricing" />
+      {locale === "en" && <UkrainianVersionLink pathname="/pricing" />}
       <div className="flex-1">
         <section className="px-4 pb-8 pt-14 sm:px-6 sm:pb-9 sm:pt-16">
           <Reveal className="mx-auto max-w-3xl text-center">

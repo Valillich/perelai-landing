@@ -10,6 +10,7 @@ import { LegalMarkdownRenderer } from "@/components/legal/legal-markdown-rendere
 import { LegalNav, LegalNavFallback } from "@/components/legal/legal-nav"
 import { LegalPrintButton } from "@/components/legal/legal-print-button"
 import { LegalReturnToApp } from "@/components/legal/return-to-app"
+import { UkrainianVersionLink } from "@/components/ukrainian-version-link"
 import type { PublishedLocale } from "@/i18n/locales"
 import { LEGAL_COPY } from "@/lib/legal/copy"
 import type { LoadedLegalDocument } from "@/lib/legal/types"
@@ -26,7 +27,7 @@ export function LegalDocumentPage({
   const t = useTranslations("legal")
   const { slug, language, frontMatter, interpolatedMarkdown } = document
   const copy = LEGAL_COPY[language]
-  const documentName = language === "en" ? frontMatter.document : copy.documents[slug].title
+  const documentName = copy.documents[slug].title
   const isDraft = frontMatter.status === "draft"
   const canonicalPath = `/legal/${slug}`
   const returnLabels = {
@@ -41,6 +42,7 @@ export function LegalDocumentPage({
     <LegalChromeProvider>
       <main className="flex min-h-screen flex-col bg-background text-foreground print:bg-white print:text-black">
         <LegalMarketingHeader locale={locale} canonicalPath={canonicalPath} />
+        {locale === "en" && <UkrainianVersionLink pathname={canonicalPath} />}
 
         <article className="flex-1 px-4 py-10 sm:px-6 sm:py-16 print:p-0 print:py-4">
           <div className="mx-auto max-w-4xl print:max-w-none">
@@ -117,7 +119,7 @@ export function LegalDocumentPage({
 
           {/* Rendered Prose */}
           <div className="mt-8 prose prose-slate max-w-none dark:prose-invert print:prose-neutral" lang={language}>
-            <LegalMarkdownRenderer content={interpolatedMarkdown} language={language} />
+            <LegalMarkdownRenderer content={interpolatedMarkdown} locale={locale} />
           </div>
 
           {/* Return Home Footer Navigation */}
