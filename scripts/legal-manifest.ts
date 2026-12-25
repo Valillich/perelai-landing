@@ -57,6 +57,7 @@ for (const language of LEGAL_LANGUAGES) {
     next[slugToManifestKey(slug)] = {
       version: frontMatter.version,
       effectiveDate: frontMatter.effectiveDate,
+      ...(frontMatter.existingCustomersFrom ? { existingCustomersFrom: frontMatter.existingCustomersFrom } : {}),
       sha256: renderedHash,
       approvalRef: frontMatter.approvedBy ?? "",
     }

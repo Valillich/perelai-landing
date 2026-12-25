@@ -26,6 +26,16 @@ export function isValidIsoDate(dateString: string): boolean {
   )
 }
 
+/** The Terms promise existing customers this much notice. */
+const NOTICE_DAYS = 30
+
+function isNoticePeriod(effectiveDate: string, existingCustomersFrom: string): boolean {
+  return (
+    isValidIsoDate(existingCustomersFrom) &&
+    Date.parse(existingCustomersFrom) - Date.parse(effectiveDate) >= NOTICE_DAYS * 86_400_000
+  )
+}
+
 export function parseRawFrontMatter(rawContent: string): {
   frontMatterRecord: Record<string, string>
   body: string
@@ -122,6 +132,7 @@ export function validateDocumentFrontMatter(
     throw new Error("Front matter must specify 'sourceLocale'")
   }
 
+  const existingCustomersFrom = record.existingCustomersFrom?.trim()
   const lastReviewedDate = record.lastReviewedDate?.trim()
   const approvedBy = record.approvedBy?.trim()
 
@@ -137,6 +148,12 @@ export function validateDocumentFrontMatter(
       throw new Error(`Approved document effectiveDate must be valid YYYY-MM-DD: "${effectiveDate}"`)
     }
 
+    if (existingCustomersFrom && !isNoticePeriod(effectiveDate, existingCustomersFrom)) {
+      throw new Error(
+        `Approved document existingCustomersFrom must be a valid YYYY-MM-DD at least ${NOTICE_DAYS} days after effectiveDate: "${existingCustomersFrom}"`
+      )
+    }
+
     if (lastReviewedDate && (lastReviewedDate.includes("[TBD") || !isValidIsoDate(lastReviewedDate))) {
       throw new Error(`Approved document lastReviewedDate must be valid YYYY-MM-DD: "${lastReviewedDate}"`)
     }
@@ -150,6 +167,7 @@ export function validateDocumentFrontMatter(
     document,
     version,
     effectiveDate,
+    existingCustomersFrom: existingCustomersFrom || undefined,
     lastReviewedDate: lastReviewedDate || undefined,
     status,
     sourceLocale,

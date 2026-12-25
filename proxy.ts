@@ -80,5 +80,10 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: [
+    "/((?!api|_next|_vercel|.*\\..*).*)",
+    // A version has a dot in it, like a file name.
+    "/legal/:document/:version",
+    "/:locale/legal/:document/:version",
+  ],
 }

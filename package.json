@@ -14,6 +14,7 @@
     "check:uniqueness": "tsx scripts/check-uniqueness.mjs",
     "verify:niches": "tsx scripts/verify-niches.mjs && pnpm check:uniqueness",
     "legal:manifest": "tsx scripts/legal-manifest.ts",
+    "legal:archive": "tsx scripts/legal-archive.ts",
     "generate:commercial": "node --import tsx scripts/commercial-catalog.mjs --write",
     "verify:commercial": "node --import tsx scripts/commercial-catalog.mjs"
   },

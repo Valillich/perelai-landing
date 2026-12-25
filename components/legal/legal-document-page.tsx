@@ -12,6 +12,8 @@ import { LegalPrintButton } from "@/components/legal/legal-print-button"
 import { LegalReturnToApp } from "@/components/legal/return-to-app"
 import { UkrainianVersionLink } from "@/components/ukrainian-version-link"
 import type { PublishedLocale } from "@/i18n/locales"
+import { localizePath } from "@/i18n/paths"
+import type { ArchivedLegalDocument } from "@/lib/legal/archive"
 import { LEGAL_COPY } from "@/lib/legal/copy"
 import type { LoadedLegalDocument } from "@/lib/legal/types"
 
@@ -19,17 +21,24 @@ export function LegalDocumentPage({
   document,
   locale,
   canonicalUrl,
+  priorVersions = [],
+  isPrior = false,
 }: {
-  document: LoadedLegalDocument
+  document: LoadedLegalDocument | ArchivedLegalDocument
   locale: PublishedLocale
   canonicalUrl: string
+  /** Archived versions to link to, newest first. */
+  priorVersions?: string[]
+  /** The document itself is an archived version. */
+  isPrior?: boolean
 }) {
   const t = useTranslations("legal")
   const { slug, language, frontMatter, interpolatedMarkdown } = document
   const copy = LEGAL_COPY[language]
   const documentName = copy.documents[slug].title
   const isDraft = frontMatter.status === "draft"
-  const canonicalPath = `/legal/${slug}`
+  const currentPath = `/legal/${slug}`
+  const canonicalPath = isPrior ? `${currentPath}/${frontMatter.version}` : currentPath
   const returnLabels = {
     ...copy.returnTo,
     login: `← ${t("returnTo.login")}`,
@@ -77,6 +86,20 @@ export function LegalDocumentPage({
             </aside>
           )}
 
+          {isPrior && (
+            <aside className="my-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-[14px] text-foreground">
+              <p>
+                <strong>{copy.priorNotice}</strong>{" "}
+                <a
+                  href={localizePath(locale, currentPath)}
+                  className="inline-block font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-700 print:hidden"
+                >
+                  {copy.priorNoticeLink}
+                </a>
+              </p>
+            </aside>
+          )}
+
           {/* Document Header & Versioning Details */}
           <header className="border-b border-border pb-6 pt-2 print:border-b-2 print:border-black">
             <p className="text-[13px] font-semibold uppercase tracking-wider text-brand-600 print:text-black">
@@ -91,6 +114,12 @@ export function LegalDocumentPage({
                 <strong className="font-semibold text-foreground print:text-black">{copy.effective}</strong>{" "}
                 <span>{frontMatter.effectiveDate}</span>
               </div>
+              {frontMatter.existingCustomersFrom && (
+                <div>
+                  <strong className="font-semibold text-foreground print:text-black">{copy.existingCustomers}</strong>{" "}
+                  <span>{copy.existingCustomersFrom(frontMatter.existingCustomersFrom)}</span>
+                </div>
+              )}
               {frontMatter.lastReviewedDate && (
                 <div>
                   <strong className="font-semibold text-foreground print:text-black">{copy.lastReviewed}</strong>{" "}
@@ -99,13 +128,26 @@ export function LegalDocumentPage({
               )}
             </div>
 
-            {/* Archive link */}
-            <div className="mt-3 text-[13px] text-muted-foreground print:hidden">
-              <span>{copy.priorVersions} </span>
-              <span className="text-subtle-text">
-                {copy.priorVersionsNote}
-              </span>
-            </div>
+            {frontMatter.existingCustomersFrom && !isPrior && (
+              <p className="mt-3 text-[13px] text-muted-foreground print:text-black">{copy.existingCustomersNote}</p>
+            )}
+
+            {/* Archive links */}
+            {!isPrior && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 text-[13px] text-muted-foreground print:hidden">
+                <span>{copy.priorVersions}</span>
+                {priorVersions.length === 0 && <span className="text-subtle-text">{copy.priorVersionsNote}</span>}
+                {priorVersions.map((version) => (
+                  <a
+                    key={version}
+                    href={localizePath(locale, `${currentPath}/${version}`)}
+                    className="inline-flex min-h-8 items-center font-mono text-brand-600 underline underline-offset-2 hover:text-brand-700"
+                  >
+                    {version}
+                  </a>
+                ))}
+              </div>
+            )}
           </header>
 
           {/* The page language has no approved text of its own */}

@@ -47,6 +47,8 @@ export interface LegalDocumentFrontMatter {
   document: LegalDocumentSlug
   version: string
   effectiveDate: string
+  /** The day this version starts to apply to customers who accepted an earlier one. */
+  existingCustomersFrom?: string
   lastReviewedDate?: string
   status: LegalDocumentStatus
   sourceLocale: string
@@ -93,6 +95,7 @@ export interface LegalIdentity {
 export interface LegalApprovalManifestEntry {
   version: string
   effectiveDate: string
+  existingCustomersFrom?: string
   sha256: string
   approvalRef: string
 }

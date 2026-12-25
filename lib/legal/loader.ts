@@ -9,6 +9,7 @@ import {
   LEGAL_DOCUMENT_SLUGS,
   slugToManifestKey,
   type LegalApprovalManifest,
+  type LegalDocumentFrontMatter,
   type LegalDocumentSlug,
   type LegalIdentity,
   type LegalLanguage,
@@ -91,6 +92,9 @@ export function resolveLegalLanguage(
   return hasText || hasApproval ? "uk" : "en"
 }
 
+const datesOf = ({ version, effectiveDate, existingCustomersFrom }: LegalDocumentFrontMatter) =>
+  `${version} (${[effectiveDate, existingCustomersFrom].filter(Boolean).join(", ")})`
+
 /**
  * Loads, parses, interpolates and verifies a canonical legal document.
  * 
@@ -99,7 +103,7 @@ export function resolveLegalLanguage(
  * - unresolved [TBD]
  * - unresolved tokens
  * - manifest unpopulated or hash mismatch
- * - a translation whose version or effective date differs from the English text
+ * - a translation whose version or dates differ from the English text
  */
 export function loadLegalDocument(
   slug: LegalDocumentSlug,
@@ -144,10 +148,14 @@ export function loadLegalDocument(
 
   if (language !== "en") {
     const { frontMatter: source } = readDocument("en")
-    if (source.version !== frontMatter.version || source.effectiveDate !== frontMatter.effectiveDate) {
+    if (
+      source.version !== frontMatter.version ||
+      source.effectiveDate !== frontMatter.effectiveDate ||
+      source.existingCustomersFrom !== frontMatter.existingCustomersFrom
+    ) {
       verification.blockedReasons.push({
         code: "TRANSLATION_OUTDATED",
-        message: `The '${language}' text of '${slug}' is ${frontMatter.version} (${frontMatter.effectiveDate}), the English one is ${source.version} (${source.effectiveDate}).`,
+        message: `The '${language}' text of '${slug}' is ${datesOf(frontMatter)}, the English one is ${datesOf(source)}.`,
       })
       verification.validForProduction = false
     }

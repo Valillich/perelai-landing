@@ -6,9 +6,14 @@ interface LegalPageCopy {
   centre: string
   version: string
   effective: string
+  existingCustomers: string
+  existingCustomersFrom: (date: string) => string
+  existingCustomersNote: string
   lastReviewed: string
   priorVersions: string
   priorVersionsNote: string
+  priorNotice: string
+  priorNoticeLink: string
   print: string
   /** Links back to the app that `messages/{locale}/legal.json` does not cover. */
   returnTo: Record<
@@ -65,9 +70,15 @@ export const LEGAL_COPY: Record<LegalLanguage, LegalPageCopy> = {
     centre: "Legal Centre",
     version: "Version:",
     effective: "Effective:",
+    existingCustomers: "For existing customers:",
+    existingCustomersFrom: (date) => `from ${date}`,
+    existingCustomersNote:
+      "If you accepted an earlier version of our Terms of Service, the previous version of this document applies to you until this date. Your own date may be later: see our email or your Perelai profile.",
     lastReviewed: "Last reviewed:",
     priorVersions: "Prior versions:",
     priorVersionsNote: "Prior versions are archived and available on request from support@perelai.app.",
+    priorNotice: "This is a previous version. A newer one has been published.",
+    priorNoticeLink: "Read the current version",
     print: "Print / Save PDF",
     returnTo: {
       onboarding: "Return to onboarding →",
@@ -121,9 +132,15 @@ export const LEGAL_COPY: Record<LegalLanguage, LegalPageCopy> = {
     centre: "Юридичні документи",
     version: "Версія:",
     effective: "Діє з:",
+    existingCustomers: "Для тих, хто вже користується Perelai:",
+    existingCustomersFrom: (date) => `з ${date}`,
+    existingCustomersNote:
+      "Якщо ви приймали попередню версію Умов користування, до цієї дати для вас діє попередня версія цього документа. Ваша власна дата може бути пізнішою: вона вказана в нашому листі та у вашому профілі Perelai.",
     lastReviewed: "Остання перевірка:",
     priorVersions: "Попередні версії:",
     priorVersionsNote: "Зберігаються в архіві. Щоб отримати їх, напишіть на support@perelai.app.",
+    priorNotice: "Це попередня версія. Уже опубліковано новішу.",
+    priorNoticeLink: "Читати чинну версію",
     print: "Друк / Зберегти PDF",
     returnTo: {
       onboarding: "Повернутися до налаштування бізнесу →",

@@ -33,7 +33,7 @@ export interface VerifyApprovalOptions {
  * - no unresolved {{...}} tokens
  * - manifest entry must be populated (version, effectiveDate, sha256, approvalRef)
  * - rendered hash must match manifest.sha256
- * - frontMatter version and effectiveDate must match manifest
+ * - frontMatter version, effectiveDate and existingCustomersFrom must match manifest
  */
 export function verifyDocumentApproval({
   slug,
@@ -118,6 +118,13 @@ export function verifyDocumentApproval({
         blockedReasons.push({
           code: "DATE_INVALID",
           message: `Front matter effectiveDate '${frontMatter.effectiveDate}' does not match manifest effectiveDate '${entry.effectiveDate}' for '${slug}'.`,
+        })
+      }
+
+      if (entry.existingCustomersFrom !== frontMatter.existingCustomersFrom) {
+        blockedReasons.push({
+          code: "DATE_INVALID",
+          message: `Front matter existingCustomersFrom '${frontMatter.existingCustomersFrom ?? "none"}' does not match manifest existingCustomersFrom '${entry.existingCustomersFrom ?? "none"}' for '${slug}'.`,
         })
       }
     }

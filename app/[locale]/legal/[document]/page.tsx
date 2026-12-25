@@ -7,6 +7,7 @@ import {
   LEGAL_COPY,
   LEGAL_DOCUMENT_SLUGS,
   isLegalProductionGateEnabled,
+  listArchivedVersions,
   loadLegalDocument,
   resolveLegalLanguage,
   type LegalDocumentSlug,
@@ -80,5 +81,14 @@ export default async function LegalCanonicalPage({ params }: PageProps) {
   const canonicalUrl = toAbsoluteLandingUrl(localizePath(locale as PublishedLocale, `/legal/${slug}`))
   const doc = loadPageDocument(slug, locale)
 
-  return <LegalDocumentPage document={doc} locale={locale as PublishedLocale} canonicalUrl={canonicalUrl} />
+  const priorVersions = listArchivedVersions(slug, doc.language).filter((version) => version !== doc.frontMatter.version)
+
+  return (
+    <LegalDocumentPage
+      document={doc}
+      locale={locale as PublishedLocale}
+      canonicalUrl={canonicalUrl}
+      priorVersions={priorVersions}
+    />
+  )
 }
