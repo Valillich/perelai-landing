@@ -417,6 +417,8 @@ of a Customer's End Client services.
 We set country prices for the United States (USD), Ukraine (UAH), Canada (CAD) and Australia (AUD).
 These prices may differ from a currency conversion. At present, you can buy a web subscription only
 if your billing country is one of these four. If it is another country, contact {{SUPPORT_EMAIL}}.
+We open purchases in these countries at different times. If they are not open yet for your billing
+country, the app tells you before payment and nothing is charged.
 
 Country prices are intended for businesses that operate in the relevant country. By default, your
 billing country is the country where your business operates, as recorded for the Company. If your
@@ -431,7 +433,8 @@ operates. That alone does not breach these Terms.
 
 If we cannot verify that you are eligible for a regional price, we may ask you to correct the
 information and decline a new purchase at that price. We do not charge a price difference for an
-earlier period.
+earlier period. An unconfirmed right to a regional price does not by itself end access for a period
+already paid for. Our rights under section 16 are not affected.
 
 If your business moves to another country, contact {{SUPPORT_EMAIL}} before your next renewal. A
 temporary trip or a payment card from another country is not a move. A move does not by itself

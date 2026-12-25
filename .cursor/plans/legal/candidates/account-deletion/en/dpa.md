@@ -379,6 +379,9 @@ Perelai processes Customer Personal Data only to provide the Service on the Cust
 assist the Customer, taking account of the information available, with access and correction requests
 and with assessing and notifying breaches of security safeguards or eligible data breaches.
 
+To the extent the Privacy Act 1988 (Cth) applies to Perelai's handling of Customer Personal Data,
+Perelai will comply with that Act and the Australian Privacy Principles.
+
 ## 17. Term and changes
 
 This DPA applies while Perelai processes Customer Personal Data and continues until that data is

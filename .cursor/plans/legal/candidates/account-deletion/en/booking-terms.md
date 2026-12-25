@@ -306,6 +306,13 @@ be recorded with it. Prior versions are available on request from {{SUPPORT_EMAI
 
 A change to these Booking Terms does not silently change the Business terms version you accepted.
 
+**Language.** These Booking Terms are published in English and Ukrainian. If you accept the Ukrainian
+version, it governs in case of a discrepancy. In other cases the English version governs, and a
+translation into any other language is for convenience only. The version you accept is the one
+presented to you at that time. It does not depend on your country. All of this is subject to mandatory
+law, including consumer law that applies to you. This clause does not determine the language of the
+Business terms.
+
 ## 15. Contact
 
 - Perelai technical support: {{SUPPORT_EMAIL}}

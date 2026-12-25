@@ -91,7 +91,9 @@ new web subscriptions in these countries.
 | Australia | Australian dollar (AUD) |
 
 At present, you can buy a web subscription only if your billing country is in this table. If it is
-another country, contact {{SUPPORT_EMAIL}}.
+another country, contact {{SUPPORT_EMAIL}}. We open purchases in these countries at different times.
+If they are not open yet for your billing country, the app tells you before payment and nothing is
+charged.
 
 There are no annual plans or lifetime price locks. STUDIO+ is contact-only: asking about it does not
 purchase a subscription, reserve a price or capacity, or grant access.

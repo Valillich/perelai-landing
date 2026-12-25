@@ -1,6 +1,6 @@
 import catalog from "@/data/niche-catalog.generated.json"
 import { getEnabledNichePages } from "@/config/niche-pages"
-import { PRICING_CAPABILITY_KEYS, PRICING_MARKETS, PRICING_PLANS, PRICING_REVISION, monthlyPrice, pricingCurrency } from "@/content/pricing"
+import { PRICING_CAPABILITY_KEYS, PRICING_MARKETS, PRICING_PLANS, PRICING_REVISION, isPurchaseMarket, monthlyPrice, pricingCurrency } from "@/content/pricing"
 import devicesEn from "@/messages/en/devices.json"
 import homeEn from "@/messages/en/home.json"
 import pricingEn from "@/messages/en/pricing.json"
@@ -20,7 +20,8 @@ function monthlyPlans(): string[] {
       const plans = PRICING_PLANS.map(plan =>
         `${plan.name}: ${monthlyPrice(code, plan.offerCode)}${pricingEn.plans.perMonth}`
       )
-      return `${SUPPORTED_MARKETS[code].name} (${pricingCurrency(code)}): ${plans.join(", ")}; ${pricingEn.plans.perBusiness}`
+      const closed = isPaidSubscriptionsLive() && !isPurchaseMarket(code) ? `. ${pricingEn.plans.availability}` : ""
+      return `${SUPPORTED_MARKETS[code].name} (${pricingCurrency(code)}): ${plans.join(", ")}; ${pricingEn.plans.perBusiness}${closed}`
     }),
     ...PRICING_PLANS.map(plan => {
       const capacity = pricingEn.plans[plan.code].capacity.replace("{limit}", String(plan.performerLimit))

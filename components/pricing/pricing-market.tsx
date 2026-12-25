@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
-import { PRICING_MARKETS, PRICING_REVISION, monthlyPrice, pricingTaxMode, type PricingMarket, type PRICING_PLANS } from "@/content/pricing"
+import { PRICING_MARKETS, PRICING_REVISION, isPurchaseMarket, monthlyPrice, pricingTaxMode, type PricingMarket, type PRICING_PLANS } from "@/content/pricing"
 import { detectBrowserPricingMarket } from "@/lib/pricing-market"
 
 /** `null` until the browser has detected the country. */
@@ -14,9 +14,11 @@ const subscribe = () => () => {}
  * The server renders the US price for everyone. It holds its place but stays
  * invisible until the country is known, so a visitor never sees one price
  * replaced by another. Without JavaScript the `noscript` rule shows it.
+ * `checkoutLive`: a country that is still closed says so next to its price.
  */
-export function PricingMarketProvider({ children }: { children: ReactNode }) {
+export function PricingMarketProvider({ checkoutLive, children }: { checkoutLive: boolean; children: ReactNode }) {
   const t = useTranslations("pricing.market")
+  const tPlans = useTranslations("pricing.plans")
   const market = useSyncExternalStore(subscribe, detectBrowserPricingMarket, () => null)
 
   return (
@@ -37,6 +39,7 @@ export function PricingMarketProvider({ children }: { children: ReactNode }) {
             className={`col-start-1 row-start-1 text-balance ${code === market ? "" : "invisible"}`}
           >
             {t(code)} {t(pricingTaxMode(code))} {t("billingCountry")}
+            {checkoutLive && !isPurchaseMarket(code) ? ` ${tPlans("availability")}` : null}
           </p>
         ))}
       </div>

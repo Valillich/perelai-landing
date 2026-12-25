@@ -7,6 +7,16 @@ export const PRICING_REVISION = prices.revision
 export type PricingMarket = keyof typeof prices.markets
 export const PRICING_MARKETS = Object.keys(prices.markets) as PricingMarket[]
 
+/**
+ * Countries whose businesses can buy a subscription. Keep equal to `BILLING_PURCHASE_COUNTRIES`
+ * of the app. Ukraine waits for a Ukrainian acquirer (owner decision 2026-12-25).
+ */
+const PURCHASE_MARKETS: readonly PricingMarket[] = ["US", "CA", "AU"]
+
+export function isPurchaseMarket(code: PricingMarket) {
+  return PURCHASE_MARKETS.includes(code)
+}
+
 export function isPricingMarket(code: string): code is PricingMarket {
   return Object.hasOwn(prices.markets, code)
 }

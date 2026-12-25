@@ -99,6 +99,14 @@ describe("Pricing publication composition", () => {
     }
   })
 
+  it.each(PUBLISHED_LOCALES)("keeps saying that only Ukraine is closed once checkout is live in %s", locale => {
+    vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "true")
+    const {market, plans} = messagesByLocale[locale].pricing
+    const html = renderPricing(locale)
+    expect(html.split(plans.availability)).toHaveLength(2)
+    expect(html).toContain(`${market.UA} ${market.INCLUDED} ${market.billingCountry} ${plans.availability}`)
+  })
+
   it.each(["false", "true"])("shows only generic signup when checkout is live and TEAM release is %s", team => {
     vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "true")
     vi.stubEnv("NEXT_PUBLIC_TEAM_RELEASED", team)

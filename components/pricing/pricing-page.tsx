@@ -49,7 +49,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
 
         <section className="px-4 pb-10 sm:px-6 sm:pb-12">
           <div className="mx-auto max-w-5xl">
-            <PricingMarketProvider>
+            <PricingMarketProvider checkoutLive={!showPendingBillingNotice}>
               <div className="grid gap-5 md:grid-cols-2">
                 {PRICING_PLANS.map((plan, index) => (
                   <Reveal key={plan.code} delay={index * 0.08} className="h-full">

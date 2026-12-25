@@ -248,8 +248,12 @@ describe("machine-readable files & answer-engine contract", () => {
       expect(buildLlmsTxt()).toContain(pricingEn.plans.availability)
 
       vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "true")
-      expect(buildPricingMarkdown()).not.toContain(pricingEn.plans.availability)
-      expect(buildLlmsTxt()).not.toContain(pricingEn.plans.availability)
+      // Only Ukraine is still closed for purchase, and only its line says so.
+      for (const text of [buildPricingMarkdown(), buildLlmsTxt()]) {
+        const closed = text.split("\n").filter(line => line.includes(pricingEn.plans.availability))
+        expect(closed).toHaveLength(1)
+        expect(closed[0]).toContain("Ukraine (UAH)")
+      }
     } finally {
       vi.unstubAllEnvs()
     }
