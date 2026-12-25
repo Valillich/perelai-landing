@@ -127,6 +127,13 @@ and language on your device. If they do not indicate Ukraine, Canada or Australi
 United States price. We do not save this result or send it to our servers or Paddle. It does not set
 your billing country.
 
+Until you choose a language, our home page opens in the language your browser requests, if we offer it,
+or in English. If the time zone on your device belongs to Ukraine, the home page opens in Ukrainian
+instead, and some pages in English offer their Ukrainian version. The time zone is checked on your
+device. Our website does not save it or send it to our servers. We do not use your IP address to choose
+the website language or the country for the price. If you choose a language yourself, your browser
+remembers it (see the [Cookie Policy](/legal/cookies)).
+
 Our website does not use analytics, advertising pixels or marketing cookies. Campaign parameters in a
 link you open are not stored in your browser or passed to the app.
 
@@ -324,7 +331,7 @@ legal bases for Customer Personal Data.
 | answer general enquiries, assist people acting for a business and use optional details to troubleshoot a question | contact details, messages, relevant email attachments, visible social profile details where applicable, topic, request reference and any support context you choose to send | our legitimate interests in responding to requests and helping people use the Service |
 | deliver support messages, investigate delivery failures and protect the service against abuse | addresses, request reference, delivery events and provider logs that may contain the full message and optional context | our legitimate interests in reliable, secure support and preventing abuse |
 | deliver and protect public web pages | request and network data | legitimate interests in operating a secure service |
-| show a subscription price for an estimated country and remember display choices | browser time zone and language, saved language and theme, and a country specified in a page link for examples | legitimate interests; storage necessary for the service you request |
+| show a subscription price for an estimated country, choose the website language and remember display choices | browser time zone and language, saved language and theme, and a country specified in a page link for examples | legitimate interests; storage necessary for the service you request |
 | check the billing country, preview prices, open checkout and administer trials, subscriptions and access | payer, account email address, trial, plan, billing country, billing postal code where requested, price, currency, tax information, price list version, internal identifiers of the workspace, payer record, billing account and purchase attempt, and Paddle status | steps you request before purchase or performance of a contract with you; legitimate interests in reliable access control |
 | notify the owners and the payer of a workspace about changes to its access, billing or renewal | contact address, workspace name, relevant dates, billing or access status | performance of our contract with the recipient; legitimate interests in telling the people whose workspace or payment is affected |
 | keep accounting and tax records | transactions, payouts, invoices | legal obligations under Ukrainian tax and accounting law; where the GDPR applies, legitimate interests in complying with laws that apply to us |

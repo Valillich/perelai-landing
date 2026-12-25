@@ -38,7 +38,7 @@ cookie consent banner.
 
 | Name | Type and provider | Purpose | Duration |
 |---|---|---|---|
-| `NEXT_LOCALE` | first-party cookie | serve the website in your language | 1 year |
+| `NEXT_LOCALE` | first-party cookie | remember the website language you choose. Before you choose one, it may briefly hold a technical mark, such as `auto-ru`, showing that our home page opened in your browser's language. The mark is not saved as your choice | your choice: 1 year after you last chose a language; the technical mark: removed as the page loads, or after 60 seconds if scripts are off |
 | `cf_clearance` | Cloudflare security cookie, only when a security check is shown | remember that your browser passed a security check | up to 1 year |
 | `perelai-theme` | first-party local storage | remember light or dark theme | until you change or clear it |
 | `perelai-market` | first-party local storage | remember a country specified in a page link so that examples on our website use its currency. The saved country does not affect subscription prices or your billing country, and automatic country detection saves nothing | until you change or clear it |
