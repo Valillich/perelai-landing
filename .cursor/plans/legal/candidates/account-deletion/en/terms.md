@@ -78,8 +78,10 @@ do not currently accept new workspaces for businesses in the European Economic A
 Kingdom or other countries not offered at setup. Changing the country of an existing workspace
 requires contacting support.
 
-We may request reasonable verification of identity, authority or business information. We may refuse
-or suspend access where verification is not completed or lawful use cannot be established.
+We may request reasonable verification of identity, authority or business information and ask you to
+correct it, including the country where your business operates. Section 13.3 explains what this
+means for a regional price. We may refuse or suspend access where verification is not completed or
+lawful use cannot be established.
 
 ## 3. Accounts, workspaces and staff
 
@@ -427,14 +429,24 @@ misrepresent where your business operates or your billing address to obtain a lo
 price. An owner or payer may live in or pay from a different country from the one where the business
 operates. That alone does not breach these Terms.
 
+If we cannot verify that you are eligible for a regional price, we may ask you to correct the
+information and decline a new purchase at that price. We do not charge a price difference for an
+earlier period.
+
 If your business moves to another country, contact {{SUPPORT_EMAIL}} before your next renewal. A
-temporary trip or a payment card from another country is not a move. Moving does not change the
-price of a period already paid for, and it does not automatically change the price or currency of an
-existing subscription. If a different price or billing currency is available for the new country, we
-will show it to the payer for confirmation. It applies only from the next renewal after the payer
-confirms it and any required notice period ends. If the payer does not confirm it, the move does not
-change the current price or currency, and the payer can cancel renewal at any time. The notice
-described in section 6 of the [Refund & Cancellation Policy](/legal/billing) still applies.
+temporary trip or a payment card from another country is not a move. A move does not by itself
+change the agreed price or currency, but the taxes that apply to later renewals may change. It does
+not change the price of a period already paid for.
+
+If a different price or billing currency is available for the new country, we will show it to the
+payer for confirmation. It applies only from the first renewal after both of these: the payer has
+confirmed it, and the 30-day notice period in section 6 of the [Refund & Cancellation
+Policy](/legal/billing) has ended. The payer's confirmation does not shorten that period. If the
+payer does not confirm it, the agreed price and currency stay the same, and the payer can cancel
+renewal at any time.
+
+If we cannot continue the subscription in the new country, we will notify the payer and the
+workspace owner of the end date and the available options in accordance with section 17.5.
 
 For the United States, Canada and Australia, we also ask for your billing postal code. Your language
 and the currency your Company uses for bookkeeping do not determine the subscription price. We use
@@ -594,32 +606,46 @@ reminders. Perelai does not send a closure notice to your clients on your behalf
 handle its own legal obligations and to assist you under the DPA. Deletion does not depend on whether you
 have contacted your clients.
 
-**What happens when you confirm.** We sign you out and close the deleted workspaces to everyone who uses
-them. Their public booking pages close, and visit reminders to their clients stop. We end your access to
-other owners' workspaces. We begin disconnecting your Google Calendar connections and ask Paddle to stop
-renewal of the subscriptions you pay for. Provider confirmation can take longer. We retry unsuccessful
-requests while your deletion request is open and follow up as needed.
+**What happens when you confirm.** We sign you out and close the deleted workspaces to everyone who
+uses them. Their public booking pages close, and visit reminders to their clients stop. We end your
+access to other owners' workspaces. We begin disconnecting your Google Calendar connections and ask
+Paddle to stop renewal of the subscriptions you pay for, except as stated below for an overdue
+renewal. Provider confirmation can take longer. We retry unsuccessful requests while your deletion
+request is open and follow up as needed.
 
 **Payments.** Account deletion does not automatically issue a refund or waive any right under applicable
 law, Paddle's terms or our agreement. A renewal payment may still go through before Paddle confirms
 cancellation. We review charges for periods when the workspace was closed and arrange any refund due
 through Paddle. You can request a refund through Paddle or {{SUPPORT_EMAIL}} even after access closes.
 
-**Changing your mind.** For 7 days after the request you can withdraw it: sign in and choose **Keep my
-account**, or write to {{SUPPORT_EMAIL}} from the account email. Signing in alone does not withdraw it. We
-then restore the previous workspace and booking-page settings, subject to your current plan and access
-rights. We do not automatically restore membership in other workspaces, reconnect Google Calendar,
-re-enable device notifications or restart renewal that was turned off. We also stop asking Paddle to turn
-renewal off, so check your subscription: we tell you if we could not confirm that renewal is off.
+**If a renewal is overdue.** If you pay for a workspace that closes with your account and Paddle
+confirms, when we check, that its renewal payment is still overdue, we ask Paddle to cancel that
+subscription immediately, even during the withdrawal and review periods. If the renewal has been
+paid by then, the usual rules apply and we ask Paddle only to stop the next renewal. This exception
+does not apply to a workspace that someone else pays for or that stays with another owner. It does
+not shorten the time you have to withdraw your deletion request or change when we permanently delete
+your data. If Paddle has already cancelled the subscription, withdrawing your request does not
+restore it. You will need a new subscription to resume paid access.
 
-A withdrawal received at {{SUPPORT_EMAIL}} before the stated deadline is timely even if we verify it later.
-For 3 days after the withdrawal deadline we check for emails received in time and verify your authority.
-During those 3 days we do not permanently delete your account or its workspaces or ask Paddle to end
-their subscriptions immediately. We continue trying to stop renewal of the subscriptions you pay for while the request is open.
+**Changing your mind.** For 7 days after the request you can withdraw it: sign in and choose **Keep
+my account**, or write to {{SUPPORT_EMAIL}} from the account email. Signing in alone does not
+withdraw it. We then restore the previous workspace and booking-page settings, subject to your
+current plan and access rights. We do not automatically restore membership in other workspaces,
+reconnect Google Calendar, re-enable device notifications, restart renewal that was turned off or
+restore a subscription that Paddle has already cancelled. We also stop asking Paddle to turn renewal
+off, so check your subscription: we tell you if we could not confirm that renewal is off.
 
-**After those 7 days** you can no longer withdraw the deletion. Once the 3 further days have passed, we ask
-Paddle to end the subscriptions you pay for in the workspaces being deleted, even if paid time is left. The
-[Refund & Cancellation Policy](/legal/billing) explains what this means for refunds.
+A withdrawal received at {{SUPPORT_EMAIL}} before the stated deadline is timely even if we verify it
+later. For 3 days after the withdrawal deadline we check for emails received in time and verify your
+authority. During those 3 days we do not permanently delete your account or its workspaces. We do
+not ask Paddle to end their subscriptions immediately either, unless a renewal is overdue as
+described above. We continue trying to stop renewal of the subscriptions you pay for while the
+request is open.
+
+**After those 7 days** you can no longer withdraw the deletion. Once the 3 further days have passed,
+we ask Paddle to end the subscriptions you pay for in the workspaces being deleted that are still in
+force, even if paid time is left. The [Refund & Cancellation Policy](/legal/billing) explains what
+this means for refunds.
 
 **When the owner and the payer are different people.** We notify the authorised owners and the payer of
 changes affecting workspace access, billing or renewal. If someone else pays for your workspace, we
@@ -826,9 +852,17 @@ agreement about the Service and replace prior statements on that subject. A sign
 only where it expressly identifies a conflicting clause. No Customer purchase-order terms change the
 agreement unless signed by both parties.
 
-These Terms are written in English. A translation may be provided for convenience; the English version
-prevails unless mandatory law requires otherwise. Electronic notices and acceptance may be used where
-legally valid. Headings and summaries aid reading but do not change the clauses.
+**Language.** These Terms, the DPA and the Refund & Cancellation Policy are published in English and
+Ukrainian. If the agreement with us is concluded in Ukrainian, the Ukrainian version governs in case
+of a discrepancy. In other cases the English version governs, and a translation into any other
+language is for convenience only. The language of the agreement is the language of the version
+presented to you when you accept it. It does not depend on your country. If you ask to conclude the
+agreement in the other of these two languages and we agree, the version we agree on governs. All of
+this is subject to mandatory law. This clause does not determine the language of your separate
+agreement with Paddle.
+
+Electronic notices and acceptance may be used where legally valid. Headings and summaries aid
+reading but do not change the clauses.
 
 ## 25. Contact and legal notices
 

@@ -163,7 +163,9 @@ Checkout then opens with these details. We do not store the postal code.
 We also send Paddle the selected plan and internal identifiers of your workspace, payer record,
 billing account and purchase attempt. We use them to match your subscription and its payments to the
 right workspace. They do not contain your name or email address, but we treat them as personal data
-while they can be linked to you.
+while they can be linked to you. Paddle copies them from the first transaction to the subscription
+and its later transactions, including renewals, and keeps its own records under its [Privacy
+Notice](https://www.paddle.com/legal/privacy) and applicable law.
 
 When you accept an offer, we keep a record of the country, price, currency, tax information, amount
 due now and recurring amount shown in the preview, and the applicable price list version. We keep
@@ -439,15 +441,17 @@ anonymise it. Routine cleanup is performed in cycles and may require the operato
 the maximum cleanup windows below are not an instant expiry function. Deleted database data can
 remain in restricted backups until the rotation described below removes it.
 
-You can delete your account in the app, under **My profile**, or by writing to {{SUPPORT_EMAIL}} from the
-account email. This also deletes every workspace of which you are the only owner. Access closes when you
-confirm. For 7 days you can withdraw the request by signing in and choosing **Keep my account**, or by
-writing to {{SUPPORT_EMAIL}} from the account email. A withdrawal received at {{SUPPORT_EMAIL}} before the
-stated deadline is timely even if we verify it later. When we accept your request, we begin disconnecting
-your Google Calendar connections and ask Paddle to stop renewal of the subscriptions you pay for.
-For 3 days after the withdrawal deadline we check for timely withdrawals. During those 3 days we do not
-permanently delete your account or its workspaces or ask Paddle to end their subscriptions immediately.
-We continue trying to stop renewal of the subscriptions you pay for while the request is open.
+You can delete your account in the app, under **My profile**, or by writing to {{SUPPORT_EMAIL}}
+from the account email. This also deletes every workspace of which you are the only owner. Access
+closes when you confirm. For 7 days you can withdraw the request by signing in and choosing **Keep
+my account**, or by writing to {{SUPPORT_EMAIL}} from the account email. A withdrawal received at
+{{SUPPORT_EMAIL}} before the stated deadline is timely even if we verify it later. When we accept
+your request, we begin disconnecting your Google Calendar connections and ask Paddle to stop renewal
+of the subscriptions you pay for. For 3 days after the withdrawal deadline we check for timely
+withdrawals. During those 3 days we do not permanently delete your account or its workspaces. We
+continue trying to stop renewal of the subscriptions you pay for while the request is open. The
+separate billing rules in [section 17.3 of the Terms](/legal/terms), including the exception for an
+overdue renewal, do not shorten this review period.
 
 If you only work in someone else's workspace, we delete your account and access. That business continues to
 control the records of your work there, including your performer profile, subject to your rights under
