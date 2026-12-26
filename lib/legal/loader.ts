@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
+import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { validateLegalIdentityEnv } from "./env"
 import { verifyDocumentApproval } from "./hash"
 import { interpolateLegalTokens } from "./interpolate"
@@ -90,6 +91,28 @@ export function resolveLegalLanguage(
   const hasText = existsSync(path.join(contentDir, "uk", `${slug}.md`))
   const hasApproval = Boolean(loadApprovalManifest(contentDir, "uk")[slugToManifestKey(slug)])
   return hasText || hasApproval ? "uk" : "en"
+}
+
+/** Where a document really exists: search engines are pointed at these pages only. */
+export interface LegalPublication {
+  language: LegalLanguage
+  /** Site locales that carry a text in their own language. */
+  locales: PublishedLocale[]
+  /** The locale showing a text in another language is a copy of that original. */
+  isOriginal: boolean
+}
+
+export function getLegalPublication(
+  slug: LegalDocumentSlug,
+  siteLocale: PublishedLocale,
+  contentDir = getDefaultLegalContentDir()
+): LegalPublication {
+  const language = resolveLegalLanguage(slug, siteLocale, contentDir)
+  return {
+    language,
+    locales: PUBLISHED_LOCALES.filter((locale) => resolveLegalLanguage(slug, locale, contentDir) === locale),
+    isOriginal: language === siteLocale,
+  }
 }
 
 const datesOf = ({ version, effectiveDate, existingCustomersFrom }: LegalDocumentFrontMatter) =>

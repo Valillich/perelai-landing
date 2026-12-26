@@ -1,4 +1,5 @@
 import catalog from "@/data/niche-catalog.generated.json"
+import { getNicheContent } from "@/content/niches"
 import { getEnabledNichePages } from "@/config/niche-pages"
 import { PRICING_CAPABILITY_KEYS, PRICING_MARKETS, PRICING_PLANS, PRICING_REVISION, isPurchaseMarket, monthlyPrice, pricingCurrency } from "@/content/pricing"
 import devicesEn from "@/messages/en/devices.json"
@@ -40,9 +41,10 @@ function supportDetails(): string[] {
 }
 
 export function buildLlmsTxt(): string {
-  const publishedNiches = getEnabledNichePages().map(
-    (page) => `${page.path} (niche=${page.niche})`,
-  )
+  const publishedNiches = getEnabledNichePages().map((page) => {
+    const { hero } = getNicheContent(page, "en")
+    return `[${hero.eyebrow}](${toAbsoluteLandingUrl(page.path)}): ${hero.subhead}`
+  })
   const capabilities = PRICING_CAPABILITY_KEYS.map((key) => pricingEn.capabilities[key])
   const selectableTemplates = catalog.templates.filter(template => template.selectionAvailable === true)
   const selectableGroupIds = new Set(selectableTemplates.map(template => template.groupId))
@@ -72,8 +74,11 @@ export function buildLlmsTxt(): string {
     "## Who it is for",
     bulletList([
       "Independent service professionals.",
-      "Initial GTM niche: independent colorists in APPOINTMENT mode.",
+      `Small service teams of up to ${Math.max(...PRICING_PLANS.map(plan => plan.performerLimit))} service professionals.`,
     ]),
+    "",
+    "## Pages by profession",
+    bulletList(publishedNiches),
     "",
     `## ${pricingEn.capabilities.title}`,
     bulletList(capabilities),
@@ -106,16 +111,16 @@ export function buildLlmsTxt(): string {
     "## Supported business types",
     bulletList([
       `${selectableTemplates.length} selectable business types across ${selectableGroups.length} groups (${groups}).`,
-      `Published niche landing pages: ${publishedNiches.join(", ")}`,
     ]),
     "",
     "## Key URLs",
     bulletList([
-      `Homepage: ${toAbsoluteLandingUrl("/")}`,
-      `Devices & Install: ${toAbsoluteLandingUrl("/install")}`,
-      `Pricing: ${toAbsoluteLandingUrl("/pricing")}`,
-      `Terms: ${toAbsoluteLandingUrl("/terms")}`,
-      `Privacy: ${toAbsoluteLandingUrl("/privacy")}`,
+      `[Homepage](${toAbsoluteLandingUrl("/")})`,
+      `[Devices & Install](${toAbsoluteLandingUrl("/install")})`,
+      `[Pricing](${toAbsoluteLandingUrl("/pricing")})`,
+      `[Pricing in Markdown](${toAbsoluteLandingUrl("/pricing.md")})`,
+      `[Terms](${toAbsoluteLandingUrl("/legal/terms")})`,
+      `[Privacy](${toAbsoluteLandingUrl("/legal/privacy")})`,
     ]),
     "",
     "## Source freshness",

@@ -182,7 +182,7 @@ export function LegalDocumentPage({
             "@type": "WebPage",
             name: `${documentName} — Perelai`,
             url: canonicalUrl,
-            inLanguage: locale,
+            inLanguage: language,
           }),
         }}
       />

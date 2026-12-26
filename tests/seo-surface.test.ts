@@ -2,9 +2,11 @@ import fs from "fs"
 import { describe, expect, test, vi } from "vitest"
 import sitemap from "@/app/sitemap"
 import robots from "@/app/robots"
+import { GET as getPricingMarkdown } from "@/app/pricing.md/route"
 import { LEGAL_DRAFTS } from "@/content/legal"
 import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { localizePath } from "@/i18n/paths"
+import { getLegalPublication, LEGAL_DOCUMENT_SLUGS } from "@/lib/legal"
 import { buildPricingMarkdown, buildLlmsTxt } from "@/lib/machine-readable"
 import { getPricingContactEmail } from "@/lib/pricing-contact"
 import { buildLocalizedPageMetadata, SEO_DESCRIPTION_MAX, SEO_TITLE_MAX, toAbsoluteLandingUrl } from "@/lib/seo"
@@ -103,13 +105,6 @@ describe("sitemap", () => {
         "/pricing",
         "/for-independent-colorists",
         "/for-lash-artists",
-        "/legal/terms",
-        "/legal/privacy",
-        "/legal/dpa",
-        "/legal/booking-terms",
-        "/legal/cookies",
-        "/legal/subprocessors",
-        "/legal/billing",
       ]
 
       for (const path of paths) {
@@ -126,27 +121,65 @@ describe("sitemap", () => {
     }
   })
 
-  test("includes machine-readable endpoints", () => {
+  test("lists a legal document only in the languages it is written in", () => {
+    const entries = sitemap()
+    for (const slug of LEGAL_DOCUMENT_SLUGS) {
+      const legal = entries.filter((item) => item.url.endsWith(`/legal/${slug}`))
+      expect(legal.map((item) => item.url)).toEqual([
+        `https://perelai.com/legal/${slug}`,
+        `https://perelai.com/uk/legal/${slug}`,
+      ])
+      for (const entry of legal) {
+        expect(entry.alternates?.languages).toEqual({
+          en: `https://perelai.com/legal/${slug}`,
+          uk: `https://perelai.com/uk/legal/${slug}`,
+          "x-default": `https://perelai.com/legal/${slug}`,
+        })
+      }
+    }
+  })
+
+  test("contains unique web pages only", () => {
     const urls = sitemap().map((entry) => entry.url)
-    expect(urls).toContain("https://perelai.com/llms.txt")
-    expect(urls).toContain("https://perelai.com/pricing.md")
+    expect(new Set(urls).size).toBe(urls.length)
+    expect(urls.filter((url) => /\.(txt|md)$/.test(url))).toEqual([])
+    // Three main pages and nine niches in nine languages, seven documents in two.
+    expect(urls).toHaveLength(3 * 9 + 9 * 9 + 7 * 2)
+  })
+
+  test("pages with an English text in another language belong to the English original", () => {
+    for (const slug of LEGAL_DOCUMENT_SLUGS) {
+      for (const locale of PUBLISHED_LOCALES) {
+        const publication = getLegalPublication(slug, locale)
+        expect(publication.locales).toEqual(["en", "uk"])
+        expect(publication.language).toBe(locale === "uk" ? "uk" : "en")
+        expect(publication.isOriginal).toBe(locale === "en" || locale === "uk")
+      }
+    }
+  })
+
+  test("pricing.md stays readable but out of search results", () => {
+    const response = getPricingMarkdown()
+    expect(response.status).toBe(200)
+    expect(response.headers.get("x-robots-tag")).toBe("noindex")
   })
 })
 
 describe("robots", () => {
-  test("allows major AI crawlers and references the sitemap", () => {
+  test("allows search crawlers, leaves training crawlers to Cloudflare and references the sitemap", () => {
     const result = robots()
     const rules = Array.isArray(result.rules) ? result.rules : [result.rules]
 
     for (const bot of [
-      "GPTBot",
-      "ClaudeBot",
       "PerplexityBot",
       "ChatGPT-User",
-      "Google-Extended",
       "Bingbot",
     ]) {
       expect(rules).toContainEqual(expect.objectContaining({ userAgent: bot, allow: "/" }))
+    }
+
+    for (const bot of ["GPTBot", "ClaudeBot", "Google-Extended"]) {
+      expect(rules.flatMap((rule) => rule.userAgent ?? [])).not.toContain(bot)
     }
 
     expect(result.sitemap).toBe("https://perelai.com/sitemap.xml")
@@ -206,7 +239,9 @@ describe("machine-readable files & answer-engine contract", () => {
     expect(llms).toContain(homeEn.meta.description)
     expect(llms).toContain(devicesEn.faq.a1)
     expect(llms).toContain("https://perelai.com/install")
-    expect(llms).toContain("/for-independent-colorists (niche=premium-colorist)")
+    expect(llms).toContain("[For independent colorists](https://perelai.com/for-independent-colorists): ")
+    expect(llms).toContain("https://perelai.com/legal/terms")
+    expect(llms).not.toMatch(/GTM|APPOINTMENT mode|perelai\.com\/(terms|privacy)/)
   })
 
   test("pricing.md is derived from live page copy", () => {

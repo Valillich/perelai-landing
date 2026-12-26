@@ -16,7 +16,7 @@ import type { NichePageContent } from "@/content/niches/types"
 
 export const content: NichePageContent = {
   meta: {
-    title: "Perelai for music teachers",
+    title: "Scheduling and payment tracking for music teachers | Perelai",
     description:
       "Schedule piano and guitar lessons for adults, keep client history and record payments or prepaid lesson package use.",
     ogImageAlt:

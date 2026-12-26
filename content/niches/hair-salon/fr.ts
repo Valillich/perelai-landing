@@ -3,7 +3,7 @@ import type { NichePageContent } from "@/content/niches/types"
 
 export const content: NichePageContent = {
   meta: {
-    title: "Perelai pour les propriétaires de salons de coiffure",
+    title: "Salon de coiffure : RDV et suivi des paiements | Perelai",
     description:
       "Suivez le revenu, les coûts enregistrés et le profit calculé pour toute période, avec le résultat regroupé par catégorie de prestation et par client.",
     ogImageAlt:

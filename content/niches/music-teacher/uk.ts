@@ -3,7 +3,7 @@ import type { NichePageContent } from "@/content/niches/types"
 
 export const content: NichePageContent = {
   meta: {
-    title: "Perelai для викладачів музики",
+    title: "Розклад і облік оплат для викладачів музики | Perelai",
     description:
       "Плануйте уроки фортепіано й гітари для дорослих, ведіть історію клієнтів і відмічайте оплати або використання пакетів уроків.",
     ogImageAlt:
