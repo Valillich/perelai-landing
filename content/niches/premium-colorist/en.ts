@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "Your Instagram DMs are completely flooded", body: "A booking request should not live beside a formula question, a photo and a late-night reschedule." },
     { title: "A ten-minute delay can make the day feel shot", body: "Root Color, Balayage and a last-minute Styling Finish have different timing. Your calendar needs to hold the shape of the work." },
-    { title: "‘I’ll pay next time’ is still a loose end", body: "Record what was actually received, see what is outstanding, and keep Color Product and Disposable Supplies in view." },
+    { title: "‘I’ll pay next time’ is still a loose end", body: "Record payments when you receive them, check amounts still owed on open orders, and keep color product and disposable supplies in view." },
   ],
   dayInLife: {
     title: "When the day gets shot, you still know what is next.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Will my color services already be there?", a: "Yes. The independent colorist template starts with six editable services, including Root Color, Dimensional Color / Balayage, Corrective Color, Gloss & Toner, and Haircut & Finish. It also includes Bond Treatment, Extra Product for Long Hair and Styling Finish as add-ons." },
     { q: "Can clients stop booking through my DMs?", a: "Share one booking link in your bio or send it in a message. Clients pick a service, a person and a time." },
-    { q: "What happens when someone does not show?", a: "Perelai can send automatic reminders by email, in-app and push. It records work and money separately, so a missed Visit is not treated as money received." },
-    { q: "Can I see whether a color day actually paid off?", a: "Record what was actually received, link Color Product and Disposable Supplies to the relevant work, and see revenue, costs and what is still outstanding without a spreadsheet." },
+    { q: "What happens when someone does not show?", a: "A missed color appointment does not create a payment record. Perelai records appointments and payments separately." },
+    { q: "Can I review revenue and costs for a day of color work?", a: "Yes. Link color product and disposable supplies to the relevant appointments. Review the day’s revenue, recorded expenses and calculated profit. Payments and the amounts still owed on open orders have separate records." },
     { q: "Do I have to move everything in one weekend?", a: "No. Start with contacts from your phone using vCard. The service list is already editable, so you can make it yours as you go." },
   ],
   labels: {

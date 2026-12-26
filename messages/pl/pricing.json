@@ -9,6 +9,7 @@
     "body": "21 dni bez karty płatniczej. Potem wybierz SOLO lub STUDIO, jeśli chcesz kontynuować."
   },
   "market": {
+    "priceGuide": "Orientacyjne ceny według kraju",
     "US": "Ceny dla Stanów Zjednoczonych.",
     "UA": "Ceny dla Ukrainy.",
     "CA": "Ceny dla Kanady.",

@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "Prośba o rezerwację nie powinna ginąć w DM-ach", body: "Dostępność, pytanie o zaliczkę, zdjęcie referencyjne i zmiana terminu nie powinny zmuszać Cię do przeszukiwania wiadomości między klientkami. Wątek pełen zrzutów ekranu nie jest dobrym miejscem na rozpoczęcie dnia z usługami." },
     { title: "Jeden zablokowany termin może zmienić cały dzień", body: "Lifting i henna rzęs nie zmieszczą się w czasie przeznaczonym na uzupełnienie rzęs, a spóźniony nowy zestaw przesuwa kolejne usługi. Kalendarz powinien odzwierciedlać faktyczną pracę, a nie jeden ogólny typ wizyty." },
-    { title: "Twój czas, materiały i pieniądze potrzebują jednego widoku", body: "Zapisuj faktycznie otrzymane pieniądze, trzymaj kleje i akcesoria przy pracy oraz zobacz zaległości bez odtwarzania tygodnia w arkuszu. Ruchliwy wtorek nie powinien kończyć się pytaniem, ile zostało po materiałach i kosztach." },
+    { title: "Kleje i akcesoria przy konkretnej wizycie", body: "Przypisz kleje i akcesoria do wizyt, podczas których ich używasz. Pod koniec tygodnia sprawdź zapisane wpłaty, przychód i koszty okresu oraz kwoty pozostałe w otwartych zamówieniach." },
     { title: "Poprzednia wizyta powinna być łatwa do znalezienia", body: "Gdy stała klientka prosi o uzupełnienie, jej Wizyty, notatki i płatności należą do jej historii. Nie powinnaś przewijać starych DM-ów tuż przed przygotowaniem stanowiska." },
     { title: "Ostatnia wiadomość nie powinna zajmować całego wieczoru", body: "Klientki nadal mogą zadawać pytania bezpośrednio. Zwykłe rezerwacje mogą przejść na Twój własny link, aby po ostatniej klientce nie sprawdzać dostępności aż do snu." },
   ],
@@ -59,8 +59,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Czy moje usługi rzęs będą już na liście?", a: "Tak. Szablon stylistki rzęs zaczyna się od sześciu edytowalnych usług: regulacji brwi, henny brwi, laminacji brwi, liftingu i henny rzęs, przedłużania rzęs oraz uzupełnienia rzęs. Zawiera też pakiet henny rzęs i brwi oraz kleje i akcesoria." },
     { q: "Czy klientki mogą rezerwować bez wymiany DM-ów?", a: "Udostępnij jeden link do rezerwacji w bio lub wyślij go w wiadomości. Klientka wybiera usługę, osobę i czas. Osoba szukająca Henny Brwi zaczyna od nazwanej usługi, a klientka na Uzupełnienie Rzęs ma jasną drogę bez pytania Cię w wiadomości o każdy wolny termin." },
-    { q: "Co się dzieje, gdy klientka się spóźnia lub nie przychodzi?", a: "Perelai może wysyłać automatyczne przypomnienia przez e-mail, w aplikacji i jako push. Praca i pieniądze są rejestrowane osobno, więc opuszczona Wizyta nie jest traktowana jako otrzymane pieniądze." },
-    { q: "Czy zobaczę, co tydzień naprawdę przyniósł?", a: "Zapisuj faktycznie otrzymane pieniądze, przypisuj kleje i akcesoria do właściwej pracy, a potem zobacz przychody, koszty i otwarte należności bez arkusza. Wykonane Przedłużanie Rzęs to zrealizowana praca, a nie automatycznie otrzymane pieniądze, więc liczba nie ukrywa należności wymagającej dalszej decyzji." },
+    { q: "Co się dzieje, gdy klientka się spóźnia lub nie przychodzi?", a: "Wizyty i wpłaty są rejestrowane oddzielnie. Spóźnienie lub nieobecność klientki nie są równoznaczne z otrzymaniem zapłaty." },
+    { q: "Czy mogę sprawdzić finanse studia rzęs za tydzień?", a: "Tak. Zobaczysz przychód z tygodnia i zapisane wydatki, w tym na kleje i akcesoria. Wykonane zabiegi i wpłaty są rejestrowane oddzielnie. Otwarte zamówienie pokazuje, ile klientka ma jeszcze do zapłaty." },
     { q: "Czy muszę przenosić wszystko w jeden weekend?", a: "Nie. Zacznij od kontaktów z telefonu przez vCard. Lista usług jest edytowalna, więc możesz dopasowywać ją stopniowo." },
   ],
   labels: {

@@ -4,14 +4,8 @@ import type { NichePageContent } from "@/content/niches/types"
 /**
  * `/for-salons` — niche `hair-salon`, template `salon`, Wave 1b, `requiresStaff: true`.
  *
- * NOT PUBLISHED. `config/niche-pages.ts` keeps this page `enabled: false` and this module is
- * deliberately not wired into `content/niches/index.ts`: `NicheContentByLocale` requires all nine
- * published locales, and only English exists. English is UNAPPROVED — no translation is authorised
- * until a named owner approves the exact strings below.
- *
- * BLOCKER BEFORE ENABLING: `MockKind` offers only "colorist-workspace" and "lash-workspace". The
- * `mock` value below is a placeholder so the module type-checks. A salon mock must be built before
- * this page renders, otherwise `labels.mocksBody` describes data the visual does not show.
+ * The registry enables this page in all published locales. The colorist workspace mock renders
+ * the salon template's own sample data.
  *
  * LANGUAGE: en-US, matching the product's own seeded strings ("Color Product", "Women's Haircut").
  * Sole deliberate exception is "instalment", which is the spelling used across `messages/en/*.json`,

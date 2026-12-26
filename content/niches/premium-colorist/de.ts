@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "Ihre Instagram-DMs sind völlig überflutet", body: "Eine Buchungsanfrage sollte nicht neben einer Frage zur Farbformel, einem Foto und einer nächtlichen Terminverschiebung liegen." },
     { title: "Zehn Minuten Verspätung können den Tag gefühlt ruinieren", body: "Ansatzfarbe, Balayage und ein Last-Minute-Styling haben unterschiedliche Zeiten. Ihr Kalender muss die Struktur der Arbeit abbilden." },
-    { title: "‘Ich zahle beim nächsten Mal’ ist immer noch ein offenes Ende", body: "Erfassen Sie, was tatsächlich eingenommen wurde, sehen Sie, was noch aussteht, und behalten Sie Farbprodukte und Einwegmaterialien im Blick." },
+    { title: "‘Ich zahle beim nächsten Mal’ ist immer noch ein offenes Ende", body: "Erfassen Sie Zahlungen, sobald Sie sie erhalten. In der offenen Bestellung sehen Sie, wie viel noch fehlt. Farbprodukte und Einwegmaterialien behalten Sie dabei im Blick." },
   ],
   dayInLife: {
     title: "Auch wenn der Tag aus dem Ruder läuft, wissen Sie, was als Nächstes ansteht.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Sind meine Farbleistungen bereits vorhanden?", a: "Ja. Die Vorlage für unabhängige Coloristen startet mit sechs bearbeitbaren Leistungen, einschließlich Ansatzfarbe, Dimensionale Farbe / Balayage, Farbkorrektur, Gloss & Toner und Haarschnitt & Styling. Sie enthält auch Bonding-Behandlung, Extra-Produkt für langes Haar und Styling als Zusatzleistungen." },
     { q: "Können Kunden aufhören, über meine DMs zu buchen?", a: "Teilen Sie einen Buchungslink in Ihrer Bio oder senden Sie ihn in einer Nachricht. Kunden wählen eine Leistung, eine Person und eine Zeit." },
-    { q: "Was passiert, wenn jemand nicht erscheint?", a: "Perelai kann automatische Erinnerungen per E-Mail, in der App und als Push-Benachrichtigung senden. Arbeit und Einnahmen werden getrennt erfasst, sodass ein verpasster Termin nicht als eingenommenes Geld behandelt wird." },
-    { q: "Kann ich sehen, ob sich ein Farbtag tatsächlich gelohnt hat?", a: "Erfassen Sie, was tatsächlich eingenommen wurde, verknüpfen Sie Farbprodukte und Einwegmaterialien mit der entsprechenden Arbeit und sehen Sie Einnahmen, Kosten und ausstehende Beträge ohne Tabellenkalkulation." },
+    { q: "Was passiert, wenn jemand nicht erscheint?", a: "Perelai erfasst Termine und Zahlungen getrennt. Ein versäumter Farbtermin zählt für sich genommen nicht als Zahlungseingang." },
+    { q: "Kann ich Umsatz und Kosten eines Farbtags ansehen?", a: "Ja. Verknüpfen Sie Farbprodukte und Einwegmaterialien mit den passenden Terminen. Für den gewählten Tag sehen Sie Umsatz, erfasste Kosten und den berechneten Gewinn. Was noch zu zahlen ist, steht separat in der offenen Bestellung." },
     { q: "Muss ich alles an einem Wochenende umziehen?", a: "Nein. Starten Sie mit Kontakten von Ihrem Telefon per vCard. Die Leistungsliste ist bereits bearbeitbar, sodass Sie sie Schritt für Schritt anpassen können." },
   ],
   labels: {
@@ -64,7 +64,7 @@ export const content: NichePageContent = {
   },
   whatItIsNot: {
     title: "Klar darüber, was es nicht ist.",
-    body: "Perelai ist für die Verwaltung von Kunden, Buchungen und Finanzen Ihrer Farbarbeit gedacht. Es gibt nicht vor, spezialisierte Tools zu ersetsetzen.",
+    body: "Mit Perelai verwalten Sie Kundendaten, Farbtermine und Zahlungen. Für andere Aufgaben können Sie Ihre Fachsoftware weiter nutzen.",
     items: [
       { title: "Keine Buchhaltungssoftware", body: "Es erfasst, was gebucht, abgeschlossen und bezahlt wurde, um den Cashflow sichtbar zu machen. Es ist keine Steuererklärung oder Finanzberatung." },
       { title: "Kein Marktplatz", body: "Ihr Buchungslink gehört Ihnen." },

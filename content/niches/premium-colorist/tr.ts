@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "Instagram DM kutunuz tamamen dolup taşıyor", body: "Bir randevu talebi; boya formülü sorusu, bir fotoğraf ve gece yarısı gelen saat değiştirme mesajıyla yan yana durmamalıdır." },
     { title: "On dakikalık bir gecikme tüm günü mahvetmiş gibi hissettirir", body: "Dip boyası, balyaj ve son dakika fönü farklı sürelere sahiptir. Takviminizin işinizin gerçek yapısını yansıtması gerekir." },
-    { title: "«Bir dahakine öderim» lafı ucu açık bir sorun olarak kalır", body: "Gerçekte ne kadar tahsil ettiğinizi kaydedin, ne kadar alacağınız kaldığını görün ve renk ürünleri ile sarf malzemelerini takip edin." },
+    { title: "«Bir dahakine öderim» lafı ucu açık bir sorun olarak kalır", body: "Ödemeleri aldığınızda kaydedin, açık siparişlerde ne kadar alacağınız kaldığını görün ve renk ürünleri ile sarf malzemelerini takip edin." },
   ],
   dayInLife: {
     title: "Gün kontrolden çıksa bile, bir sonraki adımı tam olarak bilirsiniz.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Renk hizmetlerim hazır gelecek mi?", a: "Evet. Şablon; Dip Boyası, Balyaj, Renk Düzeltme, Cila ve Kesim gibi 6 düzenlenebilir ana hizmet ve ek bakım seçenekleriyle birlikte gelir." },
     { q: "Müşteriler DM'den yazmadan randevu alabilir mi?", a: "Randevu bağlantınızı profilinizde paylaşın veya mesajla gönderin. Müşteriler hizmet, uzman ve saat seçer." },
-    { q: "Biri gelmediğinde (No-show) ne olur?", a: "Perelai e-posta, uygulama içi ve push ile otomatik hatırlatmalar gönderebilir. İş ve gelir ayrı takip edildiği için gelinmeyen randevu gelir sayılmaz." },
-    { q: "Bir boya gününün gerçekten karlı olup olmadığını görebilir miyim?", a: "Tahsil edilen miktarı kaydedin, ürün ve malzeme giderlerini bağlayın; gelir, gider ve alacakları tablo tutmadan görün." },
+    { q: "Biri gelmediğinde (No-show) ne olur?", a: "Perelai randevuları ve ödemeleri ayrı kaydeder. Müşterinin boya randevusuna gelmemesi tek başına ödeme alındığı anlamına gelmez." },
+    { q: "Bir boya gününün cirosunu ve giderlerini görebilir miyim?", a: "Evet. Boya ürünlerini ve sarf malzemelerini ilgili randevulara bağlayın. Seçtiğiniz gün için ciroyu, kaydedilen giderleri ve hesaplanan kârı görürsünüz. Kalan tutarlar açık siparişlerde ayrıca yer alır." },
     { q: "Her şeyi bir hafta sonu içinde mi taşımalıyım?", a: "Hayır. Kişilerinizi vCard ile aktararak başlayın. Hizmet listenizi zamanla adım adım ayarlayabilirsiniz." },
   ],
   labels: {

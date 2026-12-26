@@ -29,10 +29,26 @@ after mount.
 4. `US`
 
 The page language never selects the price: `/uk/pricing` opened in Stockholm shows USD. Nothing is
-read from or written to `localStorage`, so a pin made for the mocks does not change the price. The
-server renders the US price invisibly in its final place; the browser shows the amount once the
-country is known, and a `noscript` rule shows the US price without JavaScript. The country of the
-payer is chosen in the app, so this price is an estimate.
+read from or written to `localStorage`, so a pin made for the mocks does not change the price.
+
+The server renders a closed **Estimated prices by country** disclosure. It opens without JavaScript
+and lists monthly SOLO and STUDIO amounts and tax notes from the regional catalog. The plan cards
+reveal the detected price once the browser determines the country. With scripting disabled, the
+`noscript` rule shows the explicitly labeled US amounts and leaves the disclosure available. The
+country of the payer is chosen in the app, so the amounts are estimates.
+
+Check the following in a regional release build:
+
+| Browser scenario | Expected result |
+|---|---|
+| Normal load with a timezone in US, UA, CA or AU | Only that market's note and card prices are visible. |
+| `/uk/pricing` in Stockholm | The page stays Ukrainian and shows USD. |
+| Slow load with a Kyiv timezone | The disclosure is available during the wait, then UAH appears in the cards. The cards hold their position and never flash USD. |
+| JavaScript enabled, script requests blocked | The disclosure stays visible and opens with Enter or Space. No card price appears without market detection. |
+| JavaScript disabled | The cards show USD with the US note. The disclosure opens and lists all four markets. |
+
+With checkout enabled, Ukraine still shows the checkout restriction beside its estimated price.
+With checkout disabled, the page-wide availability notice applies to every market.
 
 The timezone table covers the four countries by IANA `zone.tab` plus older names. Both orders use it.
 

@@ -33,12 +33,12 @@ export const content: NichePageContent = {
 
   pains: [
     {
-      title: "Full rosters don't always mean high net margins",
-      body: "Teaching back-to-back lessons across various instruments fills your schedule, but overhead from instrument upkeep, score printing, and room hire eats into those gains. If you aren't logging overhead against incoming fees, your true margin remains obscured.",
+      title: "Teaching costs add up between lessons",
+      body: "A week of piano and guitar lessons can also mean paying for tuning, printed scores and room hire. Record those expenses to see them alongside the studio’s revenue for the period.",
     },
     {
-      title: "Prepaid semesters distort your monthly cash view",
-      body: "Receiving a large lump sum for a full term makes that month look incredibly profitable while subsequent months look barren. Depleting lesson credits individually as they happen ensures your cash records reflect reality.",
+      title: "Tuition may arrive well before the lesson",
+      body: "A family can pay for the whole term in advance. Record the sale when they pay, then apply a prepaid credit to each eligible lesson as it takes place. Using a credit adds no new payment or revenue.",
     },
     {
       title: "Administrative chaos between schedules and ledgers",
@@ -47,12 +47,12 @@ export const content: NichePageContent = {
   ],
 
   dayInLife: {
-    title: "Document completed lessons and monitor your true earnings.",
-    body: "Whether you just finished a guitar session or need to log sheet music costs, the entry takes only seconds. Recording transactions at the point of service gives you an accurate financial picture without any spreadsheets.",
+    title: "Record lessons and review your studio’s finances.",
+    body: "Mark a guitar lesson complete, record the payment when you receive it, and log teaching expenses such as sheet music. Review revenue, recorded expenses and calculated profit for the period you choose.",
     steps: [
       {
-        title: "Keep instruction time and tuition payments uncoupled",
-        body: "Marking a lesson as attended verifies the teaching happened. Payment is tracked as a distinct event, meaning uncollected tuition is never mistaken for settled cash.",
+        title: "Track lesson completion and payment separately",
+        body: "Mark the lesson complete when it ends. You can record the tuition payment when the family pays.",
       },
       {
         title: "Payments stay connected to the lesson and student",
@@ -118,11 +118,11 @@ export const content: NichePageContent = {
     },
     {
       q: "Can I log my instrument tuning and maintenance?",
-      a: "Yes. Record relevant teaching expenses for the period. They contribute to recorded costs and calculated profit; this is not bookkeeping or a net-profit calculation based only on received tuition.",
+      a: "Yes. Record tuning and instrument maintenance as expenses. Perelai calculates profit for the period by subtracting recorded expenses from revenue.",
     },
     {
-      q: "What if families are late on paying their invoices?",
-      a: "The system separates the completion of a teaching session from its payment. Any unpaid sessions clearly show up as outstanding balances.",
+      q: "What if a family pays after a lesson?",
+      a: "You can mark the lesson complete before recording payment. If you’ve set up an order for the family, you can see the amount still owed while that order is open.",
     },
     {
       q: "Is it possible to sell sheet music alongside tuition?",

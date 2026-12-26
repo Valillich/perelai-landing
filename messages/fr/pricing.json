@@ -9,6 +9,7 @@
     "body": "21 jours sans carte bancaire. Choisissez ensuite SOLO ou STUDIO si vous souhaitez continuer."
   },
   "market": {
+    "priceGuide": "Tarifs indicatifs par pays",
     "US": "Tarifs pour les États-Unis.",
     "UA": "Tarifs pour l’Ukraine.",
     "CA": "Tarifs pour le Canada.",

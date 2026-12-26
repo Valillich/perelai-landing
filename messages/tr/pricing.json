@@ -9,6 +9,7 @@
     "body": "Banka kartı olmadan 21 gün. Devam etmek isterseniz ardından SOLO veya STUDIO’yu seçin."
   },
   "market": {
+    "priceGuide": "Ülkelere göre tahmini fiyatlar",
     "US": "Fiyatlar ABD için geçerlidir.",
     "UA": "Fiyatlar Ukrayna için geçerlidir.",
     "CA": "Fiyatlar Kanada için geçerlidir.",
