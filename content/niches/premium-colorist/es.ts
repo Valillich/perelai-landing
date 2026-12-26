@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "Tus DMs de Instagram están completamente inundados", body: "Una solicitud de reserva no debería vivir junto a una pregunta sobre fórmulas de color, una foto y un cambio de horario de madrugada." },
     { title: "Diez minutos de retraso parecen tirar el día por la borda", body: "Un color de raíz, un balayage y un peinado de última hora tienen tiempos distintos. Tu calendario necesita reflejar cómo es realmente el trabajo." },
-    { title: "‘Te pago la próxima vez’ sigue siendo un cabo suelto", body: "Registra lo que realmente ingresaste, ve lo que está pendiente, y mantén los productos de color y consumibles a la vista." },
+    { title: "‘Te pago la próxima vez’ sigue siendo un cabo suelto", body: "Registra los pagos cuando los recibas, consulta lo que queda por cobrar en los pedidos abiertos y mantén los productos de color y consumibles a la vista." },
   ],
   dayInLife: {
     title: "Incluso si el día se complica, sabes qué sigue.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "¿Estarán ya incluidos mis servicios de color?", a: "Sí. La plantilla de colorista independiente comienza con seis servicios personalizables, incluyendo Color de Raíz, Color Dimensional / Balayage, Corrección de Color, Gloss y Matiz, y Corte y Peinado. También incluye Tratamiento, Producto Extra y Peinado como complementos." },
     { q: "¿Pueden los clientes dejar de reservar a través de mis DMs?", a: "Comparte un enlace de reserva en tu bio o mándalo por mensaje. Los clientes eligen un servicio, una persona y una hora." },
-    { q: "¿Qué ocurre cuando alguien no aparece?", a: "Perelai puede enviar recordatorios automáticos por email, en la app y notificaciones push. Registra el trabajo y el dinero por separado, de forma que una Visita perdida no cuente como dinero recibido." },
-    { q: "¿Puedo ver si un día de color realmente mereció la pena?", a: "Registra lo que ingresaste, asocia los productos de color y materiales al trabajo correspondiente, y ve ingresos, costes y saldos pendientes sin abrir una hoja de cálculo." },
+    { q: "¿Qué ocurre cuando alguien no aparece?", a: "Perelai registra las citas y los cobros por separado. Si alguien falta a su cita de coloración, la ausencia por sí sola no se registra como un cobro." },
+    { q: "¿Puedo consultar los ingresos y costes de un día de color?", a: "Sí. Asocia los productos de color y consumibles a las citas correspondientes. Verás los ingresos del día, los costes registrados y el beneficio calculado. Lo que queda por cobrar aparece aparte, en los pedidos abiertos." },
     { q: "¿Tengo que migrar todo en un fin de semana?", a: "No. Empieza por los contactos de tu teléfono usando vCard. La lista de servicios ya es editable, así que puedes ir haciéndola tuya a tu ritmo." },
   ],
   labels: {

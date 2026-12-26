@@ -98,7 +98,7 @@ Use [team-collaboration-claim-contract.md](../../../docs/team-collaboration-clai
 
 | # | Capability | Say | Never say | Source |
 |---|---|---|---|---|
-| F16 | Reminders & notifications | "Automatic reminders by email, in-app and push." | "SMS", "WhatsApp", "Telegram" — not implemented | `apps/api/src/notifications/`, `system-tasks/` |
+| F16 | Reminders & notifications | Mention only verified email and in-app reminders. | Push notifications remain blocked. SMS, WhatsApp and Telegram are unavailable. | `apps/api/src/notifications/`, `system-tasks/`, [device claim contract](../../../docs/device-claim-contract.md) |
 | F17 | Client preferences | "Clients choose what they want to hear from you." | — | `public-client-auth/`, `ClientEmailPreferencesSection.tsx` |
 | F18 | Payment confirmations | "Send a payment confirmation your client can open from a link." | "Receipt" in the fiscal sense, "tax invoice", "official cash receipt" (CONTEXT §17) | `public-receipt/` |
 

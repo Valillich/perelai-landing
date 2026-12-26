@@ -3,7 +3,7 @@ import type { NichePageContent } from "@/content/niches/types"
 
 export const content: NichePageContent = {
   meta: {
-    title: "Perelai kuaför salonu sahipleri için",
+    title: "Kuaför salonları için randevu ve ödeme takibi | Perelai",
     description:
       "Herhangi bir dönem için ciroyu, kaydedilen maliyetleri ve hesaplanan kârı izleyin — sonuç hizmet kategorisi ve müşteriye göre gruplanır.",
     ogImageAlt:

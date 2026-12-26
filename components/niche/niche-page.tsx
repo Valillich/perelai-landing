@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { CtaButton } from "@/components/cta-button"
 import { CtaCard } from "@/components/cta-card"
 import { LandingFooter } from "@/components/landing/landing-footer"
@@ -23,7 +24,24 @@ interface NichePageProps {
   content: NichePageContent
 }
 
+/** The trial terms and the way to local prices, next to both sign-up buttons. */
+function TrialTerms() {
+  const t = useTranslations("home")
+  return (
+    <>
+      {t("hero.trialMicro")}{" "}
+      <Link
+        href="/pricing"
+        className="inline-block py-1 font-medium text-brand-700 underline underline-offset-2 hover:text-foreground dark:text-accent-purple-text"
+      >
+        {t("nav.pricing")}
+      </Link>
+    </>
+  )
+}
+
 export function NichePage({ locale, page, content }: NichePageProps) {
+  const t = useTranslations("niche")
   const canonicalPath = page.path
   const market = localePrimaryMarket(locale)
   const dataset = buildMockDataset(page.templateId, locale, market, MOCK_REFERENCE)
@@ -65,9 +83,9 @@ export function NichePage({ locale, page, content }: NichePageProps) {
           </nav>
 
           <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4">
-            <div>
+            <div className="min-w-0">
               <p className="text-[13px] font-semibold text-brand-600">{content.hero.eyebrow}</p>
-              <h1 className="mt-4 max-w-xl text-balance text-[42px] font-bold leading-[1.05] tracking-tight text-foreground sm:text-[48px]">
+              <h1 className="mt-4 max-w-xl hyphens-auto text-balance break-words text-[30px] font-bold leading-[1.1] tracking-tight text-foreground min-[360px]:text-[34px] sm:text-[48px] sm:leading-[1.05]">
                 {content.hero.h1}
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-[18px] leading-relaxed text-muted-foreground">
@@ -79,10 +97,13 @@ export function NichePage({ locale, page, content }: NichePageProps) {
                 landingPath={canonicalPath}
                 locale={locale}
                 location="niche_hero"
-                className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700"
+                className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500"
               >
                 {content.cta.label}
               </CtaButton>
+              <p className="mt-4 text-[13px] text-subtle-text">
+                <TrialTerms />
+              </p>
             </div>
             <NicheMockSuite
               niche={page.niche}
@@ -95,8 +116,8 @@ export function NichePage({ locale, page, content }: NichePageProps) {
 
       <section id="features" className="border-y border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <h2 className="max-w-2xl text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
-            {content.pains[0]?.title}
+          <h2 className="hyphens-auto break-words max-w-2xl text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
+            {t("detailsTitle")}
           </h2>
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
             {content.pains.map((pain) => (
@@ -115,7 +136,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
       <section id="how" className="px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
-            <h2 className="text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
+            <h2 className="hyphens-auto break-words text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
               {content.dayInLife.title}
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{content.dayInLife.body}</p>
@@ -123,7 +144,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
           <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
             {content.dayInLife.steps.map((step, index) => (
               <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4">
-                <span className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-600/10 text-[13px] font-semibold text-brand-600">
+                <span className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-600/10 text-[13px] font-semibold text-brand-700 dark:text-accent-purple-text">
                   {index + 1}
                 </span>
                 <div>
@@ -138,7 +159,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
 
       <section className="bg-card-subtle px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <h2 className="max-w-2xl text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
+          <h2 className="hyphens-auto break-words max-w-2xl text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
             {content.labels.terminologyTitle}
           </h2>
           <div className="mt-10 overflow-hidden rounded-[20px] border border-border bg-card">
@@ -169,7 +190,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
       <section className="border-y border-border bg-card-subtle px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <div>
-            <h2 className="text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
+            <h2 className="hyphens-auto break-words text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
               {content.setup.title}
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{content.setup.body}</p>
@@ -195,7 +216,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
       <section className="px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <h2 className="text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
+            <h2 className="hyphens-auto break-words text-balance text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[42px]">
               {content.whatItIsNot.title}
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{content.whatItIsNot.body}</p>
@@ -226,7 +247,8 @@ export function NichePage({ locale, page, content }: NichePageProps) {
           title={content.cta.title}
           body={content.cta.body}
           buttonLabel={content.cta.label}
-          microcopy={content.cta.microcopy}
+          microcopy={<TrialTerms />}
+          secondaryMicrocopy={content.cta.microcopy}
         />
       </section>
 

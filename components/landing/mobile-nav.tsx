@@ -98,7 +98,7 @@ export function MobileNav({
               className={cn(
                 "rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors",
                 item.current
-                  ? "bg-brand-600/10 text-brand-600"
+                  ? "bg-brand-600/10 text-brand-700 dark:text-accent-purple-text"
                   : "text-muted-foreground hover:bg-card-subtle hover:text-foreground",
               )}
             >

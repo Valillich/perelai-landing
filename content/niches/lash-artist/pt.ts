@@ -10,13 +10,13 @@ export const content: NichePageContent = {
   hero: {
     eyebrow: "Para lash artists independentes",
     h1: "Você não pode passar o dia inteiro respondendo mensagens.",
-    subhead: "Mantenha suas extensões completas, manutenções e o faturamento real em um só lugar. Um atraso de cliente não vai mais fazer você reconstruir o dia inteiro à noite.",
+    subhead: "Agende aplicações completas, manutenções e lash lifting. Antes de começar uma manutenção, consulte as anotações da última aplicação na ficha da cliente.",
     mock: "lash-workspace",
   },
   pains: [
     { title: "Um pedido de agendamento não deveria ficar perdido em conversas", body: "Horários vagos, dúvidas sobre sinal, fotos de referência e trocas de horário não devem fazer você procurar mensagens entre uma cliente e outra. Uma conversa cheia de prints não é uma forma segura de começar o dia de trabalho." },
     { title: "Um horário alterado pode desorganizar o resto do dia", body: "Lash Lifting & Tinta não cabem no tempo de uma manutenção, e uma aplicação completa em atraso empurra todos os atendimentos seguintes. Organize a agenda com base no serviço real, não em blocos genéricos de tempo." },
-    { title: "Seu tempo, materiais e receita precisam da mesma visão", body: "Anote o que foi recebido, mantenha materiais e cola vinculados ao atendimento e veja o saldo pendente sem montar planilhas em Excel." },
+    { title: "Cola e materiais ligados a cada aplicação", body: "Vincule materiais e cola aos atendimentos em que foram usados. No fim da semana, confira os pagamentos registrados, a receita, as despesas do período e o que falta receber nos pedidos em aberto." },
     { title: "O histórico da cliente deve ser fácil de encontrar", body: "Quando uma cliente frequente pede uma manutenção, as Visitas, anotações e pagamentos dela pertencem à ficha dela. Você não precisa rolar conversas antigas para achar um detalhe antes de ela deitar na maca." },
     { title: "A última mensagem não deveria tomar sua noite", body: "Suas clientes ainda podem tirar dúvidas com você. Mas os agendamentos de rotina podem migrar para o seu link próprio, definindo um limite claro entre o último atendimento e seu tempo livre." },
   ],
@@ -27,7 +27,7 @@ export const content: NichePageContent = {
       { title: "Design de sobrancelhas com início claro", body: "Cadastre Design de Sobrancelhas, Tintura e Brow Lamination como serviços próprios com o tempo real necessário no dia." },
       { title: "Lifting com o tempo que realmente precisa", body: "Mantenha Lash Lifting & Tinta bem visíveis na agenda antes que atendimentos mais rápidos encavalem seus horários." },
       { title: "Aplicação completa no lugar certo", body: "Adicione Extensão de Cílios como uma Visita com os detalhes da cliente e o tempo correto, em vez de guardar tudo no WhatsApp." },
-      { title: "Manutenção sempre conectada", body: "Mantenha a Manutenção de Cílios na agenda junto com o resto do dia, sem precisar procurar detalhes na última mensagem." },
+      { title: "Prepare a próxima manutenção", body: "Consulte a ficha da cliente para recuperar anotações sobre o efeito e a curvatura usados na última aplicação." },
       { title: "O próximo agendamento é uma escolha consciente", body: "Consulte sua disponibilidade real quando pedirem horários. Um link direto de agendamento permite que a cliente escolha o serviço, profissional e horário." },
       { title: "Sua tabela de serviços continua reconhecível", body: "Mantenha os nomes conhecidos pelas suas clientes em uma lista de serviços totalmente editável." },
       { title: "O trabalho com cílios tem seu próprio ritmo", body: "Higienização, isolamento, acoplagem, escolha de curvatura e retenção exigem cuidados e tempos diferentes para cada serviço." },
@@ -59,8 +59,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Meus serviços de cílios já virão prontos?", a: "Sim. O modelo para lash artists começa com seis serviços editáveis (Design, Tintura, Brow Lamination, Lash Lifting & Tinta, Extensão e Manutenção) além de materiais e adicionais vinculados." },
     { q: "Os clientes podem agendar sem mandar mensagem?", a: "Compartilhe um link de agendamento na bio ou no WhatsApp. As clientes escolhem o serviço, profissional e horário." },
-    { q: "O que acontece se uma cliente atrasar ou faltar?", a: "O Perelai pode enviar lembretes automáticos por e-mail, in-app e push. O atendimento e a receita são separados, então um atendimento cancelado não conta como dinheiro recebido." },
-    { q: "Consigo ver quanto a semana realmente rendeu?", a: "Registre os recebimentos reais, vincule materiais e cola ao serviço feito e veja receitas, custos e pendências sem usar planilhas." },
+    { q: "O que acontece se uma cliente atrasar ou faltar?", a: "O horário reservado para a manutenção e o pagamento têm registros separados. Atraso ou falta, por si só, não conta como pagamento recebido." },
+    { q: "Dá para acompanhar as finanças do estúdio de cílios por semana?", a: "Sim. Confira a receita da semana e os gastos lançados, inclusive com cola e materiais. Aplicações concluídas e pagamentos ficam em registros separados. Abra o pedido da cliente para saber quanto ela ainda deve." },
     { q: "Preciso migrar tudo em um único fim de semana?", a: "Não. Comece importando contatos do celular via vCard. A lista de serviços pode ser personalizada aos poucos no seu tempo." },
   ],
   labels: {

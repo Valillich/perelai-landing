@@ -3,7 +3,7 @@ import type { NichePageContent } from "@/content/niches/types"
 
 export const content: NichePageContent = {
   meta: {
-    title: "Perelai für Friseursalon-Inhaber",
+    title: "Termine und Zahlungen im Friseursalon erfassen | Perelai",
     description:
       "Erfassen Sie Umsatz, erfasste Kosten und berechneten Gewinn für jeden Zeitraum — aufgeschlüsselt nach Leistungskategorie und Kunde.",
     ogImageAlt:

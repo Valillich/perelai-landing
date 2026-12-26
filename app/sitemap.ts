@@ -2,18 +2,8 @@ import type { MetadataRoute } from "next"
 import { NICHE_PAGES, getNichePageLocales } from "@/config/niche-pages"
 import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { getLocalizedAlternates, localizePath } from "@/i18n/paths"
+import { getLegalPublication, LEGAL_DOCUMENT_SLUGS } from "@/lib/legal"
 import { toAbsoluteLandingUrl } from "@/lib/seo"
-
-const legalPaths = [
-  "/legal/terms",
-  "/legal/privacy",
-  "/legal/dpa",
-  "/legal/booking-terms",
-  "/legal/cookies",
-  "/legal/subprocessors",
-  "/legal/billing",
-] as const
-const machineReadablePaths = ["/llms.txt", "/pricing.md"] as const
 
 function localizedEntries(
   pathname: string,
@@ -39,11 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...NICHE_PAGES.filter((page) => page.enabled).flatMap((page) =>
       localizedEntries(page.path, 0.8, "monthly", getNichePageLocales(page)),
     ),
-    ...legalPaths.flatMap((path) => localizedEntries(path, 0.3, "yearly")),
-    ...machineReadablePaths.map((path) => ({
-      url: toAbsoluteLandingUrl(path),
-      priority: 0.4,
-      changeFrequency: "weekly" as const,
-    })),
+    // Only texts in the page's own language: the other locales show the English
+    // text and name the English page as canonical.
+    ...LEGAL_DOCUMENT_SLUGS.flatMap((slug) =>
+      localizedEntries(`/legal/${slug}`, 0.3, "yearly", getLegalPublication(slug, "en").locales),
+    ),
   ]
 }

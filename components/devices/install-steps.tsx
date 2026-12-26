@@ -74,7 +74,7 @@ function Step({
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[14px] font-bold text-primary-foreground"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[14px] font-bold text-primary-foreground dark:text-background"
         >
           {index}
         </span>

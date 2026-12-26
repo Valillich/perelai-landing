@@ -10,13 +10,13 @@ export const content: NichePageContent = {
   hero: {
     eyebrow: "Bağımsız Kirpik Uzmanları İçin",
     h1: "Bütün gün mesajlara cevap veremezsiniz.",
-    subhead: "İpek kirpik uygulamalarını, bakımları ve gerçek gelirinizi tek bir çalışma alanında tutun. Geciken bir müşteri gece tüm günü baştan toplamanıza neden olmasın.",
+    subhead: "İpek kirpik uygulamalarını ve bakımları planlayın, müşteri geçmişini tutun ve randevu aralarında ödemeleri kaydedin.",
     mock: "lash-workspace",
   },
   pains: [
     { title: "Randevu talebi mesaj geçmişinde sıkışıp kalmamalı", body: "Uygun saatler, kapora soruları, referans fotoğraflar ve saat değişiklikleri sizi müşteriler arasında mesaj aramaya mecbur bırakmamalıdır. Ekran görüntüleriyle dolu bir chat, güne başlamak için güvenli bir yer değildir." },
     { title: "Kaymış bir zaman dilimi tüm günü etkileyebilir", body: "Lash Lifting & Kirpik Boyama bir bakım süresine sığmaz; geciken bir ipek kirpik seti sonraki tüm randevuları kaydırır. Takviminizde işi genel bir blok olarak değil, hizmetin kendisi olarak takip edin." },
-    { title: "Zamanınız, malzemeleriniz ve geliriniz aynı görünümü gerektirir", body: "Tahsil edilen tutarı yazın, malzeme ve yapıştırıcı giderlerini işe bağlayın ve alacakları Excel tabloları olmadan görün." },
+    { title: "Malzemeler kullanıldığı işe bağlı kalsın", body: "Malzeme ve yapıştırıcı giderlerini kullandığınız randevulara bağlayın. Hafta sonunda kaydedilen ödemeleri, dönemin ciro ve giderlerini, açık siparişlerde kalan tutarları inceleyin." },
     { title: "Müşteri geçmişini bulmak kolay olmalı", body: "Düzenli bir müşteri bakıma geldiğinde; ziyaretleri, notları ve ödemeleri kendi kartında hazır olmalıdır. Müşteri sedyeye yatmadan önce detay bulmak için eski mesajları taramak zorunda kalmamalısınız." },
     { title: "Son mesaj akşamınızı esir almamalı", body: "Müşterileriniz doğrudan soru sorabilir. Ancak rutin randevular kendi bağlantınıza kayarak son müşteri ile akşamınız arasında net bir sınır oluşturur." },
   ],
@@ -59,8 +59,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Kirpik hizmetlerim hazır gelecek mi?", a: "Evet. Şablon; Kaş Tasarımı, Boyama, Brow Lamination, Lash Lifting, İpek Kirpik ve Bakım gibi 6 düzenlenebilir hizmetle gelir." },
     { q: "Müşteriler mesaj atmadan randevu alabilir mi?", a: "Randevu bağlantınızı bio'da veya mesajda paylaşın. Müşteriler hizmet, uzman ve saat seçer." },
-    { q: "Müşteri geç kalırsa veya gelmezse ne olur?", a: "Perelai otomatik e-posta, push ve uygulama içi hatırlatmalar gönderir. İş ve ödeme ayrı tutulduğu için gelinmeyen randevu gelir sayılmaz." },
-    { q: "Haftanın gerçekten ne kazandırdığını görebilir miyim?", a: "Gerçek tahsilatları yazın, yapıştırıcı ve malzeme giderlerini bağlayın; gelir, gider ve alacakları tablo tutmadan görün." },
+    { q: "Müşteri geç kalırsa veya gelmezse ne olur?", a: "Randevu kaydı ile ödeme kaydı ayrıdır. Müşterinin gecikmesi ya da gelmemesi tek başına ödeme alındığı anlamına gelmez." },
+    { q: "Kirpik stüdyomun haftalık finansını inceleyebilir miyim?", a: "Evet. Haftalık ciroyu ve yapıştırıcı ile malzeme dahil kaydedilen giderleri görün. Tamamlanan işlemler ve ödemeler ayrı kaydedilir. Bir müşterinin ne kadar borcu kaldığını görmek için açık siparişine bakın." },
     { q: "Her şeyi bir hafta sonu içinde mi taşımalıyım?", a: "Hayır. vCard ile kişileri aktararak başlayın. Hizmet listenizi zamanla düzenleyebilirsiniz." },
   ],
   labels: {

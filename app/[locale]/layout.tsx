@@ -59,7 +59,7 @@ export default async function LocaleLayout({
 
   const baseSchema = toJsonLdDocument([
     getOrganizationJsonLd(),
-    getWebSiteJsonLd(locale),
+    getWebSiteJsonLd(),
   ])
 
   return (

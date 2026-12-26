@@ -74,7 +74,7 @@ export function LanguageSwitcher({
             selectLocale(target)
             window.location.assign(hrefFor(target))
           }}
-          className="min-h-11 max-w-full appearance-none rounded-full border border-border bg-card/70 py-2 pl-8 pr-8 text-[13px] font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          className="min-h-11 max-w-full appearance-none rounded-full border border-border bg-card/70 py-2 pl-8 pr-8 text-[16px] sm:text-[13px] font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
         >
           {PUBLISHED_LOCALES.map((target) => (
             <option key={target} value={target} lang={target}>
@@ -101,7 +101,7 @@ export function LanguageSwitcher({
             className={cn(
               "rounded-lg px-2 py-1 text-[12px] font-bold tracking-wider transition-colors",
               target === locale
-                ? "bg-brand-600/10 text-brand-600"
+                ? "bg-brand-600/10 text-brand-700 dark:text-accent-purple-text"
                 : "text-subtle-text hover:bg-card-subtle hover:text-foreground",
             )}
           >

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Pricing — Perelai",
+    "title": "Perelai pricing | SOLO, STUDIO and a 21-day trial",
     "description": "21 days, no card required. Then choose SOLO or STUDIO if you’d like to continue."
   },
   "hero": {
@@ -9,6 +9,7 @@
     "body": "21 days, no card required. Then choose SOLO or STUDIO if you’d like to continue."
   },
   "market": {
+    "priceGuide": "Estimated prices by country",
     "US": "Prices for the United States.",
     "UA": "Prices for Ukraine.",
     "CA": "Prices for Canada.",

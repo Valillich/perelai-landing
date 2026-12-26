@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "Twoje Instagram DM-y są całkowicie przepełnione", body: "Prośba o rezerwację nie powinna ginąć obok pytania o formułę, zdjęcia i nocnej zmiany terminu." },
     { title: "Dziesięć minut opóźnienia może rozłożyć dzień", body: "Farbowanie odrostów, balayage i pilna stylizacja końcowa wymagają różnego czasu. Kalendarz musi uwzględniać rytm tej pracy." },
-    { title: "„Zapłaci następnym razem” nadal jest otwartą sprawą", body: "Zapisuj faktycznie otrzymane pieniądze, widz zaległości oraz koszty farb i materiałów jednorazowych." },
+    { title: "„Zapłaci następnym razem” nadal jest otwartą sprawą", body: "Zapisuj wpłaty, gdy je otrzymasz, sprawdzaj kwoty do zapłaty w otwartych zamówieniach i miej pod ręką koszty farb oraz materiałów jednorazowych." },
   ],
   dayInLife: {
     title: "Gdy dzień się rozsypie, nadal wiesz, co dalej.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Czy moje usługi koloryzacyjne będą już na liście?", a: "Tak. Szablon niezależnego kolorysty zaczyna się od sześciu edytowalnych usług, w tym farbowania odrostów, koloryzacji wielotonowej lub balayage, korekty koloru, tonera i nabłyszczania oraz strzyżenia z modelowaniem. Zawiera także pielęgnację regenerującą, dodatkową porcję farb na długie włosy i stylizację końcową." },
     { q: "Czy klienci mogą przestać rezerwować przez moje DM-y?", a: "Udostępnij jeden link do rezerwacji w bio lub wyślij go w wiadomości. Klient wybiera usługę, osobę i czas." },
-    { q: "Co się dzieje, gdy klientka nie przyjdzie?", a: "Perelai może wysyłać automatyczne przypomnienia przez e-mail, w aplikacji i jako push. Praca i pieniądze są rejestrowane osobno, więc opuszczona Wizyta nie jest traktowana jako otrzymane pieniądze." },
-    { q: "Czy zobaczę, czy dzień koloryzacji naprawdę się opłacił?", a: "Zapisuj faktycznie otrzymane pieniądze, przypisuj farby, rozjaśniacze i materiały jednorazowe do właściwej pracy, a potem zobacz przychody, koszty i otwarte należności bez arkusza." },
+    { q: "Co się dzieje, gdy klientka nie przyjdzie?", a: "Perelai prowadzi osobną ewidencję wizyt i wpłat. Sama nieobecność klientki nie jest rejestrowana jako wpłata." },
+    { q: "Czy mogę sprawdzić przychód i koszty dnia koloryzacji?", a: "Tak. Przypisz farby, rozjaśniacze i materiały jednorazowe do właściwych wizyt. Dla wybranego dnia zobaczysz przychód, zarejestrowane koszty i obliczony zysk. Kwoty do zapłaty znajdziesz osobno w otwartych zamówieniach." },
     { q: "Czy muszę przenosić wszystko w jeden weekend?", a: "Nie. Zacznij od kontaktów z telefonu przez vCard. Lista usług jest edytowalna, więc możesz dopasowywać ją stopniowo." },
   ],
   labels: {

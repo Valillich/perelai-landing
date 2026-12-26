@@ -10,13 +10,13 @@ export const content: NichePageContent = {
   hero: {
     eyebrow: "Per lash artist indipendenti",
     h1: "Non puoi passare la giornata a rispondere ai messaggi.",
-    subhead: "Conserva trattamenti completi, ritocchi e incassi reali in un unico spazio di lavoro. Una cliente in ritardo non ti costringerà più a ricostruire l'intera giornata la sera.",
+    subhead: "Pianifica trattamenti completi e ritocchi, conserva la storia delle clienti e registra i pagamenti tra un appuntamento e l'altro.",
     mock: "lash-workspace",
   },
   pains: [
     { title: "Una richiesta di prenotazione non dovrebbe rimanere bloccata nei messaggi", body: "Disponibilità, domande sull'acconto, foto di riferimento e spostamenti d'orario non dovrebbero costringerti a cercare tra le chat tra una cliente e l'altra. Una chat piena di screenshot non è un modo affidabile per iniziare la giornata lavorativa." },
     { title: "Un blocco spostato può stravolgere il resto del giorno", body: "Laminazione ciglia & tinta non si adattano allo slot di un ritocco, e una prima applicazione in ritardo sposta ogni appuntamento successivo. Gestisci il lavoro in un calendario che rispecchi il servizio reale, non un blocco orario generico." },
-    { title: "Tempo, materiali e incassi richiedono la stessa visione", body: "Annota ciò che hai incassato, tieni materiali e colla associati alla prestazione e vedi cosa resta da saldare senza ricostruire la settimana su Excel." },
+    { title: "Materiali e colla legati a ogni trattamento", body: "Collega materiali e colla agli appuntamenti in cui li hai usati. A fine settimana controlla i pagamenti registrati, i ricavi e le spese del periodo e gli importi da saldare negli ordini aperti." },
     { title: "La cronologia di una cliente dovrebbe essere facile da trovare", body: "Quando una cliente abituale chiede un ritocco, le sue Visite, note e pagamenti appartengono alla sua scheda. Non dovresti scorrere vecchi messaggi per cercare l'ultimo dettaglio utile prima che la cliente si stenda sul lettino." },
     { title: "L'ultimo messaggio non dovrebbe sequestrare la tua serata", body: "Le clienti possono sempre farti domande dirette. Ma le prenotazioni di routine possono passare sul tuo link dedicato, lasciandoti un confine chiaro tra l'ultimo cliente e la tua serata." },
   ],
@@ -59,8 +59,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "I miei servizi ciglia sono già preimpostati?", a: "Sì. Il modello per lash artist parte con sei servizi modificabili (Definizione, Tinta, Brow Lamination, Laminazione ciglia & tinta, Extension e Ritocco ciglia) oltre a materiali e opzioni abbinate." },
     { q: "Le clienti possono prenotare senza passare dai messaggi privati?", a: "Condividi un link di prenotazione nella bio o in chat. Le clienti scelgono servizio, specialista e orario." },
-    { q: "Cosa succede se una cliente è in ritardo o non si presenta?", a: "Perelai invia promemoria automatici via email, in-app e notifiche push. Lavoro e incassi sono separati, perciò una visita saltata non conta come incasso." },
-    { q: "Posso vedere quanto ha reso davvero la settimana?", a: "Registra gli incassi reali, collega materiali e colla al lavoro svolto e vedi entrate, costi e sospesi senza fogli di calcolo." },
+    { q: "Cosa succede se una cliente è in ritardo o non si presenta?", a: "L’appuntamento e il pagamento vengono registrati separatamente. Un ritardo o un’assenza non equivale a un incasso." },
+    { q: "Posso controllare le finanze dello studio ciglia per settimana?", a: "Sì. Vedi i ricavi della settimana e le spese registrate, comprese quelle per materiali e colla. Trattamenti completati e pagamenti sono registrati separatamente. Apri un ordine per vedere quanto resta da pagare." },
     { q: "Devo spostare tutto in un solo fine settimana?", a: "No. Inizia dai contatti del telefono via vCard. L'elenco servizi si adatta man mano al tuo ritmo." },
   ],
   labels: {

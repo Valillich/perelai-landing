@@ -35,9 +35,9 @@ function LegalNavContent({
               href={`/legal/${slug}${returnQuery}`}
               className={`inline-flex shrink-0 items-center rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
                 isActive
-                  ? "bg-brand-600 text-white shadow-sm"
+                  ? "bg-brand-600 text-white shadow-sm dark:text-background"
                   : isRefundPolicy
-                    ? "bg-brand-600/10 text-brand-600 hover:bg-brand-600/15"
+                    ? "bg-brand-600/10 text-brand-700 dark:text-accent-purple-text hover:bg-brand-600/15"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >

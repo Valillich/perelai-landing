@@ -91,7 +91,7 @@ export function HeroDemo() {
         }}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-card py-1.5 pl-5 pr-2">
-          <h3 className="text-base font-semibold tracking-tight">Inbox demo</h3>
+          <h2 className="text-base font-semibold tracking-tight">Inbox demo</h2>
           <button
             className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
             type="button"

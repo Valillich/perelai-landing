@@ -10,13 +10,13 @@ export const content: NichePageContent = {
   hero: {
     eyebrow: "Para coloristas independentes",
     h1: "Quando um agendamento duplo pode arruinar seu dia inteiro.",
-    subhead: "Reúna mensagens diretas acumuladas, visitas de coloração e o faturamento de hoje em um espaço de trabalho feito para a sua rotina.",
+    subhead: "Organize retoques de raiz, balayages e tonalizações na agenda. Antes da próxima sessão, consulte as anotações do último atendimento e os pagamentos registrados.",
     mock: "colorist-workspace",
   },
   pains: [
     { title: "Sua caixa de mensagens no Instagram está completamente lotada", body: "Uma solicitação de agendamento não deveria ficar dividindo espaço com uma dúvida sobre fórmula de cor, uma foto e uma remarcação de madrugada." },
     { title: "Dez minutos de atraso parecem estragar o dia todo", body: "Retocagem de raiz, balayage e uma escova de última hora têm durações diferentes. Sua agenda precisa refletir a estrutura real do seu trabalho." },
-    { title: "«Ela paga na próxima vez» continua sendo uma pendência", body: "Registre o que foi realmente recebido, veja o que falta receber e acompanhe os custos com produtos de cor e descartáveis." },
+    { title: "Produtos de coloração entram nos custos", body: "Vincule a despesa com descolorante e descartáveis ao atendimento em que você os usou. Se a cliente combinar um pagamento em parcelas, consulte quanto falta receber no pedido em aberto." },
   ],
   dayInLife: {
     title: "Mesmo se o dia sair do controle, você sabe exatamente o próximo passo.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "Meus serviços de coloração já vêm cadastrados?", a: "Sim. O modelo para coloristas independentes começa com seis serviços editáveis, incluindo Retoque de Raiz, Cor Dimensional / Balayage, Correção de Cor, Matrização & Gloss, e Corte & Escova. Inclui também Tratamento, Adicional Cabelo Longo e Escova como adicionais." },
     { q: "Os clientes podem parar de agendar por mensagem direta?", a: "Compartilhe seu link de agendamento na bio ou envie no WhatsApp. Os clientes escolhem o serviço, o profissional e o horário." },
-    { q: "O que acontece quando alguém não aparece?", a: "O Perelai pode enviar lembretes automáticos por e-mail, in-app e notificações push. O atendimento e o dinheiro são registrados separadamente, assim uma falta não conta como receita." },
-    { q: "Consigo ver se um dia de coloração foi realmente lucrativo?", a: "Registre o que foi realmente recebido, vincule produtos e descartáveis ao serviço e veja receitas, custos e pendências sem planilhas." },
+    { q: "O que acontece quando alguém não aparece?", a: "A agenda e os recebimentos são registrados separadamente. Uma cliente pode faltar ao retoque de raiz, mas a reserva em si não gera um registro de pagamento." },
+    { q: "Posso consultar a receita e os custos de um dia de coloração?", a: "Sim. Vincule os produtos usados em cada cor ao atendimento correspondente. No dia escolhido, você vê a receita, as despesas registradas e o lucro calculado." },
     { q: "Preciso migrar tudo em um único fim de semana?", a: "Não. Comece importando contatos do celular via vCard. A lista de serviços pode ser ajustada gradualmente no seu ritmo." },
   ],
   labels: {

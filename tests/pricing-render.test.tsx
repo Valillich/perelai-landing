@@ -3,6 +3,7 @@ import {renderToStaticMarkup} from "react-dom/server"
 import {NextIntlClientProvider} from "next-intl"
 import {afterEach, describe, expect, it, vi} from "vitest"
 import {PricingPage} from "@/components/pricing/pricing-page"
+import {monthlyPrice, PRICING_MARKETS, PRICING_PLANS, pricingTaxMode} from "@/content/pricing"
 import prices from "@/data/regional-prices.v1.json"
 import {messagesByLocale} from "@/i18n/messages"
 import {PUBLISHED_LOCALES} from "@/i18n/locales"
@@ -24,6 +25,12 @@ function renderPricing(locale: (typeof PUBLISHED_LOCALES)[number]) {
   return renderToStaticMarkup(createElement(NextIntlClientProvider,
     {locale, messages: messagesByLocale[locale], timeZone: "UTC",
       children: createElement(PricingPage, {locale})}))
+}
+
+function renderPriceGuide(html: string) {
+  const guide = html.match(/<details data-price-fallback=""[^>]*>.*?<\/details>/)?.[0]
+  expect(guide).toBeDefined()
+  return guide!
 }
 
 describe("Pricing publication composition", () => {
@@ -53,10 +60,12 @@ describe("Pricing publication composition", () => {
     vi.stubEnv("NEXT_PUBLIC_TEAM_RELEASED", "false")
     const html = renderPricing(locale)
     expect(html).toContain('data-price-revision="regional-20261224.1"')
-    // The page language never selects a price: the server renders the US one for everybody.
-    expect(html).toContain("$19")
-    expect(html).toContain("$29")
-    expect(html).not.toMatch(/₴|CA\$|A\$/)
+    const cards = html.match(/<article\b.*?<\/article>/g) ?? []
+    expect(cards).toHaveLength(2)
+    // The page language never selects a price. The cards use US for the noscript case.
+    expect(cards[0]).toContain("$19")
+    expect(cards[1]).toContain("$29")
+    expect(cards.join("")).not.toMatch(/₴|CA\$|A\$/)
     expect(html).not.toMatch(/href="[^"]*\/register\?[^"]*(?:market|currency|country|amount|price)=/)
     expect(html).toContain(messagesByLocale[locale].pricing.plans.availability)
     expect(html.match(/href="[^"]*\/register\?[^" ]*"/g)).toHaveLength(2)
@@ -72,7 +81,30 @@ describe("Pricing publication composition", () => {
     expect(html).not.toMatch(/(?:pri|pro|ctm)_[a-z0-9]+|paddle\.js|\{limit\}/)
   })
 
-  it.each(PUBLISHED_LOCALES)("has no country picker and keeps the US price hidden only until detection in %s", locale => {
+  it.each(PUBLISHED_LOCALES)("renders a native country price guide before detection in %s", locale => {
+    vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "false")
+    const {market, plans} = messagesByLocale[locale].pricing
+    const guide = renderPriceGuide(renderPricing(locale))
+    const [details, ...content] = guide.split(">")
+    expect(details).not.toMatch(/\b(?:open|hidden|invisible)\b/)
+    expect(content.join(">")).toMatch(/<summary\b[^>]*>/)
+    expect(guide).toContain(market.priceGuide)
+    expect(guide).toContain(market.billingCountry)
+    expect(guide).toContain(plans.perBusiness)
+    expect(guide).not.toContain(plans.availability)
+    const countries = guide.match(/<li\b[^>]*>.*?<\/li>/g) ?? []
+    expect(countries).toHaveLength(PRICING_MARKETS.length)
+    for (const [index, code] of PRICING_MARKETS.entries()) {
+      const country = countries[index]
+      expect(country).toContain(market[code])
+      expect(country).toContain(market[pricingTaxMode(code)])
+      for (const plan of PRICING_PLANS) {
+        expect(country).toContain(`${plan.name} ${monthlyPrice(code, plan.offerCode)} ${plans.perMonth}`)
+      }
+    }
+  })
+
+  it.each(PUBLISHED_LOCALES)("keeps US card prices and their label available through noscript in %s", locale => {
     const html = renderPricing(locale)
     const {market} = messagesByLocale[locale].pricing
     const plans = html.slice(html.indexOf('id="plans"'), html.lastIndexOf("</article>"))
@@ -86,13 +118,14 @@ describe("Pricing publication composition", () => {
     expect(pending[0]).toContain(market.billingCountry)
     expect(pending[1]).toContain("$19")
     expect(pending[2]).toContain("$29")
-    expect(html).toContain("<noscript><style>[data-price-pending]{visibility:visible}</style></noscript>")
+    expect(pending[0]).not.toMatch(/peer-(?:open|focus-within):invisible/)
+    expect(html).toContain("<noscript><style>[data-price-pending]{visibility:visible}[data-price-fallback]{grid-row-start:2}</style></noscript>")
   })
 
   it.each(PUBLISHED_LOCALES)("names the country and the tax mode of the price table without a rate in %s", locale => {
     const html = renderPricing(locale)
     const {market} = messagesByLocale[locale].pricing
-    expect(new Set(Object.values(market)).size).toBe(7)
+    expect(new Set(Object.values(market)).size).toBe(Object.keys(market).length)
     expect(Object.values(market).join(" ")).not.toMatch(/\d|%/)
     for (const [code, {taxMode}] of Object.entries(prices.markets)) {
       expect(html).toContain(`${market[code as "US"]} ${market[taxMode as "ADDED"]} ${market.billingCountry}`)
@@ -103,7 +136,12 @@ describe("Pricing publication composition", () => {
     vi.stubEnv("NEXT_PUBLIC_PAID_SUBSCRIPTIONS_LIVE", "true")
     const {market, plans} = messagesByLocale[locale].pricing
     const html = renderPricing(locale)
-    expect(html.split(plans.availability)).toHaveLength(2)
+    const guide = renderPriceGuide(html)
+    const countries = guide.match(/<li\b[^>]*>.*?<\/li>/g) ?? []
+    const closedCountries = countries.filter(country => country.includes(plans.availability))
+    expect(closedCountries).toHaveLength(1)
+    expect(closedCountries[0]).toContain(market.UA)
+    expect(html.replace(guide, "").split(plans.availability)).toHaveLength(2)
     expect(html).toContain(`${market.UA} ${market.INCLUDED} ${market.billingCountry} ${plans.availability}`)
   })
 

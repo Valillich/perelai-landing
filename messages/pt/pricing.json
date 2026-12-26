@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Preços — Perelai",
+    "title": "Preços do Perelai | SOLO, STUDIO e 21 dias de teste",
     "description": "21 dias sem cartão bancário. Depois, escolha SOLO ou STUDIO se quiser continuar."
   },
   "hero": {
@@ -9,6 +9,7 @@
     "body": "21 dias sem cartão bancário. Depois, escolha SOLO ou STUDIO se quiser continuar."
   },
   "market": {
+    "priceGuide": "Preços estimados por país",
     "US": "Preços para os Estados Unidos.",
     "UA": "Preços para a Ucrânia.",
     "CA": "Preços para o Canadá.",

@@ -108,7 +108,7 @@ export function DeviceEmphasisTabs({
                 className={cn(
                   "min-h-11 rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors",
                   selected
-                    ? "border-brand-600/30 bg-brand-600/10 text-brand-600"
+                    ? "border-brand-600/30 bg-brand-600/10 text-brand-700 dark:text-accent-purple-text"
                     : "border-border bg-card text-muted-foreground hover:text-foreground",
                 )}
               >

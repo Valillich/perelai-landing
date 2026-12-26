@@ -61,7 +61,7 @@ export function MockWorkspaceAccessSummary({
     >
       <p className="sr-only">{labels.accessSummary}</p>
       <div>
-        <h3 className="text-[14px] font-semibold text-foreground">{labels.accessTitle}</h3>
+        <p className="text-[14px] font-semibold text-foreground">{labels.accessTitle}</p>
         <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">{labels.accessBody}</p>
 
         {/* Replica of WorkspaceAccessFormFields ChoiceCard pattern from beauty-finance */}

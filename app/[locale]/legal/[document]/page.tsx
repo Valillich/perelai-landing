@@ -6,6 +6,7 @@ import { getLocalizedAlternates, localizePath } from "@/i18n/paths"
 import {
   LEGAL_COPY,
   LEGAL_DOCUMENT_SLUGS,
+  getLegalPublication,
   isLegalProductionGateEnabled,
   listArchivedVersions,
   loadLegalDocument,
@@ -34,6 +35,12 @@ function loadPageDocument(slug: LegalDocumentSlug, locale: PublishedLocale) {
   })
 }
 
+/** An English text in a translated shell is the same document as the English page. */
+function originalUrl(slug: LegalDocumentSlug, locale: PublishedLocale) {
+  const { language } = getLegalPublication(slug, locale)
+  return toAbsoluteLandingUrl(localizePath(language, `/legal/${slug}`))
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, document } = await params
   if (!isPublishedLocale(locale) || !LEGAL_DOCUMENT_SLUGS.includes(document as LegalDocumentSlug)) {
@@ -43,15 +50,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const slug = document as LegalDocumentSlug
   const doc = loadPageDocument(slug, locale)
   const meta = LEGAL_COPY[doc.language].documents[slug]
-  const canonicalUrl = toAbsoluteLandingUrl(localizePath(locale as PublishedLocale, `/legal/${slug}`))
+  const { locales, isOriginal } = getLegalPublication(slug, locale)
   const isDraft = doc.frontMatter.status === "draft"
 
   return {
     title: `${meta.title} — Perelai`,
     description: meta.description,
     alternates: {
-      canonical: canonicalUrl,
-      languages: getLocalizedAlternates(`/legal/${slug}`, locale as PublishedLocale, PUBLISHED_LOCALES),
+      canonical: originalUrl(slug, locale),
+      ...(isOriginal ? { languages: getLocalizedAlternates(`/legal/${slug}`, locale, locales) } : {}),
     },
     // Draft documents are strictly noindex per LGL-1
     robots: isDraft
@@ -78,7 +85,7 @@ export default async function LegalCanonicalPage({ params }: PageProps) {
   }
 
   const slug = document as LegalDocumentSlug
-  const canonicalUrl = toAbsoluteLandingUrl(localizePath(locale as PublishedLocale, `/legal/${slug}`))
+  const canonicalUrl = originalUrl(slug, locale)
   const doc = loadPageDocument(slug, locale)
 
   const priorVersions = listArchivedVersions(slug, doc.language).filter((version) => version !== doc.frontMatter.version)

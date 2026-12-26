@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url"
 import { buildMockDataset } from "../lib/mock-data.ts"
 import { getNicheContent } from "../content/niches/index.ts"
 import { getNichePageLocales, getEnabledNichePages } from "../config/niche-pages.ts"
+import { PUBLISHED_LOCALES } from "../i18n/locales.ts"
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const MAX_SHARED_TOKEN_RATIO = 0.4
@@ -54,9 +55,12 @@ export function sharedTokenRatio(nicheTokens, baselineTokens) {
   return { shared, unionSize, ratio: shared / unionSize }
 }
 
-export function checkUniquenessForPages(nichePageList, locales = ["en", "uk", "pl", "ru"]) {
+/**
+ * @param {readonly any[]} nichePageList
+ * @param {readonly string[]} [locales]
+ */
+export function checkUniquenessForPages(nichePageList, locales = PUBLISHED_LOCALES) {
   let failed = false
-
 
   for (const locale of locales) {
     const homepage = JSON.parse(

@@ -9,7 +9,7 @@ export interface FaqAccordionItem {
 }
 
 /**
- * The one FAQ list used on the homepage and `/install`: `<details>` rows, so
+ * The one FAQ list used on the homepage, `/install` and niche pages: `<details>` rows, so
  * every answer is in the DOM (search engines, find-in-page, no JavaScript)
  * and the first one starts open. `.faq-accordion` in globals.css adds the
  * smooth height change where the browser supports it.

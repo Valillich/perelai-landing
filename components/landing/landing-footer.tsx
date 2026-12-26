@@ -42,7 +42,7 @@ export function LandingFooter({
 
           {/* Product */}
           <div>
-            <h4 className="text-[13px] font-semibold uppercase tracking-wide text-foreground">{t("product")}</h4>
+            <h2 className="text-[13px] font-semibold uppercase tracking-wide text-foreground">{t("product")}</h2>
             <ul className="mt-4 space-y-3">
               {nichePages.map(({ page, keys }) => (
                 <li key={page.niche}>
@@ -59,7 +59,7 @@ export function LandingFooter({
 
           {/* Help */}
           <div>
-            <h4 className="text-[13px] font-semibold uppercase tracking-wide text-foreground">{t("help")}</h4>
+            <h2 className="text-[13px] font-semibold uppercase tracking-wide text-foreground">{t("help")}</h2>
             <ul className="mt-4 space-y-3">
               <li>
                 <Link href="/#faq" className="text-[14px] text-muted-foreground transition-colors hover:text-foreground">

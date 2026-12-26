@@ -16,7 +16,7 @@ export const content: NichePageContent = {
   pains: [
     { title: "I tuoi messaggi Instagram sono completamente intasati", body: "Una richiesta di prenotazione non dovrebbe stare accanto a una domanda sulla formula colore, una foto e uno spostamento di orario a tarda notte." },
     { title: "Dieci minuti di ritardo possono far sembrare la giornata rovinata", body: "Colore radici, balayage e una piega dell'ultimo minuto hanno tempi diversi. Il tuo calendario deve riflettere la reale struttura del tuo lavoro." },
-    { title: "«Mi pagherà la prossima volta» rimane una questione aperta", body: "Registra ciò che è stato davvero incassato, vedi cosa resta da saldare e tieni d'occhio i prodotti colore e i consumabili." },
+    { title: "«Mi pagherà la prossima volta» rimane una questione aperta", body: "Registra i pagamenti quando li ricevi, controlla gli importi da saldare negli ordini aperti e tieni d'occhio i prodotti colore e i consumabili." },
   ],
   dayInLife: {
     title: "Anche se la giornata prende una brutta piega, sai sempre cosa fare dopo.",
@@ -49,8 +49,8 @@ export const content: NichePageContent = {
   faq: [
     { q: "I miei servizi colore sono già presenti?", a: "Sì. Il modello per coloristi indipendenti parte con sei servizi modificabili, tra cui Colore radici, Colore dimensionale / Balayage, Correzione colore, Gloss & Tonalizzante e Taglio & Piega. Include anche Trattamento ristrutturante, Extra capelli lunghi e Piega come opzioni." },
     { q: "Le clienti possono smettere di prenotare nei messaggi privati?", a: "Condividi un link di prenotazione nella tua bio o invialo in chat. Le clienti scelgono un servizio, uno specialista e un orario." },
-    { q: "Cosa succede se qualcuno non si presenta?", a: "Perelai può inviare promemoria automatici via email, in-app e notifiche push. Lavoro e denaro sono tracciati separatamente, così un appuntamento saltato non viene considerato come incasso." },
-    { q: "Posso vedere se una giornata di colore è stata davvero redditizia?", a: "Registra ciò che è stato davvero incassato, collega prodotti colore e consumabili al lavoro corrispondente e vedi entrate, costi e saldi in sospeso senza fogli di calcolo." },
+    { q: "Cosa succede se qualcuno non si presenta?", a: "Perelai registra separatamente appuntamenti e pagamenti. Un appuntamento per il colore saltato non risulta di per sé come un pagamento ricevuto." },
+    { q: "Posso vedere ricavi e costi di una giornata di colore?", a: "Sì. Collega prodotti colore e consumabili agli appuntamenti corrispondenti. Per il giorno scelto vedi ricavi, spese registrate e utile calcolato. Gli importi da saldare restano separati, negli ordini aperti." },
     { q: "Devo spostare tutto in un solo fine settimana?", a: "No. Inizia dai contatti del telefono tramite vCard. L'elenco servizi è modificabile, così puoi adattarlo passo dopo passo." },
   ],
   labels: {

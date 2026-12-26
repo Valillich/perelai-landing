@@ -3,7 +3,7 @@ import type { NichePageContent } from "@/content/niches/types"
 
 export const content: NichePageContent = {
   meta: {
-    title: "Perelai für Musiklehrer",
+    title: "Termine und Zahlungen für Musiklehrer erfassen | Perelai",
     description:
       "Erfassen Sie Umsatz aus Unterricht, erfasste Kosten und berechneten Gewinn für jeden Zeitraum — mit Schülerhistorie und Paketeinlösungen lesbar.",
     ogImageAlt:

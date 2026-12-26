@@ -1,4 +1,4 @@
-import type { PublishedLocale } from "@/i18n/locales"
+import { PUBLISHED_LOCALES, type PublishedLocale } from "@/i18n/locales"
 import { toAbsoluteLandingUrl } from "@/lib/seo"
 
 type JsonLdNode = Record<string, unknown>
@@ -23,13 +23,37 @@ export function getOrganizationJsonLd(): JsonLdNode {
   }
 }
 
-export function getWebSiteJsonLd(locale: PublishedLocale): JsonLdNode {
+/** One node for the whole site, so its languages do not change from page to page. */
+export function getWebSiteJsonLd(): JsonLdNode {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: "Perelai",
     url: toAbsoluteLandingUrl("/"),
+    inLanguage: [...PUBLISHED_LOCALES],
+    publisher: { "@id": ORGANIZATION_ID },
+  }
+}
+
+export function getWebPageJsonLd({
+  locale,
+  url,
+  name,
+  description,
+}: {
+  locale: PublishedLocale
+  url: string
+  name: string
+  description: string
+}): JsonLdNode {
+  return {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
     inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORGANIZATION_ID },
   }
 }
