@@ -47,7 +47,7 @@ export function SupportContact({ email, placement, prompt, questionSubject, onRe
           href={mailto}
           aria-describedby={hintId}
           onClick={onRequest && (() => onRequest("email"))}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-center text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-auto dark:text-background dark:hover:bg-brand-500"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-center text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-auto dark:text-background dark:hover:bg-brand-500"
         >
           <Mail aria-hidden="true" className="size-4 shrink-0" />
           {t("button")}

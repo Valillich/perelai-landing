@@ -79,7 +79,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
                 landingPath={canonicalPath}
                 locale={locale}
                 location="niche_hero"
-                className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700"
+                className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500"
               >
                 {content.cta.label}
               </CtaButton>
@@ -123,7 +123,7 @@ export function NichePage({ locale, page, content }: NichePageProps) {
           <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
             {content.dayInLife.steps.map((step, index) => (
               <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4">
-                <span className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-600/10 text-[13px] font-semibold text-brand-600">
+                <span className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand-600/10 text-[13px] font-semibold text-brand-700 dark:text-accent-purple-text">
                   {index + 1}
                 </span>
                 <div>

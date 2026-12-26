@@ -61,7 +61,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                             {t(`plans.${plan.code}.description`)}
                           </p>
                         </div>
-                        <span className="rounded-full bg-brand-600/10 px-3 py-1 text-[12px] font-semibold text-brand-600">
+                        <span className="rounded-full bg-brand-600/10 px-3 py-1 text-[12px] font-semibold text-brand-700 dark:text-accent-purple-text">
                           {t("plans.monthly")}
                         </span>
                       </div>
@@ -124,7 +124,7 @@ export function PricingPage({ locale }: { locale: PublishedLocale }) {
                   landingPath="/pricing"
                   locale={locale}
                   location="pricing_signup"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-brand-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500"
                 >
                   {t("cta.button")}
                   <ArrowRight className="h-5 w-5" aria-hidden />

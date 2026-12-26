@@ -32,8 +32,8 @@
   --card-subtle: #fbfcfe;
   /* Raised full-width bands (#how, prepayments, team) sit one step above the canvas. */
   --band: #ffffff;
-  --subtle-text: #9ca3af;
-  --success: #1b8a4a;
+  --subtle-text: #596a81;
+  --success: #167a40;
   --badge-danger-bg: #fee2e2;
   --badge-danger-text: #c53030;
   --accent-purple-bg: #f3e8ff;
@@ -70,7 +70,7 @@
   --card-foreground: #f3f4f6;
   --card-subtle: #0f1728;
   --band: #0f1524;
-  --subtle-text: #6b7280;
+  --subtle-text: #8b95a5;
   --success: #34d399;
   --badge-danger-bg: #371b1e;
   --badge-danger-text: #f87171;

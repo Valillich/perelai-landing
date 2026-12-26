@@ -56,7 +56,7 @@ export function CtaCard({
               landingPath={landingPath}
               locale={locale}
               location={location}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-[16px] font-semibold text-white shadow-[0_10px_30px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-[16px] font-semibold text-white shadow-[0_10px_30px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700 dark:text-background dark:hover:bg-brand-500"
             >
               {buttonLabel}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />

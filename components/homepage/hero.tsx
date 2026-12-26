@@ -55,7 +55,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
                 landingPath="/"
                 locale={locale}
                 location="hero_signup"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700 sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(106,76,255,0.24)] transition-colors hover:bg-brand-700 sm:w-auto dark:text-background dark:hover:bg-brand-500"
               >
                 {t("hero.signup")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
