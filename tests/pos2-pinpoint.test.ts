@@ -89,6 +89,17 @@ describe("POS2 pinpoint checks", () => {
     })
   })
 
+  describe("Hero puts the offer before the demo", () => {
+    const source = readSource("components/homepage/hero.tsx")
+
+    it("keeps the button and the trial terms above the demo on phones", () => {
+      const order = ["hero.eyebrow", "<h1", "hero.body", 'location="hero_signup"', "hero.trialMicro", "<HeroShowcase"]
+      const positions = order.map((part) => source.indexOf(part))
+      expect(positions).not.toContain(-1)
+      expect(positions).toEqual([...positions].sort((a, b) => a - b))
+    })
+  })
+
   describe("FinalCta carries the verification-email line moved out of the hero", () => {
     const source = readSource("components/homepage/final-cta.tsx")
 
