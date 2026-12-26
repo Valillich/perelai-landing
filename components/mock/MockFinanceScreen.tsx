@@ -76,9 +76,9 @@ export function MockFinanceScreen({
               <Icon className="h-4 w-4" />
             </span>
           ))}
-          <h3 className="order-2 flex-1 text-center text-[17px] font-bold capitalize text-foreground">
+          <p className="order-2 flex-1 text-center text-[17px] font-bold capitalize text-foreground">
             {dataset.monthLabel} {dataset.yearLabel}
-          </h3>
+          </p>
         </div>
 
         {!fixedMonth && hidden(<MockPeriodTabs dataset={dataset} className="mb-4" />)}

@@ -24,10 +24,10 @@ export function MockCalendarMonth({ dataset, className }: MockCalendarMonthProps
           mocks section would otherwise stretch day cells to ~150px each. */}
       <div className="mx-auto w-full max-w-[360px]">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h3 className="mock-calendar-title">
+          <p className="mock-calendar-title">
             <span className="mock-calendar-month capitalize">{dataset.monthLabel}</span>
             <span className="mock-calendar-year">{dataset.yearLabel}</span>
-          </h3>
+          </p>
           <div className="flex gap-2">
             {[ChevronLeft, ChevronRight].map((Icon, index) => (
               <span

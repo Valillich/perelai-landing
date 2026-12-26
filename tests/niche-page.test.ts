@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import catalog from "@/data/niche-catalog.generated.json"
 import {
@@ -8,6 +9,7 @@ import {
   getNicheStaticParams,
 } from "@/config/niche-pages"
 import { PUBLISHED_LOCALES } from "@/i18n/locales"
+import { messagesByLocale } from "@/i18n/messages"
 import { getLocalizedAlternates } from "@/i18n/paths"
 import { getNicheContent } from "@/content/niches"
 import { nicheLabelKeys } from "@/lib/niche-labels"
@@ -87,6 +89,39 @@ describe("the published niche pages", () => {
           ).toBeTruthy()
         }
       }
+    }
+  })
+
+  test("titles the details section itself instead of repeating its first card", () => {
+    const source = readFileSync("components/niche/niche-page.tsx", "utf8")
+    expect(source).not.toContain("content.pains[0]")
+    for (const locale of PUBLISHED_LOCALES) {
+      const { detailsTitle } = messagesByLocale[locale].niche
+      expect(detailsTitle, locale).toBeTruthy()
+      for (const page of NICHE_PAGES.filter((candidate) => candidate.enabled)) {
+        const { pains } = getNicheContent(page, locale)
+        expect(pains.map((pain) => pain.title), `${locale} ${page.niche}`).not.toContain(detailsTitle)
+      }
+    }
+  })
+
+  test("keeps titles within the limit and unique in each language", () => {
+    for (const locale of PUBLISHED_LOCALES) {
+      const { pricing, devices } = messagesByLocale[locale]
+      const titles = [
+        homeMessages[locale].meta.title,
+        pricing.meta.title,
+        devices.meta.title,
+        ...NICHE_PAGES.filter((page) => page.enabled).map((page) => getNicheContent(page, locale).meta.title),
+      ]
+      expect(new Set(titles).size, locale).toBe(titles.length)
+      for (const title of titles) expect(title.length, title).toBeLessThanOrEqual(60)
+    }
+  })
+
+  test("product mocks add no headings to the page outline", () => {
+    for (const file of readdirSync("components/mock")) {
+      expect(readFileSync(`components/mock/${file}`, "utf8"), file).not.toMatch(/<h[1-6]\b/)
     }
   })
 

@@ -73,12 +73,12 @@ export function MockCalendarScreen({
       <div className={cn("flex flex-col", className)} aria-hidden={headerStart || selection ? undefined : "true"}>
         <div className={cn("mb-2 flex items-center justify-between gap-2", hero && "min-h-9")}>
           {headerStart}
-          <h3 className={cn("mock-calendar-title", headerStart || selection ? "min-w-0 flex-1 flex-wrap gap-y-0!" : undefined)}>
+          <p className={cn("mock-calendar-title", headerStart || selection ? "min-w-0 flex-1 flex-wrap gap-y-0!" : undefined)}>
             <span className={cn("mock-calendar-month capitalize", (compact || browsing) && "text-[16px]!")}>
               {dataset.monthLabel}
             </span>
             <span className={cn("mock-calendar-year", compact && "text-[10px]!")}>{dataset.yearLabel}</span>
-          </h3>
+          </p>
           {selection && browsing && (
             <button
               type="button"

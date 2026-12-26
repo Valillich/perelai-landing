@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { ArrowRight } from "lucide-react"
 import { CtaButton } from "@/components/cta-button"
 import { Reveal } from "@/components/landing/reveal"
@@ -13,7 +14,7 @@ interface CtaCardProps {
   title: string
   body: string
   buttonLabel: string
-  microcopy: string
+  microcopy: ReactNode
   /** Optional second helper line under the button (e.g. the verification email note). */
   secondaryMicrocopy?: string
   /** Only niche pages carry an acquisition slug. */

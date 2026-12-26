@@ -71,7 +71,7 @@ function HeroVisitCard({ visit, locale, payButton }: VisitCardProps) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <h4 className="text-[16px] font-semibold leading-tight tracking-tight">{visit.clientName}</h4>
+            <p className="text-[16px] font-semibold leading-tight tracking-tight">{visit.clientName}</p>
             <span className="whitespace-nowrap text-[12px] tabular-nums text-muted-foreground">
               {formatDemoVisitTime(locale, visit.hourUtc)}
             </span>
@@ -261,7 +261,7 @@ export function MockInboxSettleDemo({
     <div className={cn("mx-auto flex w-full max-w-[360px] flex-col", hero && "min-h-[29.5rem] sm:min-h-[30rem]", className)}>
       {labels.summary && paidIds.length === 0 && <p className="sr-only">{labels.summary}</p>}
       <div className={hero ? "flex flex-wrap items-center justify-between gap-x-2 px-1" : "mb-3 flex items-center justify-between gap-2"}>
-        <h3 className={hero ? "text-[23px] font-bold leading-tight tracking-tight" : "mock-calendar-month"}>{title}</h3>
+        <p className={hero ? "text-[23px] font-bold leading-tight tracking-tight" : "mock-calendar-month"}>{title}</p>
         {hero ? headerAction : (
           <div className="flex items-center gap-2">
             {countBadge}

@@ -66,7 +66,7 @@ export function MockPackageCheckout({ locale, labels, className }: MockPackageCh
     >
       <p className="sr-only">{labels.summary}</p>
       <div aria-hidden="true">
-        <h3 className="text-[14px] font-semibold text-foreground">{labels.title}</h3>
+        <p className="text-[14px] font-semibold text-foreground">{labels.title}</p>
         <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">{labels.body}</p>
 
         {/* Replica of PackageCreditBadge from beauty-finance */}

@@ -37,9 +37,9 @@ export function MockFinanceKpis({
 
       <div className="mx-auto w-full max-w-[560px]" aria-hidden="true">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-          <h3 className="text-[15px] font-semibold capitalize text-foreground">
+          <p className="text-[15px] font-semibold capitalize text-foreground">
             {dataset.monthLabel} {dataset.yearLabel}
-          </h3>
+          </p>
           <MockPeriodTabs dataset={dataset} className="sm:max-w-[280px]" />
         </div>
 
