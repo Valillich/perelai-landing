@@ -38,7 +38,7 @@ export function Hero({ locale }: { locale: PublishedLocale }) {
 
           {/* Product preview */}
           <div className="relative mt-4 sm:mt-10 lg:col-span-5 lg:col-start-8 lg:row-span-full lg:mt-0 lg:self-center">
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} className="relative isolate">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] opacity-70"
